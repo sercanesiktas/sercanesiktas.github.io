@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kalabalık Koşusu</title>
+<style>
+  html,body{margin:0;height:100%;background:#12141f;overflow:hidden;touch-action:none;font-family:system-ui,sans-serif}
+  canvas{display:block;margin:0 auto;height:100%;max-width:100%}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W = 400, H = 700;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+function resize(){
+  const s = Math.min(innerWidth / W, innerHeight / H), d = devicePixelRatio || 1;
+  cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+  cv.width = W * s * d; cv.height = H * s * d;
+  ctx.setTransform(s * d, 0, 0, s * d, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+let state = 'menu', level = 1, best = +localStorage.getItem('kk-best') || 1;
+let px = W / 2, tx = W / 2, count = 1, rows = [], scroll = 0, fight = null, flash = 0, particles = [];
+const PY = 560, SPEED = 150;
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const ri = (a, b) => Math.floor(rnd(a, b + 1));
+function apply(g, n){
+  switch(g.op){
+    case '+': return n + g.v;
+    case '-': return Math.max(0, n - g.v);
+    case 'x': return n * g.v;
+    case '/': return Math.max(1, Math.floor(n / g.v));
+  }
+}
+const label = g => ({'+':'+','-':'−','x':'×','/':'÷'}[g.op]) + g.v;
+const good = () => { const r = Math.random();
+  return r < .5 ? {op:'+', v:ri(5, 15 + level * 4)} : r < .85 ? {op:'x', v:ri(2, 3)} : {op:'x', v:2}; };
+const bad = () => { const r = Math.random();
+  return r < .6 ? {op:'-', v:ri(5, 10 + level * 3)} : {op:'/', v:2}; };
+
+function build(){
+  rows = []; let n = 1, y = -80;
+  const total = 6 + Math.min(level * 2, 10);
+  for (let i = 0; i < total; i++){
+    y -= 230;
+    if (i > 1 && Math.random() < .3){
+      const e = Math.max(2, Math.floor(n * rnd(.1, .25)));
+      rows.push({type:'enemy', y, n:e, x:ri(110, 290), hit:false});
+      n = Math.max(1, n - e);
+      y -= 140;
+    }
+    let a = good(), b = bad();
+    if (Math.random() < .25) b = good(), a = {op:'+', v:ri(3, 8)}; // sneaky: ikisi de iyi ama biri çok daha iyi
+    const left = Math.random() < .5;
+    const L = left ? a : b, R = left ? b : a;
+    rows.push({type:'gate', y, L, R, done:false});
+    n = Math.max(apply(a, n), apply(b, n)) | 0;
+  }
+  y -= 300;
+  rows.push({type:'boss', y, hp:Math.max(5, Math.floor(n * rnd(.55, .85)))});
+}
+
+function start(){
+  count = 1; px = tx = W / 2; scroll = 0; fight = null; particles = [];
+  build(); state = 'play';
+}
+
+function pointer(e){
+  const r = cv.getBoundingClientRect();
+  tx = Math.max(20, Math.min(W - 20, (e.clientX - r.left) / r.width * W));
+}
+cv.addEventListener('pointermove', pointer);
+cv.addEventListener('pointerdown', e => {
+  pointer(e);
+  if (state === 'menu' || state === 'lose') start();
+  else if (state === 'win'){ level++; start(); }
+});
+
+function burst(x, y, col, n = 12){
+  for (let i = 0; i < n; i++) particles.push({x, y, vx:rnd(-120, 120), vy:rnd(-160, 40), t:rnd(.4, .8), col});
+}
+
+function update(dt){
+  if (state !== 'play') { updParticles(dt); return; }
+  px += (tx - px) * Math.min(1, dt * 12);
+  if (fight){
+    fight.t += dt;
+    if (fight.t > .06){
+      fight.t = 0;
+      const step = Math.max(1, Math.ceil(Math.min(count, fight.hp) / 25));
+      count -= step; fight.hp -= step; burst(px, PY - 120, '#ff6b6b', 4);
+      if (fight.hp <= 0){ count = Math.max(1, count); fight.hp = 0; state = 'win';
+        if (level + 1 > best){ best = level + 1; localStorage.setItem('kk-best', best); }
+        burst(W / 2, 200, '#ffd84a', 60); }
+      else if (count <= 0){ count = 0; state = 'lose'; }
+    }
+    updParticles(dt); return;
+  }
+  scroll += SPEED * dt;
+  for (const r of rows){
+    const sy = r.y + scroll;
+    if (r.type === 'gate' && !r.done && sy >= PY){
+      r.done = true;
+      const g = px < W / 2 ? r.L : r.R, nc = apply(g, count);
+      flash = .25; burst(px, PY, ['+','x'].includes(g.op) ? '#4aa8ff' : '#ff5a5a', 16);
+      count = Math.min(nc, 9999);
+      if (count <= 0){ state = 'lose'; }
+    }
+    if (r.type === 'enemy' && !r.hit && sy >= PY - 30 && Math.abs(px - r.x) < 40 + Math.min(30, Math.sqrt(count) * 4)){
+      r.hit = true; count -= r.n; burst(r.x, PY, '#ff5a5a', 20);
+      if (count <= 0){ count = 0; state = 'lose'; }
+    }
+    if (r.type === 'enemy' && !r.hit && sy > PY + 40) r.hit = true;
+    if (r.type === 'boss' && sy >= PY - 150){ fight = {hp:r.hp, t:0}; px = tx = W / 2; }
+  }
+  updParticles(dt);
+}
+function updParticles(dt){
+  flash = Math.max(0, flash - dt);
+  for (const p of particles){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 400 * dt; p.t -= dt; }
+  particles = particles.filter(p => p.t > 0);
+}
+
+function drawCrowd(x, y, n, col, up){
+  const k = Math.min(n, 80), spread = 5 + Math.sqrt(k) * 1.2;
+  ctx.fillStyle = col;
+  for (let i = 0; i < k; i++){
+    const a = i * 2.39996, r = Math.sqrt(i + .5) * 4.4 * (up ? 1 : 1);
+    ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * .8, 4.5, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center';
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
+  const ty = y - spread - 18; ctx.strokeText(n, x, ty); ctx.fillText(n, x, ty);
+}
+
+function draw(){
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d2140'); g.addColorStop(1, '#2d3561');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // yol
+  ctx.fillStyle = '#3a4075'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#ffffff22'; ctx.lineWidth = 3; ctx.setLineDash([24, 24]); ctx.lineDashOffset = -scroll;
+  ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke(); ctx.setLineDash([]);
+
+  for (const r of rows){
+    const y = r.y + scroll;
+    if (y < -200 || y > H + 200) continue;
+    if (r.type === 'gate'){
+      for (const [g, x0] of [[r.L, 0], [r.R, W / 2]]){
+        const pos = ['+', 'x'].includes(g.op);
+        ctx.fillStyle = pos ? (r.done ? '#2a5a8c' : '#2f8bff99') : (r.done ? '#7a2a2a' : '#ff3b3b99');
+        ctx.fillRect(x0 + 6, y - 40, W / 2 - 12, 80);
+        ctx.strokeStyle = pos ? '#7cc4ff' : '#ff8a8a'; ctx.lineWidth = 4; ctx.strokeRect(x0 + 6, y - 40, W / 2 - 12, 80);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 44px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label(g), x0 + W / 4, y + 2);
+      }
+    } else if (r.type === 'enemy' && !r.hit){
+      drawCrowd(r.x, y, r.n, '#ff4d4d');
+    } else if (r.type === 'boss'){
+      const hp = fight ? fight.hp : r.hp;
+      ctx.fillStyle = '#b22'; ctx.beginPath(); ctx.arc(W / 2, y, 90, 0, 7); ctx.fill();
+      ctx.fillStyle = '#e33'; ctx.beginPath(); ctx.arc(W / 2, y - 6, 80, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(W / 2 - 28, y - 20, 16, 0, 7); ctx.arc(W / 2 + 28, y - 20, 16, 0, 7); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(W / 2 - 24, y - 16, 7, 0, 7); ctx.arc(W / 2 + 24, y - 16, 7, 0, 7); ctx.fill();
+      ctx.fillRect(W / 2 - 40, y + 25, 80, 8);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 34px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.strokeText(hp, W / 2, y - 100); ctx.fillText(hp, W / 2, y - 100);
+    }
+  }
+  if (count > 0 || state === 'play') drawCrowd(px, PY, Math.max(count, 0), '#4aa8ff');
+  for (const p of particles){ ctx.fillStyle = p.col; ctx.globalAlpha = Math.min(1, p.t * 2); ctx.fillRect(p.x, p.y, 5, 5); }
+  ctx.globalAlpha = 1;
+  if (flash > 0){ ctx.fillStyle = `rgba(255,255,255,${flash * 1.2})`; ctx.fillRect(0, 0, W, H); }
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('Seviye ' + level, 14, 28); ctx.textAlign = 'right'; ctx.fillText('En iyi: ' + best, W - 14, 28);
+  ctx.textAlign = 'center';
+  if (state !== 'play'){
+    ctx.fillStyle = '#000a'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    const [t, s] = state === 'menu' ? ['KALABALIK KOŞUSU', 'Kapıları seç, sayıyı büyüt, boss\'u ez!\n\nSürükleyerek hareket et\nBaşlamak için dokun']
+      : state === 'win' ? ['KAZANDIN! 🎉', 'Sonraki seviye için dokun']
+      : ['KAYBETTİN 💀', 'Tekrar denemek için dokun'];
+    ctx.font = 'bold 34px system-ui'; ctx.fillText(t, W / 2, 280);
+    ctx.font = '18px system-ui'; s.split('\n').forEach((l, i) => ctx.fillText(l, W / 2, 330 + i * 28));
+  }
+}
+
+let last = performance.now();
+(function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); draw(); requestAnimationFrame(loop);
+})(last);
+build();
+</script>
+</body>
+</html>
