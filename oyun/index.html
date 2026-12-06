@@ -8,9 +8,11 @@
 <style>
 @font-face{font-family:Outfit;font-weight:500;font-display:block;src:url(fonts/outfit-500.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:700;font-display:block;src:url(fonts/outfit-700.woff2) format('woff2')}
+@font-face{font-family:Chakra;font-weight:600;font-display:block;src:url(fonts/chakra-600.woff2) format('woff2')}
+@font-face{font-family:Chakra;font-weight:700;font-display:block;src:url(fonts/chakra-700.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:800;font-display:block;src:url(fonts/outfit-800.woff2) format('woff2')}
 
-:root{--ink:#eef4ff;--dim:#8ea2cc;--bg:#070b1c;--cy:#5ee7ff;--vi:#8b6bff;--pk:#ff6b9a;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);
+:root{--d:Chakra,Outfit,system-ui,sans-serif;--ink:#eef4ff;--dim:#8ea2cc;--bg:#070b1c;--cy:#5ee7ff;--vi:#8b6bff;--pk:#ff6b9a;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
@@ -99,6 +101,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #over .stat{padding:14px 0 13px;border-radius:18px;background:var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px}
 #over .stat b{font-size:26px;font-weight:800;line-height:1}
 #over .primary{width:100%;margin-top:20px;padding:0}
+
+/* ---------- ekran fontu ---------- */
+.v b,#score,#combo,.primary,#banner b,#banner span,.k,#over h2,#fscore,#over .stat b,#rec,#pause h2,#menu h1{font-family:var(--d)}
+.v b{font-weight:700}
+#score{font-weight:700;font-size:62px;letter-spacing:.02em;text-shadow:0 0 28px rgba(94,231,255,.35),0 2px 0 rgba(0,0,0,.25)}
+#combo{font-weight:700;letter-spacing:.14em;font-size:14px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0;padding:0 22px}
+.primary{font-weight:700;font-size:18px;letter-spacing:.2em;border-radius:0;height:60px;
+  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);box-shadow:none;filter:drop-shadow(0 8px 22px rgba(94,231,255,.35))}
+.primary:active{filter:drop-shadow(0 3px 10px rgba(94,231,255,.3))}
+#menu h1{font-weight:700;font-style:italic;letter-spacing:.14em;text-shadow:none;filter:drop-shadow(0 0 22px rgba(120,160,255,.45)) drop-shadow(3px 0 0 rgba(255,80,140,.45)) drop-shadow(-3px 0 0 rgba(80,220,255,.45))}
+#menu p{font-size:16px;letter-spacing:.02em}
+#banner b{font-weight:700;font-style:italic;font-size:46px;letter-spacing:.16em}
+#banner span{font-weight:600;font-size:13px;letter-spacing:.3em}
+.k,#over h2,#pause h2{font-weight:600;letter-spacing:.28em}
+#fscore{font-weight:700;font-size:88px}
+#over .stat b{font-weight:700}
+#over .stat .k{letter-spacing:.14em;font-size:11px;white-space:nowrap}
+#rec{font-weight:700;border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:0 20px}
 </style>
 </head>
 <body>

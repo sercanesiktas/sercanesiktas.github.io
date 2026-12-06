@@ -398,7 +398,7 @@ function drawFx(){
   for (const r of rings){ const k = r.t / .45; ctx.globalAlpha = (1 - k) * .85; ctx.strokeStyle = r.c; ctx.lineWidth = 3.5 * (1 - k) + 1; ctx.beginPath(); ctx.arc(r.x, r.y, (10 + k * 54) * S, 0, 7); ctx.stroke(); }
   ctx.restore();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const x of texts){ ctx.globalAlpha = clamp(x.life * 2.2, 0, 1); ctx.font = `800 ${x.size * S}px Outfit, system-ui`; ctx.lineWidth = 5 * S; ctx.strokeStyle = 'rgba(5,10,35,.55)'; ctx.lineJoin = 'round'; ctx.strokeText(x.s, x.x, x.y); ctx.fillStyle = x.c; ctx.fillText(x.s, x.x, x.y); }
+  for (const x of texts){ ctx.globalAlpha = clamp(x.life * 2.2, 0, 1); ctx.font = `700 ${x.size * S}px Chakra, Outfit, system-ui`; ctx.lineWidth = 5 * S; ctx.strokeStyle = 'rgba(5,10,35,.55)'; ctx.lineJoin = 'round'; ctx.strokeText(x.s, x.x, x.y); ctx.fillStyle = x.c; ctx.fillText(x.s, x.x, x.y); }
   ctx.globalAlpha = 1;
   if (!moved && state === 'play'){
     const hx = PX + Math.sin(t * 2.2) * 110 * S, hy = PY - 150 * S;
