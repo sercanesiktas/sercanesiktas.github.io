@@ -1,0 +1,3 @@
+Ses efektleri: Quaternius/Kenney paketlerinden ve Net Forge koleksiyonundan CC0 1.0 (kamu malı).
+Müzik: "Battle Theme A" - cynicmusic, https://opengameart.org/content/battle-theme-a (CC0).
+Kaynak ve doğrulama bilgisi: oyun/blob/assets/LISANS.txt
