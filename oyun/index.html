@@ -8,11 +8,10 @@
 <style>
 @font-face{font-family:Outfit;font-weight:500;font-display:block;src:url(fonts/outfit-500.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:700;font-display:block;src:url(fonts/outfit-700.woff2) format('woff2')}
-@font-face{font-family:Chakra;font-weight:600;font-display:block;src:url(fonts/chakra-600.woff2) format('woff2')}
-@font-face{font-family:Chakra;font-weight:700;font-display:block;src:url(fonts/chakra-700.woff2) format('woff2')}
+@font-face{font-family:Baloo;font-weight:800;font-display:block;src:url(fonts/baloo-800.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:800;font-display:block;src:url(fonts/outfit-800.woff2) format('woff2')}
 
-:root{--d:Chakra,Outfit,system-ui,sans-serif;--ink:#eef4ff;--dim:#8ea2cc;--bg:#070b1c;--cy:#5ee7ff;--vi:#8b6bff;--pk:#ff6b9a;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);
+:root{--d:Baloo,Outfit,system-ui,sans-serif;--ink:#eef4ff;--dim:#8ea2cc;--bg:#070b1c;--cy:#5ee7ff;--vi:#8b6bff;--pk:#ff6b9a;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
@@ -102,23 +101,56 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #over .stat b{font-size:26px;font-weight:800;line-height:1}
 #over .primary{width:100%;margin-top:20px;padding:0}
 
-/* ---------- ekran fontu ---------- */
-.v b,#score,#combo,.primary,#banner b,#banner span,.k,#over h2,#fscore,#over .stat b,#rec,#pause h2,#menu h1{font-family:var(--d)}
-.v b{font-weight:700}
-#score{font-weight:700;font-size:62px;letter-spacing:.02em;text-shadow:0 0 28px rgba(94,231,255,.35),0 2px 0 rgba(0,0,0,.25)}
-#combo{font-weight:700;letter-spacing:.14em;font-size:14px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0;padding:0 22px}
-.primary{font-weight:700;font-size:18px;letter-spacing:.2em;border-radius:0;height:60px;
-  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);box-shadow:none;filter:drop-shadow(0 8px 22px rgba(94,231,255,.35))}
-.primary:active{filter:drop-shadow(0 3px 10px rgba(94,231,255,.3))}
-#menu h1{font-weight:700;font-style:italic;letter-spacing:.14em;text-shadow:none;filter:drop-shadow(0 0 22px rgba(120,160,255,.45)) drop-shadow(3px 0 0 rgba(255,80,140,.45)) drop-shadow(-3px 0 0 rgba(80,220,255,.45))}
-#menu p{font-size:16px;letter-spacing:.02em}
-#banner b{font-weight:700;font-style:italic;font-size:46px;letter-spacing:.16em}
-#banner span{font-weight:600;font-size:13px;letter-spacing:.3em}
-.k,#over h2,#pause h2{font-weight:600;letter-spacing:.28em}
-#fscore{font-weight:700;font-size:88px}
-#over .stat b{font-weight:700}
-#over .stat .k{letter-spacing:.14em;font-size:11px;white-space:nowrap}
-#rec{font-weight:700;border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:0 20px}
+
+/* ================= Oyun arayüzü: dolgun yuvarlak harfler, kalın kontur, 3D düğmeler ================= */
+:root{--navy:#17276b;--navy2:#0b1445;--blue:#2f46c4}
+.v b,#score,#combo,.primary,#banner b,#banner span,.k,#over h2,#fscore,#over .stat b,#rec,#pause h2,#menu h1,#menu p,#word,#wbar i,#cont,#toast{font-family:var(--d);font-weight:800}
+.pop{color:#fff;-webkit-text-stroke:var(--sw,6px) var(--navy);paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 3px 0 var(--navy2))}
+#score{font-size:68px;line-height:1;min-width:220px;opacity:1;letter-spacing:.01em;color:#fff;-webkit-text-stroke:9px var(--navy);paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 4px 0 var(--navy2));text-shadow:none}
+.chip{height:42px;padding:0 14px 0 10px;border-radius:15px;gap:9px;background:linear-gradient(#3b56dd,#2a3fb5);border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy2),inset 0 2px 0 rgba(255,255,255,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+.chip svg{stroke-width:2.4}
+.chip.sh svg{stroke:#fff;fill:#6cefff;filter:none}.chip.bs svg{stroke:#fff;fill:#ffcf3f;filter:none}
+.v b{font-size:22px;line-height:1;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;stroke-linejoin:round;min-width:16px}
+#pips i{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#6cefff 45%,#2aa6ff);border:2px solid var(--navy);box-shadow:none}
+#pips i.off{background:#1b2a85;border-color:var(--navy);opacity:.7}
+#wbar{position:fixed;left:50%;top:calc(var(--safe-t) + 66px);width:230px;margin-left:-115px;height:30px;display:flex;align-items:center;pointer-events:none;opacity:0;transition:opacity .3s}
+#wbar i{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:17px;line-height:1;padding-top:2px;border:3px solid var(--navy);color:#fff;-webkit-text-stroke:4px var(--navy);paint-order:stroke fill;position:relative;z-index:1;box-shadow:0 3px 0 var(--navy2)}
+#w1{background:#6ee07a}#w2{background:#4f69e6}
+#wbar div{flex:1;height:14px;margin:0 -4px;background:#101a5a;border:3px solid var(--navy);border-radius:9px;overflow:hidden;box-shadow:0 3px 0 var(--navy2)}
+#wbar u{display:block;height:100%;width:0;background:linear-gradient(#a4f58d,#4fd65e);border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+#scorebox{top:calc(var(--safe-t) + 104px)}
+#combo{height:34px;padding:0 18px;border-radius:17px;font-size:19px;letter-spacing:.04em;line-height:1;color:#fff;-webkit-text-stroke:5px #a64a05;paint-order:stroke fill;stroke-linejoin:round;
+  background:linear-gradient(#ffd84d,#ffa31f);border:3px solid #a64a05;box-shadow:0 4px 0 #6e2f00,inset 0 2px 0 rgba(255,255,255,.55);clip-path:none}
+.primary{height:66px;min-width:230px;padding:0 48px;border-radius:24px;font-size:30px;letter-spacing:.06em;line-height:1;padding-top:3px;clip-path:none;filter:none;
+  color:#fff;-webkit-text-stroke:7px #167a30;paint-order:stroke fill;stroke-linejoin:round;
+  background:linear-gradient(#8cf26c,#35c64b);border:4px solid #167a30;box-shadow:0 7px 0 #0f5a22,0 16px 24px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.55);transition:transform .08s,box-shadow .08s}
+.primary:active{transform:translateY(6px);box-shadow:0 1px 0 #0f5a22,0 4px 10px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.45);filter:none}
+#menu h1{font-size:clamp(60px,20vw,92px);line-height:.95;letter-spacing:.02em;padding-left:0;font-style:normal;background:none;color:#fff;-webkit-text-fill-color:#fff;filter:drop-shadow(0 6px 0 var(--navy2))}
+#menu h1 span{display:inline-block;-webkit-text-stroke:12px var(--navy);paint-order:stroke fill;stroke-linejoin:round}
+#menu h1 span:nth-child(1){color:#ff6b9a;transform:rotate(-6deg)}#menu h1 span:nth-child(2){color:#ffa24d;transform:translateY(-3px) rotate(3deg)}
+#menu h1 span:nth-child(3){color:#ffe14d;transform:rotate(-3deg)}#menu h1 span:nth-child(4){color:#6ee07a;transform:translateY(-4px) rotate(4deg)}
+#menu h1 span:nth-child(5){color:#5ee7ff;transform:rotate(-4deg)}#menu h1 span:nth-child(6){color:#a98bff;transform:translateY(-2px) rotate(5deg)}
+#menu p{font-size:20px;line-height:1.2;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;stroke-linejoin:round;max-width:300px;margin-top:20px}
+#cont{font-size:17px;color:#cfe0ff;-webkit-text-stroke:4px var(--navy);paint-order:stroke fill;height:24px;margin-top:22px;letter-spacing:.02em}
+.ibtn{width:50px;height:50px;border-radius:17px;background:linear-gradient(#3b56dd,#2a3fb5);border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy2),inset 0 2px 0 rgba(255,255,255,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ibtn svg{stroke:#fff;stroke-width:2.6}.ibtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy2)}
+#over .card{border-radius:34px;background:linear-gradient(#3148cc,#22339f);border:4px solid var(--navy);box-shadow:0 9px 0 var(--navy2),0 30px 60px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:24px}
+#over h2{font-size:24px;letter-spacing:.08em;color:#fff;-webkit-text-stroke:6px var(--navy);paint-order:stroke fill;stroke-linejoin:round}
+#fscore{font-size:100px;line-height:1.05;margin-top:2px;background:none;-webkit-text-fill-color:#fff;color:#fff;-webkit-text-stroke:12px var(--navy);paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 5px 0 var(--navy2))}
+#rec{height:36px;padding:0 22px;border-radius:18px;font-size:20px;letter-spacing:.04em;line-height:1;padding-top:2px;color:#fff;-webkit-text-stroke:5px #a64a05;paint-order:stroke fill;stroke-linejoin:round;background:linear-gradient(#ffd84d,#ffa31f);border:3px solid #a64a05;box-shadow:0 4px 0 #6e2f00,inset 0 2px 0 rgba(255,255,255,.55);clip-path:none}
+#over .stat{border-radius:20px;background:#17267f;border:3px solid var(--navy);box-shadow:inset 0 4px 0 rgba(0,0,0,.28);gap:4px;padding:12px 0 10px}
+#over .stat .k{font-size:15px;letter-spacing:.04em;color:#a9bdff;font-weight:800;white-space:nowrap}
+#over .stat b{font-size:34px;line-height:1;color:#fff;-webkit-text-stroke:6px var(--navy);paint-order:stroke fill;stroke-linejoin:round}
+#over .primary{margin-top:22px}
+#banner b{font-size:60px;line-height:1;letter-spacing:.03em;font-style:normal;color:#fff3a8;-webkit-text-stroke:14px #b3470a;paint-order:stroke fill;stroke-linejoin:round;text-shadow:none;filter:drop-shadow(0 6px 0 #6e2f00) drop-shadow(0 0 22px rgba(255,200,60,.55))}
+#banner span{font-size:20px;letter-spacing:.04em;text-transform:none;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;stroke-linejoin:round}
+#banner.boss b{color:#ffd0d6;-webkit-text-stroke:14px #8e1230;filter:drop-shadow(0 6px 0 #4a0618) drop-shadow(0 0 24px rgba(255,60,90,.65));text-shadow:none}
+#banner::before,#banner::after{display:none}
+#word{position:fixed;left:0;right:0;top:36%;text-align:center;font-size:58px;line-height:1;pointer-events:none;opacity:0;color:#fff3a8;-webkit-text-stroke:13px #b3470a;paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 5px 0 #6e2f00) drop-shadow(0 0 18px rgba(255,200,60,.5));text-transform:uppercase}
+#word.on{animation:wd .95s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes wd{0%{opacity:0;transform:scale(.4) rotate(-8deg)}22%{opacity:1;transform:scale(1.12) rotate(-3deg)}35%{transform:scale(1) rotate(-3deg)}80%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-26px) rotate(-3deg)}}
+#pause h2{font-size:30px;letter-spacing:.06em;color:#fff;-webkit-text-stroke:8px var(--navy);paint-order:stroke fill;stroke-linejoin:round}
+#toast{font-size:19px;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -128,6 +160,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div class="chip sh" aria-label="Kalkan"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6z"/></svg><span class="v" id="pips"><i></i><i></i><i></i></span></div>
   <div class="chip bs" aria-label="Rekor"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg><span class="v"><b id="best">0</b></span></div>
 </header>
+<div id="wbar"><i id="w1">1</i><div><u id="wf"></u></div><i id="w2">2</i></div>
+<div id="word"></div>
 <div id="scorebox"><div id="score">0</div><div id="combo">KOMBO x3</div></div>
 <div id="toast"></div>
 <div id="banner"><b></b><span></span></div>
@@ -143,7 +177,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <path d="M84 44l42 4" stroke="#ffd45e" stroke-width="3.5" stroke-linecap="round"/>
     <path d="M88 52l38 22" stroke="#5ee7ff" stroke-width="3.5" stroke-linecap="round"/>
   </svg>
-  <h1>PRİZMA</h1>
+  <h1><span>P</span><span>R</span><span>İ</span><span>Z</span><span>M</span><span>A</span></h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">OYNA</button>
   <small id="cont"></small>

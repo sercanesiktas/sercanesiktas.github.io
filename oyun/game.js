@@ -92,14 +92,15 @@ function hud(){
   [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
   const c = $('combo'); c.textContent = 'KOMBO x' + combo; c.classList.toggle('on', combo >= 3);
 }
-let bnT = 0;
+let bnT = 0, wdT = 0;
+function word(s){ const el = $('word'); el.textContent = s; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 function banner(a, b, cls){ const el = $('banner'); el.className = cls; el.querySelector('b').textContent = a; el.querySelector('span').textContent = b; void el.offsetWidth; el.classList.add('on'); clearTimeout(bnT); bnT = setTimeout(() => el.classList.remove('on'), 1700); }
 function countUp(el, to){ const t0 = performance.now(), d = Math.min(1100, 300 + to * 2); (function f(n){ const k = Math.min(1, (n - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
 function setPause(v){ if (v && state === 'play'){ state = 'pause'; $('pause').classList.add('on'); } else if (!v && state === 'pause'){ state = 'play'; $('pause').classList.remove('on'); last = performance.now(); } }
 function start(){
   unlock(); reset(); state = 'play';
   $('menu').classList.remove('on'); $('over').classList.remove('on');
-  $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on'); $('pbtn').classList.add('on'); $('pause').classList.remove('on');
+  $('wbar').style.opacity = 1; $('w1').textContent = 1; $('w2').textContent = 2; $('wf').style.width = 0; $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on'); $('pbtn').classList.add('on'); $('pause').classList.remove('on');
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
   startHum(); setMusic();
 }
@@ -111,7 +112,7 @@ function showOver(){
   const rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
   countUp($('fscore'), score); $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
   $('rec').classList.toggle('on', rec);
-  $('pbtn').classList.remove('on'); $('over').classList.add('on'); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0;
+  $('pbtn').classList.remove('on'); $('over').classList.add('on'); $('wbar').style.opacity = 0; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0;
 }
 
 /* ---------- ışın ---------- */
@@ -146,7 +147,8 @@ function director(dt){
   spawnT -= dt; goldT -= dt; waveT -= dt;
   if (state === 'play'){
     const w = 1 + Math.floor(t / 26);
-    if (w !== waveNo){ waveNo = w; banner('DALGA ' + waveNo, 'Hazır ol', ''); sfx('ui', .6, .8); }
+    $('wf').style.width = ((t % 26) / 26 * 100).toFixed(1) + '%';
+    if (w !== waveNo){ waveNo = w; $('w1').textContent = w; $('w2').textContent = w + 1; banner('DALGA ' + waveNo, 'Hazır ol', ''); sfx('ui', .6, .8); }
     bossT -= dt;
     if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); banner('PATRON', 'Dev kristal yaklaşıyor', 'boss'); sfx('boss', .8); shake = Math.max(shake, .5); }
   }
@@ -175,6 +177,7 @@ function kill(e){
   const T = TYPES[e.type]; kills++;
   combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo);
   const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
+  const WD = { 5: 'Harika!', 10: 'Müthiş!', 18: 'Efsane!', 30: 'İnanılmaz!' }; if (state === 'play' && WD[combo]) word(WD[combo]);
   burst(e.x, e.y, T.c, 16 + e.max * 3); if (state !== 'menu') addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
   if (state !== 'menu'){ if (!sfx('kill', .55, 1 + Math.min(combo, 18) * .035)) tone(420 + Math.min(combo, 20) * 38, .12, 'triangle', .09); buzz(6); }
   if (e.max >= 4){ freeze = .06; shake = Math.max(shake, .35); }
@@ -344,6 +347,14 @@ function drawGem(e){
   const gx = (((t * .55 + e.ph) % 1.7) - .35) * 2.2 * r - r * 1.1; ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fillRect(gx, -r * 2, r * .26, r * 4); ctx.restore();
   poly(e.x, e.y, r, n, rot); ctx.strokeStyle = hit ? '#fff' : 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke();
 }
+function bubble(x, y, n, col, sz){
+  const s = String(n); ctx.font = `800 ${sz * S}px Baloo, Outfit, system-ui`; const w = Math.max(sz * 1.25 * S, ctx.measureText(s).width + 16 * S), h = sz * 1.15 * S;
+  ctx.fillStyle = '#17276b'; rr(x - w / 2 - 3 * S, y - h / 2 - 3 * S, w + 6 * S, h + 6 * S, h / 2 + 3 * S); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x - 6 * S, y + h / 2 + 2 * S); ctx.lineTo(x, y + h / 2 + 9 * S); ctx.lineTo(x + 6 * S, y + h / 2 + 2 * S); ctx.fill();
+  ctx.fillStyle = col; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.28)'; rr(x - w / 2 + 4 * S, y - h / 2 + 2 * S, w - 8 * S, h * .26, h / 6); ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.lineJoin = 'round'; ctx.lineWidth = 4 * S; ctx.strokeStyle = 'rgba(80,0,20,.55)'; ctx.strokeText(s, x, y + sz * .1 * S); ctx.fillText(s, x, y + sz * .1 * S);
+}
 function drawEnemies(){
   for (const e of enemies){
     const T = TYPES[e.type]; ctx.save(); drawGem(e);
@@ -351,13 +362,9 @@ function drawEnemies(){
       const rot = t * .6;
       ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.5; ctx.setLineDash([5 * S, 7 * S]); poly(e.x, e.y, e.r * 1.22, 10, rot); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = 'rgba(255,77,109,.55)'; ctx.lineWidth = 2; poly(e.x, e.y, e.r * 1.4, 10, -rot * .7); ctx.stroke();
-      const w = e.r * 2.5, h = 8 * S, y0 = e.y - e.r - 24 * S;
-      ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(e.x - w / 2 - 2, y0 - 2, w + 4, h + 4, h); ctx.fill();
-      const g = ctx.createLinearGradient(e.x - w / 2, 0, e.x + w / 2, 0); g.addColorStop(0, '#ff9d5e'); g.addColorStop(1, '#ff4d6d');
-      ctx.fillStyle = g; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
+      bubble(e.x, e.y - e.r - 22 * S, Math.ceil(e.hp), '#ff3d5f', 34);
     } else if (e.max > 1){
-      const w = e.r * 1.6, h = 4 * S, y0 = e.y - e.r - 11 * S; ctx.fillStyle = 'rgba(0,0,0,.3)'; rr(e.x - w / 2, y0, w, h, h / 2); ctx.fill();
-      ctx.fillStyle = T.c; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
+      bubble(e.x, e.y - e.r - 14 * S, Math.ceil(e.hp), e.type === 'gold' ? '#ffb02e' : '#ff3d5f', 26);
     }
     ctx.restore();
   }
@@ -398,7 +405,7 @@ function drawFx(){
   for (const r of rings){ const k = r.t / .45; ctx.globalAlpha = (1 - k) * .85; ctx.strokeStyle = r.c; ctx.lineWidth = 3.5 * (1 - k) + 1; ctx.beginPath(); ctx.arc(r.x, r.y, (10 + k * 54) * S, 0, 7); ctx.stroke(); }
   ctx.restore();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const x of texts){ ctx.globalAlpha = clamp(x.life * 2.2, 0, 1); ctx.font = `700 ${x.size * S}px Chakra, Outfit, system-ui`; ctx.lineWidth = 5 * S; ctx.strokeStyle = 'rgba(5,10,35,.55)'; ctx.lineJoin = 'round'; ctx.strokeText(x.s, x.x, x.y); ctx.fillStyle = x.c; ctx.fillText(x.s, x.x, x.y); }
+  for (const x of texts){ ctx.globalAlpha = clamp(x.life * 2.2, 0, 1); ctx.font = `800 ${x.size * S * 1.12}px Baloo, Outfit, system-ui`; ctx.lineWidth = 6 * S; ctx.strokeStyle = '#17276b'; ctx.lineJoin = 'round'; ctx.strokeText(x.s, x.x, x.y); ctx.fillStyle = x.c; ctx.fillText(x.s, x.x, x.y); }
   ctx.globalAlpha = 1;
   if (!moved && state === 'play'){
     const hx = PX + Math.sin(t * 2.2) * 110 * S, hy = PY - 150 * S;
