@@ -133,7 +133,7 @@ function segDist(px, py, x1, y1, x2, y2){
 
 /* ---------- oyun mantığı ---------- */
 function spawn(type, x){
-  const T = TYPES[type], r = T.r * S;
+  const T = TYPES[type], r = T.r * S * 1.28;
   const hp = type === 'boss' ? 22 + waveNo * 9 : T.hp;
   const e = { type, x: x ?? rnd(LW + r + 6, RW - r - 6), y: -r - 10, r, hp, max: hp, ph: Math.random() * 6.28, hit: 0, vx: 0 };
   enemies.push(e); return e;
@@ -147,12 +147,12 @@ function director(dt){
     if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, PY - 130 * S, 'PATRON!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
   }
   if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
-    waveT = Math.max(4.5, 8 - t * .03);
+    waveT = Math.max(4, 6.5 - t * .03);
     const n = Math.min(7, 4 + Math.floor(t / 45)), gap = (RW - LW - 40 * S) / (n - 1);
     for (let i = 0; i < n; i++) spawn('drone', LW + 20 * S + i * gap);
   }
   if (spawnT <= 0){
-    spawnT = Math.max(.5, 1.25 - t * .011);
+    spawnT = Math.max(.45, 1.0 - t * .01);
     const r = Math.random();
     const type = t > 28 && r < .16 ? 'split' : t > 14 && r < .3 ? 'brute' : 'drone';
     spawn(type);
@@ -255,9 +255,9 @@ function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y,
 function poly(cx, cy, r, n, rot){ ctx.beginPath(); for (let k = 0; k < n; k++){ const a = rot + k * TAU / n; ctx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath(); }
 
 function drawBg(){
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0a1030'); g.addColorStop(.6, '#080c24'); g.addColorStop(1, '#04061a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1a1f8c'); g.addColorStop(.55, '#2b1a88'); g.addColorStop(1, '#0c1a5c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const a = t * .1;
-  for (const [cx, cy, r, col] of [[.15 + Math.sin(a) * .08, .2, .62, 'rgba(94,231,255,.11)'], [.88, .62 + Math.cos(a * .8) * .06, .8, 'rgba(139,107,255,.15)'], [.5 + Math.sin(a * .7) * .15, .95, .7, 'rgba(255,107,154,.09)']]){
+  for (const [cx, cy, r, col] of [[.15 + Math.sin(a) * .08, .2, .62, 'rgba(60,200,255,.24)'], [.88, .62 + Math.cos(a * .8) * .06, .8, 'rgba(170,100,255,.3)'], [.5 + Math.sin(a * .7) * .15, .95, .7, 'rgba(255,90,160,.22)']]){
     const rg = ctx.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * Math.max(W, H)); rg.addColorStop(0, col); rg.addColorStop(1, 'transparent'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
   }
   // yıldızlar (parıldayan) + kayan yıldız
@@ -329,7 +329,7 @@ function drawGem(e){
   for (let k = 0; k < n; k++){
     const a0 = rot + k * TAU / n, a1 = a0 + TAU / n, mid = (a0 + a1) / 2, lt = Math.cos(mid - lightA);
     ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(a0) * r, e.y + Math.sin(a0) * r); ctx.lineTo(e.x + Math.cos(a1) * r, e.y + Math.sin(a1) * r); ctx.closePath();
-    ctx.fillStyle = `hsl(${T.h + lt * 8},${T.s}%,${clamp(44 + lt * 22 + (hit ? 38 : 0), 16, 92)}%)`; ctx.fill();
+    ctx.fillStyle = `hsl(${T.h + lt * 8},${T.s}%,${clamp(54 + lt * 20 + (hit ? 34 : 0), 20, 92)}%)`; ctx.fill();
   }
   // üst yüzey (masa)
   poly(e.x, e.y, r * .56, n, rot + TAU / n / 2);
@@ -351,9 +351,10 @@ function drawEnemies(){
       ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(e.x - w / 2 - 2, y0 - 2, w + 4, h + 4, h); ctx.fill();
       const g = ctx.createLinearGradient(e.x - w / 2, 0, e.x + w / 2, 0); g.addColorStop(0, '#ff9d5e'); g.addColorStop(1, '#ff4d6d');
       ctx.fillStyle = g; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
-    } else if (e.max > 1){
-      const w = e.r * 1.6, h = 4 * S, y0 = e.y - e.r - 11 * S; ctx.fillStyle = 'rgba(0,0,0,.3)'; rr(e.x - w / 2, y0, w, h, h / 2); ctx.fill();
-      ctx.fillStyle = T.c; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
+    }
+    if (e.max > 1){
+      const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz}px Outfit, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(40,0,60,.75)'; ctx.shadowBlur = 6 * S; ctx.fillStyle = '#fff'; ctx.fillText(Math.ceil(e.hp), e.x, e.y + sz * .05); ctx.shadowBlur = 0;
     }
     ctx.restore();
   }
