@@ -92,10 +92,14 @@ function hud(){
   [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
   const c = $('combo'); c.textContent = 'KOMBO x' + combo; c.classList.toggle('on', combo >= 3);
 }
+let bnT = 0;
+function banner(a, b, cls){ const el = $('banner'); el.className = cls; el.querySelector('b').textContent = a; el.querySelector('span').textContent = b; void el.offsetWidth; el.classList.add('on'); clearTimeout(bnT); bnT = setTimeout(() => el.classList.remove('on'), 1700); }
+function countUp(el, to){ const t0 = performance.now(), d = Math.min(1100, 300 + to * 2); (function f(n){ const k = Math.min(1, (n - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
+function setPause(v){ if (v && state === 'play'){ state = 'pause'; $('pause').classList.add('on'); } else if (!v && state === 'pause'){ state = 'play'; $('pause').classList.remove('on'); last = performance.now(); } }
 function start(){
   unlock(); reset(); state = 'play';
   $('menu').classList.remove('on'); $('over').classList.remove('on');
-  $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on');
+  $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on'); $('pbtn').classList.add('on'); $('pause').classList.remove('on');
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
   startHum(); setMusic();
 }
@@ -105,9 +109,9 @@ function die(){
 function showOver(){
   state = 'over';
   const rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
-  $('fscore').textContent = score; $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
+  countUp($('fscore'), score); $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
   $('rec').classList.toggle('on', rec);
-  $('over').classList.add('on'); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0;
+  $('pbtn').classList.remove('on'); $('over').classList.add('on'); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0;
 }
 
 /* ---------- ışın ---------- */
@@ -142,9 +146,9 @@ function director(dt){
   spawnT -= dt; goldT -= dt; waveT -= dt;
   if (state === 'play'){
     const w = 1 + Math.floor(t / 26);
-    if (w !== waveNo){ waveNo = w; addText(W / 2, PY - 130 * S, 'DALGA ' + waveNo, '#ffffff', 38); sfx('ui', .6, .8); }
+    if (w !== waveNo){ waveNo = w; banner('DALGA ' + waveNo, 'Hazır ol', ''); sfx('ui', .6, .8); }
     bossT -= dt;
-    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, PY - 130 * S, 'PATRON!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
+    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); banner('PATRON', 'Dev kristal yaklaşıyor', 'boss'); sfx('boss', .8); shake = Math.max(shake, .5); }
   }
   if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
     waveT = Math.max(4.5, 8 - t * .03);
@@ -429,16 +433,19 @@ $('again').addEventListener('click', start);
 function setSnd(){ $('snd').classList.toggle('off', !soundOn); }
 $('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();
-$('cont').textContent = best ? `Rekor: ${best}` : '';
+$('pbtn').addEventListener('click', () => { sfx('ui', .5); setPause(true); });
+$('resume').addEventListener('click', () => { sfx('ui', .5); setPause(false); });
+addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
+$('cont').textContent = best ? `En yüksek skor  ${best}` : '';
 
 let last = performance.now();
 function loop(now){
   let dt = Math.min(.033, (now - last) / 1000) * (state === 'dying' ? slow : 1); last = now;
   if (freeze > 0){ freeze -= dt; dt *= .08; }
-  step(dt); draw(); requestAnimationFrame(loop);
+  if (state !== 'pause') step(dt); draw(); requestAnimationFrame(loop);
 }
 reset(); state = 'menu';
 if (DEMO) start();
 requestAnimationFrame(loop);
-window.__p = { get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = { banner, setPause, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 })();
