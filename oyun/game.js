@@ -1,382 +1,327 @@
-/* PRİZMA — ışığı aynalarla yönlendir, tüm kristalleri yak.
-   Seviyeler deterministik üretilir ve çözülebilirliği tüm ayna durumları denenerek doğrulanır. */
+/* PRİZMA — ışın savunması.
+   Prizma, dokunduğun yöne ışın yollar; ışın duvarlardan sekerek aşağı inen kristal dalgasını biçer. */
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const qs = new URLSearchParams(location.search);
-const DEMO = qs.has('demo');
-const COLS = 6, ROWS = 8;
-const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];           // 0 sağ, 1 aşağı, 2 sol, 3 yukarı
-const MAP0 = [3, 2, 1, 0];                                  // "/" ayna
-const MAP1 = [1, 0, 3, 2];                                  // "\" ayna
-const GEM = ['#5ee7ff', '#ff6b9a', '#ffd45e', '#7dff9b', '#b08cff'];
-const NOTES = [523.25, 587.33, 659.25, 783.99, 880];
-
-/* ---------- yardımcılar ---------- */
-function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const pop = n => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
-const ease = t => 1 - Math.pow(1 - t, 3);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-/* ---------- ışın izleme ---------- */
-function trace(L, mask){
-  const segs = [], lit = new Set(), touched = new Set(), seen = new Set();
-  const stack = [{ x: L.ex, y: L.ey, d: L.ed }];
-  while (stack.length){
-    let { x, y, d } = stack.pop(), sx = x + .5, sy = y + .5;
-    for (let guard = 0; guard < 200; guard++){
-      const nx = x + DIRS[d][0], ny = y + DIRS[d][1];
-      const edge = [x + .5 + DIRS[d][0] * .5, y + .5 + DIRS[d][1] * .5];
-      if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS){ segs.push([sx, sy, edge[0], edge[1]]); break; }
-      const it = L.cell[ny * COLS + nx];
-      if (!it){ x = nx; y = ny; continue; }
-      if (it.t === 'w' || it.t === 'e'){ segs.push([sx, sy, edge[0], edge[1]]); break; }
-      if (it.t === 'c'){ lit.add(it.id); x = nx; y = ny; continue; }   // kristal ışığı geçirir ve yanar
-      const key = (ny * COLS + nx) * 4 + d;
-      segs.push([sx, sy, nx + .5, ny + .5]);
-      if (seen.has(key)) break;
-      seen.add(key); touched.add(it.mi);
-      const nd = ((mask >> it.mi) & 1 ? MAP1 : MAP0)[d];
-      if (it.t === 's') stack.push({ x: nx, y: ny, d: nd });  // yansıyan kol, düz kol devam eder
-      else d = nd;
-      x = nx; y = ny; sx = nx + .5; sy = ny + .5;
-    }
-  }
-  return { segs, lit, touched };
-}
-
-/* ---------- seviye üretimi ---------- */
-function params(n){
-  const m = Math.min(8, 1 + Math.ceil((n - 1) * .7));
-  const c = n === 1 ? 1 : Math.min(5, 2 + Math.floor(n / 4));
-  const s = n >= 4 ? Math.min(3, Math.floor((n - 2) / 3), m - 1) : 0;
-  const w = n >= 6 ? Math.min(5, 1 + Math.floor((n - 6) / 3)) : 0;
-  return { m, c, s, w };
-}
-function gen(n){
-  const P = params(n), R = rng(n * 7919 + 13);
-  const ri = k => Math.floor(R() * k);
-  for (let attempt = 0; attempt < 600; attempt++){
-    const cell = Array(COLS * ROWS).fill(null), free = [];
-    // yayıcı: kenarda, içeri bakar
-    let ex, ey, ed;
-    const side = ri(4);
-    if (side === 0){ ex = 0; ey = 1 + ri(ROWS - 2); ed = 0; }
-    else if (side === 1){ ex = COLS - 1; ey = 1 + ri(ROWS - 2); ed = 2; }
-    else if (side === 2){ ex = 1 + ri(COLS - 2); ey = 0; ed = 1; }
-    else { ex = 1 + ri(COLS - 2); ey = ROWS - 1; ed = 3; }
-    cell[ey * COLS + ex] = { t: 'e' };
-    for (let i = 0; i < COLS * ROWS; i++) if (!cell[i]) free.push(i);
-    const take = () => free.splice(ri(free.length), 1)[0];
-    // aynaları ışının izlediği yol boyunca yerleştir (her ayna çözümde kullanılır)
-    const items = []; let cx = ex, cy = ey, cd = ed, sol = 0, ok = true;
-    for (let i = 0; i < P.m && ok; i++){
-      const ahead = []; let ax = cx + DIRS[cd][0], ay = cy + DIRS[cd][1];
-      while (ax >= 0 && ay >= 0 && ax < COLS && ay < ROWS && !cell[ay * COLS + ax]){ ahead.push([ax, ay]); ax += DIRS[cd][0]; ay += DIRS[cd][1]; }
-      if (!ahead.length){ ok = false; break; }
-      const [mx, my] = ahead[ri(ahead.length)], o = ri(2), idx = my * COLS + mx;
-      const it = { t: i < P.s ? 's' : 'm', mi: i, x: mx, y: my };
-      cell[idx] = it; items.push(it); free.splice(free.indexOf(idx), 1);
-      sol |= o << i; cd = (o ? MAP1 : MAP0)[cd]; cx = mx; cy = my;
-    }
-    if (!ok) continue;
-    const L = { ex, ey, ed, cell, items, crystals: [], n };
-    const path = trace(L, sol), cand = new Set();
-    for (const [x1, y1, x2, y2] of path.segs){
-      const x0 = Math.ceil(Math.min(x1, x2) - .5 - 1e-6), xe = Math.floor(Math.max(x1, x2) - .5 + 1e-6);
-      const y0 = Math.ceil(Math.min(y1, y2) - .5 - 1e-6), ye = Math.floor(Math.max(y1, y2) - .5 + 1e-6);
-      for (let yy = y0; yy <= ye; yy++) for (let xx = x0; xx <= xe; xx++)
-        if (xx >= 0 && yy >= 0 && xx < COLS && yy < ROWS && !cell[yy * COLS + xx]) cand.add(yy * COLS + xx);
-    }
-    const cl = [...cand];
-    if (cl.length < P.c) continue;
-    for (let i = 0; i < P.c; i++){
-      const k = ri(cl.length), idx = cl.splice(k, 1)[0], it = { t: 'c', id: i, x: idx % COLS, y: (idx / COLS) | 0 };
-      cell[idx] = it; L.crystals.push(it);
-      const fi = free.indexOf(idx); if (fi >= 0) free.splice(fi, 1);
-    }
-    for (let i = 0; i < P.w && free.length; i++){ const idx = take(); cell[idx] = { t: 'w', x: idx % COLS, y: (idx / COLS) | 0 }; }
-    // tüm durumları dene
-    const solved = [];
-    for (let mk = 0; mk < 1 << P.m; mk++) if (trace(L, mk).lit.size === P.c) solved.push(mk);
-    if (!solved.length) continue;
-    let init = ri(1 << P.m), tries = 0;
-    while (solved.includes(init) && tries++ < 20) init = ri(1 << P.m);
-    if (solved.includes(init)) continue;
-    let par = 99, best = 0;
-    for (const s of solved){ const d = pop(s ^ init); if (d < par){ par = d; best = s; } }
-    if (par < Math.min(2, P.m) || (n === 1 && par !== 1)) continue;
-    L.init = init; L.par = par; L.best = best; L.m = P.m;
-    return L;
-  }
-  throw new Error('seviye üretilemedi: ' + n);
-}
-
-/* ---------- durum ---------- */
-let L, mask, moves, level, state = 'menu', won = false, T = 0, hintOn = true, soundOn = localStorage.getItem('prz-snd') !== '0';
-let progress = +localStorage.getItem('prz-lvl') || 1;
-let stars = JSON.parse(localStorage.getItem('prz-stars') || '{}');
-let tr, ang = [], lights = [], parts = [], ripples = [], flash = 0, introT = 0;
-
-function load(n){
-  level = n; L = gen(n); mask = L.init; moves = 0; won = false; hintOn = n === 1;
-  ang = []; for (let i = 0; i < L.m; i++) ang[i] = ((mask >> i) & 1) ? Math.PI / 4 : -Math.PI / 4;
-  lights = L.crystals.map(() => 0); parts = []; ripples = []; flash = 0; introT = 0;
-  retrace();
-  hud();
-  $('toast').textContent = n === 1 ? 'Aynaya dokun. Işını kristale yönlendir.' : n === 4 ? 'Mor aynalar ışığı ikiye böler.' : n === 6 ? 'Koyu bloklar ışığı durdurur.' : '';
-  $('toast').style.opacity = $('toast').textContent ? 1 : 0;
-}
-function retrace(){ tr = trace(L, mask); }
-function starsFor(m){ return m <= L.par ? 3 : m <= L.par + 2 ? 2 : 1; }
-function hud(){
-  $('lvn').textContent = level; $('mv').textContent = moves; $('par').textContent = L.par;
-  const s = starsFor(moves);
-  [...$('stars').children].forEach((el, i) => el.classList.toggle('on', i < s));
-}
-
-/* ---------- ses ---------- */
-let ac;
-function unlock(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
-function tone(f, d, type = 'sine', v = .09, delay = 0, to = 0){
-  if (!ac || !soundOn) return;
-  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
-  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + d);
-  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
-}
-const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
-
-/* ---------- yerleşim ---------- */
+const DEMO = new URLSearchParams(location.search).has('demo');
 const cv = $('cv'), ctx = cv.getContext('2d');
-let W, H, DPR, cell, ox, oy;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- yerleşim (S = ölçek) ---------- */
+let W, H, DPR, S, BX, BY, PX, PY, LW, RW;
 function resize(){
   DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  cv.style.width = W + 'px'; cv.style.height = H + 'px';
-  const top = 128, bottom = 112;
-  cell = Math.floor(Math.min((W - 24) / COLS, (H - top - bottom) / ROWS, 92));
-  ox = Math.round((W - cell * COLS) / 2); oy = Math.round(top + (H - top - bottom - cell * ROWS) / 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  S = Math.min(W / 400, H / 780);
+  BX = W / 2; BY = H - 92 * S; PX = W / 2; PY = BY - 176 * S; LW = 10; RW = W - 10;
 }
 addEventListener('resize', resize); resize();
-const px = x => ox + x * cell, py = y => oy + y * cell;
 
-/* ---------- parçacıklar ---------- */
-function burst(x, y, color, n = 16, sp = 3){
-  for (let i = 0; i < n; i++){
-    const a = Math.random() * 6.283, v = (.4 + Math.random()) * sp * cell * .6;
-    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .5 + Math.random() * .5, max: 1, c: color, s: 1.5 + Math.random() * 2.5 });
+/* ---------- ses ---------- */
+let ac, soundOn = localStorage.getItem('prz2-snd') !== '0', hum, humG;
+function unlock(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
+function tone(f, d, type = 'sine', v = .08, delay = 0, to = 0){
+  if (!ac || !soundOn) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + delay;
+  o.type = type; o.frequency.setValueAtTime(f, t0); if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + d);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .006); g.gain.exponentialRampToValueAtTime(.0005, t0 + d);
+  o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + d + .02);
+}
+function noise(d = .35, v = .2){
+  if (!ac || !soundOn) return;
+  const n = ac.sampleRate * d, b = ac.createBuffer(1, n, ac.sampleRate), c = b.getChannelData(0);
+  for (let i = 0; i < n; i++) c[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = v; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start();
+}
+function startHum(){
+  if (!ac || hum) return;
+  hum = ac.createOscillator(); humG = ac.createGain(); const f = ac.createBiquadFilter();
+  hum.type = 'sawtooth'; hum.frequency.value = 70; f.type = 'lowpass'; f.frequency.value = 380; humG.gain.value = 0;
+  hum.connect(f); f.connect(humG); humG.connect(ac.destination); hum.start();
+}
+function stopHum(){ try { hum && hum.stop(); } catch (e) {} hum = humG = null; }
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+/* ---------- durum ---------- */
+let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') || 0, combo = 0, comboT = 0, maxCombo = 0, kills = 0;
+let core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
+let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
+let aim = { x: 0, y: 0 }, ang = 0, beams = [];
+for (let i = 0; i < 70; i++) stars.push({ x: Math.random(), y: Math.random(), z: Math.random() });
+
+const TYPES = {
+  drone: { r: 17, hp: 1, spd: 1, c: '#ff6b9a', pts: 10 },
+  brute: { r: 27, hp: 4, spd: .62, c: '#ff9d5e', pts: 40 },
+  split: { r: 21, hp: 2, spd: .85, c: '#b08cff', pts: 25 },
+  gold:  { r: 22, hp: 2, spd: .55, c: '#ffd45e', pts: 50 },
+};
+
+function reset(){
+  score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 5;
+  enemies = []; parts = []; rings = []; texts = []; sparks = []; moved = false;
+  aim = { x: PX, y: 0 }; ang = 0;
+  hud();
+}
+function hud(){
+  $('score').textContent = score; $('best').textContent = best;
+  [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
+  const c = $('combo'); c.textContent = 'KOMBO x' + combo; c.classList.toggle('on', combo >= 3);
+}
+function start(){
+  unlock(); reset(); state = 'play';
+  $('menu').classList.remove('on'); $('over').classList.remove('on');
+  $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on');
+  if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
+  startHum();
+}
+function die(){
+  state = 'dying'; overT = 0; slow = .25; noise(.8, .3); tone(160, .8, 'sawtooth', .12, 0, 40); buzz(200); stopHum();
+}
+function showOver(){
+  state = 'over';
+  const rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
+  $('fscore').textContent = score; $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
+  $('rec').classList.toggle('on', rec);
+  $('over').classList.add('on'); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0;
+}
+
+/* ---------- ışın ---------- */
+function trace(a){
+  const pts = [[PX, PY]]; let x = PX, y = PY, dx = Math.sin(a), dy = -Math.cos(a);
+  for (let i = 0; i < 4; i++){
+    let tt = 1e9, wall = 0;
+    if (dx > 1e-4){ const k = (RW - x) / dx; if (k < tt){ tt = k; wall = 1; } }
+    if (dx < -1e-4){ const k = (LW - x) / dx; if (k < tt){ tt = k; wall = 1; } }
+    const k2 = (-30 - y) / dy; if (dy < 0 && k2 < tt){ tt = k2; wall = 2; }
+    x += dx * tt; y += dy * tt; pts.push([x, y]);
+    if (wall !== 1) break;
+    dx = -dx;
   }
+  return pts;
+}
+function segDist(px, py, x1, y1, x2, y2){
+  const vx = x2 - x1, vy = y2 - y1, l = vx * vx + vy * vy;
+  const k = l ? clamp(((px - x1) * vx + (py - y1) * vy) / l, 0, 1) : 0;
+  const cx = x1 + vx * k, cy = y1 + vy * k;
+  return [Math.hypot(px - cx, py - cy), cx, cy];
+}
+
+/* ---------- oyun mantığı ---------- */
+function spawn(type, x){
+  const T = TYPES[type], r = T.r * S;
+  const e = { type, x: x ?? rnd(LW + r + 6, RW - r - 6), y: -r - 10, r, hp: T.hp, max: T.hp, ph: Math.random() * 6.28, hit: 0, vx: 0 };
+  enemies.push(e); return e;
+}
+function director(dt){
+  spawnT -= dt; goldT -= dt; waveT -= dt;
+  if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
+    waveT = Math.max(4.5, 8 - t * .03);
+    const n = Math.min(7, 4 + Math.floor(t / 45)), gap = (RW - LW - 40 * S) / (n - 1);
+    for (let i = 0; i < n; i++) spawn('drone', LW + 20 * S + i * gap);
+  }
+  if (spawnT <= 0){
+    spawnT = Math.max(.5, 1.25 - t * .011);
+    const r = Math.random();
+    const type = t > 28 && r < .16 ? 'split' : t > 14 && r < .3 ? 'brute' : 'drone';
+    spawn(type);
+    if (t > 22 && Math.random() < .3) spawn('drone');
+    if (t > 45 && Math.random() < .25) spawn('drone');
+  }
+  if (goldT <= 0){ goldT = 30 + Math.random() * 10; spawn('gold'); }
+}
+function addText(x, y, s, c = '#fff', size = 22){ texts.push({ x, y, s, c, size, life: .9 }); }
+function burst(x, y, c, n = 14, sp = 1){
+  for (let i = 0; i < n; i++){ const a = Math.random() * 6.283, v = rnd(.3, 1) * 260 * S * sp;
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.4, .9), c, s: rnd(1.5, 3.4) * S, sq: Math.random() < .5 }); }
+  rings.push({ x, y, t: 0, c });
+}
+function kill(e){
+  const T = TYPES[e.type]; kills++;
+  combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo);
+  const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
+  burst(e.x, e.y, T.c, 16 + e.max * 3); addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
+  tone(420 + Math.min(combo, 20) * 38, .12, 'triangle', .09); buzz(6);
+  if (e.type === 'split'){
+    const a = spawn('drone', e.x - 22 * S), b = spawn('drone', e.x + 22 * S);
+    a.y = b.y = e.y; a.vx = -70 * S; b.vx = 70 * S;
+  }
+  if (e.type === 'gold'){
+    power = 9; addText(W / 2, PY - 90 * S, 'ÜÇLÜ IŞIN', '#ffd45e', 34);
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .07)); burst(e.x, e.y, '#ffd45e', 30, 1.4);
+  }
+  hud();
+}
+
+function step(dt){
+  t += dt;
+  if (comboT > 0){ comboT -= dt; if (comboT <= 0 && combo){ combo = 0; hud(); } }
+  power = Math.max(0, power - dt); shake = Math.max(0, shake - dt * 2.5); redFlash = Math.max(0, redFlash - dt * 1.6);
+
+  if (DEMO && state === 'play'){            // reklam kaydı için otomatik nişan
+    let tgt = null, by = -1;
+    for (const e of enemies) if (e.y > by && e.y > 60 * S){ by = e.y; tgt = e; }
+    aim = tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: PX + Math.sin(t) * 120 * S, y: 0 };
+    moved = true;
+  }
+  const ta = clamp(Math.atan2(aim.x - PX, PY - aim.y), -1.3, 1.3);
+  ang += (ta - ang) * Math.min(1, dt * 16);
+  beams = [trace(ang)];
+  if (power > 0) beams.push(trace(ang - .26), trace(ang + .26));
+
+  if (state === 'play') director(dt);
+
+  const base = (38 + Math.min(t, 90) * .85) * S;
+  let hitAny = 0;
+  for (const e of enemies){
+    const T = TYPES[e.type];
+    e.y += base * T.spd * dt; e.x += (Math.sin(t * 1.6 + e.ph) * 16 * S + e.vx) * dt; e.vx *= .96;
+    e.x = clamp(e.x, LW + e.r, RW - e.r); e.hit = Math.max(0, e.hit - dt * 6);
+    let dmg = 0;
+    for (const b of beams){
+      for (let i = 0; i < b.length - 1; i++){
+        const [d, cx, cy] = segDist(e.x, e.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]);
+        if (d < e.r + 5 * S){ dmg++; if (Math.random() < dt * 30) sparks.push({ x: cx + rnd(-4, 4), y: cy, vx: rnd(-80, 80) * S, vy: rnd(-120, 20) * S, life: .3 }); break; }
+      }
+    }
+    if (dmg){ e.hp -= dmg * 3.2 * dt; e.hit = 1; hitAny++; }
+  }
+  for (const e of enemies.slice()) if (e.hp <= 0){ enemies.splice(enemies.indexOf(e), 1); kill(e); }
+  if (state === 'play') for (const e of enemies.slice()) if (e.y + e.r >= BY - 26 * S){
+    enemies.splice(enemies.indexOf(e), 1); core = Math.max(0, core - 1); shake = 1; redFlash = 1; combo = 0; comboT = 0;
+    burst(e.x, BY - 20 * S, '#ff4060', 22); noise(.35, .22); tone(130, .3, 'sawtooth', .12, 0, 60); buzz(80); hud();
+    if (core <= 0 && state === 'play'){ die(); break; }
+  }
+  if (humG && ac) humG.gain.setTargetAtTime(soundOn && state === 'play' ? .012 + Math.min(hitAny, 4) * .006 : 0, ac.currentTime, .05);
+  if (hum && ac) hum.frequency.setTargetAtTime(62 + (ang + 1.3) * 18 + (power > 0 ? 40 : 0), ac.currentTime, .05);
+
+  for (const p of parts){ p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .985; p.vy = p.vy * .985 + 260 * S * dt; p.life -= dt; }
+  parts = parts.filter(p => p.life > 0);
+  for (const s of sparks){ s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; }
+  sparks = sparks.filter(s => s.life > 0);
+  for (const r of rings) r.t += dt;
+  rings = rings.filter(r => r.t < .45);
+  for (const x of texts){ x.y -= 36 * S * dt; x.life -= dt; }
+  texts = texts.filter(x => x.life > 0);
+
+  if (state === 'play') $('score').textContent = score;
+  if (state === 'dying'){ overT += dt; if (overT > .22){ slow = 1; showOver(); } }
+  if (moved && state === 'play' && !+localStorage.getItem('prz2-seen')){ localStorage.setItem('prz2-seen', 1); $('toast').style.opacity = 0; }
 }
 
 /* ---------- çizim ---------- */
-function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function gem(cx, cy, r, rot){
+  ctx.beginPath(); for (let k = 0; k < 6; k++){ const a = rot + k * Math.PI / 3; ctx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath();
+}
 function drawBg(){
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1230'); g.addColorStop(1, '#050816');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const a = T * .12;
-  for (const [cx, cy, r, col] of [[.2 + Math.sin(a) * .08, .25, .6, 'rgba(94,231,255,.10)'], [.85, .7 + Math.cos(a * .8) * .06, .7, 'rgba(139,107,255,.12)']]){
-    const rg = ctx.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * Math.max(W, H));
-    rg.addColorStop(0, col); rg.addColorStop(1, 'transparent'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1230'); g.addColorStop(1, '#050816'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const a = t * .1;
+  for (const [cx, cy, r, col] of [[.2 + Math.sin(a) * .08, .22, .6, 'rgba(94,231,255,.09)'], [.85, .72 + Math.cos(a * .8) * .06, .75, 'rgba(139,107,255,.12)']]){
+    const rg = ctx.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * Math.max(W, H)); rg.addColorStop(0, col); rg.addColorStop(1, 'transparent'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
   }
-}
-function drawTiles(){
-  const pad = cell * .06;
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++){
-    rr(px(x) + pad, py(y) + pad, cell - pad * 2, cell - pad * 2, cell * .16);
-    ctx.fillStyle = 'rgba(255,255,255,.035)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1; ctx.stroke();
-  }
-}
-function drawEmitter(){
-  const cx = px(L.ex + .5), cy = py(L.ey + .5), d = DIRS[L.ed], r = cell * .3;
-  ctx.save(); ctx.translate(cx, cy);
-  rr(-cell * .38, -cell * .38, cell * .76, cell * .76, cell * .2);
-  const g = ctx.createLinearGradient(0, -cell * .4, 0, cell * .4); g.addColorStop(0, '#26335f'); g.addColorStop(1, '#141c3d');
-  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(94,231,255,.5)'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.rotate(Math.atan2(d[1], d[0]));
-  ctx.fillStyle = '#d9fbff'; rr(r * .1, -cell * .09, cell * .27, cell * .18, cell * .06); ctx.fill();
-  const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, r); rg.addColorStop(0, '#ffffff'); rg.addColorStop(.45, 'rgba(94,231,255,.9)'); rg.addColorStop(1, 'rgba(94,231,255,0)');
-  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, r * (1 + Math.sin(T * 4) * .06), 0, 7); ctx.fill();
-  ctx.restore();
-}
-function drawWall(it){
-  const x = px(it.x) + cell * .1, y = py(it.y) + cell * .1, s = cell * .8;
-  rr(x, y, s, s, cell * .16);
-  const g = ctx.createLinearGradient(x, y, x, y + s); g.addColorStop(0, '#2a2f4a'); g.addColorStop(1, '#171a2e');
-  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1.2; ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.beginPath();
-  ctx.moveTo(x + s * .22, y + s * .78); ctx.lineTo(x + s * .78, y + s * .22); ctx.stroke();
-}
-function drawMirror(it, i){
-  const cx = px(it.x + .5), cy = py(it.y + .5), split = it.t === 's';
-  const tgt = ((mask >> i) & 1) ? Math.PI / 4 : -Math.PI / 4;
-  ang[i] += (tgt - ang[i]) * .28;
-  const hot = tr.touched.has(i);
-  // soket
-  ctx.beginPath(); ctx.arc(cx, cy, cell * .36, 0, 7);
-  ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
-  ctx.strokeStyle = split ? 'rgba(139,107,255,.45)' : 'rgba(94,231,255,.35)'; ctx.lineWidth = 1.4; ctx.stroke();
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang[i]);
-  const len = cell * .72, th = cell * .13;
-  if (hot){
-    ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, cell * .55); g.addColorStop(0, split ? 'rgba(139,107,255,.35)' : 'rgba(94,231,255,.32)'); g.addColorStop(1, 'transparent');
-    ctx.fillStyle = g; ctx.fillRect(-cell, -cell, cell * 2, cell * 2); ctx.globalCompositeOperation = 'source-over';
-  }
-  rr(-len / 2, -th / 2, len, th, th / 2);
-  const g = ctx.createLinearGradient(0, -th / 2, 0, th / 2);
-  if (split){ g.addColorStop(0, 'rgba(210,198,255,.95)'); g.addColorStop(.5, 'rgba(139,107,255,.55)'); g.addColorStop(1, 'rgba(210,198,255,.9)'); }
-  else { g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#bfe9ff'); g.addColorStop(1, '#6fb5e8'); }
-  ctx.fillStyle = g; ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.stroke();
-  if (split){ ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, th * .55, 0, 7); ctx.fill(); }
-  ctx.restore();
-}
-function gemPath(cx, cy, r){
-  ctx.beginPath();
-  for (let k = 0; k < 6; k++){ const a = k * Math.PI / 3 - Math.PI / 2; ctx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
-  ctx.closePath();
-}
-function drawCrystal(it){
-  const cx = px(it.x + .5), cy = py(it.y + .5), r = cell * .3, col = GEM[it.id % GEM.length], v = lights[it.id];
-  ctx.save();
-  if (v > .01){
-    ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cell * (.55 + .12 * Math.sin(T * 5 + it.id)));
-    g.addColorStop(0, col + 'cc'); g.addColorStop(1, 'transparent'); ctx.globalAlpha = v; ctx.fillStyle = g;
-    ctx.fillRect(cx - cell, cy - cell, cell * 2, cell * 2); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-  }
-  gemPath(cx, cy, r * (1 + v * .08));
-  const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-  if (v > .01){ g.addColorStop(0, '#ffffff'); g.addColorStop(.5, col); g.addColorStop(1, col + '99'); }
-  else { g.addColorStop(0, col + '40'); g.addColorStop(1, col + '14'); }
-  ctx.fillStyle = g; ctx.fill();
-  ctx.strokeStyle = v > .01 ? '#fff' : col + '99'; ctx.lineWidth = v > .01 ? 1.6 : 1.4; ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,' + (.2 + v * .5) + ')'; ctx.lineWidth = 1; ctx.beginPath();
-  ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r * .1); ctx.moveTo(cx - r * .87, cy - r * .5); ctx.lineTo(cx, cy + r * .1); ctx.moveTo(cx + r * .87, cy - r * .5); ctx.lineTo(cx, cy + r * .1);
-  ctx.stroke();
-  ctx.restore();
+  ctx.fillStyle = '#fff';
+  for (const s of stars){ s.y += (.012 + s.z * .03) * .016; if (s.y > 1) s.y = 0; ctx.globalAlpha = .15 + s.z * .4; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, .6 + s.z * 1.3, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  ctx.setLineDash([6 * S, 10 * S]); ctx.strokeStyle = 'rgba(255,107,154,.22)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(LW, BY - 26 * S); ctx.lineTo(RW, BY - 26 * S); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(94,231,255,.1)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(LW, 0); ctx.lineTo(LW, H); ctx.moveTo(RW, 0); ctx.lineTo(RW, H); ctx.stroke();
 }
 function drawBeams(){
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const k = cell / 64, fl = .9 + Math.sin(T * 30) * .04 + (flash > 0 ? flash : 0);
-  const layers = [[26 * k, .05], [16 * k, .09], [9 * k, .22], [4.2 * k, .95]];
-  for (const [w, a] of layers){
-    ctx.lineWidth = w; ctx.strokeStyle = w < 5 * k ? `rgba(255,255,255,${a * fl})` : `rgba(94,231,255,${a * fl})`;
-    ctx.beginPath();
-    for (const [x1, y1, x2, y2] of tr.segs){ ctx.moveTo(px(x1), py(y1)); ctx.lineTo(px(x2), py(y2)); }
-    ctx.stroke();
-  }
-  // akan ışık noktaları
-  ctx.fillStyle = 'rgba(255,255,255,.9)';
-  for (const [x1, y1, x2, y2] of tr.segs){
-    const len = Math.hypot(x2 - x1, y2 - y1); if (len < .2) continue;
-    const n = Math.max(1, Math.round(len)), dx = (x2 - x1) / len, dy = (y2 - y1) / len;
-    for (let i = 0; i < n; i++){ const t = ((T * .9 + i / n) % 1) * len; ctx.beginPath(); ctx.arc(px(x1 + dx * t), py(y1 + dy * t), 2.2 * k + 1, 0, 7); ctx.fill(); }
-  }
+  const fl = .92 + Math.sin(t * 40) * .05, k = S;
+  const all = [[[BX, BY], [PX, PY]], ...beams];
+  all.forEach((b, bi) => {
+    const hue = power > 0 ? (t * 160 + bi * 120) % 360 : 190;
+    for (const [w, a] of [[26 * k, .05], [15 * k, .1], [8 * k, .22], [3.6 * k, .95]]){
+      ctx.lineWidth = w;
+      ctx.strokeStyle = w < 5 * k ? `rgba(255,255,255,${a * fl})` : bi === 0 ? `rgba(200,225,255,${a * fl})` : `hsla(${hue},95%,62%,${a * fl})`;
+      ctx.beginPath(); b.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0], p[1])); ctx.stroke();
+    }
+  });
   ctx.restore();
 }
-function drawFx(dt){
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  for (const p of parts){ p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .985; p.vy = p.vy * .985 + cell * .9 * dt; p.life -= dt;
-    ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); }
-  parts = parts.filter(p => p.life > 0);
-  for (const r of ripples){ r.t += dt; const k = r.t / .5; ctx.globalAlpha = clamp(1 - k, 0, 1) * .8; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(r.x, r.y, cell * (.2 + k * .5), 0, 7); ctx.stroke(); }
-  ripples = ripples.filter(r => r.t < .5);
-  if (hintOn && moves === 0 && state === 'play'){
-    const it = L.items[0], k = (T * 1.1) % 1;
-    ctx.globalAlpha = (1 - k) * .9; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(px(it.x + .5), py(it.y + .5), cell * (.4 + k * .3), 0, 7); ctx.stroke();
+function drawEnemies(){
+  for (const e of enemies){
+    const T = TYPES[e.type], rot = Math.sin(t * 1.2 + e.ph) * .25 + Math.PI / 6;
+    ctx.save();
+    const gl = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 2); gl.addColorStop(0, T.c + '40'); gl.addColorStop(1, 'transparent');
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = gl; ctx.fillRect(e.x - e.r * 2, e.y - e.r * 2, e.r * 4, e.r * 4); ctx.globalCompositeOperation = 'source-over';
+    gem(e.x, e.y, e.r, rot);
+    const g = ctx.createLinearGradient(e.x - e.r, e.y - e.r, e.x + e.r, e.y + e.r);
+    g.addColorStop(0, e.hit > .05 ? '#ffffff' : T.c); g.addColorStop(1, T.c + '66'); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = e.hit > .05 ? '#fff' : 'rgba(255,255,255,.65)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let k = 0; k < 3; k++){ const a = rot + k * Math.PI / 3; ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(a) * e.r, e.y + Math.sin(a) * e.r); } ctx.stroke();
+    if (e.max > 1){
+      const w = e.r * 1.5, h = 4 * S; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(e.x - w / 2, e.y - e.r - 10 * S, w, h);
+      ctx.fillStyle = T.c; ctx.fillRect(e.x - w / 2, e.y - e.r - 10 * S, w * clamp(e.hp / e.max, 0, 1), h);
+    }
+    ctx.restore();
   }
+}
+function drawCore(){
+  ctx.save(); ctx.translate(BX, BY);
+  const R = 40 * S;
+  for (let i = 0; i < 3; i++){
+    const a0 = -Math.PI / 2 + i * 2.0944 + .14, a1 = a0 + 2.0944 - .28, on = i < core;
+    ctx.lineCap = 'round'; ctx.lineWidth = 7 * S; ctx.strokeStyle = on ? '#6cefff' : 'rgba(255,255,255,.1)';
+    if (on){ ctx.shadowColor = 'rgba(94,231,255,.9)'; ctx.shadowBlur = 14 * S; }
+    ctx.beginPath(); ctx.arc(0, 0, R, a0, a1); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 24 * S); g.addColorStop(0, '#fff'); g.addColorStop(.4, 'rgba(94,231,255,.9)'); g.addColorStop(1, 'rgba(94,231,255,0)');
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 24 * S * (1 + Math.sin(t * 5) * .06), 0, 7); ctx.fill();
   ctx.restore();
+  ctx.save(); ctx.translate(PX, PY); ctx.rotate(ang * .5);
+  const r = 30 * S; ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .9, r * .62); ctx.lineTo(-r * .9, r * .62); ctx.closePath();
+  const g2 = ctx.createLinearGradient(-r, -r, r, r); g2.addColorStop(0, 'rgba(255,255,255,.55)'); g2.addColorStop(.5, 'rgba(160,190,255,.18)'); g2.addColorStop(1, 'rgba(255,255,255,.4)');
+  ctx.fillStyle = g2; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+  const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, r); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(1, 'transparent');
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, r * .8, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function drawFx(){
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const p of parts){ ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.c; if (p.sq) ctx.fillRect(p.x - p.s, p.y - p.s, p.s * 2, p.s * 2); else { ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); } }
+  ctx.fillStyle = '#fff'; for (const s of sparks){ ctx.globalAlpha = clamp(s.life * 4, 0, 1); ctx.fillRect(s.x - 1.2, s.y - 1.2, 2.4, 2.4); }
+  for (const r of rings){ const k = r.t / .45; ctx.globalAlpha = (1 - k) * .8; ctx.strokeStyle = r.c; ctx.lineWidth = 3 * (1 - k) + 1; ctx.beginPath(); ctx.arc(r.x, r.y, (10 + k * 46) * S, 0, 7); ctx.stroke(); }
+  ctx.restore();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const x of texts){ ctx.globalAlpha = clamp(x.life * 2.2, 0, 1); ctx.font = `800 ${x.size * S}px Outfit, system-ui`; ctx.fillStyle = x.c; ctx.fillText(x.s, x.x, x.y); }
+  ctx.globalAlpha = 1;
+  if (!moved && state === 'play'){
+    const hx = PX + Math.sin(t * 2.2) * 110 * S, hy = PY - 150 * S;
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(hx, hy, 17 * S, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 6 * S; ctx.beginPath(); ctx.arc(hx, hy, 17 * S, 0, 7); ctx.stroke();
+  }
+}
+function draw(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.save();
+  if (shake > 0) ctx.translate(rnd(-1, 1) * shake * 8 * S, rnd(-1, 1) * shake * 8 * S);
+  drawBg(); drawBeams(); drawEnemies(); drawCore(); drawFx();
+  ctx.restore();
+  if (redFlash > 0){ const g = ctx.createRadialGradient(W / 2, H, 0, W / 2, H, H * .8); g.addColorStop(0, `rgba(255,50,80,${redFlash * .55})`); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 }
 
 /* ---------- giriş ---------- */
-function flip(i, cx, cy){
-  mask ^= 1 << i; moves++;
-  const before = tr.lit.size; retrace();
-  ripples.push({ x: cx, y: cy, t: 0 });
-  tone(mask >> i & 1 ? 760 : 620, .09, 'triangle', .08, 0, 400); buzz(8);
-  hintOn = false; $('toast').style.opacity = 0;
-  hud();
-  tr.lit.forEach(id => { if (lights[id] === 0){ /* yeni yanan kristal */
-    const c = L.crystals[id]; burst(px(c.x + .5), py(c.y + .5), GEM[id % GEM.length], 22);
-    tone(NOTES[id % NOTES.length], .5, 'sine', .11, .05); buzz(15); } });
-  if (tr.lit.size === L.crystals.length) win();
-}
-function win(){
-  won = true; state = 'won'; flash = .6;
-  const s = starsFor(moves);
-  const key = 'l' + level; if (!stars[key] || stars[key] < s){ stars[key] = s; localStorage.setItem('prz-stars', JSON.stringify(stars)); }
-  if (level + 1 > progress){ progress = level + 1; localStorage.setItem('prz-lvl', progress); }
-  L.crystals.forEach((c, i) => setTimeout(() => { burst(px(c.x + .5), py(c.y + .5), GEM[i % GEM.length], 36, 4.5); }, 120 * i));
-  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, .55, 'sine', .1, .15 + i * .1));
-  buzz(60);
-  setTimeout(() => {
-    $('wt').textContent = s === 3 ? 'Kusursuz' : s === 2 ? 'Harika' : 'Tamamlandı';
-    $('wd').textContent = s === 3 ? `${moves} hamlede çözdün` : `${moves} hamlede çözdün · en iyi ${L.par}`;
-    const big = [...$('bigstars').children]; big.forEach(el => { el.classList.remove('on'); el.style.animationDelay = ''; });
-    $('win').classList.add('on'); $('hud').style.opacity = 0; $('dock').style.opacity = 0;
-    big.slice(0, s).forEach((el, i) => setTimeout(() => { el.classList.add('on'); tone(700 + i * 160, .25, 'sine', .08); }, 250 + i * 220));
-  }, 900);
-}
-function next(){
-  $('win').classList.remove('on'); $('hud').style.opacity = 1; $('dock').style.opacity = 1;
-  state = 'play'; load(level + 1);
-}
-cv.addEventListener('pointerdown', e => {
-  unlock();
-  if (state !== 'play') return;
-  const gx = Math.floor((e.clientX - ox) / cell), gy = Math.floor((e.clientY - oy) / cell);
-  if (gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS) return;
-  const it = L.cell[gy * COLS + gx];
-  if (it && (it.t === 'm' || it.t === 's')) flip(it.mi, px(gx + .5), py(gy + .5));
-});
-$('play').addEventListener('click', () => { unlock(); startGame(); });
-$('next').addEventListener('click', next);
-$('restart').addEventListener('click', () => { if (state === 'play'){ const n = level; load(n); } });
+function setAim(e){ aim = { x: e.clientX, y: e.clientY }; moved = true; }
+let down = false;
+addEventListener('pointerdown', e => { if (e.target.closest('button')) return; unlock(); down = true; if (state === 'play') setAim(e); });
+addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointerType === 'mouse')) setAim(e); });
+addEventListener('pointerup', () => down = false);
+$('play').addEventListener('click', start);
+$('again').addEventListener('click', start);
 function setSnd(){ $('snd').classList.toggle('off', !soundOn); }
-$('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz-snd', soundOn ? 1 : 0); setSnd(); unlock(); tone(660, .08); });
+$('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); tone(660, .08); });
 setSnd();
+$('cont').textContent = best ? `Rekor: ${best}` : '';
 
-function startGame(){
-  $('menu').classList.remove('on'); $('hud').style.opacity = 1; $('dock').style.opacity = 1; state = 'play'; load(progress > 1 && !stars['l' + progress] ? progress : Math.max(1, progress));
-}
-
-/* ---------- gösteri modu (?demo) — reklam kaydı için kendi kendine çözer ---------- */
-function demoStep(){
-  if (state === 'won'){ setTimeout(demoStep, 1600); return; }
-  if (state !== 'play'){ setTimeout(demoStep, 500); return; }
-  const diff = mask ^ L.best;
-  if (!diff){ setTimeout(demoStep, 400); return; }
-  let i = 0; while (!((diff >> i) & 1)) i++;
-  const it = L.items[i]; flip(i, px(it.x + .5), py(it.y + .5));
-  setTimeout(demoStep, 900);
-}
-
-/* ---------- döngü ---------- */
 let last = performance.now();
 function loop(now){
-  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-  if (DEMO && state === 'won' && $('win').classList.contains('on')) next();
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  drawBg();
-  if (L){
-    drawTiles(); drawEmitter();
-    for (const it of L.cell) if (it && it.t === 'w') drawWall(it);
-    drawBeams();
-    L.crystals.forEach(c => { const on = tr.lit.has(c.id) ? 1 : 0; lights[c.id] += (on - lights[c.id]) * Math.min(1, dt * 10); });
-    for (const it of L.items) drawMirror(it, it.mi);
-    for (const c of L.crystals) drawCrystal(c);
-    drawFx(dt); flash = Math.max(0, flash - dt * 1.2);
-  }
-  requestAnimationFrame(loop);
+  const dt = Math.min(.033, (now - last) / 1000) * (state === 'dying' ? slow : 1); last = now;
+  step(dt); draw(); requestAnimationFrame(loop);
 }
-load(progress);
-$('cont').textContent = progress > 1 ? `Devam: Seviye ${progress}` : '';
-if (DEMO){ $('menu').classList.remove('on'); $('hud').style.opacity = 1; $('dock').style.opacity = 1; state = 'play'; load(1); setTimeout(demoStep, 1200); }
+reset();
+if (DEMO) start();
 requestAnimationFrame(loop);
-window.__p = { get state(){ return state; }, get level(){ return level; }, get moves(){ return moves; }, solve(){ const d = mask ^ L.best; for (let i = 0; i < L.m; i++) if ((d >> i) & 1){ const it = L.items[i]; flip(i, px(it.x + .5), py(it.y + .5)); } }, load, gen };
+window.__p = { get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 })();
