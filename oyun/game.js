@@ -427,6 +427,10 @@ addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointe
 addEventListener('pointerup', () => down = false);
 $('play').addEventListener('click', () => { unlock(); sfx('ui', .6); start(); });
 $('again').addEventListener('click', start);
+$('share').addEventListener('click', async () => {
+  const txt = `Prizma'da ${score} puan yaptım! Sen geçebilir misin?`, url = location.href.split('?')[0], b = $('share');
+  try { if (navigator.share) await navigator.share({ title: 'Prizma', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); b.textContent = 'KOPYALANDI'; setTimeout(() => b.textContent = 'SKORU PAYLAŞ', 1600); } } catch (e) {}
+});
 function setSnd(){ $('snd').classList.toggle('off', !soundOn); }
 $('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();

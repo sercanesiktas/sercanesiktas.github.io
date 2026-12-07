@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b1c">
 <title>Prizma</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Işını yönlendir, kristal dalgasını durdur.">
 <style>
 @font-face{font-family:Outfit;font-weight:500;font-display:block;src:url(fonts/outfit-500.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:700;font-display:block;src:url(fonts/outfit-700.woff2) format('woff2')}
@@ -84,6 +89,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #over .stat{padding:14px 0 13px;border-radius:18px;background:var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px}
 #over .stat b{font-size:26px;font-weight:800;line-height:1}
 #over .primary{width:100%;margin-top:20px;padding:0}
+.ghost{display:block;width:100%;margin-top:10px;height:46px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--dim);background:var(--glass);border:1px solid var(--line)}
+.ghost:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -122,9 +129,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       <div class="stat"><span class="k">EN İYİ KOMBO</span><b id="fc">0</b></div>
     </div>
     <button class="primary" id="again">TEKRAR</button>
+    <button class="ghost" id="share">SKORU PAYLAŞ</button>
   </div>
 </section>
 
 <script src="game.js"></script>
+<script>if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
