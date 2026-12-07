@@ -304,6 +304,15 @@ let shooters = [];
 function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
 function poly(cx, cy, r, n, rot){ ctx.beginPath(); for (let k = 0; k < n; k++){ const a = rot + k * TAU / n; ctx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath(); }
 
+const BGC = new Image(); let bgcOK = false; BGC.onload = () => { bgcOK = true; }; BGC.src = 'bgcrystals.webp';
+const BGI = [[.14, .12, 96, 0, .018], [.86, .3, 128, 1, .013], [.1, .58, 120, 2, .015], [.9, .78, 88, 0, .02], [.2, .92, 110, 1, .012], [.78, .02, 80, 2, .017]].map((a, i) => ({ x: a[0], y: a[1], s: a[2], k: a[3], v: a[4], r: i * 1.7 }));
+function drawBgCrystals(dt){
+  if (!bgcOK) return; ctx.save(); ctx.globalAlpha = .5;
+  for (const c of BGI){ c.y += c.v * dt; if (c.y > 1.18) c.y = -.18; const sz = c.s * S, x = c.x * W, y = c.y * H;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * .3 + c.r) * .12 + (c.k - 1) * .15); ctx.drawImage(BGC, c.k * 256, 0, 256, 256, -sz / 2, -sz / 2, sz, sz); ctx.restore(); }
+  ctx.restore();
+  const dk = ctx.createLinearGradient(0, 0, 0, H); dk.addColorStop(0, 'rgba(10,12,60,.35)'); dk.addColorStop(1, 'rgba(10,12,60,.1)'); ctx.fillStyle = dk; ctx.fillRect(0, 0, W, H);
+}
 function drawBg(){
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#141a6a'); g.addColorStop(.55, '#1f1878'); g.addColorStop(1, '#0a1348'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const a = t * .1;
@@ -315,6 +324,7 @@ function drawBg(){
     ctx.globalAlpha = (.15 + s.z * .45) * (.7 + .3 * Math.sin(t * (1 + s.z * 3) + s.x * 20)); ctx.fillStyle = s.z > .8 ? '#bfe6ff' : '#fff';
     ctx.beginPath(); ctx.arc(s.x * W, s.y * H, .6 + s.z * 1.5, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
+  drawBgCrystals(.016);
   if (Math.random() < .0012) shooters.push({ x: Math.random() * W, y: -10, vx: -rnd(200, 360) * S, vy: rnd(300, 520) * S, life: .8 });
   ctx.lineCap = 'round';
   for (const m of shooters){ m.x += m.vx * .016; m.y += m.vy * .016; m.life -= .016; ctx.strokeStyle = `rgba(190,230,255,${clamp(m.life, 0, 1) * .6})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * .07, m.y - m.vy * .07); ctx.stroke(); }
@@ -372,7 +382,7 @@ function drawBeams(){
 const GEMS = new Image(); let gemsOK = false; GEMS.onload = () => { gemsOK = true; }; GEMS.src = 'gems.webp';
 const GROW = { drone: 0, brute: 1, split: 2, gold: 3, boss: 4 }, GF = 16, GS = 192;
 function drawGemSprite(e){
-  const row = GROW[e.type], f = Math.floor(((t * .9 + e.ph) % 1 + 1) % 1 * GF) % GF, d = e.r * 2.55, hit = e.hit > .05;
+  const row = GROW[e.type], f = Math.floor(((t * .9 + e.ph) % 1 + 1) % 1 * GF) % GF, d = e.r * 2.8, hit = e.hit > .05;
   const sq = 1 + e.hit * .1, w = d * sq, h = d / sq, x = e.x - w / 2, y = e.y - h * .54;
   ctx.drawImage(GEMS, f * GS, row * GS, GS, GS, x, y, w, h);
   if (e.hit > .02){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(.55, e.hit * .5); ctx.drawImage(GEMS, f * GS, row * GS, GS, GS, x, y, w, h); ctx.restore(); }
@@ -421,6 +431,7 @@ function drawEnemies(){
 }
 
 const PRISM = new Image(); let prismOK = false; PRISM.onload = () => { prismOK = true; }; PRISM.src = 'prism.webp';
+const ORB = new Image(); let orbOK = false; ORB.onload = () => { orbOK = true; }; ORB.src = 'orb.webp';
 function drawCore(){
   ctx.save(); ctx.translate(BX, BY);
   const R = 40 * S;
@@ -431,9 +442,10 @@ function drawCore(){
     if (on){ ctx.shadowColor = 'rgba(94,231,255,.5)'; ctx.shadowBlur = 6 * S; }
     ctx.beginPath(); ctx.arc(0, 0, R, a0, a1); ctx.stroke(); ctx.shadowBlur = 0;
   }
+  if (orbOK){ const os = 74 * S * (1 + Math.sin(t * 3) * .03); ctx.drawImage(ORB, -os / 2, -os / 2, os, os); ctx.globalCompositeOperation = 'lighter'; const og = ctx.createRadialGradient(0, 0, 0, 0, 0, 22 * S); og.addColorStop(0, 'rgba(255,255,255,.7)'); og.addColorStop(.5, 'rgba(94,231,255,.35)'); og.addColorStop(1, 'transparent'); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, 22 * S, 0, 7); ctx.fill(); } else {
   ctx.strokeStyle = 'rgba(190,235,255,.75)'; ctx.lineWidth = 1.6; poly(0, 0, 17 * S, 6, t * .8); ctx.stroke();
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 26 * S); g.addColorStop(0, '#fff'); g.addColorStop(.4, 'rgba(94,231,255,.9)'); g.addColorStop(1, 'rgba(94,231,255,0)');
-  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 26 * S * (1 + Math.sin(t * 5) * .07), 0, 7); ctx.fill();
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 26 * S * (1 + Math.sin(t * 5) * .07), 0, 7); ctx.fill(); }
   ctx.restore();
   // prizma (3D cam)
   ctx.save(); ctx.translate(PX, PY);

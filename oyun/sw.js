@@ -1,5 +1,5 @@
-const V = 'prizma-v4';
-const FILES = ['./', 'index.html', 'game.js', 'gems.webp', 'prism.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+const V = 'prizma-v5';
+const FILES = ['./', 'index.html', 'game.js', 'gems.webp', 'prism.webp', 'orb.webp', 'bgcrystals.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/rubik-500.woff2', 'fonts/rubik-700.woff2', 'fonts/rubik-900.woff2',
   ...['big_kill', 'boss', 'gem', 'hit', 'hurt', 'kill', 'level_up', 'music', 'revive', 'ui'].map(n => `sfx/${n}.mp3`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
