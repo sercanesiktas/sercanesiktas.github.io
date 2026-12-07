@@ -92,8 +92,17 @@ function hud(){
   [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
   const c = $('combo'); c.textContent = 'KOMBO x' + combo; c.classList.toggle('on', combo >= 3);
 }
+let plays = +localStorage.getItem('prz2-plays') || 0;
+function dayKey(d = new Date()){ return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function updateStreak(){
+  let s = {}; try { s = JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) {}
+  const today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
+  if (s.last !== today){ s = { last: today, n: s.last === dayKey(y) ? (s.n || 0) + 1 : 1 }; localStorage.setItem('prz2-streak', JSON.stringify(s)); }
+  return s.n || 0;
+}
+function streakText(){ let s = {}; try { s = JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) {} const y = new Date(); y.setDate(y.getDate() - 1); return s.n && (s.last === dayKey() || s.last === dayKey(y)) ? s.n : 0; }
 function start(){
-  unlock(); reset(); state = 'play';
+  unlock(); reset(); state = 'play'; updateStreak();
   $('menu').classList.remove('on'); $('over').classList.remove('on');
   $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on');
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
@@ -104,9 +113,10 @@ function die(){
 }
 function showOver(){
   state = 'over';
-  const rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
+  const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
   $('fscore').textContent = score; $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
-  $('rec').classList.toggle('on', rec);
+  const rc = $('rec'); rc.classList.toggle('near', !rec); rc.textContent = rec ? 'YENİ REKOR' : prev - score <= Math.max(60, prev * .3) && prev > 0 ? `REKORA ${prev - score} PUAN KALDI` : '';
+  rc.classList.toggle('on', rec || !!rc.textContent); plays++; localStorage.setItem('prz2-plays', plays);
   $('over').classList.add('on'); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0;
 }
 
@@ -161,7 +171,7 @@ function director(dt){
   }
   if (goldT <= 0){ goldT = 30 + Math.random() * 10; spawn('gold'); }
 }
-function addText(x, y, s, c = '#fff', size = 22){ texts.push({ x, y, s, c, size, life: .9 }); }
+function addText(x, y, s, c = '#fff', size = 22){ texts.push({ x, y: Math.max(y, 220 * S), s, c, size, life: .9 }); }
 function burst(x, y, c, n = 14, sp = 1){
   for (let i = 0; i < n; i++){ const a = Math.random() * 6.283, v = rnd(.3, 1) * 260 * S * sp;
     parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.4, .9), c, s: rnd(1.8, 4.2) * S, sq: Math.random() < .6, r: rnd(0, 6), vr: rnd(-12, 12) }); }
@@ -297,23 +307,24 @@ function drawBeams(){
         ctx.moveTo(b[i][0] + nx, b[i][1] + ny); ctx.lineTo(b[i + 1][0] + nx, b[i + 1][1] + ny); }
       ctx.stroke();
     }
-    for (const [w, a] of [[34 * k, .04], [20 * k, .08], [10 * k, .2], [4 * k, .95]]){
+    const pw = power > 0 ? .5 : 1;
+    for (const [w, a0] of [[26 * k, .03], [14 * k, .07], [7 * k, .2], [3.2 * k, .8]]){ const a = w < 6 * k ? a0 : a0 * pw;
       ctx.lineWidth = w;
-      ctx.strokeStyle = w < 6 * k ? `rgba(255,255,255,${a * fl})` : bi === 0 ? `rgba(200,225,255,${a * fl})` : `hsla(${hue},95%,62%,${a * fl})`;
+      ctx.strokeStyle = w < 6 * k ? (bi > 0 && power > 0 ? `hsla(${hue},100%,84%,${a * fl})` : `rgba(255,255,255,${a * fl})`) : bi === 0 ? `rgba(200,225,255,${a * fl})` : `hsla(${hue},95%,62%,${a * fl})`;
       ctx.beginPath(); b.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0], p[1])); ctx.stroke();
     }
     // akan ışık atımları
     const L = polyLen(b); if (L > 10) for (let i = 0; i < 6; i++){
       const d = ((t * 780 * S + i * L / 6) % L), [x, y] = pointAt(b, d), r = 7 * k, g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      g.addColorStop(0, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
     }
   });
   for (const [ix, iy] of impacts){
-    const r = (18 + Math.random() * 8) * k, g = ctx.createRadialGradient(ix, iy, 0, ix, iy, r);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(140,225,255,.55)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(ix - r, iy - r, r * 2, r * 2);
+    const r = (13 + Math.random() * 5) * k, g = ctx.createRadialGradient(ix, iy, 0, ix, iy, r);
+    g.addColorStop(0, 'rgba(255,255,255,.7)'); g.addColorStop(.35, 'rgba(140,225,255,.3)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(ix - r, iy - r, r * 2, r * 2);
   }
   for (const b of beams) for (let i = 1; i < b.length - 1; i++){
-    const [ix, iy] = b[i], r = 24 * k, g = ctx.createRadialGradient(ix, iy, 0, ix, iy, r); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(ix - r, iy - r, r * 2, r * 2);
+    const [ix, iy] = b[i], r = 16 * k, g = ctx.createRadialGradient(ix, iy, 0, ix, iy, r); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(ix - r, iy - r, r * 2, r * 2);
   }
   ctx.restore();
 }
@@ -329,7 +340,7 @@ function drawGem(e){
   for (let k = 0; k < n; k++){
     const a0 = rot + k * TAU / n, a1 = a0 + TAU / n, mid = (a0 + a1) / 2, lt = Math.cos(mid - lightA);
     ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(a0) * r, e.y + Math.sin(a0) * r); ctx.lineTo(e.x + Math.cos(a1) * r, e.y + Math.sin(a1) * r); ctx.closePath();
-    ctx.fillStyle = `hsl(${T.h + lt * 8},${T.s}%,${clamp(54 + lt * 20 + (hit ? 34 : 0), 20, 92)}%)`; ctx.fill();
+    ctx.fillStyle = `hsl(${T.h + lt * 8},${T.s}%,${clamp(54 + lt * 20 + (hit ? 16 : 0), 20, 88)}%)`; ctx.fill();
   }
   // üst yüzey (masa)
   poly(e.x, e.y, r * .56, n, rot + TAU / n / 2);
@@ -377,13 +388,13 @@ function drawCore(){
   // prizma (cam)
   ctx.save(); ctx.translate(PX, PY); ctx.rotate(ang * .5);
   const r = 31 * S, tri = () => { ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .9, r * .62); ctx.lineTo(-r * .9, r * .62); ctx.closePath(); };
-  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.8); halo.addColorStop(0, 'rgba(180,215,255,.28)'); halo.addColorStop(1, 'transparent'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = halo; ctx.fillRect(-r * 2, -r * 2, r * 4, r * 4); ctx.globalCompositeOperation = 'source-over';
+  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.8); halo.addColorStop(0, 'rgba(180,215,255,.14)'); halo.addColorStop(1, 'transparent'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = halo; ctx.fillRect(-r * 2, -r * 2, r * 4, r * 4); ctx.globalCompositeOperation = 'source-over';
   tri(); const g2 = ctx.createLinearGradient(-r, -r, r, r); g2.addColorStop(0, 'rgba(255,255,255,.5)'); g2.addColorStop(.5, 'rgba(150,185,255,.16)'); g2.addColorStop(1, 'rgba(255,255,255,.38)'); ctx.fillStyle = g2; ctx.fill();
   ctx.save(); tri(); ctx.clip();
   const rb = ctx.createLinearGradient(-r, r * .1, r, -r * .1); ['#ff4d6d', '#ffb347', '#fff36b', '#6dff9b', '#5ee7ff', '#8b6bff'].forEach((c, i, A) => rb.addColorStop(i / (A.length - 1), c));
   ctx.globalAlpha = .38 + Math.sin(t * 2) * .06; ctx.fillStyle = rb; ctx.fillRect(-r, -r * .1, r * 2, r * .5); ctx.restore();
   tri(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
-  ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, r); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(1, 'transparent'); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, r * .75, 0, 7); ctx.fill();
+  ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, r); fg.addColorStop(0, 'rgba(255,255,255,.4)'); fg.addColorStop(1, 'transparent'); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, r * .75, 0, 7); ctx.fill();
   ctx.restore();
 }
 function drawFx(){
@@ -412,7 +423,8 @@ function draw(){
   // parlama (bloom): küçültülmüş kopyayı üst üste bindir
   bctx.drawImage(cv, 0, 0, bc.width, bc.height); bc2ctx.drawImage(bc, 0, 0, bc2.width, bc2.height);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingQuality = 'high';
-  ctx.globalAlpha = .34; ctx.drawImage(bc, 0, 0, cv.width, cv.height); ctx.globalAlpha = .4; ctx.drawImage(bc2, 0, 0, cv.width, cv.height); ctx.restore();
+  ctx.globalAlpha = .13; ctx.drawImage(bc, 0, 0, cv.width, cv.height); ctx.globalAlpha = .15; ctx.drawImage(bc2, 0, 0, cv.width, cv.height); ctx.restore();
+  const sg = ctx.createLinearGradient(0, 0, 0, 200 * S); sg.addColorStop(0, 'rgba(12,12,70,.4)'); sg.addColorStop(1, 'transparent'); ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, 200 * S); ctx.restore();
   // vinyet
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .78); vg.addColorStop(0, 'transparent'); vg.addColorStop(1, 'rgba(2,4,16,.55)');
   ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); ctx.restore();
@@ -427,6 +439,9 @@ addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointe
 addEventListener('pointerup', () => down = false);
 $('play').addEventListener('click', () => { unlock(); sfx('ui', .6); start(); });
 $('again').addEventListener('click', start);
+let overAt = 0; const _so = showOver; showOver = function(){ _so(); overAt = performance.now(); };
+$('over').addEventListener('click', e => { if (state === 'over' && performance.now() - overAt > 600 && !e.target.closest('#share') && !e.target.closest('.card')) start(); });
+addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && state === 'over' && performance.now() - overAt > 400) start(); else if (e.code === 'Space' && state === 'menu') start(); });
 $('share').addEventListener('click', async () => {
   const txt = `Prizma'da ${score} puan yaptım! Sen geçebilir misin?`, url = location.href.split('?')[0], b = $('share');
   try { if (navigator.share) await navigator.share({ title: 'Prizma', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); b.textContent = 'KOPYALANDI'; setTimeout(() => b.textContent = 'SKORU PAYLAŞ', 1600); } } catch (e) {}
@@ -434,7 +449,7 @@ $('share').addEventListener('click', async () => {
 function setSnd(){ $('snd').classList.toggle('off', !soundOn); }
 $('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();
-$('cont').textContent = best ? `Rekor: ${best}` : '';
+{ const n = streakText(); $('cont').textContent = n >= 2 ? `${n} günlük seri. Bugün de oyna, bozma!` : best ? `Rekor: ${best}` : ''; }
 
 let last = performance.now();
 function loop(now){
