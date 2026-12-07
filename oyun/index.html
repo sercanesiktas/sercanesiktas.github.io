@@ -11,16 +11,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Işını yönlendir, kristal dalgasını durdur.">
 <style>
-@font-face{font-family:Outfit;font-weight:500;font-display:block;src:url(fonts/outfit-500.woff2) format('woff2')}
-@font-face{font-family:Outfit;font-weight:700;font-display:block;src:url(fonts/outfit-700.woff2) format('woff2')}
-@font-face{font-family:Outfit;font-weight:800;font-display:block;src:url(fonts/outfit-800.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:500;font-display:block;src:url(fonts/rubik-500.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:700;font-display:block;src:url(fonts/rubik-700.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:900;font-display:block;src:url(fonts/rubik-900.woff2) format('woff2')}
 
 :root{--ink:#eef4ff;--dim:#8ea2cc;--bg:#070b1c;--cy:#5ee7ff;--vi:#8b6bff;--pk:#ff6b9a;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  font-family:Outfit,system-ui,sans-serif;font-weight:500;font-variant-numeric:tabular-nums lining-nums;
+  font-family:Rubik,system-ui,sans-serif;font-weight:500;font-variant-numeric:tabular-nums lining-nums;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 canvas{position:fixed;inset:0;display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -104,6 +104,54 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #revive p{margin-top:10px;font-size:16px;color:var(--dim)}
 #revive .primary{margin-top:32px;min-width:230px}
 #revive .ghost{margin-top:10px}
+
+/* ================= Profesyonel arayüz sistemi (Rubik, kabartmalı rakamlar, parlak düğmeler) ================= */
+:root{--ext1:#b7c4ff;--ext2:#6a63e8;--ext3:#34279e}
+.v b,#score,#combo,.primary,.k,#over h2,#fscore,#over .stat b,#rec,#menu h1,#menu p,#cont,#quest,.qline,.ghost,#revive h2,#revive .rv-n{font-family:Rubik,system-ui,sans-serif}
+html,body{font-weight:500;letter-spacing:0}
+/* skor: kabartmalı beyaz rakam */
+#score{font-weight:900;font-size:80px;letter-spacing:-.01em;min-width:220px;color:#fff;
+  text-shadow:0 2px 0 var(--ext1),0 4px 0 var(--ext2),0 6px 0 var(--ext3),0 10px 18px rgba(8,4,60,.55)}
+#scorebox{top:calc(var(--safe-t) + 58px);height:130px;gap:12px}
+#combo{height:30px;padding:0 15px;border-radius:15px;font-weight:900;font-size:13px;letter-spacing:.1em;color:#3a2200;
+  background:linear-gradient(#ffe27a,#ffbe3a);box-shadow:0 3px 0 #b8760a,0 8px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.7)}
+/* üst bilgi */
+.chip{height:40px;border-radius:14px;background:rgba(14,18,70,.55);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.18)}
+.v b{font-weight:900;font-size:19px;color:#fff;text-shadow:0 2px 0 rgba(20,10,90,.6)}
+#pips i{width:16px;height:8px;border-radius:4px;background:linear-gradient(#9af4ff,#3ec3ff);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+#pips i.off{background:rgba(255,255,255,.14);box-shadow:none}
+.k{font-weight:700;letter-spacing:.16em}
+/* düğmeler: parlak ve kabartmalı */
+.primary{height:60px;border-radius:30px;font-weight:900;font-size:18px;letter-spacing:.1em;color:#fff;text-shadow:0 2px 0 rgba(40,20,140,.55);
+  background:linear-gradient(#78e8ff 0%,#6a8cff 55%,#8f6bff 100%);
+  box-shadow:0 6px 0 #3b34b5,0 14px 24px rgba(20,10,90,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(30,20,140,.25)}
+.primary:active{transform:translateY(5px);box-shadow:0 1px 0 #3b34b5,0 5px 10px rgba(20,10,90,.4),inset 0 2px 0 rgba(255,255,255,.45)}
+.ghost{font-weight:700;letter-spacing:.14em;color:#b9c6ee}
+/* menü */
+#menu{background:radial-gradient(ellipse at 50% 40%,rgba(14,14,70,.78),rgba(20,24,110,.3) 82%)}
+#menu .mark{position:relative;width:200px;height:130px;margin-bottom:22px}
+#menu .mark img{position:absolute;left:50%;top:50%;width:112px;height:auto;margin:-47px 0 0 -56px;filter:drop-shadow(0 10px 16px rgba(10,10,80,.5))}
+#menu .mark .rays{position:absolute;inset:0;width:100%;height:100%}
+#menu h1{font-weight:900;font-size:clamp(54px,17.5vw,84px);letter-spacing:.07em;padding-left:.07em;background:none;-webkit-text-fill-color:#fff;color:#fff;
+  text-shadow:0 3px 0 var(--ext1),0 6px 0 var(--ext2),0 9px 0 var(--ext3),0 16px 24px rgba(8,4,60,.55)}
+#menu p{font-weight:500;font-size:17px;line-height:1.4;color:#c4d0f5;margin-top:26px}
+#menu .primary{margin-top:42px;min-width:232px}
+#cont{font-size:13px;font-weight:700;color:#aebbe6;letter-spacing:.03em;margin-top:22px}
+.quest,#menu small.quest{font-weight:700;color:#ffd878;margin-top:8px}
+/* oyun sonu */
+#over .card{border-radius:28px;background:linear-gradient(rgba(24,28,96,.95),rgba(14,18,66,.96));border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+#over h2{font-weight:700;letter-spacing:.3em;color:#9fb0e8}
+#fscore{font-weight:900;font-size:96px;letter-spacing:-.02em;margin-top:2px;background:none;-webkit-text-fill-color:#fff;color:#fff;
+  text-shadow:0 3px 0 var(--ext1),0 6px 0 var(--ext2),0 9px 0 var(--ext3),0 14px 20px rgba(0,0,0,.45)}
+#rec{font-weight:900;color:#3a2200;background:linear-gradient(#ffe27a,#ffbe3a);box-shadow:0 3px 0 #b8760a,inset 0 1px 0 rgba(255,255,255,.7);letter-spacing:.1em}
+#rec.near{background:rgba(255,255,255,.08);color:#ffd878;border:1px solid rgba(255,216,120,.4);box-shadow:none}
+#over .stat{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+#over .stat .k{font-weight:700;color:#97a8e2}
+#over .stat b{font-weight:900;font-size:30px;text-shadow:0 2px 0 rgba(20,10,90,.5)}
+.qline{font-weight:700;color:#ffd878}
+#revive h2{font-weight:900;letter-spacing:.1em}
+#revive .rv-n{font-weight:900;border-color:rgba(142,226,255,.8);text-shadow:0 3px 0 var(--ext3)}
+.ibtn{background:rgba(14,18,70,.55);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -118,14 +166,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <button class="ibtn" id="snd" aria-label="Ses"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
 
 <section id="menu" class="layer on">
-  <svg class="mark" viewBox="0 0 128 86" fill="none">
-    <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#9fb8ff" stop-opacity=".55"/></linearGradient></defs>
-    <path d="M2 48h44" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M64 8 98 68H30z" fill="url(#pg)" fill-opacity=".14" stroke="url(#pg)" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M80 36l44-18" stroke="#ff6b9a" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M84 44l42 4" stroke="#ffd45e" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M88 52l38 22" stroke="#5ee7ff" stroke-width="3.5" stroke-linecap="round"/>
-  </svg>
+  <div class="mark">
+    <svg viewBox="0 0 200 130" fill="none" class="rays"><path d="M4 70h62" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M128 54 192 24" stroke="#ff6b9a" stroke-width="4" stroke-linecap="round"/><path d="M130 66 196 66" stroke="#ffd45e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M128 78 190 108" stroke="#5ee7ff" stroke-width="4" stroke-linecap="round"/><path d="M126 86 180 122" stroke="#8b6bff" stroke-width="4" stroke-linecap="round"/></svg>
+    <img src="prism.webp" alt="" width="256" height="211">
+  </div>
   <h1>PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">OYNA</button>

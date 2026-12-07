@@ -111,7 +111,7 @@ function checkQuests(){
     addText(W / 2, PY - 160 * S, 'GÖREV TAMAM: ' + q.name.toUpperCase() + ' IŞIN', '#6ee07a', 32); sfx('level_up', .7);
   }
 }
-function questText(){ const q = QUESTS.find(q => !Q.done[q.id]); return q ? `Görev: ${q.text} (${Math.min(qProg(q), q.goal)}/${q.goal})` : 'Tüm görevler tamam. Bir usta!'; }
+function questText(){ const q = QUESTS.find(q => !Q.done[q.id]); return q ? `Görev: ${q.text} · ${Math.min(qProg(q), q.goal)}/${q.goal}` : 'Tüm görevler tamam. Bir usta!'; }
 function updateStreak(){
   let s = {}; try { s = JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) {}
   const today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
@@ -413,13 +413,14 @@ function drawEnemies(){
       ctx.fillStyle = g; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
     }
     if (e.max > 1){
-      const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz}px Outfit, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `900 ${sz}px Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const ny = e.y + sz * .06; ctx.fillStyle = 'rgba(30,0,50,.45)'; ctx.fillText(Math.ceil(e.hp), e.x, ny + 2.2 * S); ctx.fillStyle = '#fff'; ctx.fillText(Math.ceil(e.hp), e.x, ny);
     }
     ctx.restore();
   }
 }
 
+const PRISM = new Image(); let prismOK = false; PRISM.onload = () => { prismOK = true; }; PRISM.src = 'prism.webp';
 function drawCore(){
   ctx.save(); ctx.translate(BX, BY);
   const R = 40 * S;
@@ -434,16 +435,24 @@ function drawCore(){
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 26 * S); g.addColorStop(0, '#fff'); g.addColorStop(.4, 'rgba(94,231,255,.9)'); g.addColorStop(1, 'rgba(94,231,255,0)');
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 26 * S * (1 + Math.sin(t * 5) * .07), 0, 7); ctx.fill();
   ctx.restore();
-  // prizma (cam)
-  ctx.save(); ctx.translate(PX, PY); ctx.rotate(ang * .5);
+  // prizma (3D cam)
+  ctx.save(); ctx.translate(PX, PY);
+  if (prismOK){
+    // ışığın prizmadan çıkışında gökkuşağı yayılımı
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.rotate(ang);
+    [['255,77,109', -.09], ['255,200,70', -.03], ['94,231,255', .04], ['139,107,255', .1]].forEach(([c, da], i) => {
+      const gr = ctx.createLinearGradient(0, -14 * S, 0, -92 * S); gr.addColorStop(0, `rgba(${c},.55)`); gr.addColorStop(1, `rgba(${c},0)`); ctx.strokeStyle = gr; ctx.lineWidth = 3 * S;
+      ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
+    ctx.restore();
+    ctx.rotate(ang * .35); const pw = 70 * S, ph = pw * PRISM.height / PRISM.width;
+    ctx.fillStyle = 'rgba(15,20,100,.32)'; ctx.beginPath(); ctx.ellipse(0, ph * .42, pw * .38, ph * .1, 0, 0, TAU); ctx.fill();
+    ctx.drawImage(PRISM, -pw / 2, -ph / 2, pw, ph);
+    ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, pw * .35); fg.addColorStop(0, 'rgba(255,255,255,.22)'); fg.addColorStop(1, 'transparent'); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, pw * .35, 0, TAU); ctx.fill();
+    ctx.restore(); return;
+  }
+  ctx.rotate(ang * .5);
   const r = 31 * S, tri = () => { ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .9, r * .62); ctx.lineTo(-r * .9, r * .62); ctx.closePath(); };
-  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.8); halo.addColorStop(0, 'rgba(180,215,255,.06)'); halo.addColorStop(1, 'transparent'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = halo; ctx.fillRect(-r * 2, -r * 2, r * 4, r * 4); ctx.globalCompositeOperation = 'source-over';
-  tri(); const g2 = ctx.createLinearGradient(-r, -r, r, r); g2.addColorStop(0, 'rgba(255,255,255,.5)'); g2.addColorStop(.5, 'rgba(150,185,255,.16)'); g2.addColorStop(1, 'rgba(255,255,255,.38)'); ctx.fillStyle = g2; ctx.fill();
-  ctx.save(); tri(); ctx.clip();
-  const rb = ctx.createLinearGradient(-r, r * .1, r, -r * .1); ['#ff4d6d', '#ffb347', '#fff36b', '#6dff9b', '#5ee7ff', '#8b6bff'].forEach((c, i, A) => rb.addColorStop(i / (A.length - 1), c));
-  ctx.globalAlpha = .38 + Math.sin(t * 2) * .06; ctx.fillStyle = rb; ctx.fillRect(-r, -r * .1, r * 2, r * .5); ctx.restore();
-  tri(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
-  ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, r); fg.addColorStop(0, 'rgba(255,255,255,.14)'); fg.addColorStop(1, 'transparent'); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, r * .75, 0, 7); ctx.fill();
+  tri(); ctx.fillStyle = 'rgba(110,140,255,.4)'; ctx.fill(); ctx.strokeStyle = '#eaf4ff'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.restore();
 }
 function drawFx(){
@@ -460,13 +469,13 @@ function drawFx(){
     const age = x.max - x.life, pop = 1 + .22 * Math.max(0, 1 - age * 7), a = clamp(x.life * 3, 0, 1) * clamp(age * 10, 0, 1);
     ctx.save(); ctx.translate(x.x, x.y); ctx.scale(pop, pop); ctx.globalAlpha = a;
     if (x.big){
-      const fs = 17 * S; ctx.font = `800 ${fs}px Outfit, system-ui`; try { ctx.letterSpacing = (fs * .14) + 'px'; } catch (e) {}
+      const fs = 17 * S; ctx.font = `700 ${fs}px Rubik, system-ui`; try { ctx.letterSpacing = (fs * .14) + 'px'; } catch (e) {}
       const w = ctx.measureText(x.s).width + 44 * S, h = 38 * S;
       ctx.fillStyle = 'rgba(12,16,66,.62)'; rr(-w / 2, -h / 2, w, h, h / 2); ctx.fill();
       ctx.strokeStyle = x.c; ctx.globalAlpha = a * .7; ctx.lineWidth = 1.5; rr(-w / 2, -h / 2, w, h, h / 2); ctx.stroke(); ctx.globalAlpha = a;
       ctx.fillStyle = '#fff'; ctx.fillText(x.s, 0, 1 * S);
     } else {
-      const fs = Math.min(24, x.size) * S; ctx.font = `800 ${fs}px Outfit, system-ui`;
+      const fs = Math.min(24, x.size) * S; ctx.font = `900 ${fs}px Rubik, system-ui`;
       ctx.shadowColor = 'rgba(8,10,60,.7)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 2 * S; ctx.fillStyle = '#fff'; ctx.fillText(x.s, 0, 0);
     }
     ctx.restore();

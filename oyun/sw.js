@@ -1,6 +1,6 @@
-const V = 'prizma-v3';
-const FILES = ['./', 'index.html', 'game.js', 'gems.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'fonts/outfit-500.woff2', 'fonts/outfit-700.woff2', 'fonts/outfit-800.woff2',
+const V = 'prizma-v4';
+const FILES = ['./', 'index.html', 'game.js', 'gems.webp', 'prism.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'fonts/rubik-500.woff2', 'fonts/rubik-700.woff2', 'fonts/rubik-900.woff2',
   ...['big_kill', 'boss', 'gem', 'hit', 'hurt', 'kill', 'level_up', 'music', 'revive', 'ui'].map(n => `sfx/${n}.mp3`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
