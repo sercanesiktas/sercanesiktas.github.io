@@ -369,12 +369,21 @@ function drawBeams(){
   ctx.restore();
 }
 
+const GEMS = new Image(); let gemsOK = false; GEMS.onload = () => { gemsOK = true; }; GEMS.src = 'gems.webp';
+const GROW = { drone: 0, brute: 1, split: 2, gold: 3, boss: 4 }, GF = 16, GS = 192;
+function drawGemSprite(e){
+  const row = GROW[e.type], f = Math.floor(((t * .9 + e.ph) % 1 + 1) % 1 * GF) % GF, d = e.r * 2.55, hit = e.hit > .05;
+  const sq = 1 + e.hit * .1, w = d * sq, h = d / sq, x = e.x - w / 2, y = e.y - h * .54;
+  ctx.drawImage(GEMS, f * GS, row * GS, GS, GS, x, y, w, h);
+  if (e.hit > .02){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(.55, e.hit * .5); ctx.drawImage(GEMS, f * GS, row * GS, GS, GS, x, y, w, h); ctx.restore(); }
+}
 function drawGem(e){
   const T = TYPES[e.type], n = e.type === 'brute' ? 8 : e.type === 'boss' ? 10 : e.type === 'gold' ? 4 : 6;
   const rot = Math.sin(t * 1.2 + e.ph) * .25 + (n === 4 ? Math.PI / 4 : Math.PI / 6), r = e.r, hit = e.hit > .05;
   // dış ışıma
   const gl = ctx.createRadialGradient(e.x, e.y, r * .4, e.x, e.y, r * 1.7); gl.addColorStop(0, `hsla(${T.h},${T.s}%,58%,.07)`); gl.addColorStop(1, 'transparent');
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = gl; ctx.fillRect(e.x - r * 1.7, e.y - r * 1.7, r * 3.4, r * 3.4); ctx.globalCompositeOperation = 'source-over';
+  if (gemsOK){ drawGemSprite(e); return; }
   // yüzeyler
   const lightA = -2.3;
   for (let k = 0; k < n; k++){
@@ -405,7 +414,7 @@ function drawEnemies(){
     }
     if (e.max > 1){
       const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz}px Outfit, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round'; ctx.lineWidth = 3.5 * S; ctx.strokeStyle = 'rgba(40,0,60,.55)'; ctx.strokeText(Math.ceil(e.hp), e.x, e.y + sz * .05); ctx.fillStyle = '#fff'; ctx.fillText(Math.ceil(e.hp), e.x, e.y + sz * .05);
+      const ny = e.y + sz * .06; ctx.fillStyle = 'rgba(30,0,50,.45)'; ctx.fillText(Math.ceil(e.hp), e.x, ny + 2.2 * S); ctx.fillStyle = '#fff'; ctx.fillText(Math.ceil(e.hp), e.x, ny);
     }
     ctx.restore();
   }
