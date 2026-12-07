@@ -93,6 +93,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #over .primary{width:100%;margin-top:20px;padding:0}
 .ghost{display:block;width:100%;margin-top:6px;height:44px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--dim);background:transparent;border:0}
 .ghost:active{transform:scale(.98)}
+
+.quest,#menu small.quest{display:block;margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#ffd45e;opacity:.9;height:auto}
+.qline{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(255,212,94,.85);min-height:16px}
+#revive{display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(5,8,30,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#revive .rv{width:100%;max-width:320px;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+#revive .rv-n{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:800;line-height:1;border:3px solid rgba(94,231,255,.7);background:rgba(94,231,255,.08);margin-bottom:22px;animation:rvp 1s ease-in-out infinite}
+@keyframes rvp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#revive h2{font-size:28px;font-weight:800;letter-spacing:.08em}
+#revive p{margin-top:10px;font-size:16px;color:var(--dim)}
+#revive .primary{margin-top:32px;min-width:230px}
+#revive .ghost{margin-top:10px}
 </style>
 </head>
 <body>
@@ -119,6 +130,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">OYNA</button>
   <small id="cont"></small>
+  <small id="quest" class="quest"></small>
+</section>
+
+<section id="revive" class="layer">
+  <div class="rv">
+    <div class="rv-n" id="rv-n">4</div>
+    <h2>DEVAM ET?</h2>
+    <p>1 kalkanla kaldığın yerden sürdür.</p>
+    <button class="primary" id="rv-yes">DEVAM ET</button>
+    <button class="ghost" id="rv-no">HAYIR, BİTİR</button>
+  </div>
 </section>
 
 <section id="over" class="layer">
@@ -132,6 +154,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     </div>
     <button class="primary" id="again">TEKRAR</button>
     <button class="ghost" id="share">SKORU PAYLAŞ</button>
+    <div id="qline" class="qline"></div>
   </div>
 </section>
 
