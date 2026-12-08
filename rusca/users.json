@@ -1,0 +1,14 @@
+{
+ "v": 1,
+ "iter": 200000,
+ "users": [
+  {
+   "id": "sercan",
+   "name": "Sercan",
+   "admin": true,
+   "salt": "n7DDp/JKhY0v7A5BCW71Hw==",
+   "iv": "feqPFUrrTn4z4V2l",
+   "wk": "MJzFWzfSM/pbxlMEhCUoG5c60e66PygOGevimPg5eVlebhnIi4ZdBgS5GSA2dTtd"
+  }
+ ]
+}
