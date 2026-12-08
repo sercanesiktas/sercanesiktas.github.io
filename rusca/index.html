@@ -441,6 +441,41 @@ ol.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:3
 .rband{position:relative;overflow:hidden}
 .rband::before{content:"";position:absolute;width:420px;height:420px;left:50%;top:-140px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(123,97,255,.28),transparent);animation:drift 16s ease-in-out infinite;z-index:-1}
 .rband{isolation:isolate}
+
+/* v7: answer sheet, lesson cards, polish */
+@keyframes fbUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes okGlow{0%{box-shadow:0 0 0 0 rgba(52,199,123,.55)}100%{box-shadow:0 0 0 14px rgba(52,199,123,0)}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+.opt.ok{animation:okGlow .7s ease-out}
+.fbsheet{position:fixed;left:0;right:0;bottom:0;z-index:45;animation:fbUp .42s cubic-bezier(.2,.9,.25,1.05) both}
+.fbsheet .in{max-width:720px;margin:0 auto;border-radius:26px 26px 0 0;padding:20px max(5vw,18px) calc(14px + var(--safeb));max-height:82vh;overflow:auto;background:#17261e;border-top:2px solid var(--ok);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.fbsheet.no .in{background:#2a1a1e;border-top-color:var(--bad)}
+.fh{display:flex;gap:12px;align-items:center}
+.fi{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;background:var(--ok);color:#0d1a12;animation:pop .5s cubic-bezier(.2,.8,.2,1) both .1s}
+.fbsheet.no .fi{background:var(--bad);color:#fff}
+.fh b{display:block;font-size:20px;color:var(--ok)}.fbsheet.no .fh b{color:var(--bad);font-size:15px}
+.fr{font-size:21px;font-weight:600;margin-top:1px}
+.streak{margin-left:auto;background:rgba(244,183,64,.15);color:var(--warn);border-radius:999px;padding:6px 11px;font-weight:700;font-size:13px;white-space:nowrap;animation:pop .5s both .3s}
+.fx{color:#d9d9e0;margin:12px 0 0;font-size:15px}
+.ft{margin:18px 0 10px;font-weight:700;font-size:15px}
+.lcards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:2px max(5vw,18px) 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.lcards::-webkit-scrollbar{display:none}
+.lc{flex:0 0 84%;scroll-snap-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:16px 18px;min-height:128px;animation:up .45s cubic-bezier(.2,.8,.2,1) both .15s}
+.lc:nth-child(2){animation-delay:.22s}.lc:nth-child(3){animation-delay:.29s}.lc:nth-child(n+4){animation-delay:.36s}
+.lc small{display:block;font-weight:700;font-size:12.5px;color:var(--blue);margin-bottom:8px}
+.lc p{margin:0;font-size:15.5px;line-height:1.55}
+.lc.ex p{font-size:21px;font-weight:500;line-height:1.35}
+.lc span{display:block;color:var(--mute);margin-top:8px;font-size:14px}
+.ldots{display:flex;gap:5px;justify-content:center;margin:12px 0 0}.ldots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}.ldots i.on{width:20px;background:var(--acc)}
+.fbtn{display:flex;gap:10px;margin-top:16px}.fbtn .btn{flex:1;min-height:56px}
+.fbsheet.ok #fnext{background:var(--ok);color:#0d1a12}
+.fbsheet.no #fnext{background:var(--bad)}
+.fb .lcards{margin:14px calc(-16px) 0;padding:2px 16px 4px}
+.fb .lc{background:rgba(255,255,255,.05)}
+.prog i{position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:shimmer 2.4s linear infinite}
+.boot{background:linear-gradient(90deg,var(--bg) 25%,var(--card) 50%,var(--bg) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
 </style>
 </head>
 <body>
@@ -538,6 +573,21 @@ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const id=$('#uid
 let SHEET='';
 function sheetRow(rec,g,code){const P=g.P||{},r=x=>P[x]?Math.round(P[x][0]):'',weak=Object.entries(g.tp).filter(([t,v])=>v[0]>0&&t!=='dinleme').sort((a,b)=>b[1][0]-a[1][0]).slice(0,3).map(([t,[w,n]])=>`${BANK.topics[t][0]} (${w}/${n})`).join('; ');return{n:ME.name,e:rec.end,p:g.got,t:r('t'),d:r('d'),y:r('y'),k:r('k'),l:LB(rec).n,m:rec.mode==='sinav'?'Sınav':'Çalışma',dur:Math.round((rec.spent||rec.end-rec.start)/60000),weak,wt:(rec.wt||'').slice(0,2000),sp:speakSummary(rec).map((x,i)=>`${i+1}) ${x.t||'—'}`).join('\n').slice(0,3000),code}}
 async function sendSheet(rec,g,code){if(!SHEET||rec.sent)return false;try{await fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sheetRow(rec,g,code))});const H=hist(),x=H.find(h=>h.a===rec.a);if(x){x.sent=1;ls.set(hk(),H)}rec.sent=1;return true}catch(e){return false}}
+
+/* ===== feedback sheet, lesson cards, sounds, confetti ===== */
+let FBK=null,ACX=null;
+const sfxOn=()=>ls.get('rf3-sfx',1);
+function beep(ok){if(!sfxOn())return;try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();const t=ACX.currentTime;(ok?[[784,0],[1175,.09],[1568,.18]]:[[233,0],[196,.14]]).forEach(([f,d])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(ok?.14:.2,t+d+.012);g.gain.exponentialRampToValueAtTime(.001,t+d+(ok?.28:.32));o.connect(g).connect(ACX.destination);o.start(t+d);o.stop(t+d+.4)})}catch(e){}}
+function lessonCards(t){const T=BANK.topics[t];if(!T)return'';const c=[];if(T[4])c.push(`<div class="lc"><small>Kısaca</small><p>${T[4]}</p></div>`);c.push(`<div class="lc"><small>Kural</small><p>${T[2]}</p></div>`);(T[3]||[]).slice(0,3).forEach(x=>{const [ru,tr]=Array.isArray(x)?x:[x,''];c.push(`<div class="lc ex"><small>Örnek</small><p lang="ru">${esc(ru)}</p>${tr?`<span>${esc(tr)}</span>`:''}</div>`)});return `<div class="lcards">${c.join('')}</div><div class="ldots">${c.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
+function wireCards(root){root.querySelectorAll('.lcards').forEach(lc=>{const dots=lc.nextElementSibling;lc.addEventListener('scroll',()=>{const w=lc.firstElementChild.offsetWidth+10,i=Math.round(lc.scrollLeft/w);dots&&dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true})})}
+function closeFb(){FBK=null;const e=$('.fbsheet');if(e)e.remove()}
+const PRAISE=['Harika!','Doğru!','Süper!','Aynen böyle!','Çok iyi!'];
+function showFb(k,ok,right,exp,topic){closeFb();FBK=k;const el=document.createElement('div');el.className='fbsheet '+(ok?'ok':'no');
+ el.innerHTML=`<div class="in"><div class="fh"><span class="fi">${ok?'✓':'✕'}</span><div>${ok?`<b>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</b>`:`<b>Doğru cevap</b><div class="fr" lang="ru">${esc(right)}</div>`}</div>${ok&&AT.streak>=3?`<span class="streak">🔥 ${AT.streak} üst üste</span>`:''}</div>${exp?`<p class="fx">${esc(exp)}</p>`:''}${!ok&&topic&&BANK.topics[topic]?`<p class="ft">Konu: ${esc(BANK.topics[topic][0])}</p>${lessonCards(topic)}`:''}<div class="fbtn">${!ok&&topic&&BANK.topics[topic]?`<button class="btn sec" data-ftopic="${topic}">Konunun tamamı</button>`:''}<button class="btn" id="fnext">Devam ›</button></div></div>`;
+ $('#exam').appendChild(el);wireCards(el);el.querySelector('#fnext').onclick=()=>{closeFb();$('#xnext').click()};const ft=el.querySelector('[data-ftopic]');if(ft)ft.onclick=()=>lessonModal(ft.dataset.ftopic)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,C=['#7b61ff','#34c77b','#f4b740','#ff5c6c','#a99bff','#ffffff'];
+ const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.2,y:H*.35,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.025-H*.008,r:(4+Math.random()*6)*devicePixelRatio,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*6,va:(Math.random()-.5)*.3}));const t0=performance.now();
+ const f=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.globalAlpha=Math.max(0,1-k/2.6);x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(k<2.6)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 const PUBK='w7AgBcMl9lOV9lDBQ+uEz2htcyMjE9O8NaXko15Bqwc=';
 async function guest(){await openBank(b64d(PUBK));ME={id:'ogrenci',name:'Öğrenci',admin:false,shared:true};applyName();ls.set('rf3-sess',{...ME,k:PUBK})}
 function logout(){stopAll();ls.del('rf3-sess');ss.del('rf3-sess');K=KRAW=BANK=ME=null;history.replaceState(null,'',location.pathname);location.reload()}
@@ -547,7 +597,7 @@ const VIEWS=['login','panel','exam','result','admin'];let CUR='';
 function show(v){CUR=v;VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#topbar').hidden=v==='login'||v==='exam';$('#boot').hidden=true;$('#menu').hidden=true;
  if(ME){$('#tabs').innerHTML=[['panel','Panelim'],...(ME.admin?[['admin','Yönetim']]:[])].map(([k,t])=>`<button data-go="${k}" aria-current="${v===k||(v==='result'&&k==='panel')}">${t}</button>`).join('');$('#av').textContent=(ME.name[0]||'?').toUpperCase();$('#meName').textContent=ME.name}
  window.scrollTo({top:0})}
-$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>${ME.admin?'Yönetici':'Sınav geçmişin bu telefonda'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}${ME.shared?'<button id="mname">Adımı değiştir</button>':''}<button id="mlib">Konu anlatımları</button><small style="display:block;padding:6px 12px;color:var(--faint)">Sürüm 6</small>${ME.admin?'<button id="mout" style="color:var(--bad)">Yönetici çıkışı</button>':'<button data-go="yonetici" style="color:var(--mute)">Yönetici girişi</button>'}`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};if($('#mname'))$('#mname').onclick=()=>{m.hidden=true;askName(false)};if($('#mout'))$('#mout').onclick=()=>{m.hidden=true;confirmBox('Yönetici oturumu kapanacak.',logout,'Çıkış yap')}};
+$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>${ME.admin?'Yönetici':'Sınav geçmişin bu telefonda'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}${ME.shared?'<button id="mname">Adımı değiştir</button>':''}<button id="mlib">Konu anlatımları</button><button id="msfx">Sesler: ${sfxOn()?'açık':'kapalı'}</button><small style="display:block;padding:6px 12px;color:var(--faint)">Sürüm 7</small>${ME.admin?'<button id="mout" style="color:var(--bad)">Yönetici çıkışı</button>':'<button data-go="yonetici" style="color:var(--mute)">Yönetici girişi</button>'}`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};$('#msfx').onclick=()=>{ls.set('rf3-sfx',sfxOn()?0:1);$('#msfx').textContent='Sesler: '+(sfxOn()?'açık':'kapalı');if(sfxOn())beep(true)};if($('#mname'))$('#mname').onclick=()=>{m.hidden=true;askName(false)};if($('#mout'))$('#mout').onclick=()=>{m.hidden=true;confirmBox('Yönetici oturumu kapanacak.',logout,'Çıkış yap')}};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#menu').hidden=true;location.hash=g.dataset.go;return}if(!e.target.closest('#menu,#meBtn'))$('#menu').hidden=true});
 const META={kolay:{n:'Kolay',ru:'Лёгкий',e:'А',c:'var(--lk)',s:'Temel kalıplar: Это/кто/что, мой–моя, çoğul, чей, знать, нравится.'},orta:{n:'Orta',ru:'Средний',e:'Б',c:'var(--lo)',s:'Haller ve fiiller: 4. ve 6. hal, учить–учиться, говорить, любить, ulaşım.'},zor:{n:'Zor',ru:'Трудный',e:'В',c:'var(--lz)',s:'Geçmiş zaman, НСВ/СВ, идти–ходить–ездить, к кому, хотеть, мочь, saat.'}};
 const SECN={d:'Dinleme',t:'Test',y:'Boşluk doldurma'};
@@ -690,9 +740,9 @@ function openSheet(){const P=pages(AT),lab={d:'Dinleme',t:`Test (${AT.items.mc.l
  h+=`</div><div class="legend"><span><i style="background:var(--soft);border-color:var(--soft)"></i>Cevaplandı</span>${AT.mode==='calisma'?'<span><i style="background:var(--okbg);border-color:var(--ok)"></i>Doğru</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>Yanlış</span>':''}<span><b>${empty}</b> boş</span></div><button class="btn lg block" id="sfin">Sınavı bitir</button>`;
  $('#sheetIn').innerHTML=h;$('#sheet').hidden=false;
  $('#sheetIn').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pg!=null){$('#sheet').hidden=true;go(+b.dataset.pg)}else if(b.id==='sfin'){$('#sheet').hidden=true;finishAsk()}}}
-function go(i){stopAll();const d=i>=AT.page?'fwd':'back';AT.page=i;saveAT();renderExam();const st=$('#xstage');st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(d);window.scrollTo({top:0})}
+function go(i){closeFb();stopAll();const d=i>=AT.page?'fwd':'back';AT.page=i;saveAT();renderExam();const st=$('#xstage');st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(d);window.scrollTo({top:0})}
 function optBtns(key,opts,perm,right){const v=AT.ans[key],locked=AT.mode==='calisma'&&v!=null;return `<div class="opts">${perm.map((oi,j)=>{let c='';if(locked){if(oi===right)c='ok';else if(oi===v)c='no'}else if(oi===v)c='sel';return `<button class="opt ${c}" data-ans="${key}" data-oi="${oi}" ${locked?'disabled':''}><span class="k">${'ABCD'[j]}</span><span lang="ru">${esc(opts[oi])}</span></button>`}).join('')}</div>`}
-const fbHTML=(ok,exp,topic)=>`<div class="fb ${ok?'ok':'no'}"><b class="t">${ok?'Doğru!':'Yanlış'}</b>${esc(exp)}${topic&&topic!=='dinleme'?` <button class="linkb" data-topic="${topic}">Kuralı gör: ${esc(BANK.topics[topic][0])}</button>`:''}</div>`;
+const fbHTML=(ok,exp,topic)=>`<div class="fb ${ok?'ok':'no'}"><b class="t">${ok?'Doğru!':'Yanlış'}</b>${esc(exp)}${!ok&&topic&&topic!=='dinleme'&&BANK.topics[topic]?lessonCards(topic):''}${topic&&topic!=='dinleme'?` <button class="linkb" data-topic="${topic}">Kuralı gör: ${esc(BANK.topics[topic][0])}</button>`:''}</div>`;
 const selfRate=k=>{const v=AT.self[k];return `<div class="self"><span>Kendini değerlendir (puana katılır):</span>${['Zorlandım','İdare eder','Rahattım'].map((t,i)=>`<button data-self="${k}" data-v="${i}" aria-pressed="${v===i}">${t}</button>`).join('')}</div>`};
 function micBox(i){const S=byId(L(AT.lv).speak,AT.items.speak[i]),key='k'+i,sp=AT.sp[key]||{},on=SRS&&SRS.key===key,c=sp.t?coverage(S.model,sp.t):null,rec=REC&&REC.key===key;
  let h=`<div class="box"><h4>Mikrofonla cevap ver</h4>`;
@@ -711,7 +761,7 @@ function renderExam(){const B=L(AT.lv),P=pages(AT),p=P[AT.page],ns=nextSecIdx(P)
   h+=`<h3>${esc(T.title)}</h3><p class="inst">Önce soruları oku, sonra metni dinle. Gerekirse bir kez daha dinle.${AT.mode==='calisma'?' Cevapladıktan sonra metni açabilirsin.':' Metin sınav bitince açılır.'}</p>${player('L'+p.i,'Metni dinle',`${AT.seen['n'+l.id]||0} kez dinlendi · sınavda genelde 2 kez`)}<div class="row"><button class="pill" id="slow" aria-pressed="${slow}">Yavaş okuma</button>${AT.mode==='calisma'?`<button class="pill" data-script="${l.id}" aria-pressed="${!!seen}">${seen?'Metni gizle':'Metni göster'}</button>`:''}</div>${seen&&AT.mode==='calisma'?`<div class="script" lang="ru">${esc(T.text)}</div>`:''}`;
   if(!hasTTS)h+=`<p class="crit">Bu tarayıcı sesli okuma yapamıyor.</p>`;
   T.qs.forEach((q,qi)=>{const k=`${l.id}.${qi}`,v=AT.ans[k];h+=`<div class="subq"><p class="qt" lang="ru">${qi+1}. ${esc(q[0])}</p>${optBtns(k,q[1],l.perm[qi],q[2])}${AT.mode==='calisma'&&v!=null?fbHTML(v===q[2],q[3]):''}</div>`})}
- else if(p.t==='t'){const m=AT.items.mc[p.i],q=byId(B.mc,m.id),v=AT.ans[m.id],T=BANK.topics[q[1]],hs=AT.hint&&AT.hint[m.id],done=AT.mode==='calisma'&&v!=null;h+=`<p class="qt" lang="ru">${esc(q[2])}</p>${optBtns(m.id,q[3],m.perm,q[4])}${done?fbHTML(v===q[4],q[5],q[1]):hs?`<div class="hintbox"><b>💡 ${esc(T[0])}</b>${T[4]}</div>`:`<button class="hintb" data-hint="${m.id}">💡 İpucu</button>`}`}
+ else if(p.t==='t'){const m=AT.items.mc[p.i],q=byId(B.mc,m.id),v=AT.ans[m.id],T=BANK.topics[q[1]],hs=AT.hint&&AT.hint[m.id],done=AT.mode==='calisma'&&v!=null;h+=`<p class="qt" lang="ru">${esc(q[2])}</p>${optBtns(m.id,q[3],m.perm,q[4])}${done&&FBK!==m.id?fbHTML(v===q[4],q[5],q[1]):done?'':hs?`<div class="hintbox"><b>💡 ${esc(T[0])}</b>${T[4]}</div>`:`<button class="hintb" data-hint="${m.id}">💡 İpucu</button>`}`}
  else if(p.t==='y'){h+=`<h3>Boşluk doldurma</h3><p class="inst">Parantezdeki ipucuna göre Rusça doldur. ё yerine е yazabilirsin.${AT.mode==='calisma'?' Bitince «Kontrol et»e bas.':' Sınav sonunda kontrol edilir.'}</p><div class="box">`;
   AT.items.gaps.forEach((id,i)=>{const g=byId(B.gaps,id),[a,b]=g[2].split('___'),v=AT.gv[id]||'',ch=AT.mode==='calisma'&&AT.gc&&v.trim(),ok=ch&&g[4].some(x=>norm(x)===norm(v));
    h+=`<div class="gap"><span class="n">${i+1}</span><div><div class="gl" lang="ru"><span>${esc(a)}</span><input data-gap="${id}" value="${esc(v)}" class="${ch?(ok?'ok':'no'):''}" lang="ru" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Boşluk ${i+1}"><span>${esc(b||'')}</span>${ch?(ok?'<span class="gfix ok">✓</span>':`<span class="gfix no">→ ${esc(g[4][0])}</span>`):''}</div><div class="hint">${esc(g[3])} · ${AT.hint&&AT.hint[id]?`<span class="hinttxt">💡 ${BANK.topics[g[1]][4]}</span>`:`<button class="linkb" data-hint="${id}">💡 İpucu</button>`}${ch&&!ok?` · <button class="linkb" data-topic="${g[1]}">${esc(BANK.topics[g[1]][0])}</button>`:''}</div></div></div>`});
@@ -721,16 +771,19 @@ function renderExam(){const B=L(AT.lv),P=pages(AT),p=P[AT.page],ns=nextSecIdx(P)
   h+=`<h3>${esc(S.title)}</h3><p class="inst">${esc(S.how)}</p><ol class="qs" lang="ru">${S.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>${player('S'+p.i,'Soruları dinle','Durdur ve cevap ver')}${micBox(p.i)}`;
   h+=`<div class="box"><h4>Örnek cevap</h4><button class="btn sec block" data-smodel="${p.i}" style="margin-top:6px">${open?'Örneği gizle':'Örnek cevabı göster'}</button>${open?`<div class="model" lang="ru">${esc(S.model)}</div><div style="margin-top:10px">${player('M'+p.i,'Örnek cevabı dinle','Telaffuzu taklit et')}</div>`:''}</div>${open?practiceBox(p.i):''}${selfRate('k'+p.i)}`}
  if(p.t==='t'&&lastOfSec){const n=AT.items.mc.filter(m=>AT.ans[m.id]!=null).length,nx=secOf(P[ns]);h+=`<div class="secend"><b>Test bitti</b><span>${n}/${AT.items.mc.length} soru cevaplandı. Sıradaki bölüm: ${SECT[nx]}.</span><button class="btn block" data-nextsec>Test bitti · ${SECGO[nx]} ›</button></div>`}
- $('#xstage').innerHTML=h;$('#xprev').disabled=AT.page===0;$('#xnext').textContent=AT.page===P.length-1?'Bitir':lastOfSec?SECGO[secOf(P[ns])]+' ›':'Sonraki ›';wcount();
+ $('#xstage').innerHTML=h;$('#xprev').disabled=AT.page===0;$('#xnext').textContent=AT.page===P.length-1?'Bitir':lastOfSec?SECGO[secOf(P[ns])]+' ›':'Sonraki ›';wcount();wireCards($('#xstage'));
  const an=p.t==='d'?['L.'+AT.items.listen[p.i].id]:p.t==='k'?['Q.'+AT.items.speak[p.i],'M.'+AT.items.speak[p.i]]:[];an.forEach(n=>aurl(n))}
 function rerender(){if(CUR==='exam'&&AT){const y=scrollY;renderExam();scrollTo({top:y})}}
 function wcount(){const t=$('#wt'),c=$('#wc');if(!t||!c)return;const n=t.value.trim()?t.value.trim().split(/\s+/).length:0;c.textContent=`${n} kelime · ${(t.value.match(/[.!?]+/g)||[]).length} cümle`}
 $('#xprev').onclick=()=>{if(AT.page>0)go(AT.page-1)};
 $('#xnext').onclick=()=>{if(AT.page<pages(AT).length-1)go(AT.page+1);else finishAsk()};
 $('#xgrid').onclick=()=>openSheet();
-$('#xexit').onclick=()=>{stopAll();persistTime();clearInterval(tick);location.hash='panel';toast('Kaydedildi, panelden devam edebilirsin')};
+$('#xexit').onclick=()=>{closeFb();stopAll();persistTime();clearInterval(tick);location.hash='panel';toast('Kaydedildi, panelden devam edebilirsin')};
 $('#xstage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!AT)return;const B=L(AT.lv);
- if(b.dataset.ans){const k=b.dataset.ans;if(AT.mode==='calisma'&&AT.ans[k]!=null)return;AT.ans[k]=+b.dataset.oi;saveAT();rerender();return}
+ if(b.dataset.ans){const k=b.dataset.ans;if(AT.mode==='calisma'&&AT.ans[k]!=null)return;AT.ans[k]=+b.dataset.oi;
+  if(AT.mode==='calisma'){const P=pages(AT),p=P[AT.page];let ok,right,exp,topic;if(p.t==='t'){const q=byId(B.mc,k);ok=AT.ans[k]===q[4];right=q[3][q[4]];exp=q[5];topic=q[1]}else{const [lid,qi]=k.split('.'),q=byId(B.listen,lid).qs[+qi];ok=AT.ans[k]===q[2]}
+   AT.streak=ok?(AT.streak||0)+1:0;beep(ok);if(!ok&&navigator.vibrate)try{navigator.vibrate(80)}catch(e){}saveAT();if(p.t==='t'){FBK=k;rerender();showFb(k,ok,right,exp,topic);return}}
+  saveAT();rerender();return}
  if(b.dataset.topic){lessonModal(b.dataset.topic);return}
  if(b.dataset.hint){AT.hint=AT.hint||{};AT.hint[b.dataset.hint]=true;saveAT();rerender();return}
  if(b.classList.contains('pbtn')){const pl=b.closest('[data-play]'),k=pl.dataset.play;let t;
@@ -770,7 +823,7 @@ function reviewHTML(at,g){const B=L(at.lv);let h=`<div class="card pad"><h2 styl
 function speakSummary(at){const B=L(at.lv);return at.items.speak.map((id,i)=>{const S=byId(B.speak,id),sp=(at.sp||{})['k'+i],c=sp&&sp.t?coverage(S.model,sp.t):null;return{title:S.title,self:at.self['k'+i],cov:c?c.p:null,t:sp?sp.t:''}})}
 function payload(rec,g){return{v:3,a:rec.a,u:ME.id,n:ME.name,l:rec.cfg?LB(rec).n:rec.lv,m:rec.mode,s:rec.start,e:rec.end,d:rec.spent||rec.end-rec.start,R:g.R,P:g.P,tp:g.tp,p:g.p,got:g.got,tot:g.tot,self:{w:rec.self.w,k:rec.items.speak.map((_,i)=>rec.self['k'+i])},sp:speakSummary(rec).map(x=>({c:x.cov,t:(x.t||'').slice(0,400)})),wt:(rec.wt||'').slice(0,900),x:g.items.filter(i=>!i.ok).map(i=>[i.id,i.given])}}
 async function renderResult(a){const rec=hist().find(x=>x.a===a);if(!rec){location.hash='panel';return}const g=grade(rec),rt=['Zorlandım','İdare eder','Rahattım'],sps=speakSummary(rec);show('result');
- RINGTXT=g.tot===100?String(g.got):null;setTimeout(()=>{const el=$('.ring b');if(!el)return;const to=g.tot===100?g.got:g.p,pre=g.tot===100?'':'%',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e);if(k<1)requestAnimationFrame(f)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(f)},200);let h=`<div class="rband"><div class="wrap"><div class="rhead">${ring(g.p)}<div><p class="kick">${esc(LB(rec).n)}${rec.cfg?'':' seviye'} · ${rec.mode==='sinav'?'Sınav':'Çalışma'} modu · ${fmtD(rec.end)} · ${fmtDur(rec.spent||rec.end-rec.start)}</p><h1 class="dsp">${g.got} / ${g.tot} puan</h1><p>${verdict(g.p)}</p><div class="row"><button class="btn white" id="again">Aynı ünitelerden yeni sınav</button><button class="btn sec" data-go="panel">Panele dön</button></div></div></div></div></div>`;
+ RINGTXT=g.tot===100?String(g.got):null;if(g.p>=70&&!renderResult.done?.[rec.a]){(renderResult.done=renderResult.done||{})[rec.a]=1;setTimeout(confetti,500)}setTimeout(()=>{const el=$('.ring b');if(!el)return;const to=g.tot===100?g.got:g.p,pre=g.tot===100?'':'%',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e);if(k<1)requestAnimationFrame(f)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(f)},200);let h=`<div class="rband"><div class="wrap"><div class="rhead">${ring(g.p)}<div><p class="kick">${esc(LB(rec).n)}${rec.cfg?'':' seviye'} · ${rec.mode==='sinav'?'Sınav':'Çalışma'} modu · ${fmtD(rec.end)} · ${fmtDur(rec.spent||rec.end-rec.start)}</p><h1 class="dsp">${g.got} / ${g.tot} puan</h1><p>${verdict(g.p)}</p><div class="row"><button class="btn white" id="again">Aynı ünitelerden yeni sınav</button><button class="btn sec" data-go="panel">Panele dön</button></div></div></div></div></div>`;
  h+=`<div class="wrap page"><div class="lift stack2">`;
  const ptx={t:`${g.R.t[0]}/${g.R.t[1]} doğru`,d:`${g.R.d[0]}/${g.R.d[1]} doğru`,y:[g.R.y[1]?`Boşluklar ${g.R.y[0]}/${g.R.y[1]}`:'',rec.items.write?`kısa metin: ${rec.wt&&rec.wt.trim()?(rec.self.w!=null?rt[rec.self.w]:'yazıldı'):'boş'}`:''].filter(Boolean).join(' · '),k:sps.map(x=>x.cov!=null?'%'+x.cov:x.self!=null?rt[x.self]:'—').join(' · ')};
  h+=`<div class="card pad">${pbarHTML(SECS.map(x=>x[0]).filter(x=>g.P&&g.P[x]),g.P||{})}<div class="pts" style="margin-top:18px">${SECS.filter(([x])=>g.P[x]).map(([x,t])=>{const [v,m]=g.P[x];return `<div class="ptrow"><b>${t}</b><span class="v">${Math.round(v)}<span> / ${m}</span></span><span class="sbar"><i style="width:${pct(v,m)}%"></i></span><small>${esc(ptx[x])}</small></div>`}).join('')}</div><p class="muted small" style="margin:16px 0 0">Yazma: boşluklar + kısa metin (uzunluk ve kendi değerlendirmen). Konuşma: mikrofonda söylediklerin ve kendi değerlendirmen.</p></div>`;
