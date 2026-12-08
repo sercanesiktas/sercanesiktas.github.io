@@ -9,6 +9,15 @@
    "salt": "n7DDp/JKhY0v7A5BCW71Hw==",
    "iv": "feqPFUrrTn4z4V2l",
    "wk": "MJzFWzfSM/pbxlMEhCUoG5c60e66PygOGevimPg5eVlebhnIi4ZdBgS5GSA2dTtd"
+  },
+  {
+   "id": "ogrenci",
+   "name": "Öğrenci",
+   "admin": false,
+   "shared": true,
+   "salt": "UEDr56TQ3bJmTorTW3J4zw==",
+   "iv": "v2VGN8ezqc2k7W7Z",
+   "wk": "nEZBgpOTp/1uxoHE7YvBIT54+RUMu4D7JRAiMZV7Cvp9dwG63RtIM9iFPaVSPRUA"
   }
  ]
 }
