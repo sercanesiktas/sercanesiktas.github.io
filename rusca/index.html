@@ -391,6 +391,56 @@ ol.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:3
 .sec2{margin-top:34px}
 .sec2 h2{font-size:19px;margin-bottom:6px}
 .hrow .dot{border-radius:12px;font-size:15px}
+
+/* v6: motion + hero */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes floatA{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-16px) rotate(6deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes drift{0%{transform:translate(-10%,-10%) scale(1)}50%{transform:translate(10%,6%) scale(1.15)}100%{transform:translate(-10%,-10%) scale(1)}}
+@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+@keyframes ringdraw{from{stroke-dasharray:0 999}}
+@keyframes grow{from{width:0}}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.anim>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.anim>*:nth-child(2){animation-delay:.05s}.anim>*:nth-child(3){animation-delay:.1s}.anim>*:nth-child(4){animation-delay:.15s}.anim>*:nth-child(5){animation-delay:.2s}.anim>*:nth-child(6){animation-delay:.25s}.anim>*:nth-child(n+7){animation-delay:.3s}
+.stage.fwd{animation:inR .35s cubic-bezier(.2,.8,.2,1) both}.stage.back{animation:inL .35s cubic-bezier(.2,.8,.2,1) both}
+.stage.fwd .opt,.stage.back .opt{animation:up .4s cubic-bezier(.2,.8,.2,1) both}
+.stage .opt:nth-child(2){animation-delay:.04s}.stage .opt:nth-child(3){animation-delay:.08s}.stage .opt:nth-child(4){animation-delay:.12s}
+.btn,.opt,.ut,.cell,.pbar>div,.trow,.hrow,.sectabs button,.presets button,.seg4 button,.seg2 button,.pill{transition:transform .15s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn:active,.opt:not(:disabled):active,.ut:active,.cell:active,.pbar>div:active,.hrow:active,.trow:active{transform:scale(.97)}
+.opt.sel .k,.opt.ok .k{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.opt.no{animation:shake .4s}
+.fb,.hintbox,.secend{animation:up .35s cubic-bezier(.2,.8,.2,1) both}
+.modal{animation:fadeIn .2s both}.mbox,.sheet .in{animation:sheetUp .35s cubic-bezier(.2,.8,.2,1) both}
+.toast{animation:up .3s both}
+.btn.lg{position:relative;overflow:hidden}
+.btn.lg::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:sheen 3.2s ease-in-out 1s infinite;pointer-events:none}
+.btn.lg:disabled::after{display:none}
+.ring circle:last-child{animation:ringdraw 1.2s cubic-bezier(.2,.8,.2,1) both .2s}
+.sbar i,.meter i,.trow .m i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both .3s}
+.prog i{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 20px 20px;margin:8px 0 0;background:linear-gradient(160deg,#2b2160 0%,#1f1b3d 45%,#1c1c22 100%);isolation:isolate}
+.hero::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(123,97,255,.55),transparent);animation:drift 14s ease-in-out infinite;z-index:-1}
+.hero::after{content:"";position:absolute;width:260px;height:260px;left:-120px;bottom:-140px;border-radius:50%;background:radial-gradient(closest-side,rgba(52,199,123,.18),transparent);animation:drift 18s ease-in-out infinite reverse;z-index:-1}
+.glyphs{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glyphs span{position:absolute;font-weight:600;color:rgba(255,255,255,.06);animation:floatA 9s ease-in-out infinite;user-select:none}
+.hero h1{position:relative}
+.hero .sub{color:#c9c6e6}
+.hero .pbar>div{background:rgba(255,255,255,.07);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .pbar>div.on{background:rgba(255,255,255,.12)}
+.hero .pbar>div.off{opacity:.4}
+.hero .pbar>div.on::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);transform-origin:left;animation:grow2 .8s cubic-bezier(.2,.8,.2,1) both .3s}
+@keyframes grow2{from{transform:scaleX(0)}}
+.hero .cfgline{margin:16px 0 0}
+.hero .cfgline button{background:rgba(255,255,255,.1)}
+.startwrap{margin:16px 0 0}
+.rband{position:relative;overflow:hidden}
+.rband::before{content:"";position:absolute;width:420px;height:420px;left:50%;top:-140px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(123,97,255,.28),transparent);animation:drift 16s ease-in-out infinite;z-index:-1}
+.rband{isolation:isolate}
 </style>
 </head>
 <body>
@@ -497,7 +547,7 @@ const VIEWS=['login','panel','exam','result','admin'];let CUR='';
 function show(v){CUR=v;VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#topbar').hidden=v==='login'||v==='exam';$('#boot').hidden=true;$('#menu').hidden=true;
  if(ME){$('#tabs').innerHTML=[['panel','Panelim'],...(ME.admin?[['admin','Yönetim']]:[])].map(([k,t])=>`<button data-go="${k}" aria-current="${v===k||(v==='result'&&k==='panel')}">${t}</button>`).join('');$('#av').textContent=(ME.name[0]||'?').toUpperCase();$('#meName').textContent=ME.name}
  window.scrollTo({top:0})}
-$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>${ME.admin?'Yönetici':'Sınav geçmişin bu telefonda'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}${ME.shared?'<button id="mname">Adımı değiştir</button>':''}<button id="mlib">Konu anlatımları</button>${ME.admin?'<button id="mout" style="color:var(--bad)">Yönetici çıkışı</button>':'<button data-go="yonetici" style="color:var(--mute)">Yönetici girişi</button>'}`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};if($('#mname'))$('#mname').onclick=()=>{m.hidden=true;askName(false)};if($('#mout'))$('#mout').onclick=()=>{m.hidden=true;confirmBox('Yönetici oturumu kapanacak.',logout,'Çıkış yap')}};
+$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>${ME.admin?'Yönetici':'Sınav geçmişin bu telefonda'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}${ME.shared?'<button id="mname">Adımı değiştir</button>':''}<button id="mlib">Konu anlatımları</button><small style="display:block;padding:6px 12px;color:var(--faint)">Sürüm 6</small>${ME.admin?'<button id="mout" style="color:var(--bad)">Yönetici çıkışı</button>':'<button data-go="yonetici" style="color:var(--mute)">Yönetici girişi</button>'}`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};if($('#mname'))$('#mname').onclick=()=>{m.hidden=true;askName(false)};if($('#mout'))$('#mout').onclick=()=>{m.hidden=true;confirmBox('Yönetici oturumu kapanacak.',logout,'Çıkış yap')}};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#menu').hidden=true;location.hash=g.dataset.go;return}if(!e.target.closest('#menu,#meBtn'))$('#menu').hidden=true});
 const META={kolay:{n:'Kolay',ru:'Лёгкий',e:'А',c:'var(--lk)',s:'Temel kalıplar: Это/кто/что, мой–моя, çoğul, чей, знать, нравится.'},orta:{n:'Orta',ru:'Средний',e:'Б',c:'var(--lo)',s:'Haller ve fiiller: 4. ve 6. hal, учить–учиться, говорить, любить, ulaşım.'},zor:{n:'Zor',ru:'Трудный',e:'В',c:'var(--lz)',s:'Geçmiş zaman, НСВ/СВ, идти–ходить–ездить, к кому, хотеть, мочь, saat.'}};
 const SECN={d:'Dinleme',t:'Test',y:'Boşluk doldurma'};
@@ -591,22 +641,22 @@ function pbarHTML(on,fill){return `<div class="pbar">${SECS.map(([x,t,pt])=>{con
 function renderPanel(){show('panel');const H=hist(),cur=ls.get(ck(),null),avg=H.length?Math.round(H.reduce((a,h)=>a+h.g.p,0)/H.length):0,wt=weakTopics(H),P=plan(CFG),sel=new Set(CFG.units),SC=secsOf(CFG),tot=SC.reduce((a,x)=>a+SECS.find(y=>y[0]===x)[2],0);
  let h=`<div class="wrap page"><div class="hello"><span class="sp">Привет, ${esc(ME.name)}</span><button class="btn ghost" id="guide" style="min-height:36px;padding:0 10px;font-size:14px">Nasıl çalışır?</button></div>`;
  if(cur)h+=`<div class="resume"><div class="sp"><b>Yarım kalan sınavın var</b><br><span class="small">${esc(LB(cur).n)}, ${Object.keys(cur.ans).length} soru cevaplandı</span></div><button class="btn" data-go="sinav">Devam et</button><button class="btn ghost" data-drop>Sil</button></div>`;
- h+=`<div class="hero"><h1 class="dsp">${tot===100?'Final deneme sınavı':'Kısa deneme'}</h1><p class="sub">${tot} puan. Her seferinde yeni sorular. Bölüme dokunarak çıkarıp ekleyebilirsin.</p>${pbarHTML(SC)}</div>`;
+ const GL='АБВГДЖЗИЙКЛМНПРСФЦЧШЩЫЭЮЯ';h+=`<div class="hero"><div class="glyphs" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span style="left:${(i*37+11)%96}%;top:${(i*53+7)%90}%;font-size:${28+(i*17)%46}px;animation-delay:-${(i*1.3).toFixed(1)}s;animation-duration:${8+(i%5)*2}s">${GL[(i*7)%GL.length]}</span>`).join('')}</div><h1 class="dsp">${tot===100?'Final deneme sınavı':'Kısa deneme'}</h1><p class="sub">${tot} puan. Her seferinde yeni sorular. Bölüme dokunarak çıkarıp ekleyebilirsin.</p>${pbarHTML(SC)}`;
  const warn=!sel.size?'Başlamak için en az bir ünite seç.':SC.includes('t')&&P.n.mc<45?`Seçtiğin ünitelerde ${P.n.mc} test sorusu var.`:'';
  h+=`<div class="cfgline"><span>${esc(unitLabel(CFG.units))}, ${DIFF[CFG.diff||0][0].toLocaleLowerCase('tr')} zorluk, ${CFG.mode==='sinav'?'sınav':'çalışma'} modu</span><button id="cfgt" aria-expanded="${CFGOPEN}">${CFGOPEN?'Kapat':'Ayarlar'}</button></div>`;
- if(CFGOPEN){h+=`<div class="card builder">`;
+ h+=`</div>`;if(CFGOPEN){h+=`<div class="card builder" style="margin-top:14px">`;
   h+=`<div class="bstep"><div class="bt"><b>Üniteler</b><span class="sp"></span><span class="small muted">${sel.size} seçili</span></div><div class="presets">${[['all','Hepsi'],['1-5','1–5'],['7-11','7–11'],['1-11','1–11'],['12-14','12–14'],['none','Temizle']].map(([k,t])=>`<button data-preset="${k}">${t}</button>`).join('')}</div><div class="units">${Array.from({length:15},(_,i)=>i+1).map(u=>`<button class="ut ${BANK.review&&BANK.review[u]?'rv':''}" data-unit="${u}" aria-pressed="${sel.has(u)}"><b>${u}</b></button>`).join('')}</div><p class="unote"><i></i>6 ve 15 tekrar üniteleri</p><details class="ulist"><summary>Hangi ünitede ne var?</summary><ol>${Array.from({length:15},(_,i)=>i+1).map(u=>`<li><b>${u}</b><span>${esc(BANK.units[u]||'')}</span></li>`).join('')}</ol></details></div>`;
   h+=`<div class="bstep"><div class="bt"><b>Zorluk</b></div><div class="seg4">${DIFF.map(([t],i)=>`<button data-diff="${i}" aria-pressed="${(CFG.diff||0)===i}"><b>${t}</b></button>`).join('')}</div></div>`;
   h+=`<div class="bstep" style="padding-bottom:20px"><div class="bt"><b>Mod</b></div><div class="seg2"><button data-mode="calisma" aria-pressed="${CFG.mode!=='sinav'}"><b>Çalışma</b></button><button data-mode="sinav" aria-pressed="${CFG.mode==='sinav'}"><b>Sınav</b></button></div><p class="mhint">${CFG.mode==='sinav'?'Gerçek sınav gibi: doğrular ve açıklamalar en sonda.':'Her cevaptan sonra doğrusunu ve açıklamasını görürsün.'}</p></div></div>`}
  if(warn)h+=`<p class="small" style="color:var(--warn);margin:0 0 12px">${esc(warn)}</p>`;
- h+=`<button class="btn lg block" id="startx" ${sel.size&&SC.length?'':'disabled'}>Sınava başla</button>`;
+ h+=`<div class="startwrap"><button class="btn lg block" id="startx" ${sel.size&&SC.length?'':'disabled'}>Sınava başla</button></div>`;
  h+=`<div class="sec2"><div class="ch"><h2>Geçmiş</h2><span class="small muted">${H.length?`${H.length} sınav, ortalama %${avg}`:'Bu telefonda'}</span></div>${H.length?H.slice().reverse().slice(0,12).map(x=>{const g=x.g;return `<button class="hrow" data-go="sonuc-${x.a}"><span class="dot" style="background:${g.p>=70?'var(--okbg)':g.p>=50?'var(--warnbg)':'var(--badbg)'};color:${g.p>=70?'var(--ok)':g.p>=50?'var(--warn)':'var(--bad)'}">${g.tot===100?g.got:'%'+g.p}</span><span><b>${esc(LB(x).n)}</b><small>${fmtD(x.end)}, ${fmtDur(x.spent||x.end-x.start)}</small></span><span class="small muted">${x.mode==='sinav'?'Sınav':'Çalışma'}</span></button>`}).join(''):'<div class="empty">İlk sınavını bitirince burada görünür.</div>'}</div>`;
  h+=`<div class="sec2"><div class="ch"><h2>Tekrar etmen gereken konular</h2></div>${wt.length?wt.slice(0,5).map(([t,[w,n]])=>`<button class="trow" data-topic="${t}"><b>${esc(BANK.topics[t][0])}</b><small>${w}/${n} yanlış</small><span class="m"><i style="width:${pct(w,n)}%"></i></span></button>`).join(''):'<div class="empty">Hata yaptığın konular burada sıralanır.</div>'}<button class="btn sec block" id="lib" style="margin-top:14px">Tüm konu anlatımları</button></div></div>`;
- $('#panel').innerHTML=h;if(!ls.get('rf3-onb',0))guide()}
+ $('#panel').innerHTML=h;const w=$('#panel>.wrap');if(w&&!renderPanel.q){w.classList.add('anim')}renderPanel.q=0;if(!ls.get('rf3-onb',0))guide()}
 function guide(){ls.set('rf3-onb',1);modal(`<p class="kick">3 adımda</p><h3>Site nasıl kullanılır?</h3><ol class="guide"><li><b>Üniteleri seç.</b> Derste hangi üniteleri gördüysen onları işaretle. Zorluğu ve modu seç: <i>Çalışma modunda</i> her sorudan sonra doğrusunu görürsün, <i>Sınav modunda</i> sonuçlar en sonda çıkar.</li><li><b>Sınavı çöz.</b> Sınav testle başlar (45 puan), sonra dinleme (15), yazma (20) ve konuşma (20) gelir; toplam 100 puan. Üstteki sekmelerle bölümler arasında geçebilir, «Testi atla» diyebilirsin. Alttaki butonlarla ilerle. Takılırsan <b>💡 İpucu</b>'ya bas. Dinleme metinlerini telefon okur; konuşmada mikrofona basıp Rusça cevap verirsin.</li><li><b>Sonucuna bak.</b> Hangi konuda hata yaptığını ve o konunun kolay anlatımını görürsün. «WhatsApp ile gönder» ile sonucunu Sercan'a yolla.</li></ol><button class="btn block lg" data-close>Anladım, başlayalım</button>`)}
 const saveCfg=()=>ls.set('rf3-cfg',CFG);
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('button,[data-secp]');if(!b)return;const y=scrollY,re=()=>{saveCfg();renderPanel();scrollTo({top:y})};
- if(b.dataset.unit){const u=+b.dataset.unit,S=new Set(CFG.units);S.has(u)?S.delete(u):S.add(u);CFG.units=[...S].sort((a,c)=>a-c);re();return}
+ renderPanel.q=1;if(b.dataset.unit){const u=+b.dataset.unit,S=new Set(CFG.units);S.has(u)?S.delete(u):S.add(u);CFG.units=[...S].sort((a,c)=>a-c);re();return}
  if(b.dataset.preset){const r=(a,z)=>Array.from({length:z-a+1},(_,i)=>a+i);CFG.units={all:r(1,15),'1-5':r(1,5),'7-11':r(7,11),'1-11':r(1,11),'12-14':r(12,14),none:[]}[b.dataset.preset];re();return}
  if(b.dataset.secp){const S=new Set(secsOf(CFG)),x=b.dataset.secp;if(S.has(x)){if(S.size===1){toast('En az bir bölüm seçili olmalı');return}S.delete(x)}else S.add(x);CFG.secs=SECS.map(y=>y[0]).filter(y=>S.has(y));re();return}
  if(b.id==='cfgt'){CFGOPEN=!CFGOPEN;re();return}
@@ -640,7 +690,7 @@ function openSheet(){const P=pages(AT),lab={d:'Dinleme',t:`Test (${AT.items.mc.l
  h+=`</div><div class="legend"><span><i style="background:var(--soft);border-color:var(--soft)"></i>Cevaplandı</span>${AT.mode==='calisma'?'<span><i style="background:var(--okbg);border-color:var(--ok)"></i>Doğru</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>Yanlış</span>':''}<span><b>${empty}</b> boş</span></div><button class="btn lg block" id="sfin">Sınavı bitir</button>`;
  $('#sheetIn').innerHTML=h;$('#sheet').hidden=false;
  $('#sheetIn').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pg!=null){$('#sheet').hidden=true;go(+b.dataset.pg)}else if(b.id==='sfin'){$('#sheet').hidden=true;finishAsk()}}}
-function go(i){stopAll();AT.page=i;saveAT();renderExam();window.scrollTo({top:0})}
+function go(i){stopAll();const d=i>=AT.page?'fwd':'back';AT.page=i;saveAT();renderExam();const st=$('#xstage');st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(d);window.scrollTo({top:0})}
 function optBtns(key,opts,perm,right){const v=AT.ans[key],locked=AT.mode==='calisma'&&v!=null;return `<div class="opts">${perm.map((oi,j)=>{let c='';if(locked){if(oi===right)c='ok';else if(oi===v)c='no'}else if(oi===v)c='sel';return `<button class="opt ${c}" data-ans="${key}" data-oi="${oi}" ${locked?'disabled':''}><span class="k">${'ABCD'[j]}</span><span lang="ru">${esc(opts[oi])}</span></button>`}).join('')}</div>`}
 const fbHTML=(ok,exp,topic)=>`<div class="fb ${ok?'ok':'no'}"><b class="t">${ok?'Doğru!':'Yanlış'}</b>${esc(exp)}${topic&&topic!=='dinleme'?` <button class="linkb" data-topic="${topic}">Kuralı gör: ${esc(BANK.topics[topic][0])}</button>`:''}</div>`;
 const selfRate=k=>{const v=AT.self[k];return `<div class="self"><span>Kendini değerlendir (puana katılır):</span>${['Zorlandım','İdare eder','Rahattım'].map((t,i)=>`<button data-self="${k}" data-v="${i}" aria-pressed="${v===i}">${t}</button>`).join('')}</div>`};
@@ -720,7 +770,7 @@ function reviewHTML(at,g){const B=L(at.lv);let h=`<div class="card pad"><h2 styl
 function speakSummary(at){const B=L(at.lv);return at.items.speak.map((id,i)=>{const S=byId(B.speak,id),sp=(at.sp||{})['k'+i],c=sp&&sp.t?coverage(S.model,sp.t):null;return{title:S.title,self:at.self['k'+i],cov:c?c.p:null,t:sp?sp.t:''}})}
 function payload(rec,g){return{v:3,a:rec.a,u:ME.id,n:ME.name,l:rec.cfg?LB(rec).n:rec.lv,m:rec.mode,s:rec.start,e:rec.end,d:rec.spent||rec.end-rec.start,R:g.R,P:g.P,tp:g.tp,p:g.p,got:g.got,tot:g.tot,self:{w:rec.self.w,k:rec.items.speak.map((_,i)=>rec.self['k'+i])},sp:speakSummary(rec).map(x=>({c:x.cov,t:(x.t||'').slice(0,400)})),wt:(rec.wt||'').slice(0,900),x:g.items.filter(i=>!i.ok).map(i=>[i.id,i.given])}}
 async function renderResult(a){const rec=hist().find(x=>x.a===a);if(!rec){location.hash='panel';return}const g=grade(rec),rt=['Zorlandım','İdare eder','Rahattım'],sps=speakSummary(rec);show('result');
- RINGTXT=g.tot===100?String(g.got):null;let h=`<div class="rband"><div class="wrap"><div class="rhead">${ring(g.p)}<div><p class="kick">${esc(LB(rec).n)}${rec.cfg?'':' seviye'} · ${rec.mode==='sinav'?'Sınav':'Çalışma'} modu · ${fmtD(rec.end)} · ${fmtDur(rec.spent||rec.end-rec.start)}</p><h1 class="dsp">${g.got} / ${g.tot} puan</h1><p>${verdict(g.p)}</p><div class="row"><button class="btn white" id="again">Aynı ünitelerden yeni sınav</button><button class="btn sec" data-go="panel">Panele dön</button></div></div></div></div></div>`;
+ RINGTXT=g.tot===100?String(g.got):null;setTimeout(()=>{const el=$('.ring b');if(!el)return;const to=g.tot===100?g.got:g.p,pre=g.tot===100?'':'%',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e);if(k<1)requestAnimationFrame(f)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(f)},200);let h=`<div class="rband"><div class="wrap"><div class="rhead">${ring(g.p)}<div><p class="kick">${esc(LB(rec).n)}${rec.cfg?'':' seviye'} · ${rec.mode==='sinav'?'Sınav':'Çalışma'} modu · ${fmtD(rec.end)} · ${fmtDur(rec.spent||rec.end-rec.start)}</p><h1 class="dsp">${g.got} / ${g.tot} puan</h1><p>${verdict(g.p)}</p><div class="row"><button class="btn white" id="again">Aynı ünitelerden yeni sınav</button><button class="btn sec" data-go="panel">Panele dön</button></div></div></div></div></div>`;
  h+=`<div class="wrap page"><div class="lift stack2">`;
  const ptx={t:`${g.R.t[0]}/${g.R.t[1]} doğru`,d:`${g.R.d[0]}/${g.R.d[1]} doğru`,y:[g.R.y[1]?`Boşluklar ${g.R.y[0]}/${g.R.y[1]}`:'',rec.items.write?`kısa metin: ${rec.wt&&rec.wt.trim()?(rec.self.w!=null?rt[rec.self.w]:'yazıldı'):'boş'}`:''].filter(Boolean).join(' · '),k:sps.map(x=>x.cov!=null?'%'+x.cov:x.self!=null?rt[x.self]:'—').join(' · ')};
  h+=`<div class="card pad">${pbarHTML(SECS.map(x=>x[0]).filter(x=>g.P&&g.P[x]),g.P||{})}<div class="pts" style="margin-top:18px">${SECS.filter(([x])=>g.P[x]).map(([x,t])=>{const [v,m]=g.P[x];return `<div class="ptrow"><b>${t}</b><span class="v">${Math.round(v)}<span> / ${m}</span></span><span class="sbar"><i style="width:${pct(v,m)}%"></i></span><small>${esc(ptx[x])}</small></div>`}).join('')}</div><p class="muted small" style="margin:16px 0 0">Yazma: boşluklar + kısa metin (uzunluk ve kendi değerlendirmen). Konuşma: mikrofonda söylediklerin ve kendi değerlendirmen.</p></div>`;
