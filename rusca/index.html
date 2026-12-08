@@ -2,604 +2,650 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rusça Deneme Sınavı · Üniteler 1–11</title>
 <meta name="description" content="«Дорога в Россию» 1–11. üniteler için kişisel Rusça deneme sınavı platformu. Giriş gerektirir.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rusça Deneme Sınavı · Üniteler 1–11">
-<meta property="og:description" content="Dinleme, test, yazma ve konuşma. Her girişte yeni sorular, hatalarına göre konu anlatımı.">
+<meta property="og:description" content="45 soruluk test, dinleme, yazma ve mikrofonla konuşma. Her girişte yeni sorular, hatana göre konu anlatımı.">
 <meta property="og:url" content="https://sercanesiktas.github.io/rusca/">
 <meta property="og:image" content="https://sercanesiktas.github.io/rusca/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17306b">
+<meta name="theme-color" content="#0f1d4a">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a serious, quiet testing platform — like an official language-centre portal.
-   IDEA: exam booklet + answer sheet: numbered navigator, result slip, topic lessons.
-   PICTURE: login cover with Cyrillic letters; inside, the active question fills the stage.
-   COLOUR/TYPE: slate paper, deep Russian blue #17306b, one red accent; Onest throughout.
-   LAYOUT: white top bar, 1120px app grid, one task per screen, sticky navigator. */
+/* VOICE: confident, friendly test centre — feels like a real app on a phone.
+   IDEA: a Russian exam booklet: deep-blue cover, numbered answer sheet, result slip.
+   PICTURE: blue cover bands carrying the key thing on each screen (greeting, score); the current question fills the stage.
+   COLOUR/TYPE: ink navy #0f1d4a, signal blue #2f5bea, red #e23744; Unbounded for display + numbers, Onest for text.
+   LAYOUT: mobile first; exam = top progress + one task + thumb bar at the bottom. */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6fa,#0b111b);--card:light-dark(#fff,#121a27);--soft:light-dark(#eef2f8,#182233);--soft2:light-dark(#f7f9fc,#0f1724);
---ink:light-dark(#0e1726,#e6ecf5);--mute:light-dark(#5b6576,#94a1b4);--line:light-dark(#e2e7ef,#223047);
---brand:light-dark(#17306b,#6f9bff);--brandbg:light-dark(#17306b,#1d3f8f);--brand2:light-dark(#2b56c9,#8db0ff);--red:light-dark(#d1263c,#ff6b7d);
---ok:light-dark(#0f7a47,#43c983);--okbg:light-dark(#e6f5ed,#10301f);--bad:light-dark(#c02436,#ff7b8a);--badbg:light-dark(#fcebed,#361820);--warn:light-dark(#a85b00,#ffb454);--warnbg:light-dark(#fff4e3,#33240e);
---sh:0 1px 2px rgba(14,23,38,.05),0 6px 20px rgba(14,23,38,.06);--r:14px}
+--bg:light-dark(#f2f4f9,#090f1f);--card:light-dark(#fff,#111a30);--soft:light-dark(#edf1f9,#18233d);--soft2:light-dark(#f7f9fd,#0e1629);
+--ink:light-dark(#0d1530,#e8edf8);--mute:light-dark(#5a6482,#98a3bf);--line:light-dark(#e1e6f0,#24304d);
+--navy:#0f1d4a;--blue:light-dark(#2f5bea,#6d8dff);--red:light-dark(#e23744,#ff6b78);
+--ok:light-dark(#0b8a5a,#3fd18f);--okbg:light-dark(#e3f6ee,#0f2f24);--bad:light-dark(#d02a3a,#ff7b88);--badbg:light-dark(#fdebee,#351822);--warn:light-dark(#b46200,#ffb454);--warnbg:light-dark(#fff3e0,#33240e);
+--lk:#0e9f6e;--lo:#2f5bea;--lz:#e23744;
+--sh:0 1px 2px rgba(13,21,48,.05),0 10px 30px rgba(13,21,48,.07);--r:18px;
+--safeb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance;font-weight:700}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-a{color:var(--brand2)}
-:focus-visible{outline:3px solid var(--brand2);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{margin:0;line-height:1.12;text-wrap:balance;font-weight:700}
+.dsp{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:10px}
 [hidden]{display:none!important}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
-.ru{font-feature-settings:"kern"}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4.5vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:11px;border:1px solid transparent;background:var(--brandbg);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.btn:hover{filter:brightness(1.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;border:1.5px solid transparent;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.btn:hover{filter:brightness(1.08)}
 .btn.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
-.btn.sec:hover{border-color:var(--brand2);filter:none}
-.btn.ghost{background:transparent;color:var(--mute);border-color:transparent}
-.btn.ghost:hover{color:var(--ink);background:var(--soft);filter:none}
-.btn.red{background:var(--red)}
-.btn.lg{min-height:52px;padding:12px 24px;font-size:17px}
-.btn:disabled{opacity:.5;cursor:default;filter:none}
-.btn svg{width:18px;height:18px;flex:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.pad{padding:22px}
+.btn.sec:hover{border-color:var(--blue);filter:none}
+.btn.ghost{background:transparent;color:var(--mute)}
+.btn.ghost:hover{background:var(--soft);color:var(--ink);filter:none}
+.btn.white{background:#fff;color:#0f1d4a}
+.btn.lg{min-height:56px;font-size:17px;padding:12px 24px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default;transform:none;filter:none}
+.btn svg{width:20px;height:20px;flex:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:clamp(18px,3vw,26px)}
 .lbl{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
-.inp{width:100%;min-height:48px;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:16px}
-.inp:focus{border-color:var(--brand2);outline:3px solid color-mix(in srgb,var(--brand2) 22%,transparent);outline-offset:0}
-.muted{color:var(--mute)}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.badge.ok{background:var(--okbg);color:var(--ok)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.warn{background:var(--warnbg);color:var(--warn)}
-.badge.brand{background:color-mix(in srgb,var(--brand2) 14%,transparent);color:var(--brand2)}
+.inp{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.inp:focus{border-color:var(--blue);outline:4px solid color-mix(in srgb,var(--blue) 18%,transparent);outline-offset:0}
+.muted{color:var(--mute)}.small{font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.blue{background:color-mix(in srgb,var(--blue) 13%,transparent);color:var(--blue)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
+.kick{font-size:13px;font-weight:600;color:var(--blue)}
+.mark{width:38px;height:38px;border-radius:11px;background:#fff;color:#0f1d4a;display:grid;place-items:center;font:700 19px/1 Unbounded,sans-serif;position:relative;overflow:hidden;flex:none;padding-bottom:3px}
+.mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#dfe4f2 0 33%,#2f5bea 33% 66%,#e23744 66%)}
+.empty{padding:22px;text-align:center;color:var(--mute);font-size:15px;border:1.5px dashed var(--line);border-radius:14px}
 </style>
 
-<!-- LOGIN -->
+<!-- ============ LOGIN ============ -->
 <style>
-#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-@media(max-width:860px){#login{grid-template-columns:minmax(0,1fr);align-content:start}.cover{gap:14px;padding:22px 20px 26px}.cover .feat,.cover p,.letters{display:none}.cover h1{font-size:28px}.formside{place-items:start center;padding-top:28px}}
-.cover{background:var(--brandbg);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
-.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#fff 0 33%,#2b56c9 33% 66%,#d1263c 66%)}
-.letters{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);align-content:center;gap:4px 0;padding:0 4%;font-weight:800;font-size:clamp(48px,7vw,96px);color:rgba(255,255,255,.06);line-height:1;pointer-events:none;user-select:none;text-align:center}
-.cover>*{position:relative;z-index:1}
-.logo{display:flex;align-items:center;gap:12px;font-weight:700}
-.flag{display:inline-grid;grid-template-rows:repeat(3,5px);width:24px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.flag i:nth-child(1){background:#fff}.flag i:nth-child(2){background:#2b56c9}.flag i:nth-child(3){background:#d1263c}
-.cover h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.02em;max-width:13ch}
-.cover p{color:#c9d6f2;max-width:44ch;font-size:17px;margin:14px 0 0}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:460px;font-size:15px;color:#dfe7f8}
-.feat span{display:flex;gap:8px;align-items:flex-start}
-.feat span::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:#d1263c;margin-top:7px}
-.formside{display:grid;place-items:center;padding:clamp(24px,5vw,64px) max(5vw,18px)}
-.lform{width:100%;max-width:380px}
-.lform h2{font-size:28px}
-.lform .muted{margin:8px 0 24px}
+#login{min-height:100vh;min-height:100dvh;background:#0f1d4a;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(22px,6vw,80px) max(5vw,18px);position:relative;overflow:hidden}
+#login::before{content:"А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ы Э Ю Я";position:absolute;inset:-20px -40px;font:700 clamp(64px,9vw,130px)/1.05 Unbounded,sans-serif;color:rgba(255,255,255,.045);word-spacing:.25em;pointer-events:none}
+#login::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#fff 0 33%,#2f5bea 33% 66%,#e23744 66%)}
+#login>*{position:relative;z-index:1}
+.lcopy h1{font-size:clamp(30px,4.6vw,54px);margin:22px 0 14px;max-width:14ch}
+.lcopy p{color:#c3cdea;font-size:17px;max-width:46ch;margin:0}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.lchips span{font-size:14px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe5f7}
+.lbrand{display:flex;align-items:center;gap:12px;font-weight:600}
+.lcard{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(22px,4vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lcard h2{font-size:24px}
+.lcard .muted{margin:6px 0 22px}
 .field{margin-bottom:16px}
-.pw{position:relative}.pw .inp{padding-right:84px}
-.pw button{position:absolute;right:6px;top:6px;min-height:36px;border:0;background:var(--soft);border-radius:8px;padding:0 10px;font-size:13px;font-weight:600;color:var(--mute)}
-.check{display:flex;align-items:center;gap:10px;font-size:15px;margin:4px 0 20px;min-height:44px}
-.check input{width:20px;height:20px;accent-color:var(--brand2)}
-.err{background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:14px}
-.small{font-size:14px}
+.pw{position:relative}.pw .inp{padding-right:86px}
+.pw button{position:absolute;right:7px;top:7px;bottom:7px;border:0;background:var(--soft);border-radius:10px;padding:0 12px;font-size:13px;font-weight:600;color:var(--mute)}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;margin:2px 0 18px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--blue)}
+.err{background:var(--badbg);color:var(--bad);border-radius:12px;padding:11px 14px;font-size:15px;margin-bottom:14px}
+@media(max-width:860px){#login{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}.lcopy h1{font-size:28px;margin:18px 0 0}.lcopy p,.lchips{display:none}#login::before{font-size:72px}}
 </style>
 <section id="login" hidden>
- <div class="cover">
-  <div class="letters" aria-hidden="true"><span>А</span><span>Б</span><span>В</span><span>Г</span><span>Д</span><span>Е</span><span>Ж</span><span>З</span><span>И</span><span>Й</span><span>К</span><span>Л</span><span>М</span><span>Н</span><span>О</span><span>П</span><span>Р</span><span>С</span><span>Т</span><span>У</span><span>Ф</span><span>Х</span><span>Ц</span><span>Ч</span></div>
-  <div class="logo"><span class="flag"><i></i><i></i><i></i></span>Rusça Deneme Sınavı</div>
-  <div><h1>Finale hazırlık, ünite ünite.</h1><p>«Дорога в Россию» 1. kitabın ilk 11 ünitesi. Her sınav havuzdan yeni sorularla gelir, bitince hangi konuda hata yaptığını ve o konunun kuralını görürsün.</p></div>
-  <div class="feat"><span>Dinleme, test, yazma, konuşma</span><span>Kolay · Orta · Zor</span><span>Her seferinde farklı sorular</span><span>Hatana göre konu anlatımı</span></div>
- </div>
- <div class="formside">
-  <form class="lform" id="lf" autocomplete="on">
-   <h2>Giriş yap</h2>
-   <p class="muted">Kullanıcı adını ve şifreni Sercan'dan alabilirsin.</p>
-   <div class="err" id="lerr" role="alert" hidden></div>
-   <div class="field"><label class="lbl" for="uid">Kullanıcı adı</label><input class="inp" id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-   <div class="field"><label class="lbl" for="upw">Şifre</label><div class="pw"><input class="inp" id="upw" name="password" type="password" autocomplete="current-password" required><button type="button" id="pwt">Göster</button></div></div>
-   <label class="check"><input type="checkbox" id="rem" checked> Bu cihazda beni hatırla</label>
-   <button class="btn lg" style="width:100%" id="lbtn">Giriş yap</button>
-   <p class="muted small" style="margin-top:18px">Sorular şifreli saklanır; giriş yapmadan içerik görüntülenemez.</p>
-  </form>
- </div>
+ <div class="lcopy"><div class="lbrand"><span class="mark">Р</span>Rusça Deneme Sınavı</div><h1 class="dsp">Finale hazırlık, ünite ünite.</h1><p>«Дорога в Россию» 1. kitabın ilk 11 ünitesi. Her sınav havuzdan yeni sorularla gelir; bitince hangi konuda hata yaptığını ve o konunun kuralını görürsün.</p><div class="lchips"><span>45 soruluk test</span><span>Dinleme</span><span>Yazma</span><span>Mikrofonla konuşma</span><span>Hataya göre konu anlatımı</span></div></div>
+ <form class="lcard" id="lf" autocomplete="on">
+  <h2>Giriş yap</h2><p class="muted small">Kullanıcı adını ve şifreni Sercan'dan alabilirsin.</p>
+  <div class="err" id="lerr" role="alert" hidden></div>
+  <div class="field"><label class="lbl" for="uid">Kullanıcı adı</label><input class="inp" id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+  <div class="field"><label class="lbl" for="upw">Şifre</label><div class="pw"><input class="inp" id="upw" name="password" type="password" autocomplete="current-password" required><button type="button" id="pwt">Göster</button></div></div>
+  <label class="check"><input type="checkbox" id="rem" checked> Bu cihazda beni hatırla</label>
+  <button class="btn lg block" id="lbtn">Giriş yap</button>
+  <p class="muted small" style="margin:16px 0 0">Sorular şifreli saklanır; giriş yapmadan içerik görüntülenemez.</p>
+ </form>
 </section>
 
-<!-- APP BAR -->
+<!-- ============ TOP BAR ============ -->
 <style>
-.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
-.top .logo{color:var(--ink);text-decoration:none}
-.tabs{display:flex;gap:4px;margin-left:12px}
-.tabs button{border:0;background:transparent;min-height:40px;padding:0 14px;border-radius:9px;font-weight:600;color:var(--mute)}
-.tabs button[aria-current=true]{background:var(--soft);color:var(--ink)}
-.who{display:flex;align-items:center;gap:10px;margin-left:auto}
-.av{width:36px;height:36px;border-radius:50%;background:var(--brandbg);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
-.who .nm{font-weight:600;font-size:15px;line-height:1.2}.who .nm small{display:block;color:var(--mute);font-weight:400;font-size:12px}
-@media(max-width:640px){.who .nm,.top .logo b{display:none}.tabs{margin-left:0}}
+.top{background:#0f1d4a;color:#fff;position:sticky;top:0;z-index:30}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.top .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600}
+.top .mark{width:34px;height:34px;font-size:17px;border-radius:10px}
+.tabs{display:flex;gap:2px;margin-left:14px}
+.tabs button{border:0;background:transparent;color:#b9c3e3;min-height:40px;padding:0 14px;border-radius:10px;font-weight:600}
+.tabs button[aria-current=true]{background:rgba(255,255,255,.12);color:#fff}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 14px 4px 4px;min-height:44px}
+.av{width:36px;height:36px;border-radius:50%;background:#fff;color:#0f1d4a;display:grid;place-items:center;font-weight:700}
+.me span{font-size:14px;font-weight:600}
+.menu{position:absolute;right:max(4.5vw,16px);top:58px;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:8px;min-width:230px;z-index:40}
+.menu .who{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .who small{display:block;color:var(--mute)}
+.menu button{display:flex;width:100%;border:0;background:none;text-align:left;padding:11px 12px;border-radius:10px;font-weight:500;min-height:44px;align-items:center}
+.menu button:hover{background:var(--soft)}
+@media(max-width:640px){.tabs{display:none}#meName{display:none}.me{padding:4px}}
 </style>
-<header class="top" id="topbar" hidden><div class="wrap">
- <a class="logo" href="#panel"><span class="flag" style="box-shadow:0 0 0 1px var(--line)"><i></i><i></i><i></i></span><b>Rusça Sınav</b></a>
+<header class="top" id="topbar" hidden><div class="wrap" style="position:relative">
+ <a class="brand" href="#panel"><span class="mark">Р</span><b>Rusça Sınav</b></a>
  <nav class="tabs" id="tabs"></nav>
- <div class="who"><div class="nm" id="whoName"></div><div class="av" id="whoAv"></div><button class="btn ghost" id="logout" title="Çıkış yap">Çıkış</button></div>
+ <button class="me" id="meBtn" aria-haspopup="true"><span class="av" id="av"></span><span id="meName"></span></button>
+ <div class="menu" id="menu" hidden></div>
 </div></header>
 
-<!-- DASHBOARD -->
+<!-- ============ PANEL ============ -->
 <style>
-.page{padding:28px 0 64px}
-.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.hello h1{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{padding:16px 18px}
-.stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}
-.stat span{font-size:14px;color:var(--mute)}
-.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.ch h2{font-size:19px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
-.seg button b{display:flex;align-items:center;justify-content:space-between;font-size:17px}
-.seg button span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.35}
-.seg button[aria-pressed=true]{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 7%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}
-.dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 18px}
-.modes button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left}
-.modes button b{font-size:15px}.modes button span{display:block;font-size:13px;color:var(--mute)}
-.modes button[aria-pressed=true]{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 7%,var(--card))}
-.resume{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--warnbg);color:var(--ink);margin-bottom:16px}
+.band{background:#0f1d4a;color:#fff;padding:26px 0 86px}
+.band h1{font-size:clamp(24px,3.6vw,36px);margin:6px 0 18px}
+.band .kick{color:#9fb4ff}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 16px}
+.chip b{display:block;font:600 22px/1.15 Unbounded,sans-serif}
+.chip span{font-size:13px;color:#b9c3e3}
+.lift{margin-top:-64px;position:relative}
+.modes{display:inline-flex;background:rgba(255,255,255,.08);border-radius:14px;padding:5px;box-shadow:var(--sh);gap:4px;max-width:100%}
+.modes button{border:0;background:transparent;border-radius:10px;min-height:42px;padding:0 16px;font-weight:600;color:#b9c3e3;font-size:15px;white-space:nowrap}
+.modes button[aria-pressed=true]{background:#fff;color:#0f1d4a}
+.modehint{font-size:14px;color:var(--mute);margin:10px 2px 14px}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.lvls{grid-template-columns:minmax(0,1fr)}}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:18px;align-content:start}
+.lv .em{grid-row:span 2;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:700 26px/1 Unbounded,sans-serif;color:#fff}
+.lv h3{font-size:20px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lv h3 small{font-size:13px;font-weight:500;color:var(--mute)}
+.lv p{margin:0;color:var(--mute);font-size:14px}
+.lv ul{grid-column:1/-1;list-style:none;margin:12px 0 10px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;color:var(--mute)}
+.lv ul b{color:var(--ink);font-weight:600}
+.lv .best{grid-column:1/-1;font-size:13px;color:var(--mute);min-height:18px;margin-bottom:10px}
+.lv .btn{grid-column:1/-1}
+.resume{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:var(--warnbg);margin-bottom:14px;box-shadow:var(--sh)}
 .resume b{color:var(--warn)}
-.tlist{display:grid;gap:10px}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:0;background:transparent;text-align:left;padding:8px 0;border-top:1px solid var(--line);width:100%}
-.trow:first-child{border-top:0}
-.trow b{font-weight:600;font-size:15px}
-.trow .m{grid-column:1/-1;height:7px;border-radius:5px;background:var(--soft);overflow:hidden}
-.trow .m i{display:block;height:100%;background:var(--red);border-radius:5px}
-.trow small{color:var(--mute);font-size:13px;white-space:nowrap}
-.empty{padding:22px;text-align:center;color:var(--mute);font-size:15px;border:1.5px dashed var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft2)}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll{overflow-x:auto}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 4px}.stack td.n{text-align:right}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ch h2{font-size:18px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:0;background:transparent;text-align:left;padding:10px 0;border-top:1px solid var(--line);width:100%}
+.trow:first-of-type{border-top:0}
+.trow b{font-weight:600;font-size:15px}.trow small{color:var(--mute);font-size:13px;white-space:nowrap}
+.trow .m{grid-column:1/-1;height:7px;border-radius:5px;background:var(--soft);overflow:hidden}.trow .m i{display:block;height:100%;background:var(--red);border-radius:5px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.hrow:first-of-type{border-top:0}
+.hrow .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:600 15px Unbounded,sans-serif}
+.hrow b{display:block;font-weight:600;font-size:15px}.hrow small{color:var(--mute);font-size:13px}
+.page{padding-bottom:70px}
 </style>
-<section id="panel" class="wrap page" hidden></section>
+<section id="panel" hidden></section>
 
-<!-- EXAM -->
+<!-- ============ EXAM ============ -->
 <style>
-.xhead{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:15}
-.xhead .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.xhead h2{font-size:17px}
-.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--mute);font-size:15px}
-.xgrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start;padding:22px 0 64px}
-@media(max-width:900px){.xgrid{grid-template-columns:minmax(0,1fr)}}
-.navp{position:sticky;top:140px;padding:16px}
-@media(max-width:900px){.navp{position:static}}
-.navp h4{font-size:13px;color:var(--mute);font-weight:600;margin:12px 0 8px}
-.navp h4:first-child{margin-top:0}
-.cells{display:flex;flex-wrap:wrap;gap:6px}
-.cell{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--mute)}
-.cell.done{background:var(--soft);color:var(--ink);border-color:var(--soft)}
-.cell.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cell.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.cell[aria-current=true]{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 22%,transparent);color:var(--ink)}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:14px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
-.stage{padding:clamp(18px,3vw,30px)}
-.kicker{font-size:13px;font-weight:600;color:var(--brand2);letter-spacing:.01em}
-.stage h3{font-size:24px;margin:6px 0 6px}
-.inst{color:var(--mute);margin:0 0 18px;font-size:15px;max-width:66ch}
-.qt{font-size:21px;font-weight:500;line-height:1.45;margin:4px 0 18px}
-.qt .n{color:var(--mute);font-weight:600;margin-right:8px}
+#exam{min-height:100vh;padding-bottom:calc(96px + var(--safeb))}
+.xtop{position:sticky;top:0;z-index:30;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.xtop .wrap{display:flex;align-items:center;gap:10px;min-height:58px;max-width:800px}
+.xclose{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);display:grid;place-items:center;flex:none}
+.xtt{flex:1;line-height:1.25}
+.xtt b{display:block;font-size:15px}
+.xtt span{font-size:13px;color:var(--mute)}
+.xtimer{font:600 14px Unbounded,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.prog{height:4px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.stage{max-width:800px;margin:18px auto 0;padding:0 max(4.5vw,16px)}
+.sec-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:5px 11px;border-radius:999px}
+.stage h3{font-size:22px;margin:12px 0 6px}
+.inst{color:var(--mute);margin:0 0 16px;font-size:15px}
+.qt{font-size:clamp(20px,2.6vw,24px);font-weight:500;line-height:1.45;margin:16px 0 20px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left;font-size:18px}
-.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
-.opt:not(:disabled):hover{border-color:var(--brand2)}
-.opt.sel{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 8%,var(--card))}.opt.sel .k{background:var(--brand2);border-color:var(--brand2);color:#fff}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);text-align:left;font-size:18px;box-shadow:0 1px 2px rgba(13,21,48,.04)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card))}.opt.sel .k{background:var(--blue);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
-.fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15px}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px;font-size:15px}
 .fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
-.fb b.t{display:block;margin-bottom:4px}
-.fb.ok b.t{color:var(--ok)}.fb.no b.t{color:var(--bad)}
-.linkb{border:0;background:none;color:var(--brand2);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px;min-height:auto}
-.subq{padding:18px 0;border-top:1px solid var(--line)}
-.subq .qt{font-size:18px;margin-bottom:12px}
-.subq .opt{min-height:48px;font-size:16px}
-.player{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:var(--soft);margin:0 0 6px;flex-wrap:wrap}
-.pbtn{width:54px;height:54px;border-radius:50%;border:0;background:var(--brandbg);color:#fff;display:grid;place-items:center;flex:none}
-.pbtn svg{width:20px;height:20px}
-.pinfo{flex:1 1 150px;font-size:14px;color:var(--mute)}.pinfo b{display:block;color:var(--ink);font-size:16px}
-.wave{display:flex;gap:3px;align-items:center;height:24px}
-.wave i{width:3px;height:6px;border-radius:2px;background:var(--brand2);opacity:.45}
+.fb b.t{display:block;margin-bottom:3px}.fb.ok b.t{color:var(--ok)}.fb.no b.t{color:var(--bad)}
+.linkb{border:0;background:none;color:var(--blue);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.subq{padding:18px 0 4px;border-top:1px solid var(--line);margin-top:8px}
+.subq .qt{font-size:18px;margin:0 0 12px}
+.subq .opt{min-height:50px;font-size:16px}
+.player{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#0f1d4a;color:#fff;margin:4px 0 10px}
+.pbtn{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#0f1d4a;display:grid;place-items:center;flex:none}
+.pbtn svg{width:22px;height:22px}
+.pinfo{flex:1;font-size:13px;color:#b9c3e3}.pinfo b{display:block;color:#fff;font-size:16px}
+.wave{display:flex;gap:3px;align-items:center;height:26px}
+.wave i{width:3px;height:6px;border-radius:2px;background:#9fb4ff;opacity:.5}
 .playing .wave i{animation:w .9s ease-in-out infinite}
 .wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
-@keyframes w{50%{height:22px;opacity:1}}
-.spd{min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:13px;font-weight:600}
-.spd[aria-pressed=true]{border-color:var(--brand2);color:var(--brand2)}
+@keyframes w{50%{height:24px;opacity:1}}
+.pill{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:600}
+.pill[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 .script{white-space:pre-line;border-left:3px solid var(--red);padding:6px 0 6px 14px;margin:12px 0 0;font-size:17px}
 .gap{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--line)}
 .gap:first-child{border-top:0}
-.gap .n{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.gap .n{width:28px;height:28px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
 .gl{font-size:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.gl input{width:170px;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:17px}
+.gl input{width:170px;min-height:46px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:17px}
 .gl input.ok{border-color:var(--ok);background:var(--okbg)}.gl input.no{border-color:var(--bad);background:var(--badbg)}
 .hint{font-size:13px;color:var(--mute);margin-top:4px}
 .gfix{font-size:14px;font-weight:600}.gfix.ok{color:var(--ok)}.gfix.no{color:var(--bad)}
 textarea.inp{min-height:200px;resize:vertical;font-size:17px;line-height:1.6}
 .cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:6px}
 .model{white-space:pre-line;border-left:3px solid var(--ok);padding:6px 0 6px 14px;margin-top:14px;font-size:17px}
-.crit{font-size:14px;color:var(--mute);background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:12px}
-.qs{list-style:none;margin:6px 0 16px;padding:0;counter-reset:q}
+.crit{font-size:14px;color:var(--mute);background:var(--soft2);border-radius:12px;padding:11px 13px;margin-top:12px}
+.qs{list-style:none;margin:6px 0 14px;padding:0;counter-reset:q}
 .qs li{counter-increment:q;position:relative;padding:9px 0 9px 36px;font-size:18px;border-top:1px dashed var(--line)}
 .qs li:first-child{border-top:0}
 .qs li::before{content:counter(q);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
 .self{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.self button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
-.self button[aria-pressed=true]{background:var(--brandbg);border-color:var(--brandbg);color:#fff}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.self button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.self button[aria-pressed=true]{background:#0f1d4a;border-color:#0f1d4a;color:#fff}
+.box{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(16px,3vw,22px);margin:14px 0}
+.box h4{font-size:16px;margin-bottom:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(4.5vw,16px) calc(10px + var(--safeb))}
+.bar .in{max-width:800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.bar .btn{min-height:52px}
+.gridbtn{display:flex;align-items:center;gap:8px;border:0;background:var(--soft);border-radius:14px;min-height:52px;padding:0 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.gridbtn b{font-family:Unbounded,sans-serif;font-size:13px}
+@media(max-width:420px){.gridbtn span{display:none}}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,10,25,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:var(--card);width:100%;max-width:760px;max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px max(4.5vw,18px) calc(18px + var(--safeb))}
+@media(min-width:760px){.sheet{align-items:center}.sheet .in{border-radius:24px}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h4{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 8px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.cell{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mute)}
+.cell.done{background:var(--soft);border-color:var(--soft);color:var(--ink)}
+.cell.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cell.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.cell[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent);color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:16px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
+.mic{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:8px 0}
+.micbtn{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px color-mix(in srgb,var(--red) 40%,transparent);position:relative}
+.micbtn svg{width:34px;height:34px}
+.micbtn.on::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--red);opacity:.5;animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{to{inset:-22px;opacity:0}}
+.micstate{font-weight:600}
+.trans{width:100%;text-align:left;min-height:64px;border-radius:14px;background:var(--soft2);border:1.5px dashed var(--line);padding:12px 14px;font-size:17px}
+.trans i{color:var(--mute)}
+.cov{width:100%;text-align:left;margin-top:6px}
+.meter{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 10px}.meter i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.kw span.hit{background:var(--okbg);color:var(--ok);font-weight:600}
+audio{width:100%;margin-top:10px}
+.sent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sent:first-of-type{border-top:0}
+.sent .tx{font-size:17px}
+.sent .act{display:flex;gap:6px}
+.sent .act button{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);display:grid;place-items:center}
+.sent .act button.rec{background:var(--red);color:#fff}
+.sent .act svg{width:18px;height:18px}
+.sent .res{grid-column:1/-1;font-size:14px}
+.sent .res.ok{color:var(--ok)}.sent .res.no{color:var(--warn)}
 </style>
 <section id="exam" hidden>
- <div class="xhead"><div class="wrap"><h2 id="xtitle"></h2><span class="badge" id="xmode"></span><span class="sp"></span><span class="timer" id="timer">00:00</span><button class="btn sec" id="xexit">Kaydet ve çık</button><button class="btn" id="xfinish">Sınavı bitir</button></div></div>
- <div class="wrap xgrid"><aside class="card navp" id="xnav"></aside><div class="card stage" id="xstage"></div></div>
+ <div class="xtop"><div class="wrap"><button class="xclose" id="xexit" aria-label="Kaydet ve çık"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button><div class="xtt"><b id="xtitle"></b><span id="xsub"></span></div><span class="xtimer" id="timer">00:00</span></div><div class="prog"><i id="xprog"></i></div></div>
+ <div class="stage" id="xstage"></div>
+ <div class="bar"><div class="in"><button class="btn sec" id="xprev">‹ Önceki</button><button class="gridbtn" id="xgrid"><b id="xcount"></b><span>Sorular</span></button><button class="btn" id="xnext">Sonraki ›</button></div></div>
 </section>
 
-<!-- RESULT -->
+<!-- ============ RESULT ============ -->
 <style>
-.slip{overflow:hidden}
-.sl-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;padding:26px}
-@media(max-width:620px){.sl-top{grid-template-columns:minmax(0,1fr)}}
+.rband{background:#0f1d4a;color:#fff;padding:22px 0 90px}
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:600px){.rhead{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .ring{width:150px;height:150px;position:relative}
 .ring svg{width:100%;height:100%;rotate:-90deg}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-weight:800}
-.sl-top h1{font-size:clamp(24px,3.4vw,32px)}
-.verdict{margin:8px 0 14px;color:var(--mute);max-width:60ch}
-.secrows{display:grid;gap:12px;padding:20px 26px;border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:15px}
-@media(max-width:520px){.srow{grid-template-columns:96px minmax(0,1fr) 58px}}
-.bar{height:9px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--brand2)}
-.srow>span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.focus{padding:22px 26px;border-top:1px solid var(--line);background:var(--soft2)}
-.focus h2{font-size:20px;margin-bottom:6px}
-.lesson{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:12px;overflow:hidden}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 34px Unbounded,sans-serif}
+.rhead h1{font-size:clamp(26px,4vw,40px);margin:6px 0 8px}
+.rhead p{color:#c3cdea;margin:0 0 16px;max-width:56ch}
+.rband .kick{color:#9fb4ff}
+.secs{display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:140px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:15px}
+@media(max-width:520px){.srow{grid-template-columns:104px minmax(0,1fr) 64px}}
+.sbar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.sbar i{display:block;height:100%;border-radius:6px;background:var(--blue)}
+.srow>span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.lesson{border-radius:16px;background:var(--soft2);margin-top:10px;overflow:hidden;border:1px solid var(--line)}
 .lesson summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px}
 .lesson summary::-webkit-details-marker{display:none}
-.lesson summary b{font-size:16px}
-.lesson summary small{color:var(--mute);font-size:13px}
+.lesson summary b{font-size:16px}.lesson summary small{color:var(--mute);font-size:13px}
 .lesson .body{padding:0 16px 16px;font-size:15px}
-.lesson .rule{margin:0 0 10px}
-.exs{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--soft);list-style:none;font-size:16px}
+.rule{margin:0 0 10px}
+.exs{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--card);list-style:none;font-size:16px}
 .exs li{padding:2px 0}
 .mist{font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
-.mist div{padding:4px 0}
-.mist s{color:var(--bad)}.mist b{color:var(--ok)}
-.review{padding:22px 26px;border-top:1px solid var(--line)}
-.review h2{font-size:20px;margin-bottom:6px}
-.ri{padding:14px 0;border-top:1px solid var(--line);font-size:15px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
-.ri:first-of-type{border-top:0}
-.ri .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.mist div{padding:4px 0}.mist s{color:var(--bad)}.mist b{color:var(--ok)}
+.ri{padding:13px 0;border-top:1px solid var(--line);font-size:15px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.ri .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
 .ri .ic.ok{background:var(--ok)}.ri .ic.no{background:var(--bad)}.ri .ic.em{background:var(--mute)}
-.ri .q{font-size:16px;font-weight:500}
-.ri .a{color:var(--mute);margin-top:3px}
-.ri .a b{color:var(--ok)}.ri .a s{color:var(--bad)}
-.ri .tg{margin-top:6px}
-.sendbox{padding:22px 26px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--brand2) 6%,var(--card))}
-.sendbox h2{font-size:19px;margin-bottom:4px}
-code.rc{display:block;font-size:12px;word-break:break-all;background:var(--soft);padding:10px 12px;border-radius:10px;margin:12px 0;max-height:90px;overflow:auto;color:var(--mute)}
+.ri .q{font-size:16px;font-weight:500}.ri .a{color:var(--mute);margin-top:3px}.ri .a b{color:var(--ok)}.ri .a s{color:var(--bad)}
+.send{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 12%,var(--card)),var(--card))}
+code.rc{display:block;font-size:12px;word-break:break-all;background:var(--soft);padding:10px 12px;border-radius:12px;margin:12px 0;max-height:80px;overflow:auto;color:var(--mute)}
+.stack2{display:grid;gap:16px}
 </style>
-<section id="result" class="wrap page" hidden></section>
+<section id="result" hidden></section>
 
-<!-- ADMIN -->
+<!-- ============ ADMIN ============ -->
 <style>
-.subtabs{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
-.subtabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;font-size:14px;color:var(--mute)}
-.subtabs button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.subtabs{display:inline-flex;background:var(--card);border-radius:14px;padding:5px;box-shadow:var(--sh);gap:4px;margin-bottom:16px;max-width:100%;overflow-x:auto}
+.subtabs button{border:0;background:transparent;border-radius:10px;min-height:42px;padding:0 16px;font-weight:600;color:var(--mute);font-size:15px;white-space:nowrap}
+.subtabs button[aria-current=true]{background:#0f1d4a;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr[data-log]{cursor:pointer}tbody tr[data-log]:hover td{background:var(--soft2)}
+td.n{text-align:right;white-space:nowrap}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 4px}}
 .steps{margin:10px 0 0;padding-left:20px;font-size:15px}.steps li{margin:6px 0}
-.cred{white-space:pre-line;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--soft);padding:12px;border-radius:10px;margin:10px 0}
-.banner{padding:14px 16px;border-radius:12px;background:var(--warnbg);margin-bottom:16px;font-size:15px}
-.banner b{color:var(--warn)}
+.cred{white-space:pre-line;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--soft);padding:12px;border-radius:12px;margin:10px 0}
+.banner{padding:16px;border-radius:16px;background:var(--warnbg);margin-bottom:16px;font-size:15px;box-shadow:var(--sh)}.banner b{color:var(--warn)}
 .ugrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
 @media(max-width:700px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="admin" class="wrap page" hidden></section>
+<section id="admin" hidden></section>
 
-<!-- MODAL / TOAST -->
+<!-- ============ MODAL / TOAST ============ -->
 <style>
-.modal{position:fixed;inset:0;z-index:60;background:rgba(6,12,24,.55);display:grid;place-items:center;padding:16px}
-.mbox{background:var(--card);border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,10,25,.55);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.modal{align-items:center;padding:16px}}
+.mbox{background:var(--card);width:100%;max-width:640px;max-height:90vh;overflow:auto;padding:22px max(4.5vw,20px) calc(22px + var(--safeb));border-radius:24px 24px 0 0}
+@media(min-width:700px){.mbox{border-radius:24px}}
 .mbox h3{font-size:21px;margin-bottom:8px}
-.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:70;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:15px;box-shadow:var(--sh)}
-.loading{min-height:100vh;display:grid;place-items:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--safeb));translate:-50% 0;z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;box-shadow:var(--sh);max-width:90vw;text-align:center}
+.boot{min-height:100vh;display:grid;place-items:center;background:#0f1d4a;color:#b9c3e3}
 </style>
-<div class="loading" id="boot">Yükleniyor…</div>
+<div class="boot" id="boot">Yükleniyor…</div>
+<div class="sheet" id="sheet" hidden><div class="in" id="sheetIn"></div></div>
 <div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 {
-/* ---------- helpers ---------- */
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TE=new TextEncoder(),TD=new TextDecoder();
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const b64d=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-const urle=s=>s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''), urld=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return s};
+const urle=s=>s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),urld=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return s};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/́/g,'').normalize('NFC').replace(/ё/g,'е').replace(/[.,!?«»"\s]+/g,' ').trim();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const ss={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 const fmtD=t=>new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const fmtDur=ms=>{const m=Math.round(ms/60000);return m<60?`${m} dk`:`${Math.floor(m/60)} sa ${m%60} dk`};
+const fmtDur=ms=>{const m=Math.max(1,Math.round(ms/60000));return m<60?`${m} dk`:`${Math.floor(m/60)} sa ${m%60} dk`};
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+const SITE='https://sercanesiktas.github.io/rusca/';
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 async function copy(t,msg='Kopyalandı'){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Kopyalanamadı, metni elle seç')}}
-function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false;$('#mbox').focus?.()}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false}
 function closeModal(){$('#modal').hidden=true}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))$('#sheet').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#sheet').hidden=true;$('#menu').hidden=true}});
 function confirmBox(text,yes,label='Evet'){modal(`<h3>Emin misin?</h3><p class="muted">${esc(text)}</p><div class="row" style="margin-top:18px"><button class="btn" id="cy">${esc(label)}</button><button class="btn sec" data-close>Vazgeç</button></div>`);$('#cy').onclick=()=>{closeModal();yes()}}
-const SITE='https://sercanesiktas.github.io/rusca/';
+const IC={play:'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.5v13l11-6.5z"/></svg>',stop:'<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="5" width="10" height="10" rx="2"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ rec:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>'};
 
-/* ---------- crypto ---------- */
+/* ================= crypto ================= */
 let K=null,KRAW=null,BANK=null,USERS=null,ME=null;
 async function kek(pw,salt,iter){const base=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function loadJSON(u){const r=await fetch(u+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');return r.json()}
-async function openBank(raw){KRAW=raw;K=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);const b=await loadJSON('bank.json');const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(b.iv)},K,b64d(b.ct));BANK=JSON.parse(TD.decode(pt))}
-async function wrapFor(pw){const iter=USERS.iter,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(pw,salt,iter);const wk=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,KRAW));return{salt:b64e(salt),iv:b64e(iv),wk:b64e(wk)}}
-async function seal(obj){let data=TE.encode(JSON.stringify(obj)),z=0;if('CompressionStream' in window){try{data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z=1}catch(e){}}const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},K,data));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return (z?'RS1z.':'RS1.')+urle(b64e(all))}
+async function openBank(raw){KRAW=raw;K=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);const b=await loadJSON('bank.json');BANK=JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(b.iv)},K,b64d(b.ct))))}
+async function wrapFor(pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await kek(pw,salt,USERS.iter);return{salt:b64e(salt),iv:b64e(iv),wk:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,KRAW)))}}
+async function seal(obj){let data=TE.encode(JSON.stringify(obj)),z=0;if('CompressionStream' in window){try{data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z=1}catch(e){}}const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},K,data)),all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return(z?'RS1z.':'RS1.')+urle(b64e(all))}
 async function unseal(code){const m=code.trim().match(/RS1(z?)\.([A-Za-z0-9_-]+)/);if(!m)throw new Error('format');const all=b64d(urld(m[2]));let pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},K,all.slice(12)));if(m[1])pt=new Uint8Array(await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(TD.decode(pt))}
 
-/* ---------- login ---------- */
+/* ================= login ================= */
 $('#pwt').onclick=()=>{const i=$('#upw');i.type=i.type==='password'?'text':'password';$('#pwt').textContent=i.type==='password'?'Göster':'Gizle'};
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const id=$('#uid').value.trim().toLowerCase(),pw=$('#upw').value.trim(),err=$('#lerr'),b=$('#lbtn');err.hidden=true;b.disabled=true;b.textContent='Kontrol ediliyor…';
- try{USERS=await loadJSON('users.json');const u=USERS.users.find(x=>x.id===id);if(!u)throw new Error('bad');
-  const k=await kek(pw,b64d(u.salt),USERS.iter);let raw;try{raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(u.iv)},k,b64d(u.wk)))}catch(x){throw new Error('bad')}
-  await openBank(raw);ME={id:u.id,name:u.name,admin:!!u.admin};const sess={...ME,k:b64e(raw)};if($('#rem').checked)ls.set('rf3-sess',sess);else ss.set('rf3-sess',sess);
-  $('#upw').value='';start();
+ try{USERS=await loadJSON('users.json');const u=USERS.users.find(x=>x.id===id);if(!u)throw new Error('bad');const k=await kek(pw,b64d(u.salt),USERS.iter);let raw;try{raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(u.iv)},k,b64d(u.wk)))}catch(x){throw new Error('bad')}
+  await openBank(raw);ME={id:u.id,name:u.name,admin:!!u.admin};const s={...ME,k:b64e(raw)};if($('#rem').checked)ls.set('rf3-sess',s);else ss.set('rf3-sess',s);$('#upw').value='';route();
  }catch(x){err.textContent=x.message==='bad'?'Kullanıcı adı ya da şifre yanlış.':'Bağlantı sorunu. İnternetini kontrol edip tekrar dene.';err.hidden=false}
  b.disabled=false;b.textContent='Giriş yap'});
-function logout(){stopTTS();ls.del('rf3-sess');ss.del('rf3-sess');K=KRAW=BANK=ME=null;location.hash='';show('login')}
-$('#logout').onclick=()=>confirmBox('Bu cihazdaki oturumun kapanacak. Sınav geçmişin silinmez.',logout,'Çıkış yap');
+function logout(){stopAll();ls.del('rf3-sess');ss.del('rf3-sess');K=KRAW=BANK=ME=null;history.replaceState(null,'',location.pathname);show('login')}
 
-/* ---------- views ---------- */
-const VIEWS=['login','panel','exam','result','admin'];
-function show(v){VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#topbar').hidden=v==='login';$('#boot').hidden=true;
- $('#tabs').innerHTML=ME?[['panel','Panelim'],...(ME.admin?[['admin','Yönetim']]:[])].map(([k,t])=>`<button data-go="${k}" aria-current="${v===k||(v==='result'&&k==='panel'&&!ADMINVIEW)}">${t}</button>`).join(''):'';
- if(ME){$('#whoName').innerHTML=`${esc(ME.name)}<small>${ME.admin?'Yönetici':'Öğrenci'}</small>`;$('#whoAv').textContent=(ME.name[0]||'?').toUpperCase()}
+/* ================= shell ================= */
+const VIEWS=['login','panel','exam','result','admin'];let CUR='';
+function show(v){CUR=v;VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#topbar').hidden=v==='login'||v==='exam';$('#boot').hidden=true;$('#menu').hidden=true;
+ if(ME){$('#tabs').innerHTML=[['panel','Panelim'],...(ME.admin?[['admin','Yönetim']]:[])].map(([k,t])=>`<button data-go="${k}" aria-current="${v===k||(v==='result'&&k==='panel')}">${t}</button>`).join('');$('#av').textContent=(ME.name[0]||'?').toUpperCase();$('#meName').textContent=ME.name}
  window.scrollTo({top:0})}
-let ADMINVIEW=false;
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
-const META={kolay:{n:'Kolay',ru:'Лёгкий',d:1,s:'Ünite 1–8 temel kalıplar'},orta:{n:'Orta',ru:'Средний',d:2,s:'Haller, fiil çekimleri, yer ve yön'},zor:{n:'Zor',ru:'Трудный',d:3,s:'Geçmiş zaman, görünüş, hareket, saat'}};
-const SECN={d:'Dinleme',t:'Test',y:'Boşluk doldurma',w:'Yazma',k:'Konuşma'};
-const hk=()=> 'rf3-hist-'+ME.id, ck=()=> 'rf3-cur-'+ME.id;
-const hist=()=>ls.get(hk(),[]);
+$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>@${esc(ME.id)} · ${ME.admin?'Yönetici':'Öğrenci'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}<button id="mlib">Konu anlatımları</button><button id="mout" style="color:var(--bad)">Çıkış yap</button>`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};$('#mout').onclick=()=>{m.hidden=true;confirmBox('Bu cihazdaki oturumun kapanacak. Sınav geçmişin silinmez.',logout,'Çıkış yap')}};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#menu').hidden=true;location.hash=g.dataset.go;return}if(!e.target.closest('#menu,#meBtn'))$('#menu').hidden=true});
+const META={kolay:{n:'Kolay',ru:'Лёгкий',e:'А',c:'var(--lk)',s:'Temel kalıplar: Это/кто/что, мой–моя, çoğul, чей, знать, нравится.'},orta:{n:'Orta',ru:'Средний',e:'Б',c:'var(--lo)',s:'Haller ve fiiller: 4. ve 6. hal, учить–учиться, говорить, любить, ulaşım.'},zor:{n:'Zor',ru:'Трудный',e:'В',c:'var(--lz)',s:'Geçmiş zaman, НСВ/СВ, идти–ходить–ездить, к кому, хотеть, мочь, saat.'}};
+const SECN={d:'Dinleme',t:'Test',y:'Boşluk doldurma'};
+const hk=()=>'rf3-hist-'+ME.id,ck=()=>'rf3-cur-'+ME.id,hist=()=>ls.get(hk(),[]);
+const L=lv=>BANK.levels[lv];
+const byId=(arr,id)=>arr.find(x=>Array.isArray(x)?x[0]===id:x.id===id);
 
-/* ---------- attempt ---------- */
-function L(lv){return BANK.levels[lv]}
-function newAttempt(lv,mode){const B=L(lv),p=B.pick;
- const listen=shuffle(B.listen).slice(0,p.listen).map(t=>({id:t.id,perm:t.qs.map(q=>shuffle(q[1].map((_,i)=>i)))}));
- const mc=shuffle(B.mc).slice(0,p.mc).map(q=>({id:q[0],perm:shuffle(q[3].map((_,i)=>i))}));
- const gaps=shuffle(B.gaps).slice(0,p.gaps).map(g=>g[0]);
- const write=shuffle(B.write)[0].id;
- const speak=['A','B','C'].map(t=>shuffle(B.speak.filter(s=>s.type===t))[0].id);
- return{a:Math.random().toString(36).slice(2,10),lv,mode,start:Date.now(),spent:0,items:{listen,mc,gaps,write,speak},ans:{},gv:{},gc:false,wt:'',self:{},seen:{},page:0}}
-const byId=(arr,id,key='id')=>arr.find(x=>Array.isArray(x)?x[0]===id:x[key]===id);
-function pages(at){const P=[];at.items.listen.forEach((l,i)=>P.push({t:'d',i}));at.items.mc.forEach((m,i)=>P.push({t:'t',i}));P.push({t:'y'});P.push({t:'w'});at.items.speak.forEach((s,i)=>P.push({t:'k',i}));return P}
-/* scoring */
-function grade(at){const B=L(at.lv),R={d:[0,0],t:[0,0],y:[0,0]},tp={},items=[];
- const add=(topic,ok)=>{const x=tp[topic]||(tp[topic]=[0,0]);x[1]++;if(!ok)x[0]++};
- at.items.listen.forEach((l,li)=>{const T=byId(B.listen,l.id);T.qs.forEach((q,qi)=>{const k=`${l.id}.${qi}`,v=at.ans[k],ok=v===q[2];R.d[1]++;if(ok)R.d[0]++;add('dinleme',ok);items.push({s:'d',id:k,topic:'dinleme',q:q[0],ok,empty:v==null,given:v==null?null:q[1][v],right:q[1][q[2]],exp:q[3],listen:l.id})})});
+/* ================= attempt & grading ================= */
+function newAttempt(lv,mode){const B=L(lv),p=B.pick;return{a:Math.random().toString(36).slice(2,10),lv,mode,start:Date.now(),spent:0,
+ items:{listen:shuffle(B.listen).slice(0,p.listen).map(t=>({id:t.id,perm:t.qs.map(q=>shuffle(q[1].map((_,i)=>i)))})),mc:shuffle(B.mc).slice(0,p.mc).map(q=>({id:q[0],perm:shuffle(q[3].map((_,i)=>i))})),gaps:shuffle(B.gaps).slice(0,p.gaps).map(g=>g[0]),write:shuffle(B.write)[0].id,speak:['A','B','C'].map(t=>shuffle(B.speak.filter(s=>s.type===t))[0].id)},
+ ans:{},gv:{},gc:false,wt:'',self:{},seen:{},sp:{},page:0}}
+function pages(at){const P=[];at.items.listen.forEach((_,i)=>P.push({t:'d',i}));at.items.mc.forEach((_,i)=>P.push({t:'t',i}));P.push({t:'y'});P.push({t:'w'});at.items.speak.forEach((_,i)=>P.push({t:'k',i}));return P}
+function grade(at){const B=L(at.lv),R={d:[0,0],t:[0,0],y:[0,0]},tp={},items=[];const add=(t,ok)=>{const x=tp[t]||(tp[t]=[0,0]);x[1]++;if(!ok)x[0]++};
+ at.items.listen.forEach(l=>{const T=byId(B.listen,l.id);T.qs.forEach((q,qi)=>{const k=`${l.id}.${qi}`,v=at.ans[k],ok=v===q[2];R.d[1]++;if(ok)R.d[0]++;add('dinleme',ok);items.push({s:'d',id:k,topic:'dinleme',q:q[0],ok,empty:v==null,given:v==null?null:q[1][v],right:q[1][q[2]],exp:q[3]})})});
  at.items.mc.forEach(m=>{const q=byId(B.mc,m.id),v=at.ans[m.id],ok=v===q[4];R.t[1]++;if(ok)R.t[0]++;add(q[1],ok);items.push({s:'t',id:m.id,topic:q[1],q:q[2],ok,empty:v==null,given:v==null?null:q[3][v],right:q[3][q[4]],exp:q[5]})});
  at.items.gaps.forEach(id=>{const g=byId(B.gaps,id),v=(at.gv[id]||'').trim(),ok=!!v&&g[4].some(a=>norm(a)===norm(v));R.y[1]++;if(ok)R.y[0]++;add(g[1],ok);items.push({s:'y',id,topic:g[1],q:g[2].replace('___','…')+' '+g[3],ok,empty:!v,given:v||null,right:g[4][0]})});
  const got=R.d[0]+R.t[0]+R.y[0],tot=R.d[1]+R.t[1]+R.y[1];return{R,tp,items,got,tot,p:pct(got,tot)}}
 
-/* ---------- TTS ---------- */
+/* ================= speech: TTS ================= */
 let ruVoice=null,playing=null,slow=false;const hasTTS='speechSynthesis' in window;
 const pickV=()=>{try{const v=speechSynthesis.getVoices();ruVoice=v.find(x=>/^ru/i.test(x.lang)&&/google|yandex|milena|natural|online/i.test(x.name))||v.find(x=>/^ru/i.test(x.lang))||null}catch(e){}};
 try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
-const ICON={play:'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.5v13l11-6.5z"/></svg>',stop:'<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="5" width="10" height="10" rx="1.5"/></svg>'};
-function stopTTS(){try{speechSynthesis.cancel()}catch(e){}if(playing){playing.classList.remove('playing');const b=playing.querySelector('.pbtn');if(b)b.innerHTML=ICON.play;playing=null}}
-function speak(el,text){if(playing===el){stopTTS();return}stopTTS();if(!hasTTS){toast('Bu tarayıcı sesli okumayı desteklemiyor.');return}
- const parts=text.split(/\n|(?<=[.!?])\s+/).map(s=>s.replace(/^—\s*/,'').replace(/^[^:—]{1,20}:\s*—?\s*/,'').trim()).filter(Boolean);
- playing=el;el.classList.add('playing');el.querySelector('.pbtn').innerHTML=ICON.stop;
- parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=slow?0.62:0.88;if(i===parts.length-1)u.onend=()=>{if(playing===el)stopTTS()};speechSynthesis.speak(u)})}
-const player=(key,title,sub)=>`<div class="player" data-play="${key}"><button class="pbtn" aria-label="Dinle / durdur">${ICON.play}</button><div class="pinfo"><b>${esc(title)}</b>${esc(sub)}</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>`;
+function stopTTS(){try{speechSynthesis.cancel()}catch(e){}if(playing){playing.classList.remove('playing');const b=playing.querySelector('.pbtn');if(b)b.innerHTML=IC.play;playing=null}}
+const clean=s=>s.replace(/^—\s*/,'').replace(/^[^:—«]{1,22}:\s*—?\s*/,'').trim();
+function sayText(text,onend){if(!hasTTS){toast('Bu tarayıcı sesli okumayı desteklemiyor.');return false}try{speechSynthesis.cancel()}catch(e){}const parts=text.split(/\n|(?<=[.!?])\s+/).map(clean).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=slow?0.62:0.88;if(i===parts.length-1&&onend)u.onend=onend;speechSynthesis.speak(u)});return true}
+function speak(el,text){if(playing===el){stopTTS();return}stopTTS();stopSR();playing=el;el.classList.add('playing');el.querySelector('.pbtn').innerHTML=IC.stop;if(!sayText(text,()=>{if(playing===el)stopTTS()}))stopTTS()}
+const player=(key,title,sub)=>`<div class="player" data-play="${key}"><button class="pbtn" aria-label="Dinle / durdur">${IC.play}</button><div class="pinfo"><b>${esc(title)}</b><span class="pc">${esc(sub)}</span></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>`;
 
-/* ---------- panel ---------- */
-let selLv='kolay',selMode='calisma';
-function weakTopics(H){const agg={};H.forEach(h=>Object.entries(h.g.tp).forEach(([t,[w,n]])=>{const x=agg[t]||(agg[t]=[0,0]);x[0]+=w;x[1]+=n}));return Object.entries(agg).filter(([t,[w]])=>w>0).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]||b[1][0]-a[1][0])}
-function renderPanel(){const H=hist(),cur=ls.get(ck(),null),avg=H.length?Math.round(H.reduce((a,h)=>a+h.g.p,0)/H.length):0,best=H.reduce((a,h)=>Math.max(a,h.g.p),0),time=H.reduce((a,h)=>a+(h.end-h.start),0),wt=weakTopics(H);
- let h=`<div class="hello"><div><p class="kicker">Привет, ${esc(ME.name)}!</p><h1>Bugün hangi seviyeyi çözüyoruz?</h1></div><button class="btn sec" id="lib">Konu anlatımları</button></div>`;
- h+=`<div class="stats"><div class="card stat"><b>${H.length}</b><span>Çözülen sınav</span></div><div class="card stat"><b>${H.length?'%'+avg:'—'}</b><span>Ortalama başarı</span></div><div class="card stat"><b>${H.length?'%'+best:'—'}</b><span>En iyi sonuç</span></div><div class="card stat"><b>${H.length?fmtDur(time):'—'}</b><span>Toplam çalışma</span></div></div>`;
- h+=`<div class="grid2"><div class="card pad">`;
- if(cur)h+=`<div class="resume"><div class="sp"><b>Yarım kalan sınavın var</b><br><span class="small">${META[cur.lv].n} · ${cur.mode==='sinav'?'Sınav modu':'Çalışma modu'} · ${Object.keys(cur.ans).length} soru cevaplandı</span></div><button class="btn" data-resume>Devam et</button><button class="btn ghost" data-drop>Sil</button></div>`;
- h+=`<div class="ch"><h2>Yeni sınav başlat</h2><span class="badge brand">Her seferinde yeni sorular</span></div><div class="seg">${Object.entries(META).map(([k,m])=>`<button data-lv="${k}" aria-pressed="${selLv===k}"><b>${m.n}<span class="dots">${[1,2,3].map(i=>`<i class="${i<=m.d?'on':''}"></i>`).join('')}</span></b><span>${m.s}</span></button>`).join('')}</div>`;
- h+=`<div class="modes"><button data-mode="calisma" aria-pressed="${selMode==='calisma'}"><b>Çalışma modu</b><span>Her cevaptan sonra doğrusu ve açıklaması</span></button><button data-mode="sinav" aria-pressed="${selMode==='sinav'}"><b>Sınav modu</b><span>Gerçek sınav gibi, sonuçlar en sonda</span></button></div>`;
- const B=L(selLv).pick;h+=`<p class="small muted" style="margin:0 0 14px">${B.listen} dinleme metni · ${B.mc} test sorusu · ${B.gaps} boşluk · 1 yazma · 3 konuşma görevi</p><button class="btn lg" id="startx" style="width:100%">${META[selLv].n} sınavı başlat</button></div>`;
- h+=`<div class="card pad"><div class="ch"><h2>Zayıf konuların</h2>${wt.length?'<span class="badge bad">Önce bunları çalış</span>':''}</div>`;
- h+=wt.length?`<div class="tlist">${wt.slice(0,6).map(([t,[w,n]])=>`<button class="trow" data-topic="${t}"><b>${esc(BANK.topics[t][0])}</b><small>${w}/${n} yanlış · ${esc(BANK.topics[t][1])}</small><span class="m"><i style="width:${pct(w,n)}%"></i></span></button>`).join('')}</div>`:`<div class="empty">İlk sınavını bitirince hata yaptığın konular burada sıralanır.</div>`;
- h+=`</div></div>`;
- h+=`<div class="card pad" style="margin-top:18px"><div class="ch"><h2>Sınav geçmişi</h2><span class="small muted">Bu cihazda saklanır</span></div>`;
- h+=H.length?`<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>Seviye</th><th>Mod</th><th>Süre</th><th class="n">Puan</th></tr></thead><tbody>${H.slice().reverse().map(x=>`<tr data-hist="${x.a}"><td>${fmtD(x.end)}</td><td>${META[x.lv].n}</td><td>${x.mode==='sinav'?'Sınav':'Çalışma'}</td><td>${fmtDur(x.end-x.start)}</td><td class="n"><span class="badge ${x.g.p>=70?'ok':x.g.p>=50?'warn':'bad'}">%${x.g.p} · ${x.g.got}/${x.g.tot}</span></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Henüz bir sınav çözmedin.</div>`;
- h+=`</div>`;$('#panel').innerHTML=h}
-$('#panel').addEventListener('click',e=>{const b=e.target.closest('button,tr');if(!b)return;
- if(b.dataset.lv){selLv=b.dataset.lv;renderPanel();return}
- if(b.dataset.mode){selMode=b.dataset.mode;renderPanel();return}
- if(b.id==='startx'){const go=()=>{const at=newAttempt(selLv,selMode);ls.set(ck(),at);location.hash='sinav'};if(ls.get(ck(),null))confirmBox('Yarım kalan sınavın silinip yenisi başlayacak.',go,'Yeni sınav başlat');else go();return}
- if(b.hasAttribute('data-resume')){location.hash='sinav';return}
+/* ================= speech: mic ================= */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition,hasSR=!!SRC,hasRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+let SRS=null;
+function micHelp(){modal(`<h3>Mikrofon izni gerekiyor</h3><p class="muted">Tarayıcı mikrofonu kullanmana izin vermedi.</p><ol class="steps"><li><b>iPhone (Safari):</b> adres çubuğundaki «aA» simgesi → Web sitesi ayarları → Mikrofon → İzin ver.</li><li><b>Android (Chrome):</b> adres çubuğundaki kilit simgesi → İzinler → Mikrofon → İzin ver.</li><li>Sonra sayfayı yenileyip tekrar dene.</li></ol><button class="btn block" data-close style="margin-top:16px">Tamam</button>`)}
+function startSR(key,{single=false,onUp,onEnd}){if(!hasSR){toast('Bu tarayıcı konuşmayı yazıya çeviremiyor. Chrome ya da Safari kullan.');return false}stopTTS();stopSR();stopRec();
+ const st={key,want:true,fin:'',single};SRS=st;
+ const fin=()=>{if(st.done)return;st.done=true;if(SRS===st)SRS=null;onEnd&&onEnd(st.fin)};st.finish=fin;
+ const go=()=>{const r=new SRC();st.r=r;r.lang='ru-RU';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal)st.fin=(st.fin+' '+t).trim();else inter+=' '+t}onUp&&onUp(st.fin,inter.trim())};
+  r.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){st.want=false;micHelp()}};
+  r.onend=()=>{if(SRS===st&&st.want&&!st.single){try{go()}catch(x){fin()}}else fin()};
+  try{r.start()}catch(x){fin()}};
+ go();return true}
+function stopSR(){if(SRS){const s=SRS;s.want=false;try{s.r.stop()}catch(e){s.finish()}}}
+const AUDIO={};let REC=null;
+async function startRec(key,onChange){if(!hasRec){toast('Bu tarayıcı ses kaydını desteklemiyor.');return}stopTTS();stopSR();stopRec();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(AUDIO[key])URL.revokeObjectURL(AUDIO[key]);AUDIO[key]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));REC=null;onChange()};mr.start();REC={key,mr};onChange()}catch(e){micHelp()}}
+function stopRec(){if(REC){try{REC.mr.stop()}catch(e){REC=null}}}
+function stopAll(){stopTTS();stopSR();stopRec()}
+const STOP=new Set('и а но в во на я ты он она оно мы вы они это не нет да что как у с к по о же ли то так там тут здесь вот ещё уже очень мой моя моё мои твой твоя наш ваш его её их'.split(' '));
+const words=s=>norm(s).replace(/[^а-яa-z0-9\s-]/g,' ').split(/\s+/).filter(Boolean);
+const same=(a,b)=>{if(a===b)return true;const m=Math.min(a.length,b.length);if(m<3)return false;let c=0;while(c<m&&a[c]===b[c])c++;return c>=Math.min(4,m)};
+function keyWords(text){const out=[];words(text).filter(w=>w.length>2&&!STOP.has(w)).forEach(w=>{if(!out.some(s=>same(s,w)))out.push(w)});return out}
+function coverage(model,said){const K=keyWords(model),S=words(said),hit=K.filter(k=>S.some(s=>same(s,k)));return{K,hit,p:pct(hit.length,K.length),n:S.length}}
+function sentScore(target,said){const T=words(target).filter(w=>w.length>1),S=words(said);return T.length?pct(T.filter(t=>S.some(s=>same(s,t))).length,T.length):0}
+
+/* ================= panel ================= */
+let selMode=ls.get('rf3-mode','calisma');
+function weakTopics(H){const agg={};H.forEach(h=>Object.entries(h.g.tp).forEach(([t,[w,n]])=>{const x=agg[t]||(agg[t]=[0,0]);x[0]+=w;x[1]+=n}));return Object.entries(agg).filter(([t,[w]])=>w>0&&t!=='dinleme').sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]||b[1][0]-a[1][0])}
+function renderPanel(){show('panel');const H=hist(),cur=ls.get(ck(),null),avg=H.length?Math.round(H.reduce((a,h)=>a+h.g.p,0)/H.length):0,best=H.reduce((a,h)=>Math.max(a,h.g.p),0),time=H.reduce((a,h)=>a+(h.spent||h.end-h.start),0),wt=weakTopics(H);
+ let h=`<div class="band"><div class="wrap"><p class="kick">Привет, ${esc(ME.name)}!</p><h1 class="dsp">Bugün hangi seviye?</h1><div class="chips"><div class="chip"><b>${H.length}</b><span>Çözülen sınav</span></div><div class="chip"><b>${H.length?'%'+avg:'—'}</b><span>Ortalama</span></div><div class="chip"><b>${H.length?'%'+best:'—'}</b><span>En iyi</span></div><div class="chip"><b>${H.length?fmtDur(time):'—'}</b><span>Çalışma süresi</span></div></div><div class="modes" role="group" aria-label="Mod" style="margin-top:18px"><button data-mode="calisma" aria-pressed="${selMode==='calisma'}">Çalışma modu</button><button data-mode="sinav" aria-pressed="${selMode==='sinav'}">Sınav modu</button></div><p class="modehint" style="color:#c3cdea">${selMode==='calisma'?'Her cevaptan sonra doğrusunu ve açıklamasını görürsün.':'Gerçek sınav gibi: cevaplar ve açıklamalar en sonda.'}</p></div></div>`;
+ h+=`<div class="wrap page"><div class="lift">`;
+ if(cur)h+=`<div class="resume"><div class="sp"><b>Yarım kalan sınavın var</b><br><span class="small">${META[cur.lv].n} · ${cur.mode==='sinav'?'Sınav':'Çalışma'} modu · ${Object.keys(cur.ans).length} soru cevaplandı</span></div><button class="btn" data-go="sinav">Devam et</button><button class="btn ghost" data-drop>Sil</button></div>`;
+ 
+ h+=`<div class="lvls">${Object.entries(META).map(([k,m])=>{const p=L(k).pick,bs=H.filter(x=>x.lv===k),b=bs.length?Math.max(...bs.map(x=>x.g.p)):null;return `<div class="card lv"><span class="em" style="background:${m.c}">${m.e}</span><h3>${m.n} <small>${m.ru}</small></h3><p>${m.s}</p><ul><li><b>${p.mc}</b> test sorusu</li><li><b>${p.listen}</b> dinleme metni</li><li><b>${p.gaps}</b> boşluk + yazı</li><li><b>3</b> konuşma</li></ul><div class="best">${b!=null?`En iyi sonucun: <b style="color:var(--ok)">%${b}</b> · ${bs.length} deneme`:'Henüz denemedin'}</div><button class="btn lg block" data-start="${k}" style="background:${m.c}">Başla</button></div>`}).join('')}</div>`;
+ h+=`<div class="grid2"><div class="card pad"><div class="ch"><h2>Zayıf konuların</h2>${wt.length?'<span class="badge bad">Önce bunlar</span>':''}</div>${wt.length?wt.slice(0,6).map(([t,[w,n]])=>`<button class="trow" data-topic="${t}"><b>${esc(BANK.topics[t][0])}</b><small>${w}/${n} yanlış</small><span class="m"><i style="width:${pct(w,n)}%"></i></span></button>`).join(''):'<div class="empty">İlk sınavını bitirince hata yaptığın konular burada sıralanır.</div>'}<button class="btn sec block" id="lib" style="margin-top:14px">Tüm konu anlatımları</button></div>`;
+ h+=`<div class="card pad"><div class="ch"><h2>Geçmiş</h2><span class="small muted">Bu cihazda</span></div>${H.length?H.slice().reverse().slice(0,12).map(x=>`<button class="hrow" data-go="sonuc-${x.a}"><span class="dot" style="background:${META[x.lv].c}">${META[x.lv].e}</span><span><b>${META[x.lv].n} · ${x.mode==='sinav'?'Sınav':'Çalışma'}</b><small>${fmtD(x.end)} · ${fmtDur(x.spent||x.end-x.start)}</small></span><span class="badge ${x.g.p>=70?'ok':x.g.p>=50?'warn':'bad'}">%${x.g.p}</span></button>`).join(''):'<div class="empty">Henüz bir sınav çözmedin.</div>'}</div></div></div></div>`;
+ $('#panel').innerHTML=h}
+$('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode){selMode=b.dataset.mode;ls.set('rf3-mode',selMode);renderPanel();return}
+ if(b.dataset.start){const lv=b.dataset.start,go=()=>{ls.set(ck(),newAttempt(lv,selMode));location.hash='sinav'};ls.get(ck(),null)?confirmBox('Yarım kalan sınavın silinip yenisi başlayacak.',go,'Yeni sınav başlat'):go();return}
  if(b.hasAttribute('data-drop')){confirmBox('Yarım kalan sınav silinecek.',()=>{ls.del(ck());renderPanel()},'Sil');return}
  if(b.dataset.topic){lessonModal(b.dataset.topic);return}
- if(b.id==='lib'){libraryModal();return}
- if(b.dataset.hist){location.hash='sonuc-'+b.dataset.hist}});
-function lessonHTML(t,extra=''){const T=BANK.topics[t];return `<p class="rule">${T[2]}</p><ul class="exs ru">${T[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${extra}`}
-function lessonModal(t){const T=BANK.topics[t];modal(`<p class="kicker">${esc(T[1])}</p><h3>${esc(T[0])}</h3>${lessonHTML(t)}<div class="row" style="margin-top:16px"><button class="btn" data-close>Tamam</button></div>`)}
-function libraryModal(){modal(`<h3>Konu anlatımları</h3><p class="muted small">Kitabın 1–11. ünitelerindeki dilbilgisi konuları.</p>${Object.keys(BANK.topics).filter(t=>t!=='dinleme').map(t=>`<details class="lesson"><summary><b>${esc(BANK.topics[t][0])}</b><small>${esc(BANK.topics[t][1])}</small></summary><div class="body">${lessonHTML(t)}</div></details>`).join('')}<div class="row" style="margin-top:16px"><button class="btn" data-close>Kapat</button></div>`)}
+ if(b.id==='lib')libraryModal()});
+const lessonHTML=(t,extra='')=>{const T=BANK.topics[t];return `<p class="rule">${T[2]}</p><ul class="exs" lang="ru">${T[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${extra}`};
+function lessonModal(t){const T=BANK.topics[t];modal(`<p class="kick">${esc(T[1])}</p><h3>${esc(T[0])}</h3>${lessonHTML(t)}<button class="btn block" data-close style="margin-top:12px">Tamam</button>`)}
+function libraryModal(){modal(`<h3>Konu anlatımları</h3><p class="muted small">Kitabın 1–11. ünitelerindeki dilbilgisi konuları.</p>${Object.keys(BANK.topics).filter(t=>t!=='dinleme').map(t=>`<details class="lesson"><summary><b>${esc(BANK.topics[t][0])}</b><small>${esc(BANK.topics[t][1])}</small></summary><div class="body">${lessonHTML(t)}</div></details>`).join('')}<button class="btn block" data-close style="margin-top:14px">Kapat</button>`)}
 
-/* ---------- exam ---------- */
+/* ================= exam ================= */
 let AT=null,tick=null;
-function saveAT(){ls.set(ck(),AT)}
-function openExam(){AT=ls.get(ck(),null);if(!AT){location.hash='panel';return}AT.t0=Date.now();show('exam');
- $('#xtitle').textContent=`${META[AT.lv].n} seviye`;$('#xmode').textContent=AT.mode==='sinav'?'Sınav modu':'Çalışma modu';$('#xmode').className='badge '+(AT.mode==='sinav'?'warn':'brand');
- clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((AT.spent+Date.now()-AT.t0)/1000);$('#timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);renderExam()}
+const saveAT=()=>ls.set(ck(),AT);
 function persistTime(){if(AT&&AT.t0){AT.spent+=Date.now()-AT.t0;AT.t0=Date.now();saveAT()}}
+function openExam(){AT=ls.get(ck(),null);if(!AT){location.hash='panel';return}AT.sp=AT.sp||{};AT.t0=Date.now();show('exam');$('#xtitle').textContent=`${META[AT.lv].n} seviye · ${AT.mode==='sinav'?'Sınav':'Çalışma'} modu`;
+ clearInterval(tick);tick=setInterval(()=>{if(!AT)return;const s=Math.floor((AT.spent+Date.now()-AT.t0)/1000);$('#timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);renderExam()}
 function pageState(p){const B=L(AT.lv);
  if(p.t==='d'){const l=AT.items.listen[p.i],T=byId(B.listen,l.id),ks=T.qs.map((_,qi)=>`${l.id}.${qi}`),n=ks.filter(k=>AT.ans[k]!=null).length;if(!n)return'';if(AT.mode==='calisma'&&n===ks.length)return ks.every((k,qi)=>AT.ans[k]===T.qs[qi][2])?'ok':'no';return'done'}
- if(p.t==='t'){const m=AT.items.mc[p.i],v=AT.ans[m.id];if(v==null)return'';if(AT.mode==='calisma')return v===byId(B.mc,m.id)[4]?'ok':'no';return'done'}
+ if(p.t==='t'){const m=AT.items.mc[p.i],v=AT.ans[m.id];if(v==null)return'';return AT.mode==='calisma'?(v===byId(B.mc,m.id)[4]?'ok':'no'):'done'}
  if(p.t==='y')return Object.values(AT.gv).some(v=>v&&v.trim())?'done':'';
  if(p.t==='w')return AT.wt.trim()?'done':'';
- if(p.t==='k')return AT.self['k'+p.i]!=null?'done':''}
-function renderNav(){const P=pages(AT);let h='',last='';const lab={d:'Dinleme',t:'Test',y:'Yazma',w:'Yazma',k:'Konuşma'};let n=0;
- P.forEach((p,i)=>{const g=lab[p.t];if(g!==last){h+=(last?'</div>':'')+`<h4>${g}</h4><div class="cells">`;last=g}const label=p.t==='t'?(++n):p.t==='d'?'M'+(p.i+1):p.t==='y'?'A':p.t==='w'?'B':'K'+(p.i+1);h+=`<button class="cell ${pageState(p)}" data-pg="${i}" aria-current="${i===AT.page}" title="${g}">${label}</button>`});
- h+=`</div><div class="legend"><span><i style="background:var(--soft);border-color:var(--soft)"></i>Cevaplandı</span>${AT.mode==='calisma'?'<span><i style="background:var(--okbg);border-color:var(--ok)"></i>Doğru</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>Yanlış</span>':''}</div>`;$('#xnav').innerHTML=h}
-function optBtns(key,opts,perm,right,small){const v=AT.ans[key],locked=AT.mode==='calisma'&&v!=null;return `<div class="opts">${perm.map((oi,j)=>{let c='';if(locked){if(oi===right)c='ok';else if(oi===v)c='no'}else if(oi===v)c='sel';return `<button class="opt ${c}" data-ans="${key}" data-oi="${oi}" ${locked?'disabled':''}><span class="k">${'ABCD'[j]}</span><span class="ru">${esc(opts[oi])}</span></button>`}).join('')}</div>`}
-function fbHTML(ok,exp,topic){return `<div class="fb ${ok?'ok':'no'}"><b class="t">${ok?'Doğru!':'Yanlış'}</b>${esc(exp)}${topic&&topic!=='dinleme'?` <button class="linkb" data-topic="${topic}">Kuralı gör: ${esc(BANK.topics[topic][0])}</button>`:''}</div>`}
-function renderExam(){const B=L(AT.lv),P=pages(AT),p=P[AT.page];let h='';stopTTS();
- if(p.t==='d'){const l=AT.items.listen[p.i],T=byId(B.listen,l.id),seen=AT.seen[l.id];
-  h+=`<p class="kicker">Bölüm 1 · Dinleme · Metin ${p.i+1}/${AT.items.listen.length}</p><h3>${esc(T.title)}</h3><p class="inst">Önce soruları oku. Metni dinle, gerekirse bir kez daha dinle. ${AT.mode==='calisma'?'Cevapladıktan sonra metni açıp kontrol edebilirsin.':'Metin sınav bitince açılır.'}</p>`;
-  if(!hasTTS)h+=`<p class="crit">Bu tarayıcı sesli okumayı desteklemiyor. ${AT.mode==='calisma'?'Metni açıp birine okut.':''}</p>`;
-  h+=player('L'+p.i,'Metni dinle',`${(AT.seen['n'+l.id]||0)} kez dinlendi · gerçek sınavda genelde 2 kez`)+`<div class="row" style="margin:8px 0 4px"><button class="spd" id="slow" aria-pressed="${slow}">Yavaş okuma</button>${AT.mode==='calisma'?`<button class="spd" data-script="${l.id}" aria-pressed="${!!seen}">${seen?'Metni gizle':'Metni göster'}</button>`:''}</div>${seen&&AT.mode==='calisma'?`<div class="script ru">${esc(T.text)}</div>`:''}`;
-  T.qs.forEach((q,qi)=>{const k=`${l.id}.${qi}`,v=AT.ans[k];h+=`<div class="subq"><p class="qt ru"><span class="n">${qi+1}.</span>${esc(q[0])}</p>${optBtns(k,q[1],l.perm[qi],q[2])}${AT.mode==='calisma'&&v!=null?fbHTML(v===q[2],q[3]):''}</div>`})}
- else if(p.t==='t'){const m=AT.items.mc[p.i],q=byId(B.mc,m.id),v=AT.ans[m.id];
-  h+=`<p class="kicker">Bölüm 2 · Test · Soru ${p.i+1}/${AT.items.mc.length}</p><p class="qt ru" style="margin-top:14px">${esc(q[2])}</p>${optBtns(m.id,q[3],m.perm,q[4])}${AT.mode==='calisma'&&v!=null?fbHTML(v===q[4],q[5],q[1]):''}`}
- else if(p.t==='y'){h+=`<p class="kicker">Bölüm 3 · Yazma A</p><h3>Boşluk doldurma</h3><p class="inst">Parantezdeki ipucuna göre boşluğu Rusça doldur. ё yerine е yazabilirsin. ${AT.mode==='calisma'?'Bitince «Kontrol et»e bas.':'Cevaplar sınav sonunda kontrol edilir.'}</p><div>`;
-  AT.items.gaps.forEach((id,i)=>{const g=byId(B.gaps,id),[a,b]=g[2].split('___'),v=AT.gv[id]||'',ch=AT.mode==='calisma'&&AT.gc&&v.trim(),ok=ch&&g[4].some(x=>norm(x)===norm(v));
-   h+=`<div class="gap"><span class="n">${i+1}</span><div><div class="gl ru"><span>${esc(a)}</span><input data-gap="${id}" value="${esc(v)}" class="${ch?(ok?'ok':'no'):''}" lang="ru" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Boşluk ${i+1}"><span>${esc(b||'')}</span>${ch?(ok?'<span class="gfix ok">✓</span>':`<span class="gfix no">→ ${esc(g[4][0])}</span>`):''}</div><div class="hint">${esc(g[3])}${ch&&!ok?` · <button class="linkb" data-topic="${g[1]}">${esc(BANK.topics[g[1]][0])}</button>`:''}</div></div></div>`});
-  h+=`</div>${AT.mode==='calisma'?'<div class="row" style="margin-top:12px"><button class="btn" id="gchk">Kontrol et</button></div>':''}`}
- else if(p.t==='w'){const W=byId(B.write,AT.items.write),open=AT.self.wm;
-  h+=`<p class="kicker">Bölüm 3 · Yazma B</p><h3>Kısa metin</h3><p class="inst">${esc(W.task)}</p><textarea class="inp ru" id="wt" lang="ru" placeholder="Buraya Rusça yaz…">${esc(AT.wt)}</textarea><div class="cnt" id="wc"></div><div class="crit">${esc(W.crit)}</div>`;
-  h+=`<div class="row" style="margin-top:12px"><button class="btn sec" data-wmodel>${open?'Örneği gizle':'Yazdım, örnek cevabı göster'}</button></div>${open?`<div class="model ru">${esc(W.model)}</div>`:''}${selfRate('w')}`}
- else{const S=byId(B.speak,AT.items.speak[p.i]),open=AT.self['m'+p.i];
-  h+=`<p class="kicker">Bölüm 4 · Konuşma · Görev ${p.i+1}/3</p><h3>${esc(S.title)}</h3><p class="inst">${esc(S.how)}</p><ol class="qs ru">${S.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>${player('S'+p.i,'Soruları dinle','Durdur ve yüksek sesle cevap ver')}`;
-  h+=`<div class="row" style="margin-top:12px"><button class="btn sec" data-smodel="${p.i}">${open?'Örneği gizle':'Cevapladım, örneği göster'}</button></div>${open?`<div class="model ru">${esc(S.model)}</div>${player('M'+p.i,'Örnek cevabı dinle','Telaffuzu taklit et')}`:''}${selfRate('k'+p.i)}`}
- h+=`<div class="pager">${AT.page>0?`<button class="btn sec" data-pg="${AT.page-1}">← Önceki</button>`:'<span></span>'}${AT.page<P.length-1?`<button class="btn" data-pg="${AT.page+1}">Sonraki →</button>`:'<button class="btn" id="xfin2">Sınavı bitir</button>'}</div>`;
- $('#xstage').innerHTML=h;renderNav();wcount()}
+ return AT.self['k'+p.i]!=null||(AT.sp['k'+p.i]&&AT.sp['k'+p.i].t)?'done':''}
+function secLabel(p){return p.t==='d'?`Dinleme · Metin ${p.i+1}/${AT.items.listen.length}`:p.t==='t'?`Test · Soru ${p.i+1}/${AT.items.mc.length}`:p.t==='y'?'Yazma · Boşluk doldurma':p.t==='w'?'Yazma · Kısa metin':`Konuşma · Görev ${p.i+1}/3`}
+function openSheet(){const P=pages(AT),lab={d:'Dinleme',t:`Test (${AT.items.mc.length} soru)`,y:'Yazma',w:'Yazma',k:'Konuşma'};let h=`<div class="grab"></div><div class="row"><h3 style="font-size:18px">Soru listesi</h3><span class="sp"></span><button class="btn ghost" data-close>Kapat</button></div>`,last='',n=0;
+ P.forEach((p,i)=>{const g=lab[p.t];if(g!==last){h+=(last?'</div>':'')+`<h4>${g}</h4><div class="cells">`;last=g}const label=p.t==='t'?(++n):p.t==='d'?'M'+(p.i+1):p.t==='y'?'A':p.t==='w'?'B':'K'+(p.i+1);h+=`<button class="cell ${pageState(p)}" data-pg="${i}" aria-current="${i===AT.page}">${label}</button>`});
+ const empty=grade(AT).items.filter(x=>x.empty).length;
+ h+=`</div><div class="legend"><span><i style="background:var(--soft);border-color:var(--soft)"></i>Cevaplandı</span>${AT.mode==='calisma'?'<span><i style="background:var(--okbg);border-color:var(--ok)"></i>Doğru</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>Yanlış</span>':''}<span><b>${empty}</b> boş</span></div><button class="btn lg block" id="sfin">Sınavı bitir</button>`;
+ $('#sheetIn').innerHTML=h;$('#sheet').hidden=false;
+ $('#sheetIn').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pg!=null){$('#sheet').hidden=true;go(+b.dataset.pg)}else if(b.id==='sfin'){$('#sheet').hidden=true;finishAsk()}}}
+function go(i){stopAll();AT.page=i;saveAT();renderExam();window.scrollTo({top:0})}
+function optBtns(key,opts,perm,right){const v=AT.ans[key],locked=AT.mode==='calisma'&&v!=null;return `<div class="opts">${perm.map((oi,j)=>{let c='';if(locked){if(oi===right)c='ok';else if(oi===v)c='no'}else if(oi===v)c='sel';return `<button class="opt ${c}" data-ans="${key}" data-oi="${oi}" ${locked?'disabled':''}><span class="k">${'ABCD'[j]}</span><span lang="ru">${esc(opts[oi])}</span></button>`}).join('')}</div>`}
+const fbHTML=(ok,exp,topic)=>`<div class="fb ${ok?'ok':'no'}"><b class="t">${ok?'Doğru!':'Yanlış'}</b>${esc(exp)}${topic&&topic!=='dinleme'?` <button class="linkb" data-topic="${topic}">Kuralı gör: ${esc(BANK.topics[topic][0])}</button>`:''}</div>`;
 const selfRate=k=>{const v=AT.self[k];return `<div class="self"><span>Kendini değerlendir:</span>${['Zorlandım','İdare eder','Rahattım'].map((t,i)=>`<button data-self="${k}" data-v="${i}" aria-pressed="${v===i}">${t}</button>`).join('')}</div>`};
-function wcount(){const t=$('#wt'),c=$('#wc');if(!t||!c)return;const n=t.value.trim()?t.value.trim().split(/\s+/).length:0,s=(t.value.match(/[.!?]+/g)||[]).length;c.textContent=`${n} kelime · ${s} cümle`}
-$('#exam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!AT)return;const B=L(AT.lv),P=pages(AT);
- if(b.dataset.pg!=null){AT.page=+b.dataset.pg;saveAT();renderExam();window.scrollTo({top:0});return}
- if(b.dataset.ans){const k=b.dataset.ans;if(AT.mode==='calisma'&&AT.ans[k]!=null)return;AT.ans[k]=+b.dataset.oi;saveAT();const y=window.scrollY;renderExam();window.scrollTo({top:y});return}
+function micBox(i){const S=byId(L(AT.lv).speak,AT.items.speak[i]),key='k'+i,sp=AT.sp[key]||{},on=SRS&&SRS.key===key,c=sp.t?coverage(S.model,sp.t):null,rec=REC&&REC.key===key;
+ let h=`<div class="box"><h4>1 · Cevabını mikrofona söyle</h4><p class="muted small" style="margin:0 0 8px">Mikrofona bas ve Rusça cevap ver; bitince tekrar bas. Söylediğin yazıya dökülür ve örnek cevaptaki kelimelerle karşılaştırılır.</p>`;
+ if(!hasSR)h+=`<p class="crit">Bu tarayıcı konuşmayı yazıya çeviremiyor (ör. Firefox). Android'de Chrome, iPhone'da Safari kullan. Aşağıdan sesini kaydedip dinleyebilirsin.</p>`;
+ else h+=`<div class="mic"><button class="micbtn ${on?'on':''}" data-sr="${key}" aria-label="${on?'Durdur':'Konuşmaya başla'}">${on?IC.stop:IC.mic}</button><span class="micstate">${on?'Dinliyorum… bitince bas':sp.t?'Tekrar denemek için bas':'Başlamak için bas'}</span><div class="trans" lang="ru" id="tr${key}">${on?'<i>Dinliyorum…</i>':sp.t?esc(sp.t):'<i>Söylediklerin burada görünecek</i>'}</div>${c&&!on?`<div class="cov"><b>Örnek cevabın önemli kelimelerinden ${c.hit.length}/${c.K.length} tanesini kullandın</b> <span class="muted small">(kapsam %${c.p} · toplam ${c.n} kelime söyledin)</span><div class="meter"><i style="width:${c.p}%"></i></div><div class="kw" lang="ru">${c.K.slice(0,18).map(k=>`<span class="${c.hit.includes(k)?'hit':''}">${esc(k)}</span>`).join('')}</div><p class="muted small" style="margin:8px 0 0">Yeşiller kullandığın kelimeler. Bu bir ipucu, puana katılmaz; telaffuz bozuksa telefon yanlış duyabilir.</p></div>`:''}</div>`;
+ h+=`</div><div class="box"><h4>2 · Sesini kaydet ve dinle</h4><p class="muted small" style="margin:0 0 10px">Kendi sesini dinlemek telaffuzu düzeltmenin en hızlı yolu. Kayıt sadece bu ekranda kalır, hiçbir yere gönderilmez.</p><button class="btn ${rec?'':'sec'} block" data-rec="${key}" style="${rec?'background:var(--red)':''}">${rec?IC.stop+' Kaydı durdur':IC.rec+' Kayda başla'}</button>${AUDIO[key]?`<audio controls src="${AUDIO[key]}"></audio>`:''}</div>`;
+ return h}
+function practiceBox(i){const S=byId(L(AT.lv).speak,AT.items.speak[i]),lines=S.model.split('\n').flatMap(l=>l.split(/(?<=[.!?])\s+/)).map(clean).filter(x=>x&&/[а-яё]/i.test(x)),pr=AT.sp['p'+i]||{};
+ return `<div class="box"><h4>4 · Cümle cümle tekrar et</h4><p class="muted small" style="margin:0 0 6px">▶ ile dinle, mikrofonla aynısını söyle. %80 ve üstü çok iyi.</p>${lines.map((s,j)=>{const r=pr[j],on=SRS&&SRS.key===`p${i}.${j}`;return `<div class="sent"><div class="tx" lang="ru">${esc(s)}</div><div class="act"><button data-say1="${j}" aria-label="Dinle">${IC.play}</button>${hasSR?`<button class="${on?'rec':''}" data-ps="${i}.${j}" aria-label="Söyle">${on?IC.stop:IC.mic}</button>`:''}</div>${on?'<div class="res">Dinliyorum…</div>':r?`<div class="res ${r.s>=80?'ok':'no'}">${r.s>=80?'✓':'≈'} %${r.s} · duyulan: <span lang="ru">${esc(r.t)}</span></div>`:''}</div>`}).join('')}</div>`}
+const practiceLines=i=>byId(L(AT.lv).speak,AT.items.speak[i]).model.split('\n').flatMap(l=>l.split(/(?<=[.!?])\s+/)).map(clean).filter(x=>x&&/[а-яё]/i.test(x));
+function renderExam(){const B=L(AT.lv),P=pages(AT),p=P[AT.page];let h=`<span class="sec-chip">${secLabel(p)}</span>`;
+ $('#xsub').textContent=`${AT.page+1}. sayfa / ${P.length}`;$('#xprog').style.width=pct(AT.page+1,P.length)+'%';$('#xcount').textContent=`${AT.page+1}/${P.length}`;
+ if(p.t==='d'){const l=AT.items.listen[p.i],T=byId(B.listen,l.id),seen=AT.seen[l.id];
+  h+=`<h3>${esc(T.title)}</h3><p class="inst">Önce soruları oku, sonra metni dinle. Gerekirse bir kez daha dinle.${AT.mode==='calisma'?' Cevapladıktan sonra metni açabilirsin.':' Metin sınav bitince açılır.'}</p>${player('L'+p.i,'Metni dinle',`${AT.seen['n'+l.id]||0} kez dinlendi · sınavda genelde 2 kez`)}<div class="row"><button class="pill" id="slow" aria-pressed="${slow}">Yavaş okuma</button>${AT.mode==='calisma'?`<button class="pill" data-script="${l.id}" aria-pressed="${!!seen}">${seen?'Metni gizle':'Metni göster'}</button>`:''}</div>${seen&&AT.mode==='calisma'?`<div class="script" lang="ru">${esc(T.text)}</div>`:''}`;
+  if(!hasTTS)h+=`<p class="crit">Bu tarayıcı sesli okuma yapamıyor.</p>`;
+  T.qs.forEach((q,qi)=>{const k=`${l.id}.${qi}`,v=AT.ans[k];h+=`<div class="subq"><p class="qt" lang="ru">${qi+1}. ${esc(q[0])}</p>${optBtns(k,q[1],l.perm[qi],q[2])}${AT.mode==='calisma'&&v!=null?fbHTML(v===q[2],q[3]):''}</div>`})}
+ else if(p.t==='t'){const m=AT.items.mc[p.i],q=byId(B.mc,m.id),v=AT.ans[m.id];h+=`<p class="qt" lang="ru">${esc(q[2])}</p>${optBtns(m.id,q[3],m.perm,q[4])}${AT.mode==='calisma'&&v!=null?fbHTML(v===q[4],q[5],q[1]):''}`}
+ else if(p.t==='y'){h+=`<h3>Boşluk doldurma</h3><p class="inst">Parantezdeki ipucuna göre Rusça doldur. ё yerine е yazabilirsin.${AT.mode==='calisma'?' Bitince «Kontrol et»e bas.':' Sınav sonunda kontrol edilir.'}</p><div class="box">`;
+  AT.items.gaps.forEach((id,i)=>{const g=byId(B.gaps,id),[a,b]=g[2].split('___'),v=AT.gv[id]||'',ch=AT.mode==='calisma'&&AT.gc&&v.trim(),ok=ch&&g[4].some(x=>norm(x)===norm(v));
+   h+=`<div class="gap"><span class="n">${i+1}</span><div><div class="gl" lang="ru"><span>${esc(a)}</span><input data-gap="${id}" value="${esc(v)}" class="${ch?(ok?'ok':'no'):''}" lang="ru" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Boşluk ${i+1}"><span>${esc(b||'')}</span>${ch?(ok?'<span class="gfix ok">✓</span>':`<span class="gfix no">→ ${esc(g[4][0])}</span>`):''}</div><div class="hint">${esc(g[3])}${ch&&!ok?` · <button class="linkb" data-topic="${g[1]}">${esc(BANK.topics[g[1]][0])}</button>`:''}</div></div></div>`});
+  h+=`</div>${AT.mode==='calisma'?'<button class="btn block" id="gchk">Kontrol et</button>':''}`}
+ else if(p.t==='w'){const W=byId(B.write,AT.items.write),open=AT.self.wm;h+=`<h3>Kısa metin</h3><p class="inst">${esc(W.task)}</p><textarea class="inp" id="wt" lang="ru" placeholder="Buraya Rusça yaz…">${esc(AT.wt)}</textarea><div class="cnt" id="wc"></div><div class="crit">${esc(W.crit)}</div><button class="btn sec block" data-wmodel style="margin-top:12px">${open?'Örneği gizle':'Yazdım, örnek cevabı göster'}</button>${open?`<div class="model" lang="ru">${esc(W.model)}</div>`:''}${selfRate('w')}`}
+ else{const S=byId(B.speak,AT.items.speak[p.i]),open=AT.self['m'+p.i];
+  h+=`<h3>${esc(S.title)}</h3><p class="inst">${esc(S.how)}</p><ol class="qs" lang="ru">${S.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>${player('S'+p.i,'Soruları dinle','Durdur ve cevap ver')}${micBox(p.i)}`;
+  h+=`<div class="box"><h4>3 · Örnek cevap</h4><button class="btn sec block" data-smodel="${p.i}" style="margin-top:6px">${open?'Örneği gizle':'Örnek cevabı göster'}</button>${open?`<div class="model" lang="ru">${esc(S.model)}</div><div style="margin-top:10px">${player('M'+p.i,'Örnek cevabı dinle','Telaffuzu taklit et')}</div>`:''}</div>${open?practiceBox(p.i):''}${selfRate('k'+p.i)}`}
+ $('#xstage').innerHTML=h;$('#xprev').disabled=AT.page===0;$('#xnext').textContent=AT.page===P.length-1?'Bitir':'Sonraki ›';wcount()}
+function rerender(){if(CUR==='exam'&&AT){const y=scrollY;renderExam();scrollTo({top:y})}}
+function wcount(){const t=$('#wt'),c=$('#wc');if(!t||!c)return;const n=t.value.trim()?t.value.trim().split(/\s+/).length:0;c.textContent=`${n} kelime · ${(t.value.match(/[.!?]+/g)||[]).length} cümle`}
+$('#xprev').onclick=()=>{if(AT.page>0)go(AT.page-1)};
+$('#xnext').onclick=()=>{if(AT.page<pages(AT).length-1)go(AT.page+1);else finishAsk()};
+$('#xgrid').onclick=()=>openSheet();
+$('#xexit').onclick=()=>{stopAll();persistTime();clearInterval(tick);location.hash='panel';toast('Kaydedildi, panelden devam edebilirsin')};
+$('#xstage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!AT)return;const B=L(AT.lv);
+ if(b.dataset.ans){const k=b.dataset.ans;if(AT.mode==='calisma'&&AT.ans[k]!=null)return;AT.ans[k]=+b.dataset.oi;saveAT();rerender();return}
  if(b.dataset.topic){lessonModal(b.dataset.topic);return}
- if(b.closest('[data-play]')&&b.classList.contains('pbtn')){const pl=b.closest('[data-play]'),k=pl.dataset.play,p=P[AT.page];let t='';
-  if(k[0]==='L'){const l=AT.items.listen[+k.slice(1)];t=byId(B.listen,l.id).text;if(playing!==pl){AT.seen['n'+l.id]=(AT.seen['n'+l.id]||0)+1;saveAT();pl.querySelector('.pinfo').innerHTML=`<b>Metni dinle</b>${AT.seen['n'+l.id]} kez dinlendi · gerçek sınavda genelde 2 kez`}}
+ if(b.classList.contains('pbtn')){const pl=b.closest('[data-play]'),k=pl.dataset.play;let t;
+  if(k[0]==='L'){const l=AT.items.listen[+k.slice(1)];t=byId(B.listen,l.id).text;if(playing!==pl){AT.seen['n'+l.id]=(AT.seen['n'+l.id]||0)+1;saveAT();pl.querySelector('.pc').textContent=`${AT.seen['n'+l.id]} kez dinlendi · sınavda genelde 2 kez`}}
   else if(k[0]==='S')t=byId(B.speak,AT.items.speak[+k.slice(1)]).qs.join('\n');else t=byId(B.speak,AT.items.speak[+k.slice(1)]).model;
   speak(pl,t);return}
  if(b.id==='slow'){slow=!slow;b.setAttribute('aria-pressed',slow);return}
- if(b.dataset.script){AT.seen[b.dataset.script]=!AT.seen[b.dataset.script];saveAT();renderExam();return}
- if(b.id==='gchk'){AT.gc=true;saveAT();renderExam();const ids=AT.items.gaps,ok=ids.filter(id=>{const v=AT.gv[id]||'';return v.trim()&&byId(B.gaps,id)[4].some(x=>norm(x)===norm(v))}).length;toast(`${ok} / ${ids.length} doğru`);return}
- if(b.hasAttribute('data-wmodel')){AT.self.wm=!AT.self.wm;saveAT();renderExam();return}
- if(b.dataset.smodel!=null){const k='m'+b.dataset.smodel;AT.self[k]=!AT.self[k];saveAT();renderExam();return}
- if(b.dataset.self){AT.self[b.dataset.self]=+b.dataset.v;saveAT();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderNav();return}
- if(b.id==='xfin2')finishAsk()});
-$('#exam').addEventListener('input',e=>{if(!AT)return;if(e.target.dataset.gap){AT.gv[e.target.dataset.gap]=e.target.value;if(AT.gc){}saveAT();renderNav()}else if(e.target.id==='wt'){AT.wt=e.target.value;saveAT();wcount();renderNav()}});
-$('#exam').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.gap){e.preventDefault();const i=$$('[data-gap]');const n=i[i.indexOf(e.target)+1];if(n)n.focus();else $('#gchk')?.click()}});
-$('#xexit').onclick=()=>{persistTime();stopTTS();clearInterval(tick);location.hash='panel';toast('Sınav kaydedildi, panelden devam edebilirsin')};
-$('#xfinish').onclick=()=>finishAsk();
-function finishAsk(){const B=L(AT.lv),g=grade(AT),empty=g.items.filter(x=>x.empty).length;const go=()=>finish();if(empty)confirmBox(`${empty} soru/boşluk boş. Yine de bitirmek istiyor musun?`,go,'Bitir');else confirmBox('Sınavı bitirip sonuçlarını görmek istiyor musun?',go,'Bitir')}
-function finish(){persistTime();clearInterval(tick);stopTTS();const g=grade(AT);const rec={...AT,end:Date.now(),g:{R:g.R,tp:g.tp,got:g.got,tot:g.tot,p:g.p}};delete rec.t0;const H=hist();H.push(rec);ls.set(hk(),H.slice(-60));ls.del(ck());AT=null;location.hash='sonuc-'+rec.a}
+ if(b.dataset.script){AT.seen[b.dataset.script]=!AT.seen[b.dataset.script];saveAT();rerender();return}
+ if(b.id==='gchk'){AT.gc=true;saveAT();rerender();const ok=AT.items.gaps.filter(id=>{const v=AT.gv[id]||'';return v.trim()&&byId(B.gaps,id)[4].some(x=>norm(x)===norm(v))}).length;toast(`${ok} / ${AT.items.gaps.length} doğru`);return}
+ if(b.hasAttribute('data-wmodel')){AT.self.wm=!AT.self.wm;saveAT();rerender();return}
+ if(b.dataset.smodel!=null){const k='m'+b.dataset.smodel;AT.self[k]=!AT.self[k];saveAT();rerender();return}
+ if(b.dataset.self){AT.self[b.dataset.self]=+b.dataset.v;saveAT();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.dataset.sr){const key=b.dataset.sr;if(SRS&&SRS.key===key){stopSR();return}const prev=(AT.sp[key]||{}).t||'';
+  const ok=startSR(key,{onUp:(fin,int)=>{const el=$('#tr'+key);if(el)el.innerHTML=(fin||int)?esc(fin)+(int?` <i>${esc(int)}</i>`:''):'<i>Dinliyorum…</i>'},onEnd:fin=>{if(fin&&AT){AT.sp[key]={t:fin.slice(0,1200)};saveAT()}else if(!fin&&!prev)toast('Ses duyulamadı. Mikrofona yakın ve net konuş.');rerender()}});
+  if(ok)rerender();return}
+ if(b.dataset.rec){const key=b.dataset.rec;if(REC&&REC.key===key)stopRec();else startRec(key,rerender);return}
+ if(b.dataset.say1!=null){stopSR();const i=AT.items.speak.indexOf(AT.items.speak[pages(AT)[AT.page].i]);sayText(practiceLines(pages(AT)[AT.page].i)[+b.dataset.say1]);return}
+ if(b.dataset.ps){const [i,j]=b.dataset.ps.split('.').map(Number),key=`p${i}.${j}`;if(SRS&&SRS.key===key){stopSR();return}const target=practiceLines(i)[j];
+  const ok=startSR(key,{single:true,onEnd:fin=>{if(fin&&AT){const pr=AT.sp['p'+i]||(AT.sp['p'+i]={});pr[j]={t:fin.slice(0,200),s:sentScore(target,fin)};saveAT()}else if(!fin)toast('Ses duyulamadı, tekrar dene.');rerender()}});
+  if(ok)rerender()}});
+$('#xstage').addEventListener('input',e=>{if(!AT)return;if(e.target.dataset.gap){AT.gv[e.target.dataset.gap]=e.target.value;saveAT()}else if(e.target.id==='wt'){AT.wt=e.target.value;saveAT();wcount()}});
+$('#xstage').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.gap){e.preventDefault();const i=$$('[data-gap]'),n=i[i.indexOf(e.target)+1];if(n)n.focus();else $('#gchk')?.click()}});
+function finishAsk(){const empty=grade(AT).items.filter(x=>x.empty).length;confirmBox(empty?`${empty} soru/boşluk boş. Yine de bitirmek istiyor musun?`:'Sınavı bitirip sonuçlarını görmek istiyor musun?',finish,'Bitir')}
+function finish(){stopAll();persistTime();clearInterval(tick);const g=grade(AT),rec={...AT,end:Date.now(),g:{R:g.R,tp:g.tp,got:g.got,tot:g.tot,p:g.p}};delete rec.t0;const H=hist();H.push(rec);ls.set(hk(),H.slice(-60));ls.del(ck());AT=null;location.hash='sonuc-'+rec.a}
 
-/* ---------- result ---------- */
-function verdict(p){return p>=85?'Harika! Bu seviyeye hazırsın; bir üst seviyeyi ya da sınav modunu dene.':p>=70?'İyi gidiyorsun. Aşağıdaki konuları gözden geçirip yeni bir sınav çöz.':p>=50?'Temel yerinde ama birkaç konuda açık var. Aşağıdan başla.':'Önce aşağıdaki konu anlatımlarını oku, sonra çalışma modunda yeniden dene.'}
-function ring(p){const C=2*Math.PI*64,col=p>=70?'var(--ok)':p>=50?'var(--brand2)':'var(--red)';return `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="var(--soft)" stroke-width="13"/><circle cx="75" cy="75" r="64" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/></svg><b>%${p}</b></div>`}
-function focusHTML(g){const wrong=Object.entries(g.tp).filter(([t,[w]])=>w>0).sort((a,b)=>(a[0]==='dinleme')-(b[0]==='dinleme')||b[1][0]-a[1][0]||b[1][0]/b[1][1]-a[1][0]/a[1][1]);
- if(!wrong.length)return `<div class="focus"><h2>Hiç hatan yok 🎉</h2><p class="muted">Bu seviyedeki bütün konular yerinde. Bir üst seviyeye geçebilirsin.</p></div>`;
- const top=wrong[0];let h=`<div class="focus"><h2>Nerede hata yaptın?</h2><p class="muted">En çok hatayı <b style="color:var(--ink)">${esc(BANK.topics[top[0]][0])}</b> konusunda yaptın (${top[1][0]}/${top[1][1]}). Her konunun kuralı ve senin yanlışların aşağıda.</p>`;
- wrong.forEach(([t,[w,n]],i)=>{const my=g.items.filter(x=>x.topic===t&&!x.ok);h+=`<details class="lesson" ${i<2?'open':''}><summary><b>${esc(BANK.topics[t][0])}</b><span class="badge bad">${w}/${n} yanlış</span><small>${esc(BANK.topics[t][1])}</small></summary><div class="body">${lessonHTML(t,`<div class="mist"><b style="color:var(--ink)">Senin hataların</b>${my.map(x=>`<div class="ru">${esc(x.q)} — ${x.empty?'<span class="muted">boş</span>':`<s>${esc(x.given)}</s>`} → <b>${esc(x.right)}</b></div>`).join('')}</div>`)}</div></details>`});
- return h+`</div>`}
-function reviewHTML(at,g){const B=L(at.lv);let h=`<div class="review"><h2>Tüm cevapların</h2>`;let last='';
- g.items.forEach(x=>{if(x.s!==last){h+=`<p class="kicker" style="margin-top:14px">${SECN[x.s]}</p>`;last=x.s}
-  h+=`<div class="ri"><span class="ic ${x.ok?'ok':x.empty?'em':'no'}">${x.ok?'✓':x.empty?'–':'✕'}</span><div><div class="q ru">${esc(x.q)}</div><div class="a">${x.ok?`Cevabın: <b>${esc(x.right)}</b>`:`${x.empty?'Boş bıraktın':`Cevabın: <s>${esc(x.given)}</s>`} · Doğrusu: <b>${esc(x.right)}</b>`}</div>${x.exp&&!x.ok?`<div class="a">${esc(x.exp)}</div>`:''}${x.topic!=='dinleme'&&!x.ok?`<div class="tg"><button class="linkb" data-topic="${x.topic}">${esc(BANK.topics[x.topic][0])}</button></div>`:''}</div></div>`});
- h+=`<p class="kicker" style="margin-top:18px">Dinleme metinleri</p>${at.items.listen.map(l=>{const T=byId(B.listen,l.id);return `<details class="lesson"><summary><b>${esc(T.title)}</b><small>Metni oku</small></summary><div class="body"><div class="script ru" style="margin:0">${esc(T.text)}</div></div></details>`}).join('')}</div>`;return h}
-function selfHTML(at){const B=L(at.lv),r=['Zorlandım','İdare eder','Rahattım'];const rows=[['Yazma: '+'kısa metin',at.self.w],...at.items.speak.map((id,i)=>['Konuşma: '+byId(B.speak,id).title,at.self['k'+i]])];
- return `<div class="secrows"><b style="font-size:15px">Kendi değerlendirmen <span class="muted" style="font-weight:400">(puana katılmaz)</span></b>${rows.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><span class="bar"><i style="width:${v==null?0:(v+1)/3*100}%;background:var(--red)"></i></span><span>${v==null?'—':r[v]}</span></div>`).join('')}</div>`}
-async function payload(rec,g){return{v:1,a:rec.a,u:ME.id,n:ME.name,l:rec.lv,m:rec.mode,s:rec.start,e:rec.end,d:rec.spent||rec.end-rec.start,R:g.R,tp:g.tp,p:g.p,got:g.got,tot:g.tot,self:{w:rec.self.w,k:[0,1,2].map(i=>rec.self['k'+i])},wt:(rec.wt||'').slice(0,900),x:g.items.filter(i=>!i.ok).map(i=>[i.id,i.given])}}
-async function renderResult(a){const rec=hist().find(x=>x.a===a);if(!rec){location.hash='panel';return}const g=grade(rec);
- let h=`<div class="row" style="margin-bottom:14px"><button class="btn ghost" data-go="panel">← Panele dön</button></div><div class="card slip"><div class="sl-top">${ring(g.p)}<div><p class="kicker">${META[rec.lv].n} seviye · ${rec.mode==='sinav'?'Sınav modu':'Çalışma modu'} · ${fmtD(rec.end)} · ${fmtDur(rec.spent||rec.end-rec.start)}</p><h1>${g.got} / ${g.tot} puan</h1><p class="verdict">${verdict(g.p)}</p><div class="row"><button class="btn" id="again">Yeni ${META[rec.lv].n} sınavı</button><button class="btn sec" id="lib2">Konu anlatımları</button></div></div></div>`;
- h+=`<div class="secrows">${[['Dinleme',g.R.d],['Test',g.R.t],['Boşluk doldurma',g.R.y]].map(([n,[x,y]])=>`<div class="srow"><span>${n}</span><span class="bar"><i style="width:${pct(x,y)}%"></i></span><span>${x} / ${y}</span></div>`).join('')}</div>${selfHTML(rec)}`;
- h+=`<div class="sendbox"><h2>Sonucunu Sercan'a gönder</h2><p class="muted small" style="margin:0">Sonucun yalnızca bu cihazda. Aşağıdaki şifreli kodu gönderince Sercan hatalarını görüp sana göre yardım edebilir.</p><code class="rc" id="rcode">Kod hazırlanıyor…</code><div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">WhatsApp ile gönder</a><button class="btn sec" id="rcopy">Kodu kopyala</button>${navigator.share?'<button class="btn sec" id="rshare">Paylaş…</button>':''}</div></div>`;
- h+=focusHTML(g)+reviewHTML(rec,g)+`</div>`;
- ADMINVIEW=false;show('result');$('#result').innerHTML=h;
- const code=await seal(await payload(rec,g)),msg=`Rusça deneme sınavı sonucum: ${META[rec.lv].n} seviye, %${g.p} (${g.got}/${g.tot}).\nSonuç kodu:\n${code}`;
+/* ================= result ================= */
+const verdict=p=>p>=85?'Harika! Bu seviyeye hazırsın; bir üst seviyeyi ya da sınav modunu dene.':p>=70?'İyi gidiyorsun. Aşağıdaki konuları gözden geçirip yeni bir sınav çöz.':p>=50?'Temel yerinde ama birkaç konuda açık var. Aşağıdan başla.':'Önce aşağıdaki konu anlatımlarını oku, sonra çalışma modunda tekrar dene.';
+function ring(p){const C=2*Math.PI*64,col=p>=70?'#3fd18f':p>=50?'#9fb4ff':'#ff6b78';return `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="13"/><circle cx="75" cy="75" r="64" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/></svg><b>%${p}</b></div>`}
+function focusHTML(g){const wrong=Object.entries(g.tp).filter(([,v])=>v[0]>0).sort((a,b)=>(a[0]==='dinleme')-(b[0]==='dinleme')||b[1][0]-a[1][0]||b[1][0]/b[1][1]-a[1][0]/a[1][1]);
+ if(!wrong.length)return `<div class="card pad"><h2 style="font-size:20px">Hiç hatan yok 🎉</h2><p class="muted" style="margin:6px 0 0">Bu seviyedeki bütün konular yerinde.</p></div>`;
+ const top=wrong[0];return `<div class="card pad"><h2 style="font-size:20px">Nerede hata yaptın?</h2><p class="muted" style="margin:6px 0 4px">En çok hatayı <b style="color:var(--ink)">${esc(BANK.topics[top[0]][0])}</b> konusunda yaptın (${top[1][0]}/${top[1][1]}). Her konunun kuralı ve senin yanlışların aşağıda.</p>${wrong.map(([t,[w,n]],i)=>{const my=g.items.filter(x=>x.topic===t&&!x.ok);return `<details class="lesson" ${i<2?'open':''}><summary><b>${esc(BANK.topics[t][0])}</b><span class="badge bad">${w}/${n}</span><small>${esc(BANK.topics[t][1])}</small></summary><div class="body">${lessonHTML(t,`<div class="mist"><b style="color:var(--ink)">Senin hataların</b>${my.map(x=>`<div lang="ru">${esc(x.q)} — ${x.empty?'<span class="muted">boş</span>':`<s>${esc(x.given)}</s>`} → <b>${esc(x.right)}</b></div>`).join('')}</div>`)}</div></details>`}).join('')}</div>`}
+function reviewHTML(at,g){const B=L(at.lv);let h=`<div class="card pad"><h2 style="font-size:20px">Tüm cevapların</h2>`,last='';
+ g.items.forEach(x=>{if(x.s!==last){h+=`<p class="kick" style="margin:16px 0 4px">${SECN[x.s]}</p>`;last=x.s}h+=`<div class="ri"><span class="ic ${x.ok?'ok':x.empty?'em':'no'}">${x.ok?'✓':x.empty?'–':'✕'}</span><div><div class="q" lang="ru">${esc(x.q)}</div><div class="a">${x.ok?`Cevabın: <b>${esc(x.right)}</b>`:`${x.empty?'Boş bıraktın':`Cevabın: <s>${esc(x.given)}</s>`} · Doğrusu: <b>${esc(x.right)}</b>`}</div>${x.exp&&!x.ok?`<div class="a">${esc(x.exp)}</div>`:''}${x.topic!=='dinleme'&&!x.ok?`<button class="linkb" data-topic="${x.topic}" style="margin-top:4px">${esc(BANK.topics[x.topic][0])}</button>`:''}</div></div>`});
+ return h+`<p class="kick" style="margin:18px 0 4px">Dinleme metinleri</p>${at.items.listen.map(l=>{const T=byId(B.listen,l.id);return `<details class="lesson"><summary><b>${esc(T.title)}</b><small>Metni oku</small></summary><div class="body"><div class="script" lang="ru" style="margin:0">${esc(T.text)}</div></div></details>`}).join('')}</div>`}
+function speakSummary(at){const B=L(at.lv);return at.items.speak.map((id,i)=>{const S=byId(B.speak,id),sp=(at.sp||{})['k'+i],c=sp&&sp.t?coverage(S.model,sp.t):null;return{title:S.title,self:at.self['k'+i],cov:c?c.p:null,t:sp?sp.t:''}})}
+function payload(rec,g){return{v:2,a:rec.a,u:ME.id,n:ME.name,l:rec.lv,m:rec.mode,s:rec.start,e:rec.end,d:rec.spent||rec.end-rec.start,R:g.R,tp:g.tp,p:g.p,got:g.got,tot:g.tot,self:{w:rec.self.w,k:[0,1,2].map(i=>rec.self['k'+i])},sp:speakSummary(rec).map(x=>({c:x.cov,t:(x.t||'').slice(0,400)})),wt:(rec.wt||'').slice(0,900),x:g.items.filter(i=>!i.ok).map(i=>[i.id,i.given])}}
+async function renderResult(a){const rec=hist().find(x=>x.a===a);if(!rec){location.hash='panel';return}const g=grade(rec),rt=['Zorlandım','İdare eder','Rahattım'],sps=speakSummary(rec);show('result');
+ let h=`<div class="rband"><div class="wrap"><div class="rhead">${ring(g.p)}<div><p class="kick">${META[rec.lv].n} seviye · ${rec.mode==='sinav'?'Sınav':'Çalışma'} modu · ${fmtD(rec.end)} · ${fmtDur(rec.spent||rec.end-rec.start)}</p><h1 class="dsp">${g.got} / ${g.tot} puan</h1><p>${verdict(g.p)}</p><div class="row"><button class="btn white" id="again">Yeni ${META[rec.lv].n} sınavı</button><button class="btn ghost" style="color:#fff" data-go="panel">Panele dön</button></div></div></div></div></div>`;
+ h+=`<div class="wrap page"><div class="lift stack2">`;
+ h+=`<div class="card pad"><div class="secs">${[['Dinleme',g.R.d],['Test',g.R.t],['Boşluk doldurma',g.R.y]].map(([n,[x,y]])=>`<div class="srow"><span>${n}</span><span class="sbar"><i style="width:${pct(x,y)}%"></i></span><span>${x} / ${y}</span></div>`).join('')}</div><p class="kick" style="margin:18px 0 8px">Konuşma ve yazma · puana katılmaz</p><div class="secs"><div class="srow"><span>Kısa metin</span><span class="sbar"><i style="width:${rec.self.w==null?0:(rec.self.w+1)/3*100}%;background:var(--red)"></i></span><span>${rec.self.w==null?'—':rt[rec.self.w]}</span></div>${sps.map(x=>`<div class="srow"><span>${esc(x.title)}</span><span class="sbar"><i style="width:${x.cov!=null?x.cov:x.self==null?0:(x.self+1)/3*100}%;background:var(--red)"></i></span><span>${x.cov!=null?'%'+x.cov:x.self==null?'—':rt[x.self]}</span></div>`).join('')}</div><p class="muted small" style="margin:10px 0 0">Konuşmadaki yüzde, mikrofonla söylediklerinin örnek cevaptaki önemli kelimeleri ne kadar kapsadığıdır.</p></div>`;
+ h+=`<div class="card pad send"><h2 style="font-size:19px">Sonucunu Sercan'a gönder</h2><p class="muted small" style="margin:4px 0 0">Sonucun sadece bu cihazda. Şifreli kodu gönderirsen Sercan hatalarını ve konuşmanı görüp sana göre yardım edebilir.</p><code class="rc" id="rcode">Kod hazırlanıyor…</code><div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">WhatsApp ile gönder</a><button class="btn sec" id="rcopy">Kopyala</button>${navigator.share?'<button class="btn sec" id="rshare">Paylaş…</button>':''}</div></div>`;
+ h+=focusHTML(g)+reviewHTML(rec,g)+`</div></div>`;$('#result').innerHTML=h;
+ const code=await seal(payload(rec,g)),msg=`Rusça deneme sınavı sonucum: ${META[rec.lv].n} seviye, %${g.p} (${g.got}/${g.tot}).\nSonuç kodu:\n${code}`;
  $('#rcode').textContent=code;$('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('#rcopy').onclick=()=>copy(msg,'Sonuç kodu kopyalandı');if($('#rshare'))$('#rshare').onclick=()=>navigator.share({text:msg}).catch(()=>{});
- $('#again').onclick=()=>{selLv=rec.lv;const go=()=>{ls.set(ck(),newAttempt(rec.lv,rec.mode));location.hash='sinav'};ls.get(ck(),null)?confirmBox('Yarım kalan sınavın silinip yenisi başlayacak.',go,'Başlat'):go()};$('#lib2').onclick=libraryModal}
+ $('#again').onclick=()=>{const go=()=>{ls.set(ck(),newAttempt(rec.lv,rec.mode));location.hash='sinav'};ls.get(ck(),null)?confirmBox('Yarım kalan sınavın silinip yenisi başlayacak.',go,'Başlat'):go()}}
 $('#result').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b)lessonModal(b.dataset.topic)});
 
-/* ---------- admin ---------- */
-let atab='sonuc';
-const LOGK='rf3-admin-log',DRAFTK='rf3-users-draft';
-const alog=()=>ls.get(LOGK,[]);
-function draft(){return ls.get(DRAFTK,null)}
-function curUsers(){return draft()||USERS}
-function renderAdmin(){if(!ME.admin){location.hash='panel';return}ADMINVIEW=true;show('admin');
- let h=`<div class="hello"><div><p class="kicker">Yönetim</p><h1>Öğrenciler ve sonuçlar</h1></div></div><div class="subtabs">${[['sonuc','Sonuçlar'],['ogrenci','Öğrenci özeti'],['kullanici','Kullanıcılar']].map(([k,t])=>`<button data-atab="${k}" aria-current="${atab===k}">${t}</button>`).join('')}</div>`;
- if(atab==='sonuc')h+=adminResults();else if(atab==='ogrenci')h+=adminStudents();else h+=adminUsers();
- $('#admin').innerHTML=h}
+/* ================= admin ================= */
+let atab='sonuc';const LOGK='rf3-admin-log',DRAFTK='rf3-users-draft';
+const alog=()=>ls.get(LOGK,[]),draft=()=>ls.get(DRAFTK,null),curUsers=()=>draft()||USERS;
+function renderAdmin(){if(!ME.admin){location.hash='panel';return}show('admin');
+ let h=`<div class="band" style="padding-bottom:80px"><div class="wrap"><p class="kick">Yönetim</p><h1 class="dsp" style="margin-bottom:0">Öğrenciler ve sonuçlar</h1></div></div><div class="wrap page"><div class="lift" style="margin-top:-56px"><div class="subtabs">${[['sonuc','Sonuçlar'],['ogrenci','Öğrenci özeti'],['kullanici','Kullanıcılar']].map(([k,t])=>`<button data-atab="${k}" aria-current="${atab===k}">${t}</button>`).join('')}</div>`;
+ h+=atab==='sonuc'?adminResults():atab==='ogrenci'?adminStudents():adminUsers();$('#admin').innerHTML=h+'</div></div>'}
 function adminResults(){const Lg=alog().slice().sort((a,b)=>b.e-a.e);
- return `<div class="card pad" style="margin-bottom:18px"><div class="ch"><h2>Sonuç kodu ekle</h2></div><p class="muted small" style="margin:0 0 10px">Öğrencinin WhatsApp'tan gönderdiği mesajın tamamını buraya yapıştır. Birden fazla mesajı alt alta yapıştırabilirsin.</p><textarea class="inp" id="codes" style="min-height:110px" placeholder="Rusça deneme sınavı sonucum: … RS1z.…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="addc">Kaydet</button><span class="sp"></span><button class="btn ghost" id="exp">Yedeği indir</button><label class="btn ghost" style="cursor:pointer">Yedek yükle<input type="file" id="imp" accept="application/json" hidden></label></div></div>
- <div class="card pad"><div class="ch"><h2>Gelen sonuçlar</h2><span class="small muted">${Lg.length} kayıt · bu cihazda</span></div>${Lg.length?`<div class="scroll"><table class="stack"><thead><tr><th>Öğrenci</th><th>Seviye</th><th>Tarih</th><th>En zayıf konu</th><th class="n">Puan</th></tr></thead><tbody>${Lg.map(r=>{const w=Object.entries(r.tp).filter(([,v])=>v[0]>0).sort((a,b)=>b[1][0]-a[1][0])[0];return `<tr data-log="${esc(r.a)}"><td><b>${esc(r.n)}</b> <span class="muted small">@${esc(r.u)}</span></td><td>${esc(META[r.l]?.n||r.l)} · ${r.m==='sinav'?'Sınav':'Çalışma'}</td><td>${fmtD(r.e)}</td><td>${w?esc(BANK.topics[w[0]]?.[0]||w[0]):'—'}</td><td class="n"><span class="badge ${r.p>=70?'ok':r.p>=50?'warn':'bad'}">%${r.p} · ${r.got}/${r.tot}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Henüz sonuç yok. Öğrenciler sınavı bitirince «WhatsApp ile gönder» butonuyla sana kod atacak.</div>'}</div>`}
-function adminStudents(){const Lg=alog(),by={};Lg.forEach(r=>{(by[r.u]=by[r.u]||{n:r.n,list:[]}).list.push(r)});const ids=Object.keys(by);
+ return `<div class="card pad" style="margin-bottom:16px"><div class="ch"><h2>Sonuç kodu ekle</h2></div><p class="muted small" style="margin:0 0 10px">Öğrencinin WhatsApp'tan gönderdiği mesajın tamamını yapıştır. Birden fazla mesajı alt alta yapıştırabilirsin.</p><textarea class="inp" id="codes" style="min-height:110px" placeholder="Rusça deneme sınavı sonucum: … RS1z.…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="addc">Kaydet</button><span class="sp"></span><button class="btn ghost" id="exp">Yedeği indir</button><label class="btn ghost" style="cursor:pointer">Yedek yükle<input type="file" id="imp" accept="application/json" hidden></label></div></div>
+ <div class="card pad"><div class="ch"><h2>Gelen sonuçlar</h2><span class="small muted">${Lg.length} kayıt</span></div>${Lg.length?`<table class="stack"><thead><tr><th>Öğrenci</th><th>Seviye</th><th>Tarih</th><th class="n">Puan</th></tr></thead><tbody>${Lg.map(r=>`<tr data-log="${esc(r.a)}"><td><b>${esc(r.n)}</b> <span class="muted small">@${esc(r.u)}</span></td><td>${esc(META[r.l]?.n||r.l)} · ${r.m==='sinav'?'Sınav':'Çalışma'}</td><td class="muted small">${fmtD(r.e)}</td><td class="n"><span class="badge ${r.p>=70?'ok':r.p>=50?'warn':'bad'}">%${r.p} · ${r.got}/${r.tot}</span></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Henüz sonuç yok. Öğrenciler sınavı bitirince «WhatsApp ile gönder» ile sana kod atacak.</div>'}</div>`}
+function adminStudents(){const by={};alog().forEach(r=>{(by[r.u]=by[r.u]||{n:r.n,list:[]}).list.push(r)});const ids=Object.keys(by);
  if(!ids.length)return '<div class="card pad"><div class="empty">Sonuç kodu ekledikçe her öğrencinin ortalaması ve zayıf konuları burada toplanır.</div></div>';
- return `<div class="tlist" style="gap:14px">${ids.map(u=>{const s=by[u],avg=Math.round(s.list.reduce((a,r)=>a+r.p,0)/s.list.length),agg={};s.list.forEach(r=>Object.entries(r.tp).forEach(([t,[w,n]])=>{const x=agg[t]||(agg[t]=[0,0]);x[0]+=w;x[1]+=n}));const wt=Object.entries(agg).filter(([,v])=>v[0]>0).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]).slice(0,4);
-  return `<div class="card pad"><div class="ch"><h2>${esc(s.n)} <span class="muted small" style="font-weight:400">@${esc(u)}</span></h2><span class="badge ${avg>=70?'ok':avg>=50?'warn':'bad'}">Ortalama %${avg} · ${s.list.length} sınav</span></div>${wt.length?`<div class="tlist">${wt.map(([t,[w,n]])=>`<button class="trow" data-topic="${t}"><b>${esc(BANK.topics[t]?.[0]||t)}</b><small>${w}/${n} yanlış</small><span class="m"><i style="width:${pct(w,n)}%"></i></span></button>`).join('')}</div>`:'<p class="muted">Hatası yok.</p>'}</div>`}).join('')}</div>`}
-function adminUsers(){const U=curUsers(),dr=draft();
- let h='';if(dr)h+=`<div class="banner"><b>Yayınlanmamış değişiklik var.</b> Yeni kullanıcılar ve şifreler, users.json dosyasını GitHub'a yükleyene kadar çalışmaz.<ol class="steps"><li>«users.json'u kopyala»ya bas.</li><li>«GitHub'da aç»a bas; açılan sayfada sağ üstteki kalem simgesine dokun.</li><li>İçindeki her şeyi sil, kopyaladığını yapıştır.</li><li>«Commit changes» butonuna bas. 1–2 dakika içinde yeni şifreler çalışır.</li></ol><div class="row" style="margin-top:10px"><button class="btn" id="ucopy">users.json'u kopyala</button><a class="btn sec" href="https://github.com/sercanesiktas/sercanesiktas.github.io/blob/main/rusca/users.json" target="_blank" rel="noopener">GitHub'da aç</a><button class="btn ghost" id="udone">Yükledim</button><button class="btn ghost" id="uundo">Değişiklikleri geri al</button></div></div>`;
- h+=`<div class="card pad" style="margin-bottom:18px"><div class="ch"><h2>Yeni öğrenci ekle</h2></div><div class="ugrid"><div><label class="lbl" for="nid">Kullanıcı adı</label><input class="inp" id="nid" placeholder="ör. ayse" autocapitalize="none" spellcheck="false"></div><div><label class="lbl" for="nname">Görünen ad</label><input class="inp" id="nname" placeholder="ör. Ayşe"></div><button class="btn" id="nadd">Ekle ve şifre üret</button></div><p class="muted small" style="margin:10px 0 0">Kullanıcı adı küçük harf, rakam, nokta ya da tire olabilir. Şifre otomatik ve kolay üretilir (ör. elma-4821).</p></div>`;
- h+=`<div class="card pad"><div class="ch"><h2>Kullanıcılar</h2><span class="small muted">${U.users.length} hesap</span></div><div class="scroll"><table class="stack"><thead><tr><th>Kullanıcı</th><th>Rol</th><th class="n">İşlem</th></tr></thead><tbody>${U.users.map(u=>`<tr style="cursor:default"><td><b>${esc(u.name)}</b> <span class="muted small">@${esc(u.id)}</span></td><td>${u.admin?'<span class="badge brand">Yönetici</span>':'<span class="badge">Öğrenci</span>'}</td><td class="n"><button class="btn sec" data-reset="${esc(u.id)}">Yeni şifre</button> ${u.id===ME.id?'':`<button class="btn ghost" data-del="${esc(u.id)}">Sil</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;return h}
-const WORDS=['elma','deniz','kedi','bulut','kitap','masa','limon','yildiz','gunes','nehir','orman','kalem','martı','ceviz','portakal','zeytin'].filter(w=>/^[a-z]+$/.test(w));
-const genPw=()=>`${WORDS[crypto.getRandomValues(new Uint32Array(1))[0]%WORDS.length]}-${1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000}`;
-function credModal(u,pw){const t=`Rusça Deneme Sınavı\n${SITE}\nKullanıcı adı: ${u.id}\nŞifre: ${pw}`;modal(`<h3>${esc(u.name)} için giriş bilgisi</h3><p class="muted small">Bu şifre bir daha gösterilmez; şimdi kopyala ya da gönder. users.json'u GitHub'a yükleyince çalışmaya başlar.</p><div class="cred">${esc(t)}</div><div class="row"><button class="btn" id="cc">Kopyala</button><a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp ile gönder</a><button class="btn ghost" data-close>Kapat</button></div>`);$('#cc').onclick=()=>copy(t)}
+ return `<div class="stack2">${ids.map(u=>{const s=by[u],avg=Math.round(s.list.reduce((a,r)=>a+r.p,0)/s.list.length),agg={};s.list.forEach(r=>Object.entries(r.tp).forEach(([t,[w,n]])=>{const x=agg[t]||(agg[t]=[0,0]);x[0]+=w;x[1]+=n}));const wt=Object.entries(agg).filter(([t,v])=>v[0]>0&&t!=='dinleme').sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]).slice(0,5);
+  return `<div class="card pad"><div class="ch"><h2>${esc(s.n)} <span class="muted small" style="font-weight:400">@${esc(u)}</span></h2><span class="badge ${avg>=70?'ok':avg>=50?'warn':'bad'}">Ortalama %${avg} · ${s.list.length} sınav</span></div>${wt.length?wt.map(([t,[w,n]])=>`<button class="trow" data-topic="${t}"><b>${esc(BANK.topics[t]?.[0]||t)}</b><small>${w}/${n} yanlış</small><span class="m"><i style="width:${pct(w,n)}%"></i></span></button>`).join(''):'<p class="muted">Dilbilgisi hatası yok.</p>'}</div>`}).join('')}</div>`}
+function adminUsers(){const U=curUsers(),dr=draft();let h='';
+ if(dr)h+=`<div class="banner"><b>Yayınlanmamış değişiklik var.</b> Yeni kullanıcılar ve şifreler, users.json'u GitHub'a yükleyene kadar çalışmaz.<ol class="steps"><li>«users.json'u kopyala»ya bas.</li><li>«GitHub'da aç»a bas; açılan sayfada kalem simgesine dokun.</li><li>İçindekileri sil, kopyaladığını yapıştır.</li><li>«Commit changes»e bas. 1–2 dakika sonra çalışır.</li></ol><div class="row" style="margin-top:10px"><button class="btn" id="ucopy">users.json'u kopyala</button><a class="btn sec" href="https://github.com/sercanesiktas/sercanesiktas.github.io/blob/main/rusca/users.json" target="_blank" rel="noopener">GitHub'da aç</a><button class="btn ghost" id="udone">Yükledim</button><button class="btn ghost" id="uundo">Geri al</button></div></div>`;
+ h+=`<div class="card pad" style="margin-bottom:16px"><div class="ch"><h2>Yeni öğrenci ekle</h2></div><div class="ugrid"><div><label class="lbl" for="nid">Kullanıcı adı</label><input class="inp" id="nid" placeholder="ör. ayse" autocapitalize="none" spellcheck="false"></div><div><label class="lbl" for="nname">Görünen ad</label><input class="inp" id="nname" placeholder="ör. Ayşe"></div><button class="btn" id="nadd" style="min-height:52px">Ekle ve şifre üret</button></div><p class="muted small" style="margin:10px 0 0">Kullanıcı adı küçük harf, rakam, nokta ya da tire olabilir. Şifre kolay üretilir (ör. elma-4821).</p></div>`;
+ h+=`<div class="card pad"><div class="ch"><h2>Kullanıcılar</h2><span class="small muted">${U.users.length} hesap</span></div><table class="stack"><tbody>${U.users.map(u=>`<tr><td><b>${esc(u.name)}</b> <span class="muted small">@${esc(u.id)}</span> ${u.admin?'<span class="badge blue">Yönetici</span>':''}</td><td class="n"><button class="btn sec" data-reset="${esc(u.id)}">Yeni şifre</button> ${u.id===ME.id?'':`<button class="btn ghost" data-del="${esc(u.id)}">Sil</button>`}</td></tr>`).join('')}</tbody></table></div>`;return h}
+const WORDS=['elma','deniz','kedi','bulut','kitap','masa','limon','yildiz','gunes','nehir','orman','kalem','ceviz','zeytin','portakal','balik'];
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n,genPw=()=>`${WORDS[rnd(WORDS.length)]}-${1000+rnd(9000)}`;
+function credModal(u,pw){const t=`Rusça Deneme Sınavı\n${SITE}\nKullanıcı adı: ${u.id}\nŞifre: ${pw}`;modal(`<h3>${esc(u.name)} için giriş bilgisi</h3><p class="muted small">Bu şifre bir daha gösterilmez; şimdi gönder. users.json'u GitHub'a yükleyince çalışmaya başlar.</p><div class="cred">${esc(t)}</div><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp ile gönder</a><button class="btn sec" id="cc">Kopyala</button><button class="btn ghost" data-close>Kapat</button></div>`);$('#cc').onclick=()=>copy(t)}
 async function setDraft(fn){const U=JSON.parse(JSON.stringify(curUsers()));await fn(U);ls.set(DRAFTK,U);renderAdmin()}
-$('#admin').addEventListener('click',async e=>{const b=e.target.closest('button,tr');if(!b)return;
+$('#admin').addEventListener('click',async e=>{const b=e.target.closest('button,tr[data-log]');if(!b)return;
  if(b.dataset.atab){atab=b.dataset.atab;renderAdmin();return}
  if(b.dataset.topic){lessonModal(b.dataset.topic);return}
- if(b.id==='addc'){const txt=$('#codes').value,codes=txt.match(/RS1z?\.[A-Za-z0-9_-]+/g)||[];if(!codes.length){toast('Metinde sonuç kodu bulunamadı');return}const Lg=alog();let add=0,bad=0;for(const c of codes){try{const r=await unseal(c);if(!Lg.some(x=>x.a===r.a)){Lg.push(r);add++}}catch(x){bad++}}ls.set(LOGK,Lg);toast(`${add} sonuç eklendi${bad?`, ${bad} kod okunamadı`:''}`);renderAdmin();return}
- if(b.id==='exp'){const blob=new Blob([JSON.stringify(alog(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rusca-sonuclar-yedek.json';a.click();return}
+ if(b.id==='addc'){const codes=$('#codes').value.match(/RS1z?\.[A-Za-z0-9_-]+/g)||[];if(!codes.length){toast('Metinde sonuç kodu bulunamadı');return}const Lg=alog();let add=0,bad=0;for(const c of codes){try{const r=await unseal(c);if(!Lg.some(x=>x.a===r.a)){Lg.push(r);add++}}catch(x){bad++}}ls.set(LOGK,Lg);toast(`${add} sonuç eklendi${bad?`, ${bad} kod okunamadı`:''}`);renderAdmin();return}
+ if(b.id==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(alog(),null,1)],{type:'application/json'}));a.download='rusca-sonuclar-yedek.json';a.click();return}
  if(b.dataset.log){logModal(b.dataset.log);return}
  if(b.id==='nadd'){const id=$('#nid').value.trim().toLowerCase(),name=$('#nname').value.trim()||id;if(!/^[a-z0-9._-]{2,24}$/.test(id)){toast('Kullanıcı adı: 2–24 karakter, küçük harf/rakam/nokta/tire');return}if(curUsers().users.some(u=>u.id===id)){toast('Bu kullanıcı adı zaten var');return}const pw=genPw();await setDraft(async U=>{U.users.push({id,name,admin:false,...await wrapFor(pw)})});credModal({id,name},pw);return}
  if(b.dataset.reset){const id=b.dataset.reset;confirmBox(`@${id} için yeni şifre üretilecek. Eski şifre, users.json'u yükleyince çalışmaz.`,async()=>{const pw=genPw();let nm=id;await setDraft(async U=>{const u=U.users.find(x=>x.id===id);nm=u.name;Object.assign(u,await wrapFor(pw))});credModal({id,name:nm},pw)},'Yeni şifre üret');return}
- if(b.dataset.del){const id=b.dataset.del;confirmBox(`@${id} kullanıcısı silinecek (users.json'u yükleyince giriş yapamaz).`,()=>setDraft(U=>{U.users=U.users.filter(x=>x.id!==id)}),'Sil');return}
+ if(b.dataset.del){const id=b.dataset.del;confirmBox(`@${id} silinecek (users.json'u yükleyince giriş yapamaz).`,()=>setDraft(U=>{U.users=U.users.filter(x=>x.id!==id)}),'Sil');return}
  if(b.id==='ucopy'){copy(JSON.stringify(draft(),null,1),'users.json kopyalandı');return}
  if(b.id==='udone'){confirmBox('GitHub\'a yüklediysen taslak temizlenecek ve liste sitedeki dosyadan yeniden okunacak.',async()=>{ls.del(DRAFTK);try{USERS=await loadJSON('users.json')}catch(x){}renderAdmin()},'Temizle');return}
- if(b.id==='uundo'){confirmBox('Yayınlanmamış tüm kullanıcı değişiklikleri silinecek.',()=>{ls.del(DRAFTK);renderAdmin()},'Geri al');return}});
+ if(b.id==='uundo'){confirmBox('Yayınlanmamış tüm kullanıcı değişiklikleri silinecek.',()=>{ls.del(DRAFTK);renderAdmin()},'Geri al')}});
 $('#admin').addEventListener('change',e=>{if(e.target.id!=='imp')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{const arr=JSON.parse(t),Lg=alog();let n=0;arr.forEach(r=>{if(r&&r.a&&!Lg.some(x=>x.a===r.a)){Lg.push(r);n++}});ls.set(LOGK,Lg);toast(`${n} kayıt yüklendi`);renderAdmin()}).catch(()=>toast('Yedek dosyası okunamadı'))});
-function logModal(a){const r=alog().find(x=>x.a===a);if(!r)return;const B=L(r.l);
- const find=id=>{let m=byId(B.mc,id);if(m)return{q:m[2],right:m[3][m[4]],t:m[1]};let g=byId(B.gaps,id);if(g)return{q:g[2].replace('___','…')+' '+g[3],right:g[4][0],t:g[1]};const[lid,qi]=id.split('.');const T=byId(B.listen,lid);if(T){const q=T.qs[+qi];return{q:`${T.title}: ${q[0]}`,right:q[1][q[2]],t:'dinleme'}}return{q:id,right:'?',t:'dinleme'}};
- const rate=['Zorlandım','İdare eder','Rahattım'],wt=Object.entries(r.tp).filter(([,v])=>v[0]>0).sort((a,b)=>b[1][0]-a[1][0]);
- modal(`<p class="kicker">${esc(META[r.l]?.n)} · ${r.m==='sinav'?'Sınav':'Çalışma'} modu · ${fmtD(r.e)} · ${fmtDur(r.d)}</p><h3>${esc(r.n)} — %${r.p} (${r.got}/${r.tot})</h3>
- <div class="secrows" style="padding:12px 0;border:0">${[['Dinleme',r.R.d],['Test',r.R.t],['Boşluk',r.R.y]].map(([n,[x,y]])=>`<div class="srow"><span>${n}</span><span class="bar"><i style="width:${pct(x,y)}%"></i></span><span>${x}/${y}</span></div>`).join('')}</div>
- <p class="small muted">Öz değerlendirme — yazma: ${r.self.w==null?'—':rate[r.self.w]} · konuşma: ${r.self.k.map(v=>v==null?'—':rate[v]).join(', ')}</p>
- ${wt.length?`<h4 style="margin:14px 0 6px">Zayıf konular</h4><div class="row">${wt.map(([t,[w,n]])=>`<button class="badge bad" style="border:0" data-topic="${t}">${esc(BANK.topics[t]?.[0]||t)} · ${w}/${n}</button>`).join('')}</div>`:''}
- ${r.x.length?`<h4 style="margin:16px 0 6px">Yanlış / boş cevaplar</h4>${r.x.map(([id,gv])=>{const f=find(id);return `<div class="ri"><span class="ic ${gv==null?'em':'no'}">${gv==null?'–':'✕'}</span><div><div class="q ru">${esc(f.q)}</div><div class="a">${gv==null?'Boş':`<s>${esc(gv)}</s>`} · Doğrusu: <b>${esc(f.right)}</b></div></div></div>`}).join('')}`:''}
- ${r.wt?`<h4 style="margin:16px 0 6px">Yazdığı metin</h4><div class="model ru" style="border-color:var(--brand2)">${esc(r.wt)}</div>`:''}
+function logModal(a){const r=alog().find(x=>x.a===a);if(!r)return;const B=L(r.l),rt=['Zorlandım','İdare eder','Rahattım'],sk=(r.self&&r.self.k)||[];
+ const find=id=>{const m=byId(B.mc,id);if(m)return{q:m[2],right:m[3][m[4]]};const g=byId(B.gaps,id);if(g)return{q:g[2].replace('___','…')+' '+g[3],right:g[4][0]};const[lid,qi]=id.split('.'),T=byId(B.listen,lid);if(T){const q=T.qs[+qi];return{q:`${T.title}: ${q[0]}`,right:q[1][q[2]]}}return{q:id,right:'?'}};
+ const wt=Object.entries(r.tp).filter(([,v])=>v[0]>0).sort((a,b)=>b[1][0]-a[1][0]);
+ modal(`<p class="kick">${esc(META[r.l]?.n)} · ${r.m==='sinav'?'Sınav':'Çalışma'} · ${fmtD(r.e)} · ${fmtDur(r.d)}</p><h3>${esc(r.n)} — %${r.p} (${r.got}/${r.tot})</h3><div class="secs" style="margin:12px 0">${[['Dinleme',r.R.d],['Test',r.R.t],['Boşluk',r.R.y]].map(([n,[x,y]])=>`<div class="srow"><span>${n}</span><span class="sbar"><i style="width:${pct(x,y)}%"></i></span><span>${x}/${y}</span></div>`).join('')}</div>
+ ${wt.length?`<h4 style="margin:14px 0 8px">Zayıf konular</h4><div class="row">${wt.map(([t,[w,n]])=>`<button class="badge bad" style="border:0" data-topic="${t}">${esc(BANK.topics[t]?.[0]||t)} · ${w}/${n}</button>`).join('')}</div>`:''}
+ <h4 style="margin:16px 0 6px">Konuşma</h4>${(r.sp||[]).map((s,i)=>`<div class="ri"><span class="ic em">${i+1}</span><div><div class="a">Öz değerlendirme: ${sk[i]==null?'—':rt[sk[i]]}${s.c!=null?` · örnek cevap kapsamı %${s.c}`:''}</div>${s.t?`<div class="q" lang="ru">«${esc(s.t)}»</div>`:'<div class="a">Mikrofon kullanılmadı.</div>'}</div></div>`).join('')||'<p class="muted small">Konuşma verisi yok.</p>'}
+ ${r.x.length?`<h4 style="margin:16px 0 6px">Yanlış / boş cevaplar (${r.x.length})</h4>${r.x.map(([id,gv])=>{const f=find(id);return `<div class="ri"><span class="ic ${gv==null?'em':'no'}">${gv==null?'–':'✕'}</span><div><div class="q" lang="ru">${esc(f.q)}</div><div class="a">${gv==null?'Boş':`<s>${esc(gv)}</s>`} · Doğrusu: <b>${esc(f.right)}</b></div></div></div>`}).join('')}`:''}
+ ${r.wt?`<h4 style="margin:16px 0 6px">Yazdığı metin <span class="muted small" style="font-weight:400">· öz değerlendirme: ${r.self.w==null?'—':rt[r.self.w]}</span></h4><div class="model" lang="ru" style="border-color:var(--blue)">${esc(r.wt)}</div>`:''}
  <div class="row" style="margin-top:18px"><button class="btn" data-close>Kapat</button><button class="btn ghost" id="ldel">Kaydı sil</button></div>`);
- $('#ldel').onclick=()=>{ls.set(LOGK,alog().filter(x=>x.a!==a));closeModal();renderAdmin()};
+ $('#ldel').onclick=()=>confirmBox('Bu sonuç kaydı silinecek.',()=>{ls.set(LOGK,alog().filter(x=>x.a!==a));renderAdmin()},'Sil');
  $$('#mbox [data-topic]').forEach(b=>b.onclick=()=>lessonModal(b.dataset.topic))}
 
-/* ---------- routing ---------- */
-function route(){if(!ME){show('login');return}stopTTS();if(AT&&location.hash!=='#sinav'){persistTime();clearInterval(tick);AT=null}
- const h=location.hash.slice(1);
- if(h==='sinav')openExam();
- else if(h.startsWith('sonuc-'))renderResult(h.slice(6));
- else if(h==='admin'){renderAdmin()}
- else{ADMINVIEW=false;show('panel');renderPanel()}}
+/* ================= routing ================= */
+function route(){if(!ME){show('login');return}stopAll();$('#sheet').hidden=true;if(AT&&location.hash!=='#sinav'){persistTime();clearInterval(tick);AT=null}
+ const h=location.hash.slice(1);if(h==='sinav')openExam();else if(h.startsWith('sonuc-'))renderResult(h.slice(6));else if(h==='admin')renderAdmin();else renderPanel()}
 window.addEventListener('hashchange',route);
 window.addEventListener('pagehide',()=>{if(AT)persistTime()});
-async function start(){try{if(!USERS)USERS=await loadJSON('users.json')}catch(e){}route()}
-(async()=>{const s=ls.get('rf3-sess',null)||ss.get('rf3-sess');if(s&&s.k){try{await openBank(b64d(s.k));ME={id:s.id,name:s.name,admin:s.admin};await start();return}catch(e){ls.del('rf3-sess');ss.del('rf3-sess')}}show('login')})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSR();stopRec()}});
+(async()=>{const s=ls.get('rf3-sess',null)||ss.get('rf3-sess');if(s&&s.k){try{await openBank(b64d(s.k));ME={id:s.id,name:s.name,admin:s.admin};try{USERS=await loadJSON('users.json')}catch(e){}route();return}catch(e){ls.del('rf3-sess');ss.del('rf3-sess')}}show('login')})();
 }
 </script>
 </body>
