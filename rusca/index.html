@@ -380,14 +380,14 @@ ol.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:3
 <section id="login" hidden>
  <div class="lcopy"><div class="lbrand"><span class="mark">Р</span>Rusça Deneme Sınavı</div><h1 class="dsp">Finale hazırlık, ünite ünite.</h1><p>«Дорога в Россию» 1. kitabın 1–15. üniteleri. Üniteleri sen seçersin, her sınav yeni sorularla gelir; bitince hangi konuda hata yaptığını ve o konunun kuralını görürsün.</p><div class="lchips"><span>Ünite seçimi</span><span>45 soruluk test</span><span>Dinleme</span><span>Yazma</span><span>Mikrofonla konuşma</span><span>Hataya göre konu anlatımı</span></div></div>
  <form class="lcard" id="lf" autocomplete="on">
-  <h2>Giriş yap</h2><p class="muted small">Kullanıcı adını ve şifreni Sercan'dan alabilirsin.</p>
+  <h2>Yönetici girişi</h2><p class="muted small">Bu ekran sadece Sercan için. Sınava girmek için giriş gerekmez.</p>
   <div class="err" id="lerr" role="alert" hidden></div>
   <div class="field"><label class="lbl" for="uid">Kullanıcı adı</label><input class="inp" id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
   <div class="field"><label class="lbl" for="upw">Şifre</label><div class="pw"><input class="inp" id="upw" name="password" type="password" autocomplete="current-password" required><button type="button" id="pwt">Göster</button></div></div>
   <label class="check"><input type="checkbox" id="rem" checked> Bu cihazda beni hatırla</label>
   <button class="btn lg block" id="lbtn">Giriş yap</button>
-  <p class="muted small" style="margin:16px 0 0">Sorular şifreli saklanır; giriş yapmadan içerik görüntülenemez.</p>
- </form>
+  
+ <a class="btn ghost block" href="#panel" style="margin-top:10px">← Sınava dön</a></form>
 </section>
 
 <!-- ============ TOP BAR ============ -->
@@ -462,24 +462,26 @@ async function unseal(code){const m=code.trim().match(/RS1(z?)\.([A-Za-z0-9_-]+)
 $('#pwt').onclick=()=>{const i=$('#upw');i.type=i.type==='password'?'text':'password';$('#pwt').textContent=i.type==='password'?'Göster':'Gizle'};
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const id=$('#uid').value.trim().toLowerCase(),pw=$('#upw').value.trim(),err=$('#lerr'),b=$('#lbtn');err.hidden=true;b.disabled=true;b.textContent='Kontrol ediliyor…';
  try{USERS=await loadJSON('users.json');const u=USERS.users.find(x=>x.id===id);if(!u)throw new Error('bad');const k=await kek(pw,b64d(u.salt),USERS.iter);let raw;try{raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(u.iv)},k,b64d(u.wk)))}catch(x){throw new Error('bad')}
-  await openBank(raw);ME={id:u.id,name:u.name,admin:!!u.admin,shared:!!u.shared};const s={...ME,k:b64e(raw)};applyName();if($('#rem').checked)ls.set('rf3-sess',s);else ss.set('rf3-sess',s);$('#upw').value='';route();
+  await openBank(raw);ME={id:u.id,name:u.name,admin:!!u.admin,shared:!!u.shared};const s={...ME,k:b64e(raw)};applyName();if($('#rem').checked)ls.set('rf3-sess',s);else ss.set('rf3-sess',s);$('#upw').value='';if(location.hash==='#yonetici')location.hash=ME.admin?'admin':'panel';else route();
  }catch(x){err.textContent=x.message==='bad'?'Kullanıcı adı ya da şifre yanlış.':'Bağlantı sorunu. İnternetini kontrol edip tekrar dene.';err.hidden=false}
  b.disabled=false;b.textContent='Giriş yap'});
-function logout(){stopAll();ls.del('rf3-sess');ls.del('rf3-dname');ss.del('rf3-sess');K=KRAW=BANK=ME=null;history.replaceState(null,'',location.pathname);show('login')}
+const PUBK='w7AgBcMl9lOV9lDBQ+uEz2htcyMjE9O8NaXko15Bqwc=';
+async function guest(){await openBank(b64d(PUBK));ME={id:'ogrenci',name:'Öğrenci',admin:false,shared:true};applyName();ls.set('rf3-sess',{...ME,k:PUBK})}
+function logout(){stopAll();ls.del('rf3-sess');ss.del('rf3-sess');K=KRAW=BANK=ME=null;history.replaceState(null,'',location.pathname);location.reload()}
 
 /* ================= shell ================= */
 const VIEWS=['login','panel','exam','result','admin'];let CUR='';
 function show(v){CUR=v;VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#topbar').hidden=v==='login'||v==='exam';$('#boot').hidden=true;$('#menu').hidden=true;
  if(ME){$('#tabs').innerHTML=[['panel','Panelim'],...(ME.admin?[['admin','Yönetim']]:[])].map(([k,t])=>`<button data-go="${k}" aria-current="${v===k||(v==='result'&&k==='panel')}">${t}</button>`).join('');$('#av').textContent=(ME.name[0]||'?').toUpperCase();$('#meName').textContent=ME.name}
  window.scrollTo({top:0})}
-$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>@${esc(ME.id)} · ${ME.admin?'Yönetici':'Öğrenci'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}${ME.shared?'<button id="mname">Adımı değiştir</button>':''}<button id="mlib">Konu anlatımları</button><button id="mout" style="color:var(--bad)">Çıkış yap</button>`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};if($('#mname'))$('#mname').onclick=()=>{m.hidden=true;askName(false)};$('#mout').onclick=()=>{m.hidden=true;confirmBox('Bu cihazdaki oturumun kapanacak. Sınav geçmişin silinmez.',logout,'Çıkış yap')}};
+$('#meBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.innerHTML=`<div class="who"><b>${esc(ME.name)}</b><small>${ME.admin?'Yönetici':'Sınav geçmişin bu telefonda'}</small></div><button data-go="panel">Panelim</button>${ME.admin?'<button data-go="admin">Yönetim</button>':''}${ME.shared?'<button id="mname">Adımı değiştir</button>':''}<button id="mlib">Konu anlatımları</button>${ME.admin?'<button id="mout" style="color:var(--bad)">Yönetici çıkışı</button>':'<button data-go="yonetici" style="color:var(--mute)">Yönetici girişi</button>'}`;m.hidden=!m.hidden;$('#mlib').onclick=()=>{m.hidden=true;libraryModal()};if($('#mname'))$('#mname').onclick=()=>{m.hidden=true;askName(false)};if($('#mout'))$('#mout').onclick=()=>{m.hidden=true;confirmBox('Yönetici oturumu kapanacak.',logout,'Çıkış yap')}};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#menu').hidden=true;location.hash=g.dataset.go;return}if(!e.target.closest('#menu,#meBtn'))$('#menu').hidden=true});
 const META={kolay:{n:'Kolay',ru:'Лёгкий',e:'А',c:'var(--lk)',s:'Temel kalıplar: Это/кто/что, мой–моя, çoğul, чей, знать, нравится.'},orta:{n:'Orta',ru:'Средний',e:'Б',c:'var(--lo)',s:'Haller ve fiiller: 4. ve 6. hal, учить–учиться, говорить, любить, ulaşım.'},zor:{n:'Zor',ru:'Трудный',e:'В',c:'var(--lz)',s:'Geçmiş zaman, НСВ/СВ, идти–ходить–ездить, к кому, хотеть, мочь, saat.'}};
 const SECN={d:'Dinleme',t:'Test',y:'Boşluk doldurma'};
 const sfx=()=>ME.shared?'-'+norm(ME.name).replace(/\s+/g,'_'):'';
 const hk=()=>'rf3-hist-'+ME.id+sfx(),ck=()=>'rf3-cur-'+ME.id+sfx(),hist=()=>ls.get(hk(),[]);
 function applyName(){if(ME&&ME.shared){const n=ls.get('rf3-dname',null);if(n)ME.name=n}}
-function askName(first){const m=$('#modal');modal(`<h3>${first?'Hoş geldin!':'Adını değiştir'}</h3><p class="muted">${first?'Bu ortak bir hesap. Sonuçlarının sana ait olduğu belli olsun diye adını ve soyadını yaz.':'Yeni adını yaz. Geçmişin bu ada göre ayrı tutulur.'}</p><div class="field"><label class="lbl" for="dname">Adın soyadın</label><input class="inp" id="dname" autocomplete="name" value="${first?'':esc(ME.name)}" placeholder="ör. Ayşe Yılmaz"></div><div class="row"><button class="btn" id="dsave">Devam et</button>${first?'':'<button class="btn sec" data-close>Vazgeç</button>'}</div>`);if(first)m.dataset.lock='1';const sv=()=>{const v=$('#dname').value.trim().replace(/\s+/g,' ');if(v.length<2){toast('Adını yaz');return}ls.set('rf3-dname',v.slice(0,40));ME.name=v.slice(0,40);closeModal();route()};$('#dsave').onclick=sv;$('#dname').onkeydown=e=>{if(e.key==='Enter')sv()};setTimeout(()=>$('#dname')?.focus(),50)}
+function askName(first){const m=$('#modal');modal(`<h3>${first?'Hoş geldin!':'Adını değiştir'}</h3><p class="muted">${first?'Başlamadan önce adını ve soyadını yaz. Sınav geçmişin bu telefonda adınla saklanır.':'Yeni adını yaz. Geçmişin bu ada göre ayrı tutulur.'}</p><div class="field"><label class="lbl" for="dname">Adın soyadın</label><input class="inp" id="dname" autocomplete="name" value="${first?'':esc(ME.name)}" placeholder="ör. Ayşe Yılmaz"></div><div class="row"><button class="btn" id="dsave">Devam et</button>${first?'':'<button class="btn sec" data-close>Vazgeç</button>'}</div>`);if(first)m.dataset.lock='1';const sv=()=>{const v=$('#dname').value.trim().replace(/\s+/g,' ');if(v.length<2){toast('Adını yaz');return}ls.set('rf3-dname',v.slice(0,40));ME.name=v.slice(0,40);closeModal();route()};$('#dsave').onclick=sv;$('#dname').onkeydown=e=>{if(e.key==='Enter')sv()};setTimeout(()=>$('#dname')?.focus(),50)}
 const L=()=>BANK;
 const byId=(arr,id)=>arr.find(x=>Array.isArray(x)?x[0]===id:x.id===id);
 
@@ -749,12 +751,12 @@ function logModal(a){const r=alog().find(x=>x.a===a);if(!r)return;const B=L(r.l)
  $$('#mbox [data-topic]').forEach(b=>b.onclick=()=>lessonModal(b.dataset.topic))}
 
 /* ================= routing ================= */
-function route(){if(!ME){show('login');return}if(ME.shared&&!ls.get('rf3-dname',null)){show('panel');$('#panel').innerHTML='';askName(true);return}stopAll();$('#sheet').hidden=true;if(AT&&location.hash!=='#sinav'){persistTime();clearInterval(tick);AT=null}
+function route(){if(location.hash==='#yonetici'&&(!ME||!ME.admin)){stopAll();show('login');return}if(!ME){show('login');return}if(ME.shared&&!ls.get('rf3-dname',null)){show('panel');$('#panel').innerHTML='';askName(true);return}stopAll();$('#sheet').hidden=true;if(AT&&location.hash!=='#sinav'){persistTime();clearInterval(tick);AT=null}
  const h=location.hash.slice(1);if(h==='sinav')openExam();else if(h.startsWith('sonuc-'))renderResult(h.slice(6));else if(h==='admin')renderAdmin();else renderPanel()}
 window.addEventListener('hashchange',route);
 window.addEventListener('pagehide',()=>{if(AT)persistTime()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSR();stopRec()}});
-(async()=>{const s=ls.get('rf3-sess',null)||ss.get('rf3-sess');if(s&&s.k){try{await openBank(b64d(s.k));ME={id:s.id,name:s.name,admin:s.admin,shared:!!s.shared};applyName();try{USERS=await loadJSON('users.json')}catch(e){}route();return}catch(e){ls.del('rf3-sess');ss.del('rf3-sess')}}show('login')})();
+(async()=>{const s=ls.get('rf3-sess',null)||ss.get('rf3-sess');if(s&&s.k){try{await openBank(b64d(s.k));ME={id:s.id,name:s.name,admin:s.admin,shared:!!s.shared};applyName();try{USERS=await loadJSON('users.json')}catch(e){}route();return}catch(e){ls.del('rf3-sess');ss.del('rf3-sess')}}try{await guest();route()}catch(e){$('#boot').textContent='Bağlantı sorunu. Sayfayı yenile.'}})();
 }
 </script>
 </body>
