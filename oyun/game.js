@@ -203,7 +203,8 @@ function director(dt){
   }
   if (goldT <= 0){ goldT = 30 + Math.random() * 10; spawn('gold'); sfx('gem', .5); }
 }
-function addText(x, y, s, c = '#fff', size = 22){ const big = size >= 28; texts.push({ x, y: Math.max(y, 220 * S), s, c, size, big, max: big ? 1.4 : .8, life: big ? 1.4 : .8 }); }
+function addText(x, y, s, c = '#fff', size = 22){ const big = size >= 28 && !/^[+\-]?\d/.test(s);
+  if (big){ if (texts.some(q => q.big && q.life > q.max - .7)) return; for (const q of texts) if (q.big) q.life = Math.min(q.life, .25); } texts.push({ x, y: Math.max(y, 220 * S), s, c, size, big, max: big ? 1.4 : .8, life: big ? 1.4 : .8 }); }
 function burst(x, y, c, n = 14, sp = 1){
   if (parts.length > 380) parts.splice(0, 120);
   for (let i = 0; i < n; i++){ const a = Math.random() * 6.283, v = rnd(.3, 1) * 260 * S * sp;
@@ -245,7 +246,7 @@ function step(dt){
   if ((DEMO && state === 'play') || state === 'menu'){            // reklam kaydı / menü arka planı için otomatik nişan
     let tgt = null, by = -1;
     for (const e of enemies) if (e.y > by && e.y > 60 * S){ by = e.y; tgt = e; }
-    aim = tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: PX + Math.sin(t) * 120 * S, y: 0 };
+    const wide = DEMO && Math.sin(t * .55) > .35; aim = wide ? { x: PX + Math.sin(t * 1.3) * W * .9, y: PY - 260 * S } : tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: PX + Math.sin(t) * 120 * S, y: 0 };
     moved = true;
   }
   const ta = clamp(Math.atan2(aim.x - PX, Math.max(PY - aim.y, 60 * S)), -1.3, 1.3);
@@ -307,7 +308,7 @@ function poly(cx, cy, r, n, rot){ ctx.beginPath(); for (let k = 0; k < n; k++){ 
 const BGC = new Image(); let bgcOK = false; BGC.onload = () => { bgcOK = true; }; BGC.src = 'bgcrystals.webp';
 const BGI = [[.14, .12, 96, 0, .018], [.86, .3, 128, 1, .013], [.1, .58, 120, 2, .015], [.9, .78, 88, 0, .02], [.2, .92, 110, 1, .012], [.78, .02, 80, 2, .017]].map((a, i) => ({ x: a[0], y: a[1], s: a[2], k: a[3], v: a[4], r: i * 1.7 }));
 function drawBgCrystals(dt){
-  if (!bgcOK) return; ctx.save(); ctx.globalAlpha = .5;
+  if (!bgcOK) return; ctx.save(); ctx.globalAlpha = .24;
   for (const c of BGI){ c.y += c.v * dt; if (c.y > 1.18) c.y = -.18; const sz = c.s * S, x = c.x * W, y = c.y * H;
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * .3 + c.r) * .12 + (c.k - 1) * .15); ctx.drawImage(BGC, c.k * 256, 0, 256, 256, -sz / 2, -sz / 2, sz, sz); ctx.restore(); }
   ctx.restore();
