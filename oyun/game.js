@@ -16,7 +16,7 @@ function resize(){
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   bc.width = Math.ceil(cv.width / 6); bc.height = Math.ceil(cv.height / 6); bc2.width = Math.ceil(cv.width / 16); bc2.height = Math.ceil(cv.height / 16);
   S = Math.min(W / 400, H / 780);
-  BX = W / 2; BY = H - 92 * S; PX = W / 2; PY = BY - 176 * S; LW = 10; RW = W - 10;
+  BX = W / 2; BY = H - 92 * S; PX = W / 2; PY = BY - 92 * S; LW = 10; RW = W - 10;
 }
 addEventListener('resize', resize); resize();
 
