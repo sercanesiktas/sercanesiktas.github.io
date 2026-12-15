@@ -10,7 +10,7 @@ const dayKey = (d = new Date()) => d.getFullYear() + '-' + (d.getMonth() + 1) + 
 /* ---------- veri ---------- */
 let best = store('zp-best', 0), gems = store('zp-gems', 0), SK = Object.assign({ own: [0], sel: 0 }, store('zp-skin', {})), GIFT = Object.assign({ day: '' }, store('zp-gift', {}));
 let soundOn = localStorage.getItem('zp-snd') !== '0';
-const PRICES = [0, 60, 120, 180, 260, 350, 450, 600], SKN = ['Buz', 'Gül', 'Altın', 'Zümrüt', 'Kor', 'Prizma', 'Kar', 'Lav'];
+const PRICES = [0, 60, 120, 180, 260, 350, 450, 600], SKN = ['Kırmızı', 'Mavi', 'Yeşil', 'Sarı', 'Pembe', 'Mor', 'Turuncu', 'Turkuaz'];
 const saveAll = () => { save('zp-best', best); save('zp-gems', gems); save('zp-skin', SK); save('zp-gift', GIFT); };
 
 /* ---------- ses ---------- */
@@ -32,7 +32,7 @@ const ui = () => { unlock(); sfx('ui', .6); };
 function setSound(on){ soundOn = on; localStorage.setItem('zp-snd', on ? '1' : '0'); if (musicG && ac) musicG.gain.setTargetAtTime(on ? .14 : 0, ac.currentTime, .1); $('sndimg').src = on ? 'ic-snd.webp' : 'ic-sndoff.webp'; }
 
 /* ---------- görseller ---------- */
-const IMG = {}; let loaded = 0; const NEED = ['pillars', 'orbs', 'gem', 'bg'];
+const IMG = {}; let loaded = 0; const NEED = ['rocks', 'ground', 'planes', 'orbs', 'gem', 'bg', 'puffs'];
 for (const n of NEED){ const im = new Image(); im.onload = () => { loaded++; }; im.src = n + '.webp'; IMG[n] = im; }
 
 /* ---------- ekran ---------- */
@@ -62,11 +62,11 @@ function flap(){
   if (state === 'ready'){ state = 'play'; document.body.classList.remove('waiting'); }
   if (state !== 'play') return;
   bird.vy = FLAP; bird.flap = 1; tone(520, .12, 'triangle', .08, 0, 820);
-  for (let i = 0; i < 4; i++) parts.push({ x: bird.x - 6, y: bird.y + 8, vx: rnd(-90, -30), vy: rnd(10, 90), life: .35, sz: rnd(2, 4), col: '255,255,255' });
+  parts.push({ x: bird.x - 40, y: bird.y + 6, vx: -80, vy: rnd(-10, 20), life: .5, puff: 1, sz: rnd(.8, 1.2) });
 }
 function die(){
   if (state !== 'play') return; state = 'dead'; deadT = 0; shake = 14; flash = 1; sfx('big_kill', .8); buzz(120);
-  const col = ORBC[SK.sel]; for (let i = 0; i < 26; i++){ const a = rnd(0, TAU), sp = rnd(120, 420); parts.push({ x: bird.x, y: bird.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 100, life: rnd(.5, 1), sz: rnd(3, 7), col, g: 1 }); }
+  const col = '255,255,255'; for (let i = 0; i < 18; i++){ const a = rnd(0, TAU), sp = rnd(120, 420); parts.push({ x: bird.x, y: bird.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 100, life: rnd(.5, 1), sz: rnd(3, 7), col, g: 1 }); }
 }
 function afterDeath(){
   if (!usedRevive && score >= 4){ state = 'revive'; let n = 5; $('rv-n').textContent = n; $('revive').classList.add('on'); clearInterval(rvIv); rvIv = setInterval(() => { n--; $('rv-n').textContent = Math.max(0, n); if (n <= 0){ clearInterval(rvIv); declineRevive(); } }, 1000); }
@@ -97,8 +97,9 @@ function update(dt){
     nextX -= speed * dt; if (pipes.length && pipes[0].x < -PW * 2) pipes.shift(); while (nextX < LW + 300) spawnPipe();
     for (const p of pipes){
       if (!p.passed && p.x + PW / 2 < bird.x){ p.passed = true; score++; theme = Math.floor(score / 15) % 4; renderHud(); tone(660 + Math.min(score, 30) * 8, .1, 'sine', .08); if (!sfx('ui', .35, 1.4 + Math.min(score, 30) * .02)) {} }
-      if (p.gem && !p.got && Math.abs(p.x - bird.x) < 26 && Math.abs(p.gy - bird.y) < 30){ p.got = true; runGems++; renderHud(); tone(1040, .18, 'triangle', .09, 0, 1560); texts.push({ x: p.x, y: p.gy - 20, s: '+1', life: 1 }); for (let i = 0; i < 8; i++) parts.push({ x: p.x, y: p.gy, vx: rnd(-130, 130), vy: rnd(-160, 60), life: .5, sz: rnd(2, 4), col: '120,240,255' }); }
-      if (!inv && Math.abs(p.x - bird.x) < PW / 2 + BR - 3 && (bird.y - BR + 3 < p.gy - p.gap / 2 || bird.y + BR - 3 > p.gy + p.gap / 2)) die();
+      if (p.gem && !p.got && Math.abs(p.x - bird.x) < 26 && Math.abs(p.gy - bird.y) < 30){ p.got = true; runGems++; renderHud(); tone(1040, .18, 'triangle', .09, 0, 1560); texts.push({ x: p.x, y: p.gy - 20, s: '+1', life: 1 }); for (let i = 0; i < 8; i++) parts.push({ x: p.x, y: p.gy, vx: rnd(-130, 130), vy: rnd(-160, 60), life: .5, sz: rnd(2, 4), col: '255,225,80' }); }
+      if (!inv){ const dx = Math.abs(p.x - bird.x), top = p.gy - p.gap / 2, bot = p.gy + p.gap / 2, dT = top - (bird.y - BR), dB = (bird.y + BR) - bot;
+        if ((dT > 0 && dx < 8 + 46 * Math.min(1, dT / 190) + BR * .5) || (dB > 0 && dx < 8 + 46 * Math.min(1, dB / 190) + BR * .5)) die(); }
     }
     if (bird.y + BR > GROUND && state === 'play'){ bird.y = GROUND - BR; die(); }
   }
@@ -110,47 +111,40 @@ function update(dt){
 const ORBC = ['94,240,255', '255,90,165', '255,207,58', '58,224,138', '255,50,70', '170,140,255', '190,215,255', '255,122,28'];
 const THUE = [225, 320, 160, 25];
 function drawBg(){
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#0f1250'; ctx.fillRect(0, 0, W, H);
-  const bg = IMG.bg; if (bg.complete && bg.width){ const sc = Math.max(W / bg.width, H / bg.height) * 1.04, w = bg.width * sc, h = bg.height * sc; ctx.drawImage(bg, (W - w) / 2 - Math.sin(gscroll * .002) * 8, (H - h) / 2, w, h); }
-  ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = `hsla(${THUE[theme]},70%,50%,.5)`; ctx.fillRect(0, 0, W, H); ctx.restore();
-  ctx.fillStyle = 'rgba(2,4,36,.42)'; ctx.fillRect(0, 0, W, H); const vg = ctx.createRadialGradient(W / 2, H * .45, W * .2, W / 2, H * .45, H * .8); vg.addColorStop(0, 'rgba(0,0,40,0)'); vg.addColorStop(1, 'rgba(0,0,40,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  for (const m of motes){ m.x -= (.01 + m.z * .03) * .016 * (state === 'play' ? 2 : 1); if (m.x < 0) m.x = 1; ctx.globalAlpha = .15 + m.z * .4; ctx.fillStyle = '#cfe8ff'; ctx.beginPath(); ctx.arc(m.x * W, m.y * H, .8 + m.z * 1.8, 0, TAU); ctx.fill(); }
-  ctx.globalAlpha = 1;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#d6edf7'; ctx.fillRect(0, 0, W, H);
+  const bg = IMG.bg; if (bg.complete && bg.width){ const sc = H / bg.height, w = bg.width * sc, off = -((gscroll * .22 * S) % w); for (let x = off; x < W; x += w - 1) ctx.drawImage(bg, x, 0, w, H); }
+  ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, 0, W, H);
 }
-function pillarUp(x, edge, len){ // gövde yukarı doğru uzanır, başlık edge'de
-  const im = IMG.pillars, col = theme * 160, bw = PW, cw = bw * 160 / 146, ch = cw * 101 / 160;
-  ctx.drawImage(im, col + 7, 0, 146, 826, x - bw / 2, edge - ch - len, bw, len + 2);
-  ctx.drawImage(im, col, 826, 160, 101, x - cw / 2, edge - ch, cw, ch);
+const ROCKH = 239, RW = 120;
+function rock(x, edge, up, len){ // up: gövde edge'den yukarı (stalaktit uç aşağıda)
+  const th = theme, im = IMG.rocks, h = Math.max(ROCKH, len);
+  if (up) ctx.drawImage(im, th * 108, ROCKH, 108, ROCKH, x - RW / 2, edge - h, RW, h);
+  else ctx.drawImage(im, th * 108, 0, 108, ROCKH, x - RW / 2, edge, RW, h);
 }
 function drawWorld(){
   ctx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0);
   if (shake > .3) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
-  const lit = IMG.pillars.complete && IMG.pillars.width;
+  const lit = IMG.rocks.complete && IMG.rocks.width;
   if (lit && state !== 'menu') for (const p of pipes){
     const top = p.gy - p.gap / 2, bot = p.gy + p.gap / 2;
-    ctx.save(); ctx.shadowColor = `hsla(${THUE[theme] + 25},100%,70%,.9)`; ctx.shadowBlur = 30;
-    pillarUp(p.x, top, Math.max(0, top - 60)); ctx.restore();
-    ctx.save(); ctx.translate(0, bot); ctx.scale(1, -1); ctx.shadowColor = `hsla(${THUE[theme] + 25},100%,70%,.9)`; ctx.shadowBlur = 30; pillarUp(p.x, 0, LH); ctx.restore();
-    if (p.gem && !p.got){ const f = Math.floor(t * 9) % 8, d = 44 + Math.sin(t * 4) * 3; ctx.save(); ctx.shadowColor = '#5ef0ff'; ctx.shadowBlur = 18; ctx.drawImage(IMG.gem, f * 96, 0, 96, 96, p.x - d / 2, p.gy - d / 2, d, d); ctx.restore(); }
+    rock(p.x, top, true, top + 4); rock(p.x, bot, false, GROUND - bot + 20);
+    if (p.gem && !p.got){ const f = Math.floor(t * 9) % 8, d = 44 + Math.sin(t * 4) * 3; ctx.drawImage(IMG.gem, f * 96, 0, 96, 96, p.x - d / 2, p.gy - d / 2, d, d); }
   }
   // zemin
-  const gg = ctx.createLinearGradient(0, GROUND, 0, LH); gg.addColorStop(0, '#2a2f9a'); gg.addColorStop(1, '#0c0f48'); ctx.fillStyle = gg; ctx.fillRect(-20, GROUND, LW + 40, LH - GROUND + 20);
-  ctx.fillStyle = `hsl(${THUE[theme] + 20},95%,66%)`; ctx.fillRect(-20, GROUND, LW + 40, 4);
-  ctx.globalAlpha = .18; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = -((gscroll * 1) % 44); x < LW + 44; x += 44){ ctx.moveTo(x, GROUND + 6); ctx.lineTo(x - 22, LH); } ctx.stroke(); ctx.globalAlpha = 1;
+  const gi = IMG.ground; if (gi.complete && gi.width){ const gw = 808 * .95, off = -((gscroll * 1) % gw); for (let x = off; x < LW + 10; x += gw - 1) ctx.drawImage(gi, 0, theme * 71, 808, 71, x, GROUND - 6, gw, 71 * .95 + 40); }
   // parçacıklar
-  for (const p of parts){ p.life -= .016; if (p.g) p.vy += 900 * .016; p.x += p.vx * .016; p.y += p.vy * .016; ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = `rgb(${p.col})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, TAU); ctx.fill(); }
+  for (const p of parts){ p.life -= .016; if (p.g) p.vy += 900 * .016; p.x += p.vx * .016; p.y += p.vy * .016; ctx.globalAlpha = clamp(p.life * 2, 0, 1); if (p.puff){ const w = 42 * p.sz * (1.6 - p.life); ctx.drawImage(IMG.puffs, 0, 0, 42, 35, p.x - w / 2, p.y - w / 2, w, w * .83); continue; } ctx.fillStyle = `rgb(${p.col})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, TAU); ctx.fill(); }
   ctx.globalAlpha = 1; parts = parts.filter(p => p.life > 0);
   // top
   if (state !== 'menu' && (state !== 'dead' || deadT < .05)){ if (!(inv > 0 && Math.floor(t * 14) % 2)) drawBird(); }
-  for (const s of texts){ s.life -= .02; s.y -= 40 * .016; ctx.globalAlpha = clamp(s.life * 2, 0, 1); ctx.font = '800 26px Baloo, system-ui'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#1a1250'; ctx.strokeText(s.s, s.x, s.y); ctx.fillStyle = '#7ff4ff'; ctx.fillText(s.s, s.x, s.y); }
+  for (const s of texts){ s.life -= .02; s.y -= 40 * .016; ctx.globalAlpha = clamp(s.life * 2, 0, 1); ctx.font = '800 26px Baloo, system-ui'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#a05a00'; ctx.strokeText(s.s, s.x, s.y); ctx.fillStyle = '#ffe14a'; ctx.fillText(s.s, s.x, s.y); }
   ctx.globalAlpha = 1; texts = texts.filter(s => s.life > 0);
   if (flash > 0){ ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = `rgba(255,255,255,${flash * .6})`; ctx.fillRect(0, 0, W, H); }
 }
 function drawBird(){
-  const d = 56 * (1 + bird.flap * .12);
-  ctx.save(); ctx.translate(bird.x, bird.y); ctx.rotate(bird.rot);
-  const gl = ctx.createRadialGradient(0, 0, 4, 0, 0, 46); gl.addColorStop(0, `rgba(${ORBC[SK.sel]},.45)`); gl.addColorStop(1, `rgba(${ORBC[SK.sel]},0)`); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, 46, 0, TAU); ctx.fill();
-  ctx.drawImage(IMG.orbs, SK.sel * 128, 0, 128, 128, -d / 2, -d / 2, d, d); ctx.restore();
+  const f = state === 'dead' ? 1 : Math.floor(t * 18) % 3, d = 1 + bird.flap * .06;
+  ctx.save(); ctx.translate(bird.x, bird.y); ctx.rotate(bird.rot * .55); ctx.scale(d, d);
+  ctx.drawImage(IMG.planes, f * 96, SK.sel * 80, 96, 80, -52, -44, 104, 87); ctx.restore();
 }
 function renderHud(){ $('scr').textContent = score; $('gm').textContent = gems + runGems; }
 let last = performance.now();
