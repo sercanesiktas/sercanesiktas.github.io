@@ -618,7 +618,7 @@ $('ranklink').addEventListener('click', () => { ui(); openRank('lv'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
 /* ---------- günlük hediye ---------- */
-const GI = { triple: ['ÜÇLÜ IŞIN', '<svg viewBox="0 0 24 24" fill="none" stroke="#e08a00" stroke-width="2.6" stroke-linecap="round"><path d="M12 21V8M12 21 5 6M12 21l7-15"/></svg>'], shield: ['KALKAN', '<svg viewBox="0 0 24 24" fill="#6cefff" stroke="#1a6ea8" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6z"/></svg>'], revive: ['EKSTRA CAN', '<svg viewBox="0 0 24 24" fill="#ff4d6d" stroke="#9c1534" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C5 15 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5c0 3-2 6.5-9 12z"/></svg>'] };
+const GI = { triple: ['ÜÇLÜ IŞIN', '<img src=\"ic-beam.webp\" alt=\"\">'], shield: ['KALKAN', '<img src=\"ic-shield.webp\" alt=\"\">'], revive: ['EKSTRA CAN', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
 function giftDot(){ $('giftlink').classList.toggle('ready', giftReady()); }
 function openGift(){
@@ -649,7 +649,7 @@ function openMap(from){
     html += `<div class="chap"><span><b>${c + 1}.</b> ${worldName(c).toUpperCase()}</span></div><div class="grid">`;
     for (let i = 1; i <= 10; i++){
       const n = c * 10 + i, s = LP.s[n] || 0, lock = n > LP.u, cur = n === u && !s;
-      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
+      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
     }
     html += '</div>';
   }
