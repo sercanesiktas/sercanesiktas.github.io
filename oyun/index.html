@@ -420,6 +420,17 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 #menu .nb,#menu .nb b{color:#fff!important;text-shadow:0 2px 0 #14125a,0 0 6px #14125a!important;-webkit-text-stroke:0!important;-webkit-text-fill-color:#fff!important}
 #map{background:linear-gradient(#4a63ff,#6a4ce8 55%,#3a8cff)!important}
 #map .node.lock{background:rgba(20,16,100,.38)!important;border-color:rgba(255,255,255,.35)!important;color:rgba(255,255,255,.6)}
+#nolife{display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(5,8,30,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:60}
+#nolife .nlc{width:100%;max-width:340px;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+#nolife .hrow{display:flex;gap:6px;margin-bottom:18px}#nolife .hrow img{width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}#nolife .hrow img.off{filter:grayscale(1) brightness(.5);opacity:.6}
+#nolife h2{font:800 32px Baloo,sans-serif;color:#fff;text-shadow:0 3px 0 #14125a}#nolife p{margin:8px 0 26px;font:600 16px Rubik,sans-serif;color:#cfd8ff}
+#nolife .primary{min-width:250px}#nolife .ghost{margin-top:10px;min-width:250px}
+.hrt{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px 0 4px;border-radius:22px;border:3px solid #ffd24a;background:linear-gradient(#3b3fb8,#24267f);box-shadow:0 4px 0 #14125a;color:#fff;cursor:pointer;font:800 20px Baloo,sans-serif}
+.hrt img{width:32px;height:32px}.hrt b{min-width:14px;text-shadow:0 2px 0 #14125a}.hrt small{font:700 12px Rubik,sans-serif;color:#cfd8ff;min-width:34px;text-align:left}
+.hrt i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(#7af08a,#1fb34a);border:2px solid #fff;font-size:20px;line-height:1}
+.hrt.zero b{color:#ff8a9a}
+.pcard .hrt{position:static;margin:0 auto 12px}
+#nolife .primary,#nolife .ghost{white-space:nowrap;font-size:20px!important;padding:0 14px}
 </style>
 </head>
 <body>
@@ -436,15 +447,16 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 <button class="ibtn" id="snd" aria-label="Ses"><i class="ic"></i></button>
 
 <section id="menu" class="layer on">
+  <button class="hrt" aria-label="Can"><img src="ic-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
   <div class="mark"><img src="logo-mark.webp" alt="" width="540" height="225"></div>
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
   <nav class="bnav">
-    <button class="nb" id="maplink"><span class="ni"><svg viewBox="0 0 48 48" width="40" height="40" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6v37" stroke="#1a1450" stroke-width="3.2" fill="none" stroke-width="4.5"/><path d="M13 8h26l-6 9 6 9H13z" stroke="#1a1450" stroke-width="3.2" fill="#ff5a7a"/><path d="M15 10h20" stroke="#ffb0c0" stroke-width="2.4" fill="none"/></svg></span><b>Bölümler</b></button>
-    <button class="nb" id="ranklink"><span class="ni"><img src="ic-trophy.webp" width="42" height="42" alt=""></span><b>Sıralama</b></button>
-    <button class="nb" id="giftlink"><span class="ni"><svg viewBox="0 0 48 48" width="40" height="40" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="19" width="34" height="23" rx="3" stroke="#1a1450" stroke-width="3.2" fill="#ffcf3a"/><rect x="5" y="13" width="38" height="9" rx="3" stroke="#1a1450" stroke-width="3.2" fill="#ffe27a"/><path d="M24 13v29" stroke="#1a1450" stroke-width="3.2" fill="none" stroke="#ff4d6d" stroke-width="6"/><path d="M24 13c-9-9-15 0-6 0zM24 13c9-9 15 0 6 0z" stroke="#1a1450" stroke-width="3.2" fill="#ff4d6d"/></svg><i class="dot"></i></span><b>Hediye</b></button>
-    <button class="nb" id="endless"><span class="ni"><svg viewBox="0 0 48 48" width="40" height="40" stroke-linejoin="round" stroke-linecap="round"><path d="M24 24c-4-8-16-8-16 0s12 8 16 0 12-8 16 0-12 8-16 0z" stroke="#1a1450" stroke-width="3.2" fill="none" stroke-width="9" stroke-linejoin="round"/><path d="M24 24c-4-8-16-8-16 0s12 8 16 0 12-8 16 0-12 8-16 0z" fill="none" stroke="#ffa133" stroke-width="3.6"/></svg></span><b>Sonsuz</b></button>
+    <button class="nb" id="maplink"><span class="ni"><img src="ic-flag.webp" width="44" height="44" alt=""></span><b>Bölümler</b></button>
+    <button class="nb" id="ranklink"><span class="ni"><img src="ic-trophy.webp" width="44" height="44" alt=""></span><b>Sıralama</b></button>
+    <button class="nb" id="giftlink"><span class="ni"><img src="ic-gift.webp" width="44" height="44" alt=""><i class="dot"></i></span><b>Hediye</b></button>
+    <button class="nb" id="endless"><span class="ni"><img src="ic-inf.webp" width="44" height="44" alt=""></span><b>Sonsuz</b></button>
   </nav>
   <small id="cont"></small>
   <small id="quest" class="quest"></small>
@@ -486,9 +498,12 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
       <div class="slots" id="p-slots"></div>
       <div class="pnote" id="p-note"></div>
     </div>
+    <button class="hrt" aria-label="Can"><img src="ic-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
     <button class="primary" id="p-go">Oyna</button>
   </div>
 </section>
+
+<section id="nolife" class="layer"><div class="nlc"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-end">Sonsuz Mod (Can Harcamaz)</button><button class="ghost" id="nl-no">Kapat</button></div></section>
 
 <section id="ad" class="layer"><div class="adc"><small>Reklam</small><div class="adn" id="ad-n">3</div><p>Örnek reklam alanı. Gerçek reklam SDK'sı bağlanınca burada video oynar.</p></div></section>
 

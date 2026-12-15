@@ -73,10 +73,10 @@ let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') 
 let inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
 let bossT = 34, waveNo = 1, freeze = 0, impacts = [];
 /* ---------- bölümler ---------- */
-const NLV = 3000, NW = NLV / 10;
+const NLV = 10000, NW = NLV / 10;
 const mb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const WA = ['Kristal', 'Neon', 'Prizma', 'Işık', 'Yıldız', 'Safir', 'Zümrüt', 'Yakut', 'Opal', 'Kuvars', 'Aurora', 'Nova', 'Kozmik', 'Buz', 'Ateş'], WB = ['Ovası', 'Mağarası', 'Vadisi', 'Kalesi', 'Köprüsü', 'Tapınağı', 'Çölü', 'Denizi', 'Ormanı', 'Zirvesi', 'Kalbi', 'Geçidi'];
-const worldName = w => w === 0 ? 'Kristal Ovası' : w === 1 ? 'Neon Mağara' : w === 2 ? 'Prizma Kalbi' : WA[w % WA.length] + ' ' + WB[(w * 7 + Math.floor(w / 15)) % WB.length];
+const worldName = w => w === 0 ? 'Kristal Ovası' : w === 1 ? 'Neon Mağara' : w === 2 ? 'Prizma Kalbi' : WA[w % WA.length] + ' ' + WB[(w * 7 + Math.floor(w / 15)) % WB.length] + (w >= 180 ? ' ' + (Math.floor(w / 180) + 1) : '');
 const worldPal = w => w === 0 ? ['#141a6a', '#1f1878', '#0a1348'] : w === 1 ? ['#0e4a6e', '#143a86', '#08203f'] : w === 2 ? ['#4a1466', '#2d1580', '#180a40'] : (h => [`hsl(${h},62%,24%)`, `hsl(${(h + 28) % 360},58%,22%)`, `hsl(${h},60%,11%)`])((w * 47 + 200) % 360);
 let mode = 'endless', curLv = 1, LV = null, winT = 0, wonAt = 0;
 let revTok = false; const PRE = { sel: {} };
@@ -85,14 +85,14 @@ const giftSave = () => localStorage.setItem('prz2-gift', JSON.stringify(GIFT));
 let LP = { u: 1, s: {} }; try { LP = Object.assign(LP, JSON.parse(localStorage.getItem('prz2-lv'))); } catch (e) {}
 const lpSave = () => localStorage.setItem('prz2-lv', JSON.stringify(LP));
 const totalStars = () => Object.values(LP.s).reduce((a, b) => a + b, 0);
-const MODS = [null, 'Hızlı Dalga', 'Kristal Yağmuru', 'Zırhlı Kristaller', 'Bölünenler', 'Sıkı Sıralar'], DIFFN = ['Kolay', 'Normal', 'Zor!', 'Çok Zor!', 'Patron!'];
+const MODS = [null, 'Hızlı Dalga', 'Kristal Yağmuru', 'Zırhlı Kristaller', 'Bölünenler', 'Sıkı Sıralar'], DIFFN = ['Kolay', 'Normal', 'Dikkat', 'Zor!', 'Çok Zor!'];
 function lvCfg(n){
   const boss = n % 5 === 0, w = Math.floor((n - 1) / 10), r = mb(n * 2654435761 >>> 0), ramp = 1 - Math.exp(-n / 45), mod = n >= 6 && !boss ? 1 + Math.floor(r() * 5) : 0, lap = (n - 1) % 10;
-  const diff = boss ? 4 : n >= 30 && n % 10 === 7 || n >= 100 && n % 7 === 0 ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.14, 1.28, 1][diff];
-  return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : 10 + Math.round(44 * ramp) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3,
+  const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.1, 1.24, 1.42][diff] * (1 + .22 * late);
+  return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : 10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3,
     spd: (44 + 82 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm, gap: Math.max(.46, 1.2 - .74 * ramp) * (mod === 2 ? .72 : 1) / dm,
     brute: n >= 3 ? Math.min(.45, (.08 + .28 * ramp) * (mod === 3 ? 1.6 : 1) + diff * .02) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
-    rows: n >= 2, rowGap: Math.max(4.2, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (16 + 38 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.35 : 1) };
+    rows: n >= 2, rowGap: Math.max(4.2, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (16 + 38 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.35 : 1) * (tenth ? 1.5 : 1.15) };
 }
 let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
 let aim = { x: 0, y: 0 }, ang = 0, beams = [];
@@ -155,6 +155,43 @@ function start(){
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
   startHum(); setMusic();
 }
+
+/* ---------- can sistemi (çevrimdışı çalışır) ---------- */
+const LIFE_MAX = 5, LIFE_MS = 20 * 60 * 1000;
+let LIFE = { n: LIFE_MAX, t: 0 }; try { const q = JSON.parse(localStorage.getItem('prz2-life')); if (q && typeof q.n === 'number') LIFE = q; } catch (e) {}
+const lifeSave = () => localStorage.setItem('prz2-life', JSON.stringify(LIFE));
+function lifeTick(){
+  if (LIFE.n >= LIFE_MAX){ LIFE.n = LIFE_MAX; LIFE.t = 0; return; }
+  const now = Date.now(); if (!LIFE.t || LIFE.t > now) LIFE.t = now;
+  const k = Math.floor((now - LIFE.t) / LIFE_MS);
+  if (k > 0){ LIFE.n = Math.min(LIFE_MAX, LIFE.n + k); LIFE.t = LIFE.n >= LIFE_MAX ? 0 : LIFE.t + k * LIFE_MS; lifeSave(); }
+}
+function lifeLose(){ lifeTick(); if (LIFE.n >= LIFE_MAX) LIFE.t = Date.now(); LIFE.n = Math.max(0, LIFE.n - 1); lifeSave(); }
+function lifeAdd(k){ lifeTick(); LIFE.n = Math.min(LIFE_MAX, LIFE.n + k); if (LIFE.n >= LIFE_MAX) LIFE.t = 0; lifeSave(); }
+const fmtT = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function lifeNext(){ return LIFE.n >= LIFE_MAX || !LIFE.t ? 0 : LIFE.t + LIFE_MS - Date.now(); }
+function renderHearts(){
+  lifeTick(); const nx = lifeNext();
+  document.querySelectorAll('.hrt').forEach(h => { h.querySelector('b').textContent = LIFE.n; h.querySelector('small').textContent = LIFE.n >= LIFE_MAX ? 'DOLU' : fmtT(nx); h.classList.toggle('zero', LIFE.n === 0); });
+  if ($('nolife').classList.contains('on')) renderNoLife();
+}
+function openNoLife(){
+  renderNoLife(); $('nolife').classList.add('on');
+}
+function renderNoLife(){
+  $('nl-h').innerHTML = Array.from({ length: LIFE_MAX }, (_, i) => `<img src="ic-heart.webp" alt="" class="${i < LIFE.n ? '' : 'off'}">`).join('');
+  const full = LIFE.n >= LIFE_MAX;
+  $('nl-t').textContent = LIFE.n === 0 ? 'Canların Bitti' : 'Canların';
+  $('nl-p').textContent = full ? 'Canların dolu!' : 'Yeni can: ' + fmtT(lifeNext()) + ' · İnternet olmasa da dolar.';
+  $('nl-ad').style.display = full ? 'none' : '';
+}
+setInterval(renderHearts, 1000); setTimeout(renderHearts, 50);
+document.addEventListener('click', e => {
+  if (e.target.closest('.hrt')){ ui(); openNoLife(); }
+  else if (e.target.closest('#nl-no')){ ui(); $('nolife').classList.remove('on'); }
+  else if (e.target.closest('#nl-end')){ ui(); $('nolife').classList.remove('on'); startEndless(); }
+  else if (e.target.closest('#nl-ad')){ ui(); watchAd(() => { lifeAdd(1); renderHearts(); renderNoLife(); }, () => {}); }
+});
 let revived = false, reviveT = 0;
 function offerRevive(){ $('rv-yes').textContent = revTok && GIFT.t.revive > 0 ? 'Ücretsiz Devam' : 'Reklamla Devam Et'; state = 'revive'; reviveT = 4.5; $('revive').classList.add('on'); setMusic(); }
 function closeRevive(){ $('revive').classList.remove('on'); }
@@ -190,9 +227,10 @@ function showWin(){
 function showOver(){
   state = 'over'; document.body.classList.remove('playing');
   if (mode === 'level'){
+    lifeLose(); renderHearts();
     plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').textContent = 'Bölüm ' + curLv + ' Başarısız';
-    { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); $('qline').textContent = '';
-    $('again').textContent = 'Tekrar Dene'; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; return;
+    { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); $('qline').textContent = 'Kalan can: ' + LIFE.n + '/' + LIFE_MAX;
+    $('again').textContent = LIFE.n > 0 ? 'Tekrar Dene' : 'Can Al'; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; return;
   }
   $('over').classList.remove('lv'); $('over').querySelector('h2').textContent = 'Skor'; $('again').textContent = 'Tekrar';
   qSave(); checkQuests(); $('qline').textContent = questText();
@@ -548,13 +586,26 @@ function drawCore(){
       const gr = ctx.createLinearGradient(0, -14 * S, 0, -92 * S); gr.addColorStop(0, `rgba(${c},.55)`); gr.addColorStop(1, `rgba(${c},0)`); ctx.strokeStyle = gr; ctx.lineWidth = 3 * S;
       ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
     ctx.restore();
-    ctx.rotate(ang * .35); const R = 36 * S, tri = (k) => { ctx.beginPath(); for (let i = 0; i < 3; i++){ const a = -Math.PI / 2 + i * 2.0944; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * k, Math.sin(a) * R * k + R * .12); } ctx.closePath(); };
-    const hg = ctx.createRadialGradient(0, 0, R * .3, 0, 0, R * 1.9); hg.addColorStop(0, 'rgba(150,200,255,.35)'); hg.addColorStop(1, 'rgba(150,200,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 1.9, 0, TAU); ctx.fill();
-    tri(1); const bg = ctx.createLinearGradient(-R, -R, R, R); bg.addColorStop(0, 'rgba(210,235,255,.62)'); bg.addColorStop(.5, 'rgba(90,140,255,.34)'); bg.addColorStop(1, 'rgba(40,60,200,.55)'); ctx.fillStyle = bg; ctx.fill();
-    ctx.save(); tri(1); ctx.clip(); const sh = ctx.createLinearGradient(-R, -R * .2, R * .1, R * .6); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.45, 'rgba(255,255,255,.5)'); sh.addColorStop(.6, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.restore();
-    tri(.62); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2 * S; ctx.stroke();
-    tri(1); ctx.lineJoin = 'round'; const eg = ctx.createLinearGradient(-R, -R, R, R); eg.addColorStop(0, '#ffffff'); eg.addColorStop(.5, '#9fd0ff'); eg.addColorStop(1, '#ffffff'); ctx.strokeStyle = eg; ctx.lineWidth = 2.4 * S; ctx.stroke();
-    ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, -R * .88, 0, 0, -R * .88, 9 * S); sp.addColorStop(0, 'rgba(255,255,255,.9)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, -R * .88, 9 * S, 0, TAU); ctx.fill();
+    const R = 27 * S;
+    const hg = ctx.createRadialGradient(0, 0, R * .4, 0, 0, R * 2.2); hg.addColorStop(0, 'rgba(120,190,255,.4)'); hg.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 2.2, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    // dış halka (dönen renk geçişi)
+    ctx.save(); ctx.rotate(t * .9);
+    const rg = ctx.createLinearGradient(-R, -R, R, R); rg.addColorStop(0, '#7ff4ff'); rg.addColorStop(.5, '#7a7bff'); rg.addColorStop(1, '#ff7ad8'); ctx.strokeStyle = rg; ctx.lineWidth = 5 * S; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++){ ctx.beginPath(); ctx.arc(0, 0, R, i * 2.0944 + .18, i * 2.0944 + 1.9); ctx.stroke(); }
+    ctx.restore();
+    // cam disk
+    const dg = ctx.createRadialGradient(-R * .3, -R * .35, 2, 0, 0, R * .9); dg.addColorStop(0, '#3b4fd0'); dg.addColorStop(1, '#0c1250'); ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, 0, R * .84, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5 * S; ctx.stroke();
+    // dönen elmas çekirdek
+    const sx = Math.cos(t * 1.6), gw = R * .5 * (.35 + .65 * Math.abs(sx)), gh = R * .62;
+    ctx.beginPath(); ctx.moveTo(0, -gh); ctx.lineTo(gw, -gh * .1); ctx.lineTo(0, gh); ctx.lineTo(-gw, -gh * .1); ctx.closePath();
+    const gg = ctx.createLinearGradient(-gw, -gh, gw, gh); gg.addColorStop(0, '#ffffff'); gg.addColorStop(.5, '#8fdcff'); gg.addColorStop(1, '#5a7dff'); ctx.fillStyle = gg; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.2 * S; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-gw, -gh * .1); ctx.lineTo(gw, -gh * .1); ctx.moveTo(0, -gh); ctx.lineTo(sx * gw * .5, -gh * .1); ctx.lineTo(0, gh); ctx.strokeStyle = 'rgba(40,70,200,.45)'; ctx.stroke();
+    // yön ucu
+    ctx.save(); ctx.rotate(ang); ctx.fillStyle = '#fff'; ctx.shadowColor = '#7fe4ff'; ctx.shadowBlur = 8 * S; ctx.beginPath(); ctx.moveTo(0, -R - 9 * S); ctx.lineTo(6 * S, -R + 1 * S); ctx.lineTo(-6 * S, -R + 1 * S); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .5); sp.addColorStop(0, 'rgba(255,255,255,.45)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, 0, R * .5, 0, TAU); ctx.fill();
     ctx.restore(); return;
   }
   ctx.rotate(ang * .5);
@@ -644,7 +695,7 @@ $('ranklink').addEventListener('click', () => { ui(); openRank('lv'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
 /* ---------- günlük hediye ---------- */
-const GI = { triple: ['Üçlü Işın', '<img src=\"ic-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ic-shield.webp\" alt=\"\">'], revive: ['Ekstra Can', '<img src=\"ic-heart.webp\" alt=\"\">'] };
+const GI = { triple: ['Üçlü Işın', '<img src=\"ic-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ic-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
 function giftDot(){ $('giftlink').classList.toggle('ready', giftReady()); }
 function openGift(){
@@ -662,13 +713,14 @@ $('gcards').addEventListener('click', e => {
 $('giftlink').addEventListener('click', () => { ui(); openGift(); });
 $('gclose').addEventListener('click', () => { ui(); toMenu(); });
 function watchAd(ok, no){
+  if (window.PrizmaAds && window.PrizmaAds.rewarded && navigator.onLine === false){ const tt = $('toast'); tt.textContent = 'Reklam için internet gerekli'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2200); no && no(); return; }
   if (window.PrizmaAds && window.PrizmaAds.rewarded){ window.PrizmaAds.rewarded(g => g ? ok() : no && no()); return; }
   const el = $('ad'); el.classList.add('on'); let n = 3; $('ad-n').textContent = n;
   const iv = setInterval(() => { n--; $('ad-n').textContent = n; if (n <= 0){ clearInterval(iv); el.classList.remove('on'); ok(); } }, 1000);
 }
 /* ---------- bölüm başlangıç kartı ---------- */
 let preN = 1, preFrom = 'menu';
-const SLOTS = [['triple', 'Üçlü Işın', 'ic-beam.webp'], ['shield', 'Kalkan', 'ic-shield.webp'], ['revive', 'Ekstra Can', 'ic-heart.webp']];
+const SLOTS = [['triple', 'Üçlü Işın', 'ic-beam.webp'], ['shield', 'Kalkan', 'ic-shield.webp'], ['revive', 'Devam Hakkı', 'ic-heart.webp']];
 function renderSlots(){
   $('p-slots').innerHTML = SLOTS.map(([k, nm, ic]) => { const c = GIFT.t[k] || 0;
     return `<button class="slot${PRE.sel[k] ? ' sel' : ''}" data-k="${k}"><div class="tile"><img src="${ic}" alt="">${c > 0 ? `<span class="bdg">${c}</span>` : '<span class="bdg pl"><img src="ic-plus.webp" alt=""></span>'}</div><div class="nm">${nm}</div></button>`; }).join('');
@@ -685,7 +737,7 @@ $('p-slots').addEventListener('click', e => {
   if ((GIFT.t[k] || 0) > 0){ PRE.sel[k] = !PRE.sel[k]; renderSlots(); }
   else watchAd(() => { GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); });
 });
-$('p-go').addEventListener('click', () => { ui(); startLevel(preN); });
+$('p-go').addEventListener('click', () => { ui(); lifeTick(); if (LIFE.n <= 0){ openNoLife(); return; } startLevel(preN); });
 $('pclose').addEventListener('click', () => { ui(); if (preFrom === 'menu') toMenu(); else openMap(); });
 function refreshMenu(){ giftDot();
   const u = Math.min(NLV, LP.u); $('play').textContent = 'Oyna';
@@ -696,6 +748,7 @@ const WIN = 6; let mapW0 = 0;
 function openMap(from){
   const box = $('mscroll'), u = Math.min(NLV, LP.u), cw = Math.floor((u - 1) / 10);
   mapW0 = from != null ? from : clamp(cw - 1, 0, NW - WIN); let html = '';
+  { const cur = clamp(cw - 1, 0, NW - WIN); if (Math.abs(cur - mapW0) >= WIN) html += `<button class="ghost mmore" data-w="${cur}">Bölüm ${u}'e Git</button>`; }
   if (mapW0 > 0) html += `<button class="ghost mmore" data-w="${Math.max(0, mapW0 - WIN)}">▲ Önceki Dünyalar</button>`;
   for (let c = mapW0; c < Math.min(NW, mapW0 + WIN); c++){
     html += `<div class="chap"><span><b>${c + 1}.</b> ${worldName(c)}</span></div><div class="grid">`;
