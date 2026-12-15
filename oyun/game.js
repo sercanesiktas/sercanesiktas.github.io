@@ -580,6 +580,7 @@ function drawCore(){
   ctx.restore();
   // prizma (3D cam)
   ctx.save(); ctx.translate(PX, PY);
+  { const dg = ctx.createRadialGradient(0, 0, 4 * S, 0, 0, 70 * S); dg.addColorStop(0, 'rgba(12,24,120,.62)'); dg.addColorStop(1, 'rgba(12,24,120,0)'); ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, 0, 70 * S, 0, TAU); ctx.fill(); }
   if (prismOK){
     // ışığın prizmadan çıkışında gökkuşağı yayılımı
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.rotate(ang);
@@ -598,7 +599,7 @@ function drawCore(){
   }
   ctx.rotate(ang * .5);
   const r = 31 * S, tri = () => { ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .9, r * .62); ctx.lineTo(-r * .9, r * .62); ctx.closePath(); };
-  tri(); ctx.fillStyle = 'rgba(110,140,255,.4)'; ctx.fill(); ctx.strokeStyle = '#eaf4ff'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+  tri(); const pf = ctx.createLinearGradient(-r, -r, r, r); pf.addColorStop(0, 'rgba(170,205,255,.85)'); pf.addColorStop(.5, 'rgba(70,110,245,.8)'); pf.addColorStop(1, 'rgba(36,52,190,.9)'); ctx.fillStyle = pf; ctx.fill(); ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowBlur = 8 * S; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.restore();
 }
 function drawFx(){
