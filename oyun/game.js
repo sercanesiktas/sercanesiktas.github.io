@@ -392,7 +392,7 @@ function drawBg(){
     const sc = Math.max(W / BGS.width, H / BGS.height), w = BGS.width * sc, h = BGS.height * sc;
     ctx.drawImage(BGS, (W - w) / 2, (H - h) / 2, w, h);
     // orta alanı hafif koyult: ışın okunaklı kalsın
-    const vg = ctx.createRadialGradient(W / 2, H * .45, W * .1, W / 2, H * .45, W * .85); vg.addColorStop(0, 'rgba(14,20,90,.34)'); vg.addColorStop(1, 'rgba(14,20,90,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    const vg = ctx.createRadialGradient(W / 2, H * .45, W * .1, W / 2, H * .45, W * .85); vg.addColorStop(0, 'rgba(4,6,40,.25)'); vg.addColorStop(1, 'rgba(14,20,90,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   }
   // yıldızlar (parıldayan) + kayan yıldız
   for (const s of stars){ s.y += (.012 + s.z * .03) * .016; if (s.y > 1) s.y = 0;
@@ -514,10 +514,9 @@ function drawEnemies(){
       const g = ctx.createLinearGradient(e.x - w / 2, 0, e.x + w / 2, 0); g.addColorStop(0, '#ff9d5e'); g.addColorStop(1, '#ff4d6d');
       ctx.fillStyle = g; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
     }
-    drawFace(e);
     if (e.max > 1){
-      const sz = e.type === 'boss' ? e.r * .5 : e.r * .56; ctx.font = `800 ${sz*1.12}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const ny = e.y + e.r * .42, tx = String(Math.ceil(e.hp)); ctx.lineJoin = 'round'; ctx.lineWidth = sz * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a'; ctx.strokeText(tx, e.x, ny + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, e.x, ny + 2.4 * S); ctx.strokeText(tx, e.x, ny); ctx.fillStyle = '#fff'; ctx.fillText(tx, e.x, ny);
+      const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz*1.12}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const ny = e.y + sz * .06, tx = String(Math.ceil(e.hp)); ctx.lineJoin = 'round'; ctx.lineWidth = sz * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a'; ctx.strokeText(tx, e.x, ny + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, e.x, ny + 2.4 * S); ctx.strokeText(tx, e.x, ny); ctx.fillStyle = '#fff'; ctx.fillText(tx, e.x, ny);
     }
     ctx.restore();
   }
@@ -549,10 +548,13 @@ function drawCore(){
       const gr = ctx.createLinearGradient(0, -14 * S, 0, -92 * S); gr.addColorStop(0, `rgba(${c},.55)`); gr.addColorStop(1, `rgba(${c},0)`); ctx.strokeStyle = gr; ctx.lineWidth = 3 * S;
       ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
     ctx.restore();
-    ctx.rotate(ang * .35); const pw = 70 * S, ph = pw * PRISM.height / PRISM.width;
-    ctx.fillStyle = 'rgba(15,20,100,.32)'; ctx.beginPath(); ctx.ellipse(0, ph * .42, pw * .38, ph * .1, 0, 0, TAU); ctx.fill();
-    ctx.drawImage(PRISM, -pw / 2, -ph / 2, pw, ph);
-    ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, pw * .35); fg.addColorStop(0, 'rgba(255,255,255,.22)'); fg.addColorStop(1, 'transparent'); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, pw * .35, 0, TAU); ctx.fill();
+    ctx.rotate(ang * .35); const R = 36 * S, tri = (k) => { ctx.beginPath(); for (let i = 0; i < 3; i++){ const a = -Math.PI / 2 + i * 2.0944; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * k, Math.sin(a) * R * k + R * .12); } ctx.closePath(); };
+    const hg = ctx.createRadialGradient(0, 0, R * .3, 0, 0, R * 1.9); hg.addColorStop(0, 'rgba(150,200,255,.35)'); hg.addColorStop(1, 'rgba(150,200,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 1.9, 0, TAU); ctx.fill();
+    tri(1); const bg = ctx.createLinearGradient(-R, -R, R, R); bg.addColorStop(0, 'rgba(210,235,255,.62)'); bg.addColorStop(.5, 'rgba(90,140,255,.34)'); bg.addColorStop(1, 'rgba(40,60,200,.55)'); ctx.fillStyle = bg; ctx.fill();
+    ctx.save(); tri(1); ctx.clip(); const sh = ctx.createLinearGradient(-R, -R * .2, R * .1, R * .6); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.45, 'rgba(255,255,255,.5)'); sh.addColorStop(.6, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.restore();
+    tri(.62); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2 * S; ctx.stroke();
+    tri(1); ctx.lineJoin = 'round'; const eg = ctx.createLinearGradient(-R, -R, R, R); eg.addColorStop(0, '#ffffff'); eg.addColorStop(.5, '#9fd0ff'); eg.addColorStop(1, '#ffffff'); ctx.strokeStyle = eg; ctx.lineWidth = 2.4 * S; ctx.stroke();
+    ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, -R * .88, 0, 0, -R * .88, 9 * S); sp.addColorStop(0, 'rgba(255,255,255,.9)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, -R * .88, 9 * S, 0, TAU); ctx.fill();
     ctx.restore(); return;
   }
   ctx.rotate(ang * .5);
