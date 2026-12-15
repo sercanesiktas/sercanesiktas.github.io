@@ -406,6 +406,21 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 #menu h1.wm{margin:2px 0 14px}
 #splash .sl.wm{margin-top:10px;padding:0 0 0 .14em!important}
 </style>
+<style id="menu2">
+#menu .bnav{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 8px 8px;border-radius:26px;background:linear-gradient(#3b3fb8,#24267f);border:3px solid #ffd24a;box-shadow:0 6px 0 #14125a,0 10px 24px rgba(0,0,0,.4)}
+.nb{flex:1;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font:800 14px Baloo,Rubik,sans-serif;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 #14125a,0 0 6px #14125a;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nb .ni{position:relative;width:62px;height:58px;border-radius:18px;background:linear-gradient(#5d7bff,#3a4fe0);border:3px solid #1a1450;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 3px 0 #14125a;display:flex;align-items:center;justify-content:center}
+.nb:active .ni{transform:translateY(2px)}
+.nb .dot{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#ff3b4e;border:3px solid #fff}
+#menu{background:radial-gradient(ellipse at 50% 42%,rgba(20,20,110,.55),rgba(30,40,160,.08) 85%)}
+#menu #cont,#menu #quest{margin-bottom:96px}
+#menu .bnav .nb{background:none!important;border:0!important;box-shadow:none!important;height:auto!important;padding:0!important;min-width:0!important;margin:0!important;font-size:14px!important}
+#menu #cont{color:#fff;opacity:.9;font:800 16px Baloo,sans-serif;text-shadow:0 2px 0 #14125a;margin-top:14px;margin-bottom:0}
+#menu #quest{color:#ffe27a;text-shadow:0 2px 0 #14125a;font:800 14px Baloo,sans-serif;margin-bottom:96px;margin-top:6px}
+#menu .nb,#menu .nb b{color:#fff!important;text-shadow:0 2px 0 #14125a,0 0 6px #14125a!important;-webkit-text-stroke:0!important;-webkit-text-fill-color:#fff!important}
+#map{background:linear-gradient(#4a63ff,#6a4ce8 55%,#3a8cff)!important}
+#map .node.lock{background:rgba(20,16,100,.38)!important;border-color:rgba(255,255,255,.35)!important;color:rgba(255,255,255,.6)}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -425,8 +440,12 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
-  <div class="alt"><button class="ghost" id="maplink">Bölümler</button><button class="ghost" id="endless">Sonsuz Mod</button></div>
-  <div class="alt alt2"><button class="ghost" id="ranklink">Sıralama</button><button class="ghost" id="giftlink">Hediye<i class="dot"></i></button></div>
+  <nav class="bnav">
+    <button class="nb" id="maplink"><span class="ni"><svg viewBox="0 0 48 48" width="40" height="40" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6v37" stroke="#1a1450" stroke-width="3.2" fill="none" stroke-width="4.5"/><path d="M13 8h26l-6 9 6 9H13z" stroke="#1a1450" stroke-width="3.2" fill="#ff5a7a"/><path d="M15 10h20" stroke="#ffb0c0" stroke-width="2.4" fill="none"/></svg></span><b>Bölümler</b></button>
+    <button class="nb" id="ranklink"><span class="ni"><img src="ic-trophy.webp" width="42" height="42" alt=""></span><b>Sıralama</b></button>
+    <button class="nb" id="giftlink"><span class="ni"><svg viewBox="0 0 48 48" width="40" height="40" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="19" width="34" height="23" rx="3" stroke="#1a1450" stroke-width="3.2" fill="#ffcf3a"/><rect x="5" y="13" width="38" height="9" rx="3" stroke="#1a1450" stroke-width="3.2" fill="#ffe27a"/><path d="M24 13v29" stroke="#1a1450" stroke-width="3.2" fill="none" stroke="#ff4d6d" stroke-width="6"/><path d="M24 13c-9-9-15 0-6 0zM24 13c9-9 15 0 6 0z" stroke="#1a1450" stroke-width="3.2" fill="#ff4d6d"/></svg><i class="dot"></i></span><b>Hediye</b></button>
+    <button class="nb" id="endless"><span class="ni"><svg viewBox="0 0 48 48" width="40" height="40" stroke-linejoin="round" stroke-linecap="round"><path d="M24 24c-4-8-16-8-16 0s12 8 16 0 12-8 16 0-12 8-16 0z" stroke="#1a1450" stroke-width="3.2" fill="none" stroke-width="9" stroke-linejoin="round"/><path d="M24 24c-4-8-16-8-16 0s12 8 16 0 12-8 16 0-12 8-16 0z" fill="none" stroke="#ffa133" stroke-width="3.6"/></svg></span><b>Sonsuz</b></button>
+  </nav>
   <small id="cont"></small>
   <small id="quest" class="quest"></small>
 </section>
