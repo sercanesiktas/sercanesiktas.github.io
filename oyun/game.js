@@ -9,14 +9,14 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- yerleşim (S = ölçek) ---------- */
-let W, H, DPR, S, BX, BY, PX, PY, LW, RW;
+let W, H, DPR, S, BX, BY, PX, PY, TY, LW, RW;
 const bc = document.createElement('canvas'), bc2 = document.createElement('canvas'), bctx = bc.getContext('2d'), bc2ctx = bc2.getContext('2d');
 function resize(){
   DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   bc.width = Math.ceil(cv.width / 6); bc.height = Math.ceil(cv.height / 6); bc2.width = Math.ceil(cv.width / 16); bc2.height = Math.ceil(cv.height / 16);
   S = Math.min(W / 400, H / 780);
-  BX = W / 2; BY = H - 92 * S; PX = W / 2; PY = BY - 134 * S; LW = 10; RW = W - 10;
+  BX = W / 2; BY = H - 92 * S; TY = BY - 134 * S; PX = W / 2; PY = TY; LW = 10; RW = W - 10;
 }
 addEventListener('resize', resize); resize();
 
@@ -109,7 +109,7 @@ const TYPES = {
 function reset(){
   winT = 0; revived = false; inv = 0; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
   enemies = []; parts = []; rings = []; texts = []; sparks = []; moved = false;
-  aim = { x: PX, y: 0 }; ang = 0;
+  aim = { x: BX, y: 0 }; PX = BX; PY = TY; ang = 0;
   hud();
 }
 const scoreTxt = () => mode === 'level' ? (LV.boss ? 'PATRON' : kills + '/' + LV.goal) : score;
@@ -131,7 +131,7 @@ function qSave(){ Q.bc = Math.max(Q.bc, maxCombo); Q.bs = Math.max(Q.bs, score);
 function checkQuests(){
   for (const q of QUESTS) if (!Q.done[q.id] && qProg(q) >= q.goal){
     Q.done[q.id] = 1; Q.theme = q.hue; qSave();
-    addText(W / 2, PY - 160 * S, 'Görev Tamam: ' + q.name + ' Işın', '#6ee07a', 32); sfx('level_up', .7);
+    addText(W / 2, TY - 160 * S, 'Görev Tamam: ' + q.name + ' Işın', '#6ee07a', 32); sfx('level_up', .7);
   }
 }
 function questText(){ const q = QUESTS.find(q => !Q.done[q.id]); return q ? `Görev: ${q.text} · ${Math.min(qProg(q), q.goal)}/${q.goal}` : 'Tüm görevler tamam. Bir usta!'; }
@@ -148,7 +148,7 @@ function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); if (m
 function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
   unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
-  if (mode === 'level'){ addText(W / 2, PY - 190 * S, LV.boss ? 'Patron Savaşı' : 'Bölüm ' + curLv, '#ffffff', 36); if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
+  if (mode === 'level'){ addText(W / 2, TY - 190 * S, LV.boss ? 'Patron Savaşı' : 'Bölüm ' + curLv, '#ffffff', 36); if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
     revTok = false; if (PRE.sel.triple && GIFT.t.triple > 0){ GIFT.t.triple--; power = 10; } if (PRE.sel.shield && GIFT.t.shield > 0){ GIFT.t.shield--; inv = 6; } revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
   $('menu').classList.remove('on'); $('over').classList.remove('on');
   $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on');
@@ -212,7 +212,7 @@ function die(){
 function winLevel(){
   state = 'win'; winT = 1.5; stopHum(); const stars = core >= 3 ? 3 : core === 2 ? 2 : 1; LV.stars = stars;
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
-  addText(W / 2, PY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz(60);
+  addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz(60);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
   LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic();
 }
@@ -274,7 +274,7 @@ function levelDirector(dt){
   if (state !== 'play') return;
   const alive = enemies.filter(e => e.type !== 'boss').length;
   if (LV.boss){
-    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, PY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
+    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
     if (spawnT <= 0){ spawnT = 1.5 + Math.random(); if (alive < 6) spawn(Math.random() < .25 ? 'brute' : 'drone'); }
     return;
   }
@@ -291,9 +291,9 @@ function director(dt){
   spawnT -= dt; goldT -= dt; waveT -= dt;
   if (state === 'play'){
     const w = 1 + Math.floor(t / 26);
-    if (w !== waveNo){ waveNo = w; addText(W / 2, PY - 130 * S, 'Dalga ' + waveNo, '#ffffff', 38); sfx('ui', .6, .8); }
+    if (w !== waveNo){ waveNo = w; addText(W / 2, TY - 130 * S, 'Dalga ' + waveNo, '#ffffff', 38); sfx('ui', .6, .8); }
     bossT -= dt;
-    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, PY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
+    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
   }
   if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
     waveT = Math.max(4, 6.5 - t * .03);
@@ -326,11 +326,11 @@ function kill(e){
   if (state !== 'menu'){ const nw = performance.now(); if (nw - lastKillSnd > 38){ lastKillSnd = nw; if (!sfx('kill', .5, killRate(combo))) tone(420 + Math.min(combo, 20) * 38, .12, 'triangle', .09); } buzz(6); }
   if (state === 'play') freeze = Math.max(freeze, e.max >= 4 ? .06 : .03);
   if (e.max >= 4 && state === 'play') shake = Math.max(shake, .35);
-  const CW = { 5: 'Kombo 5', 10: 'Kombo 10', 20: 'Kombo 20', 35: 'Efsane Kombo!' }; if (state === 'play' && CW[combo]){ addText(W / 2, PY - 130 * S, CW[combo], '#ffd45e', 32); shake = Math.max(shake, .3); }
+  const CW = { 5: 'Kombo 5', 10: 'Kombo 10', 20: 'Kombo 20', 35: 'Efsane Kombo!' }; if (state === 'play' && CW[combo]){ addText(W / 2, TY - 130 * S, CW[combo], '#ffd45e', 32); shake = Math.max(shake, .3); }
   if (e.type === 'boss'){
     if (state === 'play'){ Q.boss++; qSave(); checkQuests(); }
     freeze = .22; shake = 1; burst(e.x, e.y, '#ffd45e', 50, 1.5); burst(e.x, e.y, '#ffffff', 30, 1.1);
-    if (core < 3){ core++; sfx('revive', .8); addText(W / 2, PY - 90 * S, 'Kalkan +1', '#6cefff', 30); } else addText(W / 2, PY - 90 * S, 'Patron Yenildi!', '#ffd45e', 32);
+    if (core < 3){ core++; sfx('revive', .8); addText(W / 2, TY - 90 * S, 'Kalkan +1', '#6cefff', 30); } else addText(W / 2, TY - 90 * S, 'Patron Yenildi!', '#ffd45e', 32);
     sfx('big_kill', .8); buzz(60);
   }
   if (e.type === 'split'){
@@ -338,7 +338,7 @@ function kill(e){
     a.y = b.y = e.y; a.vx = -70 * S; b.vx = 70 * S;
   }
   if (e.type === 'gold'){
-    power = 9; addText(W / 2, PY - 90 * S, 'Üçlü Işın!', '#ffd45e', 34);
+    power = 9; addText(W / 2, TY - 90 * S, 'Üçlü Işın!', '#ffd45e', 34);
     if (!sfx('level_up', .8)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .07)); burst(e.x, e.y, '#ffd45e', 30, 1.4);
   }
   hud();
@@ -347,18 +347,21 @@ function kill(e){
 
 function step(dt){
   t += dt;
-  if (comboT > 0){ comboT -= dt; if (comboT <= 0 && combo){ if (combo >= 8 && state === 'play'){ addText(W / 2, PY - 100 * S, 'Kombo ' + combo + ' bitti', '#9fb4ff', 30); tone(320, .28, 'triangle', .08, 0, 110); } combo = 0; hud(); } }
+  if (comboT > 0){ comboT -= dt; if (comboT <= 0 && combo){ if (combo >= 8 && state === 'play'){ addText(W / 2, TY - 100 * S, 'Kombo ' + combo + ' bitti', '#9fb4ff', 30); tone(320, .28, 'triangle', .08, 0, 110); } combo = 0; hud(); } }
   inv = Math.max(0, inv - dt); power = Math.max(0, power - dt); shake = Math.max(0, shake - dt * 2.5); redFlash = Math.max(0, redFlash - dt * 1.6);
 
   impacts = [];
   if ((DEMO && state === 'play') || state === 'menu'){            // reklam kaydı / menü arka planı için otomatik nişan
     let tgt = null, by = -1;
     for (const e of enemies) if (e.y > by && e.y > 60 * S){ by = e.y; tgt = e; }
-    const wide = DEMO && Math.sin(t * .55) > .35; aim = wide ? { x: PX + Math.sin(t * 1.3) * W * .9, y: PY - 260 * S } : tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: PX + Math.sin(t) * 120 * S, y: 0 };
+    const wide = DEMO && Math.sin(t * .55) > .35; aim = wide ? { x: BX + Math.sin(t * 1.3) * W * .9, y: TY - 260 * S } : tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: BX + Math.sin(t) * 120 * S, y: 0 };
     moved = true;
   }
-  const ta = clamp(Math.atan2(aim.x - PX, Math.max(PY - aim.y, 60 * S)), -1.3, 1.3);
-  ang += (ta - ang) * Math.min(1, dt * 16);
+  { // prizma parmağı takip eder; ışın çekirdekten prizmanın içinden geçer
+    const tx = clamp(aim.x, LW + 26 * S, RW - 26 * S), ty = clamp(Math.min(aim.y, BY - 70 * S), H * .3, BY - 70 * S);
+    const k = Math.min(1, dt * 20); PX += (tx - PX) * k; PY += (ty - PY) * k;
+    ang = clamp(Math.atan2(PX - BX, BY - PY), -1.3, 1.3);
+  }
   beams = [trace(ang)];
   if (power > 0) beams.push(trace(ang - .26), trace(ang + .26));
 
@@ -588,12 +591,9 @@ function drawCore(){
       ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
     ctx.restore();
     const R = 27 * S;
-    const hg = ctx.createRadialGradient(0, 0, R * .4, 0, 0, R * 2.4); hg.addColorStop(0, 'rgba(120,200,255,.45)'); hg.addColorStop(1, 'rgba(120,200,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 2.4, 0, TAU); ctx.fill();
+    const hg = ctx.createRadialGradient(0, 0, R * .4, 0, 0, R * 2.4); hg.addColorStop(0, 'rgba(150,150,255,.5)'); hg.addColorStop(1, 'rgba(150,150,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 2.4, 0, TAU); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
-    if (EMT_OK){ const f = Math.floor(((t * .5) % 1) * 16) % 16, d = R * 3.5; ctx.drawImage(EMT, f * 256, 0, 256, 256, -d / 2, -d / 2, d, d); }
-    // yön ucu
-    ctx.save(); ctx.rotate(ang); ctx.fillStyle = '#fff'; ctx.shadowColor = '#7fe4ff'; ctx.shadowBlur = 8 * S; ctx.beginPath(); ctx.moveTo(0, -R - 9 * S); ctx.lineTo(6 * S, -R + 1 * S); ctx.lineTo(-6 * S, -R + 1 * S); ctx.closePath(); ctx.fill(); ctx.restore();
-    ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .5); sp.addColorStop(0, 'rgba(255,255,255,.45)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, 0, R * .5, 0, TAU); ctx.fill();
+    if (EMT_OK){ const f = Math.floor(((t * .5) % 1) * 16) % 16, d = R * 2.9; ctx.drawImage(EMT, f * 256, 0, 256, 256, -d / 2, -d / 2, d, d); }
     ctx.restore(); return;
   }
   ctx.rotate(ang * .5);
@@ -629,7 +629,7 @@ function drawFx(){
   ctx.letterSpacing = '0px';
   ctx.globalAlpha = 1;
   if (!moved && state === 'play'){
-    const hx = PX + Math.sin(t * 2.2) * 110 * S, hy = PY - 150 * S;
+    const hx = BX + Math.sin(t * 2.2) * 110 * S, hy = TY - 150 * S;
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(hx, hy, 17 * S, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 6 * S; ctx.beginPath(); ctx.arc(hx, hy, 17 * S, 0, 7); ctx.stroke();
   }
