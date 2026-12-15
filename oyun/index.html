@@ -198,6 +198,65 @@ body.lvl .chip.bs{visibility:hidden}
 .node .ns s.o{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E")}
 #over #tomap{display:none}#over.lv #tomap{display:block}#over.lv #share{display:none}
 </style>
+<style id="gameui">
+.primary,.ghost{position:relative;border:4px solid transparent;font-family:Rubik,system-ui,sans-serif;font-weight:900;color:#fff;overflow:hidden;transition:transform .08s,box-shadow .08s}
+.primary::before,.ghost::before{content:"";position:absolute;left:7px;right:7px;top:3px;height:42%;border-radius:16px 16px 40px 40px/16px 16px 22px 22px;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.06));pointer-events:none}
+.primary{height:64px;border-radius:22px;font-size:21px;letter-spacing:.05em;padding:0 40px}
+.primary:active,.ghost:active{transform:translateY(6px)!important;box-shadow:0 0 0 2px #6e3b00,0 1px 0 2px #6e3b00,0 4px 8px rgba(6,4,40,.5)!important}
+.primary{background:linear-gradient(#a6f75e,#47c41f 55%,#2c9412) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;color:#fff;text-shadow:2px 0px 0 #14510a,-2px 0px 0 #14510a,0px -2px 0 #14510a,0px 2px 0 #14510a,2px 2px 0 #14510a,-2px 2px 0 #14510a,2px -2px 0 #14510a,-2px -2px 0 #14510a,0 3px 0 #14510a,0 5px 4px rgba(0,0,0,.35);box-shadow:0 0 0 2px #6e3b00,0 7px 0 2px #6e3b00,0 13px 16px rgba(6,4,40,.5),inset 0 -7px 0 rgba(0,80,0,.28)}
+
+.ghost{display:flex;align-items:center;justify-content:center;height:50px;border-radius:18px;margin-top:14px;font-size:14px;letter-spacing:.07em;background:none;padding:0 18px}
+.ghost{background:linear-gradient(#9fb0ff,#5f60ee 55%,#3f36bd) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;color:#fff;text-shadow:2px 0px 0 #1d1670,-2px 0px 0 #1d1670,0px -2px 0 #1d1670,0px 2px 0 #1d1670,2px 2px 0 #1d1670,-2px 2px 0 #1d1670,2px -2px 0 #1d1670,-2px -2px 0 #1d1670,0 3px 0 #1d1670,0 5px 4px rgba(0,0,0,.35);box-shadow:0 0 0 2px #6e3b00,0 7px 0 2px #6e3b00,0 13px 16px rgba(6,4,40,.5),inset 0 -7px 0 rgba(10,0,100,.3)}
+
+#endless{background:linear-gradient(#ffd45e,#ff9d1c 55%,#e06a00) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;color:#fff;text-shadow:2px 0px 0 #7a3100,-2px 0px 0 #7a3100,0px -2px 0 #7a3100,0px 2px 0 #7a3100,2px 2px 0 #7a3100,-2px 2px 0 #7a3100,2px -2px 0 #7a3100,-2px -2px 0 #7a3100,0 3px 0 #7a3100,0 5px 4px rgba(0,0,0,.35);box-shadow:0 0 0 2px #6e3b00,0 7px 0 2px #6e3b00,0 13px 16px rgba(6,4,40,.5),inset 0 -7px 0 rgba(120,40,0,.3)}
+
+#rv-no{background:linear-gradient(#ff9db0,#f0486c 55%,#b5163f) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;color:#fff;text-shadow:2px 0px 0 #6a0a25,-2px 0px 0 #6a0a25,0px -2px 0 #6a0a25,0px 2px 0 #6a0a25,2px 2px 0 #6a0a25,-2px 2px 0 #6a0a25,2px -2px 0 #6a0a25,-2px -2px 0 #6a0a25,0 3px 0 #6a0a25,0 5px 4px rgba(0,0,0,.35);box-shadow:0 0 0 2px #6e3b00,0 7px 0 2px #6e3b00,0 13px 16px rgba(6,4,40,.5),inset 0 -7px 0 rgba(90,0,20,.3)}
+
+.alt{gap:12px;margin-top:22px}
+.alt .ghost{margin:0;height:50px;padding:0 20px;font-size:13px}
+#menu .primary{margin-top:36px;min-width:260px}
+#over .primary,#win .primary{width:100%;margin-top:22px}
+#over .ghost,#win .ghost{width:100%;margin-top:16px;height:48px}
+/* üst çipler */
+.chip,#lvl{background:linear-gradient(#2b2f95,#171a63) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;border:3px solid transparent;box-shadow:0 0 0 1.5px #6e3b00,0 4px 0 1.5px #6e3b00,0 8px 10px rgba(6,4,40,.4);-webkit-backdrop-filter:none;backdrop-filter:none;height:42px;border-radius:21px}
+#lvl{height:38px;font-weight:900;font-size:14px;text-shadow:1.5px 0px 0 #10104f,-1.5px 0px 0 #10104f,0px -1.5px 0 #10104f,0px 1.5px 0 #10104f,1.5px 1.5px 0 #10104f,-1.5px 1.5px 0 #10104f,1.5px -1.5px 0 #10104f,-1.5px -1.5px 0 #10104f}
+.v b{font-weight:900;text-shadow:1.5px 0px 0 #10104f,-1.5px 0px 0 #10104f,0px -1.5px 0 #10104f,0px 1.5px 0 #10104f,1.5px 1.5px 0 #10104f,-1.5px 1.5px 0 #10104f,1.5px -1.5px 0 #10104f,-1.5px -1.5px 0 #10104f}
+#combo{background:linear-gradient(#ffe27a,#ffb300);border:2px solid #7a4300;color:#4a2200;font-weight:900;box-shadow:0 3px 0 #7a4300}
+/* kartlar */
+#over .card,#win .card{position:relative;overflow:visible;border:5px solid transparent;border-radius:30px;padding:54px 22px 22px;
+  background:linear-gradient(#2a2e96,#161a66) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;box-shadow:0 0 0 2px #6e3b00,0 9px 0 2px #6e3b00,0 24px 40px rgba(0,0,0,.5)}
+#over h2,#win h2{position:absolute;left:50%;top:-26px;transform:translateX(-50%);white-space:nowrap;padding:0 28px;height:50px;display:flex;align-items:center;border-radius:16px;border:4px solid transparent;
+  background:linear-gradient(#ff6a96,#e0225e 55%,#a80f45) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;box-shadow:0 0 0 2px #6e3b00,0 5px 0 2px #6e3b00,0 10px 12px rgba(0,0,0,.35);
+  font:900 18px Rubik;letter-spacing:.08em;color:#fff;text-shadow:2px 0px 0 #5a0524,-2px 0px 0 #5a0524,0px -2px 0 #5a0524,0px 2px 0 #5a0524,2px 2px 0 #5a0524,-2px 2px 0 #5a0524,2px -2px 0 #5a0524,-2px -2px 0 #5a0524,0 3px 0 #5a0524,0 5px 4px rgba(0,0,0,.35)}
+#over .stat,#win .stat{background:linear-gradient(#fff6dc,#f1d79b);border:3px solid #e2a21b;border-radius:16px;box-shadow:0 3px 0 #a56b00;padding:10px 6px 8px;min-width:128px}
+#over .stat .k,#win .stat .k{color:#8a5a14;font-weight:800}
+#over .stat b,#win .stat b{color:#4a2a05;text-shadow:none;font-weight:900}
+#win .stats{gap:14px}
+.w-big{font-size:36px;text-shadow:2px 0px 0 #2a1a80,-2px 0px 0 #2a1a80,0px -2px 0 #2a1a80,0px 2px 0 #2a1a80,2px 2px 0 #2a1a80,-2px 2px 0 #2a1a80,2px -2px 0 #2a1a80,-2px -2px 0 #2a1a80,0 3px 0 #2a1a80,0 5px 4px rgba(0,0,0,.35);margin-top:2px}
+#fscore{text-shadow:2px 0px 0 #2a1a80,-2px 0px 0 #2a1a80,0px -2px 0 #2a1a80,0px 2px 0 #2a1a80,2px 2px 0 #2a1a80,-2px 2px 0 #2a1a80,2px -2px 0 #2a1a80,-2px -2px 0 #2a1a80,0 3px 0 #2a1a80,0 5px 4px rgba(0,0,0,.35)}
+/* harita */
+.mtop{background:linear-gradient(#b00d47,#7c0431);border-bottom:5px solid #ffbf24;box-shadow:0 5px 0 #6e3b00,0 10px 16px rgba(0,0,0,.35);padding-bottom:14px;position:relative;z-index:2}
+.mtop h2{text-align:center;font-size:26px;text-shadow:2px 0px 0 #4d0420,-2px 0px 0 #4d0420,0px -2px 0 #4d0420,0px 2px 0 #4d0420,2px 2px 0 #4d0420,-2px 2px 0 #4d0420,2px -2px 0 #4d0420,-2px -2px 0 #4d0420,0 3px 0 #4d0420,0 5px 4px rgba(0,0,0,.35)}
+.ibtn2{width:46px;height:46px;border-radius:50%;border:3px solid #ffbf24;background:radial-gradient(circle at 50% 25%,#ff7a9b,#d01a52 60%,#8d0b36);box-shadow:0 0 0 2px #6e3b00,0 4px 0 2px #6e3b00}
+.mst{font-weight:900;text-shadow:1.5px 0px 0 #4d0420,-1.5px 0px 0 #4d0420,0px -1.5px 0 #4d0420,0px 1.5px 0 #4d0420,1.5px 1.5px 0 #4d0420,-1.5px 1.5px 0 #4d0420,1.5px -1.5px 0 #4d0420,-1.5px -1.5px 0 #4d0420;color:#ffe066;min-width:60px;justify-content:flex-end}
+.mscroll{padding-top:10px}
+.chap{margin:26px 0 20px;color:#fff;font-weight:900;justify-content:center}
+.chap:before,.chap:after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,191,36,.75))}
+.chap:after{background:linear-gradient(270deg,transparent,rgba(255,191,36,.75))}
+.chap span{padding:7px 16px;border-radius:14px;background:linear-gradient(#ff6a96,#c01a52);border:3px solid #ffbf24;box-shadow:0 0 0 1.5px #6e3b00,0 4px 0 1.5px #6e3b00;font-size:12px;text-shadow:1.5px 0px 0 #5a0524,-1.5px 0px 0 #5a0524,0px -1.5px 0 #5a0524,0px 1.5px 0 #5a0524,1.5px 1.5px 0 #5a0524,-1.5px 1.5px 0 #5a0524,1.5px -1.5px 0 #5a0524,-1.5px -1.5px 0 #5a0524}
+.chap b{color:#fff}
+.node{border:4px solid #ffc933;font-size:22px;text-shadow:1.5px 0px 0 #2a1a80,-1.5px 0px 0 #2a1a80,0px -1.5px 0 #2a1a80,0px 1.5px 0 #2a1a80,1.5px 1.5px 0 #2a1a80,-1.5px 1.5px 0 #2a1a80,1.5px -1.5px 0 #2a1a80,-1.5px -1.5px 0 #2a1a80;box-shadow:0 0 0 2px #6e3b00,0 6px 0 2px #6e3b00,0 11px 12px rgba(6,4,40,.4),inset 0 -6px 0 rgba(20,0,90,.25),inset 0 3px 0 rgba(255,255,255,.45)}
+.node:active{transform:translateY(5px);box-shadow:0 0 0 2px #6e3b00,0 1px 0 2px #6e3b00,inset 0 -6px 0 rgba(20,0,90,.25)}
+.node.boss{text-shadow:1.5px 0px 0 #6a0a25,-1.5px 0px 0 #6a0a25,0px -1.5px 0 #6a0a25,0px 1.5px 0 #6a0a25,1.5px 1.5px 0 #6a0a25,-1.5px 1.5px 0 #6a0a25,1.5px -1.5px 0 #6a0a25,-1.5px -1.5px 0 #6a0a25}
+.node.cur{border-color:#fff3a6;box-shadow:0 0 0 2px #6e3b00,0 6px 0 2px #6e3b00,0 0 0 7px rgba(255,255,255,.28),0 10px 22px rgba(94,231,255,.5),inset 0 -6px 0 rgba(0,40,110,.3),inset 0 3px 0 rgba(255,255,255,.5)}
+.node.lock{border:3px solid rgba(255,255,255,.14);box-shadow:inset 0 3px 8px rgba(0,0,0,.3)}
+.node .ns{bottom:-14px}.node .ns s{width:15px;height:15px;filter:drop-shadow(0 1.5px 0 #5a3500)}
+.grid{gap:26px 10px;padding-bottom:6px}
+body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
+#toast{bottom:calc(var(--safe-b) + 96px)!important}
+/* menü/geri sayım */
+#revive .rv h2{text-shadow:2px 0px 0 #2a1a80,-2px 0px 0 #2a1a80,0px -2px 0 #2a1a80,0px 2px 0 #2a1a80,2px 2px 0 #2a1a80,-2px 2px 0 #2a1a80,2px -2px 0 #2a1a80,-2px -2px 0 #2a1a80,0 3px 0 #2a1a80,0 5px 4px rgba(0,0,0,.35)}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>

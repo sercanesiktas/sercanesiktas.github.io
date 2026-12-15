@@ -599,7 +599,7 @@ function openMap(){
     html += '</div>';
   }
   box.innerHTML = html; $('mst').textContent = `${totalStars()}/${NLV * 3}`; $('menu').classList.remove('on'); $('map').classList.add('on');
-  const cur = box.querySelector('.cur'); if (cur) box.scrollTop = Math.max(0, cur.offsetTop - 220);
+  const cur = box.querySelector('.cur'); if (cur && cur.offsetTop > 420) box.scrollTop = cur.offsetTop - 260;
 }
 function toMenu(){ $('map').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); $('menu').classList.add('on'); mode = 'endless'; LV = null; lvlUI(); document.body.classList.remove('playing'); state = 'menu'; reset(); state = 'menu'; refreshMenu(); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; $('snd').classList.remove('on'); setMusic(); }
 $('mscroll').addEventListener('click', e => { const b = e.target.closest('.node'); if (b && !b.classList.contains('lock')){ ui(); startLevel(+b.dataset.n); } });
