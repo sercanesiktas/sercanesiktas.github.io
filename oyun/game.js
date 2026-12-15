@@ -72,6 +72,17 @@ const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (
 let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') || 0, combo = 0, comboT = 0, maxCombo = 0, kills = 0;
 let inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
 let bossT = 34, waveNo = 1, freeze = 0, impacts = [];
+/* ---------- bölümler ---------- */
+const NLV = 30, CHAP = [['KRİSTAL OVASI', ['#141a6a', '#1f1878', '#0a1348']], ['NEON MAĞARA', ['#0e4a6e', '#143a86', '#08203f']], ['PRİZMA KALBİ', ['#4a1466', '#2d1580', '#180a40']]];
+let mode = 'endless', curLv = 1, LV = null, winT = 0, wonAt = 0;
+let LP = { u: 1, s: {} }; try { LP = Object.assign(LP, JSON.parse(localStorage.getItem('prz2-lv'))); } catch (e) {}
+const lpSave = () => localStorage.setItem('prz2-lv', JSON.stringify(LP));
+const totalStars = () => Object.values(LP.s).reduce((a, b) => a + b, 0);
+function lvCfg(n){
+  const boss = n % 5 === 0;
+  return { n, boss, goal: boss ? 1 : 10 + Math.round(n * 1.6), spd: 44 + n * 2.4, gap: Math.max(.55, 1.2 - n * .022), brute: n >= 3 ? Math.min(.3, .1 + n * .008) : 0, split: n >= 7 ? Math.min(.22, .06 + n * .005) : 0,
+    rows: n >= 2, rowGap: Math.max(5.5, 10 - n * .12), rowN: Math.min(7, 3 + Math.floor(n / 6)), gold: n >= 4, bossHp: 16 + n * 1.5, ch: Math.min(2, Math.floor((n - 1) / 10)) };
+}
 let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
 let aim = { x: 0, y: 0 }, ang = 0, beams = [];
 for (let i = 0; i < 70; i++) stars.push({ x: Math.random(), y: Math.random(), z: Math.random() });
@@ -85,13 +96,14 @@ const TYPES = {
 };
 
 function reset(){
-  revived = false; inv = 0; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
+  winT = 0; revived = false; inv = 0; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
   enemies = []; parts = []; rings = []; texts = []; sparks = []; moved = false;
   aim = { x: PX, y: 0 }; ang = 0;
   hud();
 }
+const scoreTxt = () => mode === 'level' ? (LV.boss ? 'PATRON' : kills + '/' + LV.goal) : score;
 function hud(){
-  $('score').textContent = score; $('best').textContent = best;
+  $('score').textContent = scoreTxt(); $('best').textContent = best;
   [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
   const c = $('combo'); c.textContent = 'KOMBO x' + combo; c.classList.toggle('on', combo >= 3);
 }
@@ -119,8 +131,13 @@ function updateStreak(){
   return s.n || 0;
 }
 function streakText(){ let s = {}; try { s = JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) {} const y = new Date(); y.setDate(y.getDate() - 1); return s.n && (s.last === dayKey() || s.last === dayKey(y)) ? s.n : 0; }
+function startLevel(n){ mode = 'level'; curLv = clamp(n, 1, NLV); LV = lvCfg(curLv); start(); }
+function startEndless(){ mode = 'endless'; LV = null; start(); }
+function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); if (mode === 'level') $('lvl').textContent = 'BÖLÜM ' + curLv; $('score').style.fontSize = mode === 'level' ? (LV.boss ? '44px' : '62px') : ''; }
 function start(){
-  unlock(); reset(); state = 'play'; updateStreak();
+  if (mode === 'level' && !LV) LV = lvCfg(curLv);
+  unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on');
+  if (mode === 'level') addText(W / 2, PY - 190 * S, LV.boss ? 'PATRON SAVAŞI' : 'BÖLÜM ' + curLv, '#ffffff', 36);
   $('menu').classList.remove('on'); $('over').classList.remove('on');
   $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on');
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
@@ -142,8 +159,29 @@ function declineRevive(){ if (state !== 'revive') return; closeRevive(); showOve
 function die(){
   state = 'dying'; overT = 0; slow = .25; if (!sfx('big_kill', .9)){ noise(.8, .3); tone(160, .8, 'sawtooth', .12, 0, 40); } buzz(200); stopHum();
 }
+function winLevel(){
+  state = 'win'; winT = 1.5; stopHum(); const stars = core >= 3 ? 3 : core === 2 ? 2 : 1; LV.stars = stars;
+  for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
+  addText(W / 2, PY - 160 * S, 'BÖLÜM TAMAM', '#ffd45e', 40); shake = Math.max(shake, .4); buzz(60);
+  if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
+  LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic();
+}
+function showWin(){
+  state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
+  $('w-t').textContent = 'BÖLÜM ' + curLv; $('wk').textContent = kills; $('wc').textContent = maxCombo;
+  $('next').textContent = curLv >= NLV ? 'HARİTA' : 'SONRAKİ BÖLÜM';
+  const st = $('w-stars'); [...st.children].forEach(i => i.classList.remove('on')); $('win').classList.add('on');
+  setTimeout(() => [...st.children].forEach((i, k) => i.classList.toggle('on', k < LV.stars)), 350);
+  $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; document.body.classList.remove('playing');
+}
 function showOver(){
-  state = 'over';
+  state = 'over'; document.body.classList.remove('playing');
+  if (mode === 'level'){
+    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').textContent = 'BÖLÜM ' + curLv + ' BAŞARISIZ';
+    { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); $('qline').textContent = '';
+    $('again').textContent = 'TEKRAR DENE'; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; return;
+  }
+  $('over').classList.remove('lv'); $('over').querySelector('h2').textContent = 'SKOR'; $('again').textContent = 'TEKRAR';
   qSave(); checkQuests(); $('qline').textContent = questText();
   const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
   $('fscore').textContent = score; $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
@@ -176,11 +214,29 @@ function segDist(px, py, x1, y1, x2, y2){
 /* ---------- oyun mantığı ---------- */
 function spawn(type, x){
   const T = TYPES[type], r = T.r * S * 1.28;
-  const hp = type === 'boss' ? 22 + waveNo * 9 : T.hp;
+  const hp = type === 'boss' ? (mode === 'level' ? Math.round(LV.bossHp) : 22 + waveNo * 9) : T.hp;
   const e = { type, x: x ?? rnd(LW + r + 6, RW - r - 6), y: -r - 10, r, hp, max: hp, ph: Math.random() * 6.28, hit: 0, vx: 0 };
   enemies.push(e); return e;
 }
+function levelDirector(dt){
+  spawnT -= dt; goldT -= dt; waveT -= dt;
+  if (state !== 'play') return;
+  const alive = enemies.filter(e => e.type !== 'boss').length;
+  if (LV.boss){
+    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, PY - 130 * S, 'PATRON!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
+    if (spawnT <= 0){ spawnT = 1.5 + Math.random(); if (alive < 6) spawn(Math.random() < .25 ? 'brute' : 'drone'); }
+    return;
+  }
+  const need = LV.goal - kills;
+  if (waveT <= 0 && LV.rows && need > LV.rowN + 2 && t > 2){ waveT = LV.rowGap; const n = LV.rowN, gap = (RW - LW - 40 * S) / (n - 1); for (let i = 0; i < n; i++) spawn('drone', LW + 20 * S + i * gap); }
+  if (spawnT <= 0){
+    spawnT = LV.gap;
+    if (alive < need){ const r = Math.random(); spawn(r < LV.split ? 'split' : r < LV.split + LV.brute ? 'brute' : 'drone'); }
+  }
+  if (LV.gold && goldT <= 0){ goldT = 22 + Math.random() * 8; if (need > 8) { spawn('gold'); sfx('gem', .5); } }
+}
 function director(dt){
+  if (mode === 'level' && state !== 'menu') return levelDirector(dt);
   spawnT -= dt; goldT -= dt; waveT -= dt;
   if (state === 'play'){
     const w = 1 + Math.floor(t / 26);
@@ -235,6 +291,7 @@ function kill(e){
     if (!sfx('level_up', .8)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .07)); burst(e.x, e.y, '#ffd45e', 30, 1.4);
   }
   hud();
+  if (state === 'play' && mode === 'level' && (LV.boss ? e.type === 'boss' : kills >= LV.goal)) winLevel();
 }
 
 function step(dt){
@@ -256,7 +313,7 @@ function step(dt){
 
   if (state === 'play' || state === 'menu') director(dt);
 
-  const base = (50 + Math.min(t, 90) * .85) * S;
+  const base = mode === 'level' && state !== 'menu' ? (LV.spd * (.7 + .3 * Math.min(1, t / 12))) * S : (50 + Math.min(t, 90) * .85) * S;
   let hitAny = 0;
   for (const e of enemies){
     const T = TYPES[e.type];
@@ -294,8 +351,9 @@ function step(dt){
   for (const x of texts){ x.y -= (x.big ? 14 : 44) * S * dt; x.life -= dt; }
   texts = texts.filter(x => x.life > 0);
 
-  if (state === 'play' && score !== lastScore){ lastScore = score; $('score').textContent = score; }
-  if (state === 'dying'){ overT += dt; if (overT > .22){ slow = 1; if (!revived && score >= 60){ offerRevive(); } else showOver(); } }
+  if (state === 'play' && (mode === 'level' ? kills : score) !== lastScore){ lastScore = mode === 'level' ? kills : score; $('score').textContent = scoreTxt(); }
+  if (state === 'win'){ winT -= dt; if (winT <= 0) showWin(); }
+  if (state === 'dying'){ overT += dt; if (overT > .22){ slow = 1; if (!revived && (mode === 'level' ? kills >= 3 : score >= 60)){ offerRevive(); } else showOver(); } }
   if (moved && state === 'play' && !seen){ seen = 1; localStorage.setItem('prz2-seen', 1); $('toast').style.opacity = 0; }
 }
 
@@ -315,7 +373,7 @@ function drawBgCrystals(dt){
   const dk = ctx.createLinearGradient(0, 0, 0, H); dk.addColorStop(0, 'rgba(10,12,60,.35)'); dk.addColorStop(1, 'rgba(10,12,60,.1)'); ctx.fillStyle = dk; ctx.fillRect(0, 0, W, H);
 }
 function drawBg(){
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#141a6a'); g.addColorStop(.55, '#1f1878'); g.addColorStop(1, '#0a1348'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H); const pal = (mode === 'level' && LV ? CHAP[LV.ch] : CHAP[0])[1]; g.addColorStop(0, pal[0]); g.addColorStop(.55, pal[1]); g.addColorStop(1, pal[2]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const a = t * .1;
   for (const [cx, cy, r, col] of [[.15 + Math.sin(a) * .08, .2, .62, 'rgba(60,200,255,.12)'], [.88, .62 + Math.cos(a * .8) * .06, .8, 'rgba(150,100,255,.16)'], [.5 + Math.sin(a * .7) * .15, .95, .7, 'rgba(255,90,160,.05)']]){
     const rg = ctx.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * Math.max(W, H)); rg.addColorStop(0, col); rg.addColorStop(1, 'transparent'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
@@ -524,12 +582,40 @@ let down = false;
 addEventListener('pointerdown', e => { if (e.target.closest('button')) return; unlock(); down = true; if (state === 'play') setAim(e); });
 addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointerType === 'mouse')) setAim(e); });
 addEventListener('pointerup', () => down = false);
-$('play').addEventListener('click', () => { unlock(); sfx('ui', .6); start(); });
+const ui = () => { unlock(); sfx('ui', .6); };
+function refreshMenu(){
+  const u = Math.min(NLV, LP.u); $('play').textContent = 'OYNA · BÖLÜM ' + u;
+  const n = streakText(); $('cont').textContent = totalStars() ? `${totalStars()} / ${NLV * 3} yıldız` + (n >= 2 ? ` · ${n} günlük seri` : '') : (n >= 2 ? `${n} günlük seri. Bugün de oyna, bozma!` : '');
+}
+const STAR = '<s></s>';
+function openMap(){
+  const box = $('mscroll'); let html = ''; const u = Math.min(NLV, LP.u);
+  for (let c = 0; c < 3; c++){
+    html += `<div class="chap"><span><b>${c + 1}.</b> ${CHAP[c][0]}</span></div><div class="grid">`;
+    for (let i = 1; i <= 10; i++){
+      const n = c * 10 + i, s = LP.s[n] || 0, lock = n > LP.u, cur = n === u && !s;
+      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html; $('mst').textContent = `${totalStars()}/${NLV * 3}`; $('menu').classList.remove('on'); $('map').classList.add('on');
+  const cur = box.querySelector('.cur'); if (cur) box.scrollTop = Math.max(0, cur.offsetTop - 220);
+}
+function toMenu(){ $('map').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); $('menu').classList.add('on'); mode = 'endless'; LV = null; lvlUI(); document.body.classList.remove('playing'); state = 'menu'; reset(); state = 'menu'; refreshMenu(); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; $('snd').classList.remove('on'); setMusic(); }
+$('mscroll').addEventListener('click', e => { const b = e.target.closest('.node'); if (b && !b.classList.contains('lock')){ ui(); startLevel(+b.dataset.n); } });
+$('mback').addEventListener('click', () => { ui(); toMenu(); });
+$('maplink').addEventListener('click', () => { ui(); openMap(); });
+$('endless').addEventListener('click', () => { ui(); startEndless(); });
+$('tomap').addEventListener('click', () => { ui(); $('over').classList.remove('on'); state = 'menu'; openMap(); });
+$('wmap').addEventListener('click', () => { ui(); $('win').classList.remove('on'); state = 'menu'; openMap(); });
+$('wagain').addEventListener('click', () => { ui(); start(); });
+$('next').addEventListener('click', () => { ui(); if (curLv >= NLV){ $('win').classList.remove('on'); state = 'menu'; openMap(); } else startLevel(curLv + 1); });
+$('play').addEventListener('click', () => { ui(); startLevel(Math.min(NLV, LP.u)); });
 $('again').addEventListener('click', start);
 $('rv-yes').addEventListener('click', acceptRevive); $('rv-no').addEventListener('click', declineRevive);
 let overAt = 0; const _so = showOver; showOver = function(){ _so(); overAt = performance.now(); };
 $('over').addEventListener('click', e => { if (state === 'over' && performance.now() - overAt > 600 && !e.target.closest('#share') && !e.target.closest('.card')) start(); });
-addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && state === 'over' && performance.now() - overAt > 400) start(); else if (e.code === 'Space' && state === 'menu') start(); else if (e.code === 'Space' && state === 'revive') acceptRevive(); });
+addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && state === 'over' && performance.now() - overAt > 400) start(); else if (e.code === 'Space' && state === 'won' && performance.now() - wonAt > 500) $('next').click(); else if (e.code === 'Space' && state === 'menu' && $('menu').classList.contains('on')) $('play').click(); else if (e.code === 'Space' && state === 'revive') acceptRevive(); });
 $('share').addEventListener('click', async () => {
   const txt = `Prizma'da ${score} puan yaptım! Sen geçebilir misin?`, url = location.href.split('?')[0], b = $('share');
   try { if (navigator.share) await navigator.share({ title: 'Prizma', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); b.textContent = 'KOPYALANDI'; setTimeout(() => b.textContent = 'SKORU PAYLAŞ', 1600); } } catch (e) {}
@@ -538,7 +624,7 @@ function setSnd(){ $('snd').classList.toggle('off', !soundOn); }
 $('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();
 $('quest').textContent = questText();
-{ const n = streakText(); $('cont').textContent = n >= 2 ? `${n} günlük seri. Bugün de oyna, bozma!` : best ? `Rekor: ${best}` : ''; }
+refreshMenu();
 
 let last = performance.now();
 let avgMs = 16, lowQ = false;
@@ -551,7 +637,7 @@ function loop(now){
   draw(); requestAnimationFrame(loop);
 }
 reset(); state = 'menu';
-if (DEMO) start();
+if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
-window.__p = { get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 })();

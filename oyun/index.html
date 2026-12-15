@@ -153,6 +153,51 @@ html,body{font-weight:500;letter-spacing:0}
 #revive .rv-n{font-weight:900;border-color:rgba(142,226,255,.8);text-shadow:0 3px 0 var(--ext3)}
 .ibtn{background:rgba(14,18,70,.55);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.18)}
 </style>
+<style id="levels-css">
+.alt{display:flex;gap:6px;margin-top:14px;justify-content:center}
+.alt .ghost{width:auto;margin:0;padding:0 16px;height:40px;font-size:12px}
+#lvl{position:fixed;left:50%;top:calc(var(--safe-t) + 20px);transform:translateX(-50%);height:32px;padding:0 16px;border-radius:16px;display:none;align-items:center;
+  font:800 13px Rubik,system-ui;letter-spacing:.16em;background:rgba(10,16,42,.5);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none;white-space:nowrap}
+body.lvl.playing #lvl{display:flex}
+body.lvl .chip.bs{visibility:hidden}
+#win .card{width:100%;max-width:400px;padding:30px 24px 20px;border-radius:28px;text-align:center;background:linear-gradient(rgba(24,28,96,.95),rgba(14,18,66,.96));border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);transform:translateY(20px) scale(.96);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+#win.on .card{transform:none}
+#win{display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,6,30,.5)}
+#win h2{font:700 15px Rubik;letter-spacing:.2em;color:var(--dim)}
+.w-big{font:900 34px Rubik;margin-top:8px;color:#fff;text-shadow:0 3px 0 #5a43d6,0 6px 0 #3b2fa6,0 9px 14px rgba(10,6,60,.5);letter-spacing:.03em}
+.stars{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
+.stars i{width:58px;height:58px;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z' fill='%23ffffff' fill-opacity='.14'/%3E%3C/svg%3E") center/contain no-repeat}
+.stars i.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1a8'/%3E%3Cstop offset='1' stop-color='%23ffb800'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z' fill='url(%23g)' stroke='%23c98200' stroke-width='.8' stroke-linejoin='round'/%3E%3C/svg%3E");filter:drop-shadow(0 4px 0 rgba(150,90,0,.55)) drop-shadow(0 0 10px rgba(255,200,60,.5));animation:starpop .5s cubic-bezier(.2,1.6,.4,1) both}
+.stars i:nth-child(2){margin-top:-12px}.stars i.on:nth-child(2){animation-delay:.25s}.stars i.on:nth-child(3){animation-delay:.5s}
+@keyframes starpop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+#win .stats{display:flex;justify-content:center;gap:34px;margin-top:14px}
+#win .stat{display:flex;flex-direction:column;gap:6px;align-items:center}
+#win .stat .k{font:700 11px Rubik;letter-spacing:.14em;color:var(--dim)}#win .stat b{font:800 22px Rubik}
+#win .primary{width:100%;margin-top:20px;padding:0}
+#map{display:flex;flex-direction:column;background:linear-gradient(#141a6a,#1f1878 55%,#0a1348);}
+.mtop{display:flex;align-items:center;gap:12px;padding:calc(var(--safe-t) + 14px) 16px 10px}
+.mtop h2{font:900 22px Rubik;letter-spacing:.08em;flex:1;text-shadow:0 2px 0 #3b2fa6}
+.ibtn2{width:44px;height:44px;border-radius:14px;background:var(--glass);border:1px solid var(--line);display:grid;place-items:center}
+.ibtn2 svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mst{font:800 15px Rubik;color:#ffd45e;display:flex;align-items:center;gap:6px}
+.mst:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z' fill='%23ffd45e'/%3E%3C/svg%3E") center/contain no-repeat}
+.mscroll{flex:1;overflow-y:auto;touch-action:pan-y;padding:4px 18px calc(var(--safe-b) + 30px);-webkit-overflow-scrolling:touch}
+.chap{font:800 12px Rubik;letter-spacing:.18em;color:var(--dim);margin:20px 4px 12px;display:flex;align-items:center;gap:10px}
+.chap:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.chap b{color:#fff;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 10px}
+.node{position:relative;aspect-ratio:1;border-radius:50%;font:900 21px Rubik;color:#fff;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 28%,#9d86ff,#6a4fe8 55%,#4a37c0);box-shadow:0 5px 0 #2f2597,0 9px 14px rgba(10,6,60,.45),inset 0 2px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(40,20,140,.6)}
+.node:active{transform:translateY(4px);box-shadow:0 1px 0 #2f2597,0 4px 8px rgba(10,6,60,.4),inset 0 2px 0 rgba(255,255,255,.4)}
+.node.boss{background:radial-gradient(circle at 50% 28%,#ff9db3,#ff4d6d 55%,#c22a4d);box-shadow:0 5px 0 #7d1631,0 9px 14px rgba(60,6,30,.45),inset 0 2px 0 rgba(255,255,255,.4)}
+.node.cur{animation:cur 1.3s ease-in-out infinite;background:radial-gradient(circle at 50% 28%,#8ff3ff,#3fc8ff 55%,#2189d8);box-shadow:0 5px 0 #14609e,0 0 0 4px rgba(255,255,255,.35),0 9px 18px rgba(94,231,255,.45),inset 0 2px 0 rgba(255,255,255,.5)}
+@keyframes cur{50%{transform:scale(1.08)}}
+.node.lock{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.28);text-shadow:none;pointer-events:none}
+.node .ns{position:absolute;left:0;right:0;bottom:-9px;display:flex;justify-content:center;gap:1px}
+.node .ns s{width:13px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z' fill='%23ffd45e' stroke='%23a56b00' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.node .ns s.o{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E")}
+#over #tomap{display:none}#over.lv #tomap{display:block}#over.lv #share{display:none}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -162,6 +207,7 @@ html,body{font-weight:500;letter-spacing:0}
   <div class="chip bs" aria-label="Rekor"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg><span class="v"><b id="best">0</b></span></div>
 </header>
 <div id="scorebox"><div id="score">0</div><div id="combo">KOMBO x3</div></div>
+<div id="lvl">BÖLÜM 1</div>
 <div id="toast"></div>
 <button class="ibtn" id="snd" aria-label="Ses"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
 
@@ -175,6 +221,7 @@ html,body{font-weight:500;letter-spacing:0}
   <h1>PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">OYNA</button>
+  <div class="alt"><button class="ghost" id="maplink">BÖLÜMLER</button><button class="ghost" id="endless">SONSUZ MOD</button></div>
   <small id="cont"></small>
   <small id="quest" class="quest"></small>
 </section>
@@ -200,8 +247,29 @@ html,body{font-weight:500;letter-spacing:0}
     </div>
     <button class="primary" id="again">TEKRAR</button>
     <button class="ghost" id="share">SKORU PAYLAŞ</button>
+    <button class="ghost" id="tomap">BÖLÜM HARİTASI</button>
     <div id="qline" class="qline"></div>
   </div>
+</section>
+
+<section id="win" class="layer">
+  <div class="card">
+    <h2 id="w-t">BÖLÜM 1</h2>
+    <div class="w-big">TAMAMLANDI</div>
+    <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
+    <div class="stats">
+      <div class="stat"><span class="k">KRİSTAL</span><b id="wk">0</b></div>
+      <div class="stat"><span class="k">EN İYİ KOMBO</span><b id="wc">0</b></div>
+    </div>
+    <button class="primary" id="next">SONRAKİ BÖLÜM</button>
+    <button class="ghost" id="wagain">TEKRAR OYNA</button>
+    <button class="ghost" id="wmap">BÖLÜM HARİTASI</button>
+  </div>
+</section>
+
+<section id="map" class="layer">
+  <div class="mtop"><button class="ibtn2" id="mback" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>BÖLÜMLER</h2><div class="mst" id="mst"></div></div>
+  <div class="mscroll" id="mscroll"></div>
 </section>
 
 <script src="game.js"></script>
