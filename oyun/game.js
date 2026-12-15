@@ -16,7 +16,7 @@ function resize(){
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   bc.width = Math.ceil(cv.width / 6); bc.height = Math.ceil(cv.height / 6); bc2.width = Math.ceil(cv.width / 16); bc2.height = Math.ceil(cv.height / 16);
   S = Math.min(W / 400, H / 780);
-  BX = W / 2; BY = H - 92 * S; TY = BY - 134 * S; PX = W / 2; PY = TY; LW = 10; RW = W - 10;
+  BX = W / 2; BY = H - 92 * S; TY = BY - 176 * S; PX = W / 2; PY = TY; LW = 10; RW = W - 10;
 }
 addEventListener('resize', resize); resize();
 
@@ -357,11 +357,8 @@ function step(dt){
     const wide = DEMO && Math.sin(t * .55) > .35; aim = wide ? { x: BX + Math.sin(t * 1.3) * W * .9, y: TY - 260 * S } : tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: BX + Math.sin(t) * 120 * S, y: 0 };
     moved = true;
   }
-  { // prizma parmağı takip eder; ışın çekirdekten prizmanın içinden geçer
-    const tx = clamp(aim.x, LW + 26 * S, RW - 26 * S), ty = clamp(Math.min(aim.y, BY - 70 * S), H * .3, BY - 70 * S);
-    const k = Math.min(1, dt * 20); PX += (tx - PX) * k; PY += (ty - PY) * k;
-    ang = clamp(Math.atan2(PX - BX, BY - PY), -1.3, 1.3);
-  }
+  const ta = clamp(Math.atan2(aim.x - PX, Math.max(PY - aim.y, 60 * S)), -1.3, 1.3);
+  ang += (ta - ang) * Math.min(1, dt * 16);
   beams = [trace(ang)];
   if (power > 0) beams.push(trace(ang - .26), trace(ang + .26));
 
@@ -590,10 +587,13 @@ function drawCore(){
       const gr = ctx.createLinearGradient(0, -14 * S, 0, -92 * S); gr.addColorStop(0, `rgba(${c},.55)`); gr.addColorStop(1, `rgba(${c},0)`); ctx.strokeStyle = gr; ctx.lineWidth = 3 * S;
       ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
     ctx.restore();
-    const R = 27 * S;
-    const hg = ctx.createRadialGradient(0, 0, R * .4, 0, 0, R * 2.4); hg.addColorStop(0, 'rgba(150,150,255,.5)'); hg.addColorStop(1, 'rgba(150,150,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 2.4, 0, TAU); ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-    if (EMT_OK){ const f = Math.floor(((t * .5) % 1) * 16) % 16, d = R * 2.9; ctx.drawImage(EMT, f * 256, 0, 256, 256, -d / 2, -d / 2, d, d); }
+    ctx.rotate(ang * .35); const R = 36 * S, tri = (k) => { ctx.beginPath(); for (let i = 0; i < 3; i++){ const a = -Math.PI / 2 + i * 2.0944; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * k, Math.sin(a) * R * k + R * .12); } ctx.closePath(); };
+    const hg = ctx.createRadialGradient(0, 0, R * .3, 0, 0, R * 1.9); hg.addColorStop(0, 'rgba(150,200,255,.35)'); hg.addColorStop(1, 'rgba(150,200,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 1.9, 0, TAU); ctx.fill();
+    tri(1); const bg = ctx.createLinearGradient(-R, -R, R, R); bg.addColorStop(0, 'rgba(210,235,255,.62)'); bg.addColorStop(.5, 'rgba(90,140,255,.34)'); bg.addColorStop(1, 'rgba(40,60,200,.55)'); ctx.fillStyle = bg; ctx.fill();
+    ctx.save(); tri(1); ctx.clip(); const sh = ctx.createLinearGradient(-R, -R * .2, R * .1, R * .6); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.45, 'rgba(255,255,255,.5)'); sh.addColorStop(.6, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.restore();
+    tri(.62); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2 * S; ctx.stroke();
+    tri(1); ctx.lineJoin = 'round'; const eg = ctx.createLinearGradient(-R, -R, R, R); eg.addColorStop(0, '#ffffff'); eg.addColorStop(.5, '#9fd0ff'); eg.addColorStop(1, '#ffffff'); ctx.strokeStyle = eg; ctx.lineWidth = 2.4 * S; ctx.stroke();
+    ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, -R * .88, 0, 0, -R * .88, 9 * S); sp.addColorStop(0, 'rgba(255,255,255,.9)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, -R * .88, 9 * S, 0, TAU); ctx.fill();
     ctx.restore(); return;
   }
   ctx.rotate(ang * .5);
