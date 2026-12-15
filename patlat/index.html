@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a1f6a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Patlat!</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Baloo;src:url(fonts/baloo-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;src:url(fonts/baloo-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--f:Baloo,system-ui,sans-serif;--ol:#1a1250;--gold:#ffc933;--gd:#6e3b00;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0d3a;font-family:var(--f);color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font-family:var(--f);cursor:pointer;border:0;color:#fff}
+.ol{text-shadow:2px 0 0 var(--ol),-2px 0 0 var(--ol),0 2px 0 var(--ol),0 -2px 0 var(--ol),2px 2px 0 var(--ol),-2px 2px 0 var(--ol),2px -2px 0 var(--ol),-2px -2px 0 var(--ol),0 4px 0 var(--ol)}
+.layer{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:20}
+.layer.on{display:flex}
+/* düğmeler */
+.btn{min-width:230px;height:60px;padding:0 34px;border-radius:999px;border:4px solid var(--gold);font:800 26px var(--f);letter-spacing:.01em;color:#fff;background:linear-gradient(#8cf46c,#33c42c 55%,#1f9a20);box-shadow:0 0 0 2px var(--gd),0 6px 0 2px var(--gd),0 12px 14px rgba(0,0,50,.4),inset 0 3px 0 rgba(255,255,255,.5);position:relative;white-space:nowrap;padding-bottom:4px}
+.btn:before{content:"";position:absolute;left:14px;right:14px;top:5px;height:42%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0))}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 2px var(--gd),0 2px 0 2px var(--gd),0 6px 8px rgba(0,0,50,.4),inset 0 3px 0 rgba(255,255,255,.5)}
+.btn span{position:relative}
+.btn.b{background:linear-gradient(#8fb4ff,#4a6cff 55%,#3347d8);font-size:21px;height:52px}
+.btn.o{background:linear-gradient(#ffcf6a,#ff9a1c 55%,#e0720a);font-size:21px;height:52px}
+.btn.r{background:linear-gradient(#ff8f9d,#f03a5a 55%,#c0163a);font-size:21px;height:52px}
+.ib{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(#ff7a8a,#e0204f);box-shadow:0 0 0 2px var(--gd),0 4px 0 2px var(--gd),inset 0 2px 0 rgba(255,255,255,.45);display:grid;place-items:center;padding:0}
+.ib.bl{background:linear-gradient(#6a8cff,#3347d8)}
+.ib img{width:60%;height:60%}
+.ib:active{transform:translateY(3px)}
+.panel{width:min(92vw,360px);border-radius:28px;border:4px solid var(--gold);background:linear-gradient(#34409a,#232c78);box-shadow:0 0 0 2px var(--gd),0 7px 0 2px var(--gd),0 20px 40px rgba(0,0,40,.5);padding:0 0 22px;position:relative}
+.panel h2{margin:0;padding:14px 0 12px;font:800 32px var(--f);background:linear-gradient(#4a5cd8,#2d3aa8);border-radius:24px 24px 0 0;border-bottom:4px solid var(--gold)}
+.panel .x{position:absolute;right:-12px;top:-14px}
+.panel p{margin:12px 18px 0;font:800 17px var(--f);color:#cfd8ff}
+.panel .btn{margin-top:16px}
+/* hud */
+#hud,#boost{position:fixed;left:0;right:0;z-index:10;display:none;pointer-events:none}
+body.playing #hud,body.playing #boost{display:block}
+#hud{top:calc(10px + var(--safe-t));height:130px}
+#hud .ib{position:absolute;left:12px;top:0;pointer-events:auto}
+#lvt{position:absolute;left:50%;top:0;transform:translateX(-50%);height:42px;padding:0 26px;border-radius:999px;border:3px solid var(--gold);background:linear-gradient(#4a5cd8,#2d3aa8);box-shadow:0 0 0 2px var(--gd),0 4px 0 2px var(--gd);font:800 22px/40px var(--f)}
+#mvb{position:absolute;left:12px;top:60px;width:88px;height:62px;border-radius:18px;border:3px solid var(--gold);background:linear-gradient(#ff8a3a,#e04a10);box-shadow:0 0 0 2px var(--gd),0 4px 0 2px var(--gd),inset 0 2px 0 rgba(255,255,255,.4);text-align:center}
+#mvb small{display:block;font:800 12px/18px var(--f);letter-spacing:.12em;margin-top:2px}
+#mvb b{font:800 34px/34px var(--f)}
+#mvb.low{animation:pulse .5s infinite alternate;background:linear-gradient(#ff5a5a,#c0102a)}
+@keyframes pulse{to{transform:scale(1.08)}}
+#goals{position:absolute;left:112px;right:12px;top:60px;height:62px;border-radius:18px;border:3px solid var(--gold);background:linear-gradient(#2d3aa8,#1f2884);box-shadow:0 0 0 2px var(--gd),0 4px 0 2px var(--gd);display:flex;align-items:center;justify-content:space-evenly;padding:0 6px}
+.gc{display:flex;align-items:center;gap:4px;font:800 24px var(--f)}
+.gc.done b{color:#7bf06a}
+.tl{display:inline-block;width:40px;height:40px;background:url(tiles.webp) no-repeat;background-size:480px 40px}
+.gc .ck{width:26px;height:26px;display:none}.gc.done .ck{display:block}.gc.done b{display:none}
+#boost{bottom:calc(14px + var(--safe-b));height:84px}
+#boost .row{display:flex;justify-content:center;gap:22px;pointer-events:auto}
+.bb{position:relative;width:84px;height:78px;border-radius:22px;border:3px solid var(--gold);background:linear-gradient(#5d7bff,#3347d8);box-shadow:0 0 0 2px var(--gd),0 5px 0 2px var(--gd),inset 0 3px 0 rgba(255,255,255,.35);font:800 13px var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
+.bb.act{background:linear-gradient(#ffd96a,#ff9a1c)}
+.bb:active{transform:translateY(3px)}
+.bb svg{width:38px;height:38px}
+.bb .n{position:absolute;right:-8px;top:-10px;min-width:26px;height:26px;border-radius:13px;background:#ff3355;border:3px solid #fff;font:800 15px/20px var(--f);padding:0 5px}
+.bb .n.pl{background:#2fbf3a;padding:0;display:grid;place-items:center}.bb .n img{width:14px}
+#msg{position:fixed;left:0;right:0;top:34%;text-align:center;font:800 44px var(--f);pointer-events:none;z-index:15;opacity:0}
+/* menü */
+#menu{background:radial-gradient(ellipse at 50% 38%,rgba(20,20,110,.5),rgba(30,40,160,.05) 85%)}
+.logo{font:800 76px/1 var(--f);letter-spacing:.04em;background:linear-gradient(#fff 20%,#bfe0ff 55%,#ffd86a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #1a1250) drop-shadow(0 8px 10px rgba(0,0,50,.5));margin:0}
+.logo.sm{font-size:64px}
+.sub{margin:8px 20px 0;font:800 18px var(--f);color:#cfd8ff;text-shadow:0 2px 0 #14125a}
+.heroes{display:flex;gap:6px;margin-bottom:10px;height:92px}
+.heroes i{width:92px;height:92px;background:url(tiles.webp) no-repeat;background-size:1104px 92px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+#menu .btn{margin-top:32px}
+#cont{margin-top:14px;font:800 17px var(--f);color:#fff;text-shadow:0 2px 0 #14125a}
+.bnav{position:absolute;left:10px;right:10px;bottom:calc(12px + var(--safe-b));display:flex;gap:8px;padding:10px 8px 8px;border-radius:26px;background:linear-gradient(#3b3fb8,#24267f);border:3px solid var(--gold);box-shadow:0 6px 0 #14125a,0 10px 24px rgba(0,0,0,.4)}
+.nb{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font:800 14px var(--f);padding:0}
+.nb .ni{position:relative;width:62px;height:58px;border-radius:18px;background:linear-gradient(#5d7bff,#3a4fe0);border:3px solid #1a1450;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 3px 0 #14125a;display:flex;align-items:center;justify-content:center}
+.nb img{width:44px;height:44px}
+.nb:active .ni{transform:translateY(2px)}
+.dot{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:#ff3b4e;border:3px solid #fff;display:none}
+.nb.ready .dot{display:block}
+.hrt{position:absolute;top:calc(14px + var(--safe-t));left:14px;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px 0 4px;border-radius:22px;border:3px solid var(--gold);background:linear-gradient(#3b3fb8,#24267f);box-shadow:0 4px 0 #14125a;font:800 20px var(--f)}
+.hrt img{width:32px;height:32px}.hrt small{font:800 12px var(--f);color:#cfd8ff;min-width:34px;text-align:left}
+.hrt i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(#7af08a,#1fb34a);border:2px solid #fff;font-size:20px;line-height:1}
+.panel .hrt{position:static;margin:14px auto 0;width:fit-content}
+/* harita */
+#map,#rank{background:linear-gradient(#4a63ff,#6a4ce8 55%,#3a8cff);justify-content:flex-start}
+.top{width:100%;height:calc(86px + var(--safe-t));padding:var(--safe-t) 12px 0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#c01a50,#9a1048);border-bottom:5px solid var(--gold);box-shadow:0 6px 12px rgba(0,0,40,.35);flex:none}
+.top h2{margin:0;font:800 30px var(--f)}
+.mst{font:800 20px var(--f);display:flex;align-items:center;gap:4px;min-width:60px;justify-content:flex-end}.mst img{width:26px}
+#mgrid{flex:1;width:100%;overflow:auto;padding:16px 14px 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px 10px;align-content:start}
+.nd{aspect-ratio:1;border-radius:50%;border:4px solid var(--gold);background:linear-gradient(#8fb4ff,#4a6cff 60%,#3347d8);box-shadow:0 0 0 2px var(--gd),0 5px 0 2px var(--gd),inset 0 3px 0 rgba(255,255,255,.45);font:800 22px var(--f);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;padding:0 0 4px;line-height:1}
+.nd.big{font-size:19px}
+.nd.hard{background:linear-gradient(#ff9a8a,#f0405a 60%,#c0163a)}.nd.vhard{background:linear-gradient(#b86aff,#8a2fe0 60%,#5a14b0)}
+.nd.lock{background:rgba(20,16,100,.38);border-color:rgba(255,255,255,.35);box-shadow:none;color:rgba(255,255,255,.6)}
+.nd.lock img{width:46%}
+.nd.cur{background:linear-gradient(#8cf4ff,#22b8ff 60%,#0a82d8);animation:cur 1s infinite alternate}
+@keyframes cur{to{transform:scale(1.1)}}
+.nd .st{position:absolute;bottom:-6px;display:flex;gap:1px}.nd .st i{width:14px;height:14px;background:url(ic-star.webp) center/contain no-repeat;opacity:.35;filter:grayscale(1)}.nd .st i.on{opacity:1;filter:none}
+.pager{display:flex;gap:10px;align-items:center;padding:10px 0 calc(12px + var(--safe-b));flex:none}
+.pager .btn{min-width:0;padding:0 20px;font-size:18px;height:46px}
+.pager span{font:800 18px var(--f);min-width:96px}
+/* sıralama */
+.tabs{display:flex;gap:8px;padding:10px 0 4px;flex:none}
+.tab{padding:6px 22px;border-radius:14px;background:rgba(20,16,100,.4);font:800 18px var(--f);border:3px solid transparent}
+.tab.on{background:linear-gradient(#ffd96a,#ff9a1c);border-color:#fff}
+#rlist{flex:1;width:100%;overflow:auto;padding:8px 14px 20px}
+.row{display:flex;align-items:center;gap:10px;height:58px;margin-bottom:8px;padding:0 12px;border-radius:16px;background:rgba(20,16,100,.4);text-align:left}
+.row.me{background:linear-gradient(#ffd96a,#ff9a1c);color:#3a1a00;transform:scale(1.02)}
+.rk{width:34px;font:800 20px var(--f);text-align:center}
+.rk.m{background:url(ic-trophy.webp) center/contain no-repeat;color:transparent;height:34px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--f);border:3px solid #fff}
+.rn{flex:1;font:800 18px var(--f);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv2{font:800 17px var(--f)}
+.rnote{text-align:center;font:800 13px var(--f);opacity:.7;padding:6px}
+/* hediye */
+#gift{background:radial-gradient(#6a4ce8,#24267f)}
+.gt{font:800 38px var(--f);margin-bottom:20px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(92vw,360px)}
+.gcard{aspect-ratio:3/4;border-radius:20px;border:4px solid #ffa51a;background:linear-gradient(#c04cff,#7a1fd8 60%,#5a14b0);box-shadow:0 0 0 2px var(--gd),0 6px 0 2px var(--gd),inset 0 3px 0 rgba(255,255,255,.35);font:800 44px var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gcard.flip{background:linear-gradient(#fff6dc,#f1d79b);color:#4a2a05;font-size:14px;gap:4px;animation:flip .5s both}
+.gcard.dim{opacity:.5}
+.gcard svg{width:44px;height:44px}
+@keyframes flip{from{transform:rotateY(90deg)}to{transform:none}}
+#gmsg{margin-top:22px;font:800 18px var(--f);min-height:24px;padding:0 20px}
+#gift .gx{position:absolute;right:14px;top:calc(14px + var(--safe-t))}
+/* kart içi */
+.goalrow{display:flex;justify-content:center;gap:18px;margin:16px 0 0;font:800 30px var(--f)}
+.tag{display:inline-block;margin-top:14px;padding:4px 18px;border-radius:999px;font:800 22px var(--f);background:rgba(0,0,0,.3)}
+.tag.d0{color:#7bf06a}.tag.d1{color:#fff}.tag.d2{color:#ffd24a}.tag.d3{color:#ff7a5a}.tag.d4{color:#ff4d8a}
+.stars{display:flex;justify-content:center;gap:4px;margin-top:16px}.stars i{width:68px;height:68px;background:url(ic-star.webp) center/contain no-repeat;filter:grayscale(1) brightness(.5)}
+.stars i.on{filter:none;animation:pop .5s both}.stars i:nth-child(2){margin-top:-12px}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3)}to{transform:scale(1)}}
+.big{font:800 48px var(--f);margin-top:8px}
+.hrow{display:flex;justify-content:center;gap:6px;margin-top:14px}.hrow img{width:42px;height:42px}.hrow img.off{filter:grayscale(1) brightness(.5);opacity:.6}
+#adl{background:rgba(5,8,30,.88);z-index:80}#adl .n{font:800 80px var(--f)}
+#splash{background:radial-gradient(#3a4fe0,#14125a);z-index:90;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+.sbar{width:200px;height:14px;border-radius:7px;background:rgba(0,0,0,.4);margin-top:36px;overflow:hidden;border:2px solid var(--gold)}.sbar i{display:block;height:100%;width:8%;background:linear-gradient(#8cf46c,#2fbf2a);transition:width .2s}
+#snd{position:fixed;right:12px;bottom:calc(112px + var(--safe-b));z-index:11;display:none}
+#toast{position:fixed;left:0;right:0;bottom:calc(112px + var(--safe-b));text-align:center;font:800 18px var(--f);opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;text-shadow:0 2px 0 var(--ol)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header id="hud">
+  <button class="ib" id="hx" aria-label="Çık"><img src="ic-close.webp" alt=""></button>
+  <div id="lvt" class="ol">Bölüm 1</div>
+  <div id="mvb"><small>HAMLE</small><b id="mv">20</b></div>
+  <div id="goals"></div>
+</header>
+<div id="msg" class="ol"></div>
+<div id="boost"><div class="row">
+  <button class="bb" id="b-ham"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="6" width="22" height="14" rx="3" fill="#ffd24a" stroke="#6e3b00" stroke-width="3" transform="rotate(35 31 13)"/><path d="M22 22L8 40" stroke="#fff" stroke-width="7"/><path d="M22 22L8 40" stroke="#c47a3c" stroke-width="3.5"/></svg><b>Çekiç</b><i class="n" id="n-ham">0</i></button>
+  <button class="bb" id="b-kar"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h22l-6-6M40 32H18l6 6"/><path d="M8 32h6M34 16h6" opacity=".7"/></svg><b>Karıştır</b><i class="n" id="n-kar">0</i></button>
+</div></div>
+<div id="toast"></div>
+<button class="ib bl" id="snd" aria-label="Ses"><img src="ic-snd.webp" alt=""></button>
+
+<section id="menu" class="layer on">
+  <button class="hrt"><img src="ic-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
+  <div class="heroes"><i style="background-position:0 0"></i><i style="background-position:-92px 0"></i><i style="background-position:-184px 0"></i><i style="background-position:-368px 0;animation-delay:.4s"></i><i style="background-position:-276px 0;animation-delay:.2s"></i></div>
+  <h1 class="logo">PATLAT!</h1>
+  <p class="sub">Renkleri eşleştir, hepsini patlat!</p>
+  <button class="btn" id="play"><span>Oyna</span></button>
+  <small id="cont"></small>
+  <nav class="bnav">
+    <button class="nb" id="maplink"><span class="ni"><img src="ic-flag.webp" alt=""></span>Bölümler</button>
+    <button class="nb" id="ranklink"><span class="ni"><img src="ic-trophy.webp" alt=""></span>Sıralama</button>
+    <button class="nb" id="giftlink"><span class="ni"><img src="ic-gift.webp" alt=""><i class="dot"></i></span>Hediye</button>
+    <button class="nb" id="sndlink"><span class="ni"><img id="sndimg" src="ic-snd.webp" alt=""></span>Ses</button>
+  </nav>
+</section>
+
+<section id="map" class="layer">
+  <div class="top"><button class="ib" id="mback"><img src="ic-back.webp" alt=""></button><h2 class="ol">Bölümler</h2><span class="mst ol"><img src="ic-star.webp" alt=""><b id="mst">0</b></span></div>
+  <div id="mgrid"></div>
+  <div class="pager"><button class="btn b" id="mprev"><span>‹</span></button><span class="ol" id="mpg">1-50</span><button class="btn b" id="mnext"><span>›</span></button><button class="btn o" id="mcur"><span>Şimdiki</span></button></div>
+</section>
+
+<section id="rank" class="layer">
+  <div class="top"><button class="ib" id="rback"><img src="ic-back.webp" alt=""></button><h2 class="ol">Sıralama</h2><span style="width:48px"></span></div>
+  <div class="tabs"><button class="tab on ol" data-k="lv">Bölüm</button><button class="tab ol" data-k="sc">Puan</button></div>
+  <div id="rlist"></div>
+</section>
+
+<section id="gift" class="layer">
+  <button class="ib gx" id="gclose"><img src="ic-close.webp" alt=""></button>
+  <div class="gt ol">Günlük Hediye</div>
+  <div class="gcards" id="gcards"></div>
+  <p id="gmsg" class="ol">Kartını seç ve ödülünü al!</p>
+</section>
+
+<section id="pre" class="layer" style="background:rgba(5,8,40,.6)">
+  <div class="panel">
+    <h2 class="ol" id="p-t">Bölüm 1</h2>
+    <button class="ib x" id="pclose"><img src="ic-close.webp" alt=""></button>
+    <span class="tag d0 ol" id="p-d">Kolay</span>
+    <div class="goalrow ol" id="p-g"></div>
+    <p id="p-m">20 hamle</p>
+    <button class="hrt"><img src="ic-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
+    <button class="btn" id="p-go"><span>Oyna</span></button>
+  </div>
+</section>
+
+<section id="win" class="layer" style="background:rgba(5,8,40,.65)">
+  <div class="panel">
+    <h2 class="ol">Harika!</h2>
+    <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
+    <div class="big ol" id="w-sc">0</div>
+    <p id="w-rec"></p>
+    <button class="btn" id="w-next"><span>Sonraki Bölüm</span></button>
+    <button class="btn b" id="w-map"><span>Harita</span></button>
+  </div>
+</section>
+
+<section id="fail" class="layer" style="background:rgba(5,8,40,.7)">
+  <div class="panel">
+    <h2 class="ol" id="f-t">Hamle Bitti!</h2>
+    <p id="f-p">Hedefe az kaldı. 5 hamle daha ister misin?</p>
+    <button class="btn o" id="f-ad"><span>Reklam İzle · +5 Hamle</span></button>
+    <button class="btn r" id="f-no"><span>Vazgeç</span></button>
+  </div>
+</section>
+
+<section id="quit" class="layer" style="background:rgba(5,8,40,.7)">
+  <div class="panel">
+    <h2 class="ol">Çıkılsın mı?</h2>
+    <p>Çıkarsan 1 can kaybedersin.</p>
+    <button class="btn" id="q-stay"><span>Devam Et</span></button>
+    <button class="btn r" id="q-out"><span>Çık</span></button>
+  </div>
+</section>
+
+<section id="nolife" class="layer" style="background:rgba(5,8,30,.82);z-index:60">
+  <div class="panel">
+    <h2 class="ol" id="nl-t">Canların Bitti</h2>
+    <div class="hrow" id="nl-h"></div>
+    <p id="nl-p"></p>
+    <button class="btn o" id="nl-ad"><span>Reklam İzle · +1 Can</span></button>
+    <button class="btn b" id="nl-no"><span>Kapat</span></button>
+  </div>
+</section>
+
+<section id="adl" class="layer"><small>Reklam</small><div class="n" id="ad-n">3</div><p>Örnek reklam alanı. Gerçek reklam SDK'sı bağlanınca burada video oynar.</p></section>
+
+<section id="splash" class="layer on"><h1 class="logo">PATLAT!</h1><div class="sbar"><i></i></div></section>
+<script src="game.js"></script>
+<script>if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
