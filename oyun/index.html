@@ -385,11 +385,22 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 .slot.sel .tile::after{content:'';position:absolute;left:-9px;top:-9px;width:28px;height:28px;border-radius:50%;background:#2fd84a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 #rv-yes{font-size:22px!important;white-space:nowrap}
 </style>
+<style id="logo">
+.logo{display:flex!important;justify-content:center;gap:5px;font-size:inherit;background:none!important;-webkit-text-fill-color:initial!important;text-shadow:none!important;letter-spacing:0!important;padding:0!important;line-height:1}
+.logo i{font-style:normal;width:clamp(44px,13.4vw,58px);height:clamp(52px,15.6vw,68px);border-radius:15px;display:grid;place-items:center;
+  font:800 clamp(34px,10.4vw,46px)/1 Baloo,Rubik,sans-serif;color:#fff;padding-bottom:6px;
+  background:linear-gradient(var(--c),var(--d)) padding-box;border:4px solid #fff;
+  box-shadow:0 0 0 2px var(--d),0 7px 0 2px var(--d),0 14px 16px rgba(5,5,60,.5),inset 0 -8px 0 rgba(0,0,0,.14),inset 0 5px 0 rgba(255,255,255,.35);
+  text-shadow:-2px -2px 0 var(--d),2px -2px 0 var(--d),-2px 2px 0 var(--d),2px 2px 0 var(--d),0 3px 0 var(--d);transform:rotate(var(--r,0deg));position:relative}
+.logo i:nth-child(1){--r:-5deg}.logo i:nth-child(2){--r:3deg;margin-top:-5px}.logo i:nth-child(3){--r:-3deg;margin-top:3px}.logo i:nth-child(4){--r:4deg;margin-top:-4px}.logo i:nth-child(5){--r:-4deg;margin-top:3px}.logo i:nth-child(6){--r:5deg}
+#splash .sl.logo{margin-top:14px;width:auto;padding:0!important}.logo i{flex:none}
+#splash img{width:150px!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 
-<div id="splash"><img src="prism.webp" alt="" width="230" height="206"><div class="sl">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
+<div id="splash"><img src="prism.webp" alt="" width="230" height="206"><div class="sl logo" aria-label="Prizma"><i style="--c:#ff5a78;--d:#b8123a">P</i><i style="--c:#ffa23a;--d:#c25e00">R</i><i style="--c:#ffdc47;--d:#c99700">İ</i><i style="--c:#4fe868;--d:#13a830">Z</i><i style="--c:#4fd0ff;--d:#0f85c4">M</i><i style="--c:#9b7dff;--d:#4a2fc0">A</i></div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
 <header id="hud">
   <div class="chip sh" aria-label="Kalkan"><i class="ic ic-shield"></i><span class="v" id="pips"><i></i><i></i><i></i></span></div>
   <div class="chip bs" aria-label="Rekor"><i class="ic ic-trophy"></i><span class="v"><b id="best">0</b></span></div>
@@ -406,7 +417,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
       <path d="M128 78 190 108" stroke="#5ee7ff" stroke-width="4" stroke-linecap="round"/><path d="M126 86 180 122" stroke="#8b6bff" stroke-width="4" stroke-linecap="round"/></svg>
     <img src="prism.webp" alt="" width="230" height="206">
   </div>
-  <h1>PRİZMA</h1>
+  <h1 class="logo" aria-label="Prizma"><i style="--c:#ff5a78;--d:#b8123a">P</i><i style="--c:#ffa23a;--d:#c25e00">R</i><i style="--c:#ffdc47;--d:#c99700">İ</i><i style="--c:#4fe868;--d:#13a830">Z</i><i style="--c:#4fd0ff;--d:#0f85c4">M</i><i style="--c:#9b7dff;--d:#4a2fc0">A</i></h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
   <div class="alt"><button class="ghost" id="maplink">Bölümler</button><button class="ghost" id="endless">Sonsuz Mod</button></div>

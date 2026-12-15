@@ -722,7 +722,7 @@ function loop(now){
   else step(dt);
   draw(); requestAnimationFrame(loop);
 }
-{ const sp = $('splash'), bar = sp.querySelector('i'), t0 = performance.now(); let n = 0;
+{ const sp = $('splash'), bar = sp.querySelector('.sbar i'), t0 = performance.now(); let n = 0;
   const done = () => { if (!sp.classList.contains('off')){ bar.style.width = '100%'; setTimeout(() => sp.classList.add('off'), 250); } };
   const poll = setInterval(() => { const k = (gemsOK ? 1 : 0) + (prismOK ? 1 : 0) + (orbOK ? 1 : 0) + (bgcOK ? 1 : 0); bar.style.width = Math.max(8, k * 22 + Math.min(12, (performance.now() - t0) / 100)) + '%';
     if ((k >= 4 && performance.now() - t0 > 1300) || performance.now() - t0 > 4000){ clearInterval(poll); done(); } }, 120);
