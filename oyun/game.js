@@ -496,7 +496,7 @@ function drawEnemies(){
     }
     if (e.max > 1){
       const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz*1.12}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const ny = e.y + sz * .06; ctx.fillStyle = 'rgba(30,0,50,.45)'; ctx.fillText(Math.ceil(e.hp), e.x, ny + 2.2 * S); ctx.fillStyle = '#fff'; ctx.fillText(Math.ceil(e.hp), e.x, ny);
+      const ny = e.y + sz * .06, tx = String(Math.ceil(e.hp)); ctx.lineJoin = 'round'; ctx.lineWidth = sz * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a'; ctx.strokeText(tx, e.x, ny + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, e.x, ny + 2.4 * S); ctx.strokeText(tx, e.x, ny); ctx.fillStyle = '#fff'; ctx.fillText(tx, e.x, ny);
     }
     ctx.restore();
   }
