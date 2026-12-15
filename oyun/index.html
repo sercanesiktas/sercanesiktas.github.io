@@ -322,6 +322,69 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 #lvl{font-size:12px!important;letter-spacing:.08em!important;padding:0 12px!important;height:34px!important}
 .chip{padding:0 12px 0 8px;gap:8px}
 </style>
+<style id="baloo">
+@font-face{font-family:Baloo;src:url(fonts/baloo-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;src:url(fonts/baloo-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--hf:Baloo,Rubik,system-ui,sans-serif}
+.primary,.ghost,#menu h1,#over h2,#win h2,.w-big,#score,.chap span,.tab,.node,.gt,#gmsg,#lvl,.v b,#combo,#fscore,.rn,.rv2,.rk,.av,.stat b,.stat .k,.mtop h2,#revive h2,#revive .rv-n,#splash .sl,#splash small,.mst,#over h2,#win h2,#pre h2,.pdiff,.ph,.ptag,.slot,.pnote,.adc,#cont,#quest,.gcard{font-family:var(--hf)!important;text-transform:none!important}
+.primary{font-size:26px!important;letter-spacing:.01em!important;padding-bottom:5px}
+.ghost{font-size:18px!important;letter-spacing:.01em!important;padding-bottom:4px}
+.alt .ghost{font-size:17px!important}
+#menu h1{letter-spacing:.02em}
+#over h2,#win h2{font-size:24px!important;letter-spacing:.01em!important;padding-bottom:5px}
+.w-big{font-size:42px!important;letter-spacing:.01em}
+.tab{font-size:19px!important;letter-spacing:.01em!important;padding-bottom:4px}
+.chap span{font-size:16px!important;letter-spacing:.01em!important;padding:4px 18px 8px}
+.mtop h2{font-size:32px!important;letter-spacing:.02em!important;padding-bottom:6px}
+.node{font-size:26px!important;padding-bottom:5px}.node.big{font-size:19px!important}
+#lvl{font-size:17px!important;letter-spacing:.02em!important;padding-bottom:4px!important}
+#score{padding-bottom:6px}
+#combo{font-size:15px!important;letter-spacing:.04em!important;padding-bottom:3px}
+.rn{font-size:19px!important;padding-bottom:3px}.rv2{font-size:16px!important;padding-bottom:7px!important}.rk{font-size:21px!important;padding-bottom:4px}.av{font-size:20px!important;padding-bottom:4px}
+.stat .k{font-size:15px!important;letter-spacing:.01em!important;padding-top:3px}.stat b{font-size:28px!important;padding-bottom:3px}
+#over .stat .k,#win .stat .k{font-size:15px!important}
+.gt{font-size:46px!important;padding-bottom:4px}#gmsg{font-size:22px!important}
+#cont,#quest{font-size:16px!important;letter-spacing:.01em!important}
+#splash .sl{padding-bottom:6px}
+#revive h2{font-size:34px!important;letter-spacing:.02em}
+/* bölüm başlangıç kartı */
+#pre{display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(2,4,24,.74)}
+.pcard{position:relative;width:100%;max-width:380px;border-radius:34px 34px 38px 38px;border:5px solid transparent;
+  background:linear-gradient(#22346f,#12214f) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;box-shadow:0 0 0 2px #6e3b00,0 10px 0 2px #6e3b00,0 30px 50px rgba(0,0,0,.55);padding:0 18px 24px;transform:translateY(20px) scale(.95);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+#pre.on .pcard{transform:none}
+.pt{margin:0 -18px;padding:16px 56px 10px;text-align:center;border-radius:30px 30px 0 0;background:linear-gradient(#3a5bb8,#23418a 60%,#1a3270);border-bottom:5px solid #ffbf24;box-shadow:0 4px 0 #6e3b00}
+.pt h2{font-size:42px;line-height:1.1;color:#fff;font-weight:800;text-shadow:-3px -3px 0 #0c1a50,3px -3px 0 #0c1a50,-3px 3px 0 #0c1a50,3px 3px 0 #0c1a50,0 -3px 0 #0c1a50,0 3px 0 #0c1a50,-3px 0 0 #0c1a50,3px 0 0 #0c1a50,0 6px 0 #0c1a50,0 9px 8px rgba(0,0,0,.35);padding-bottom:4px}
+.pclose{position:absolute;right:-10px;top:-12px;width:50px;height:50px}
+.pdiff{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 12px;font-size:32px;font-weight:800;color:#fff;line-height:1;text-shadow:-2.5px -2.5px 0 #0c1a50,2.5px -2.5px 0 #0c1a50,-2.5px 2.5px 0 #0c1a50,2.5px 2.5px 0 #0c1a50,0 5px 0 #0c1a50}
+.pdiff .ic-warn{background-image:url(ic-warn.webp);width:34px;height:34px}
+.pdiff.d0 span{color:#8cf04a}.pdiff.d2 span{color:#ffb02e}.pdiff.d3 span,.pdiff.d4 span{color:#ff5d73}
+.pdiff.d0 .ic,.pdiff.d1 .ic{display:none}
+.pbody{position:relative;border-radius:24px;padding:18px 14px 14px;background:linear-gradient(#fff3e2,#f3dcc2);border:4px solid #0d1740;box-shadow:inset 0 6px 0 rgba(255,255,255,.6),inset 0 -6px 0 rgba(150,90,40,.18)}
+.ph{text-align:center;font-size:26px;font-weight:800;color:#fff;margin:0 0 10px;text-shadow:-2.5px -2.5px 0 #8a3418,2.5px -2.5px 0 #8a3418,-2.5px 2.5px 0 #8a3418,2.5px 2.5px 0 #8a3418,0 -2.5px 0 #8a3418,0 2.5px 0 #8a3418,-2.5px 0 0 #8a3418,2.5px 0 0 #8a3418,0 5px 0 #8a3418;padding-left:26px}
+.ptag{position:absolute;left:-22px;top:-8px;width:76px;padding:6px 0 8px;border-radius:14px;text-align:center;background:linear-gradient(#2a4a9c,#162a66);border:4px solid #ffbf24;box-shadow:0 0 0 2px #6e3b00,0 5px 0 2px #6e3b00;transform:rotate(-4deg)}
+.ptag small{display:block;font-size:14px;font-weight:800;color:#d6e4ff;line-height:1}
+.ptag b{display:block;font-size:30px;font-weight:800;color:#ffd23a;line-height:1.05;text-shadow:-2px -2px 0 #3a1c00,2px -2px 0 #3a1c00,-2px 2px 0 #3a1c00,2px 2px 0 #3a1c00,0 3px 0 #3a1c00}
+.slots{display:flex;justify-content:center;gap:12px;padding-left:22px}
+.slot{position:relative;width:78px;border-radius:20px;padding:0;text-align:center}
+.slot .tile{position:relative;height:78px;border-radius:22px;background:linear-gradient(#58b8ff,#2a7bf0 60%,#1d56c8);border:4px solid #bfe3ff;box-shadow:0 0 0 2px #14307e,0 5px 0 2px #14307e,inset 0 -6px 0 rgba(0,20,100,.25);display:grid;place-items:center;transition:transform .12s,box-shadow .12s}
+.slot .tile img{width:48px;height:48px;filter:drop-shadow(0 3px 2px rgba(0,0,50,.35))}
+.slot.sel .tile{border-color:#fff3a6;box-shadow:0 0 0 2px #6e3b00,0 5px 0 2px #6e3b00,0 0 18px 4px rgba(255,210,60,.7),inset 0 -6px 0 rgba(0,20,100,.25);transform:translateY(-3px)}
+.slot:active .tile{transform:translateY(3px)}
+.slot .bdg{position:absolute;right:-8px;bottom:-9px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;background:#14307e;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.3);padding-bottom:3px}
+.slot .bdg img{width:34px;height:34px;margin:-5px}
+.slot .bdg.pl{background:none;border:0;box-shadow:none;width:36px;height:36px;right:-10px;bottom:-11px;padding:0}
+.slot .nm{margin-top:12px;font-size:14px;font-weight:800;color:#6a3a1c;line-height:1.05}
+.pnote{text-align:center;font-size:14px;color:#8a5a2c;margin-top:8px;font-weight:800;line-height:1.2;min-height:17px}
+#p-go{width:100%;margin-top:22px;padding-left:0;padding-right:0}
+/* reklam */
+#ad{display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);z-index:60}
+.adc{width:min(86vw,320px);padding:26px 20px;border-radius:26px;text-align:center;background:linear-gradient(#22346f,#12214f);border:4px solid #ffbf24}
+.adc small{font-size:15px;color:#9fb4ff;font-weight:800}
+.adn{font-size:84px;font-weight:800;color:#fff;line-height:1;margin:8px 0;text-shadow:0 4px 0 #3b2fa6}
+.adc p{font:600 13px/1.35 Rubik,sans-serif;color:#9fb4ff}
+.slot.sel .tile::after{content:'';position:absolute;left:-9px;top:-9px;width:28px;height:28px;border-radius:50%;background:#2fd84a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+#rv-yes{font-size:22px!important;white-space:nowrap}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -332,7 +395,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
   <div class="chip bs" aria-label="Rekor"><i class="ic ic-trophy"></i><span class="v"><b id="best">0</b></span></div>
 </header>
 <div id="scorebox"><div id="score">0</div><div id="combo">KOMBO x3</div></div>
-<div id="lvl">BÖLÜM 1</div>
+<div id="lvl">Bölüm 1</div>
 <div id="toast"></div>
 <button class="ibtn" id="snd" aria-label="Ses"><i class="ic"></i></button>
 
@@ -345,9 +408,9 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
   </div>
   <h1>PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
-  <button class="primary" id="play">OYNA</button>
-  <div class="alt"><button class="ghost" id="maplink">BÖLÜMLER</button><button class="ghost" id="endless">SONSUZ MOD</button></div>
-  <div class="alt alt2"><button class="ghost" id="ranklink">SIRALAMA</button><button class="ghost" id="giftlink">HEDİYE<i class="dot"></i></button></div>
+  <button class="primary" id="play">Oyna</button>
+  <div class="alt"><button class="ghost" id="maplink">Bölümler</button><button class="ghost" id="endless">Sonsuz Mod</button></div>
+  <div class="alt alt2"><button class="ghost" id="ranklink">Sıralama</button><button class="ghost" id="giftlink">Hediye<i class="dot"></i></button></div>
   <small id="cont"></small>
   <small id="quest" class="quest"></small>
 </section>
@@ -355,32 +418,48 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 <section id="revive" class="layer">
   <div class="rv">
     <div class="rv-n" id="rv-n">4</div>
-    <h2>DEVAM ET?</h2>
+    <h2>Devam Et?</h2>
     <p>1 kalkanla kaldığın yerden sürdür.</p>
-    <button class="primary" id="rv-yes">DEVAM ET</button>
-    <button class="ghost" id="rv-no">HAYIR, BİTİR</button>
+    <button class="primary" id="rv-yes">Devam Et</button>
+    <button class="ghost" id="rv-no">Hayır, Bitir</button>
   </div>
 </section>
 
 <section id="over" class="layer">
   <div class="card">
-    <h2>SKOR</h2>
+    <h2>Skor</h2>
     <div id="fscore">0</div>
     <div id="rec">YENİ REKOR</div>
     <div class="stats">
-      <div class="stat"><span class="k">KRİSTAL</span><b id="fk">0</b></div>
-      <div class="stat"><span class="k">EN İYİ KOMBO</span><b id="fc">0</b></div>
+      <div class="stat"><span class="k">Kristal</span><b id="fk">0</b></div>
+      <div class="stat"><span class="k">En İyi Kombo</span><b id="fc">0</b></div>
     </div>
-    <button class="primary" id="again">TEKRAR</button>
-    <button class="ghost" id="share">SKORU PAYLAŞ</button>
-    <button class="ghost" id="tomap">BÖLÜM HARİTASI</button>
+    <button class="primary" id="again">Tekrar</button>
+    <button class="ghost" id="share">Skoru Paylaş</button>
+    <button class="ghost" id="tomap">Bölüm Haritası</button>
     <div id="qline" class="qline"></div>
   </div>
 </section>
 
+<section id="pre" class="layer">
+  <div class="pcard">
+    <div class="pt"><h2 id="p-t">Bölüm 1</h2><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
+    <div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div>
+    <div class="pbody">
+      <div class="ptag"><small>Hedef</small><b id="p-g">55</b></div>
+      <div class="ph">Güçlendirici Seç:</div>
+      <div class="slots" id="p-slots"></div>
+      <div class="pnote" id="p-note"></div>
+    </div>
+    <button class="primary" id="p-go">Oyna</button>
+  </div>
+</section>
+
+<section id="ad" class="layer"><div class="adc"><small>Reklam</small><div class="adn" id="ad-n">3</div><p>Örnek reklam alanı. Gerçek reklam SDK'sı bağlanınca burada video oynar.</p></div></section>
+
 <section id="rank" class="layer">
-  <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>SIRALAMA</h2><span style="width:46px"></span></div>
-  <div class="tabs"><button class="tab on" data-k="lv">BÖLÜM</button><button class="tab" data-k="en">SONSUZ</button></div>
+  <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><span style="width:46px"></span></div>
+  <div class="tabs"><button class="tab on" data-k="lv">Bölüm</button><button class="tab" data-k="en">Sonsuz</button></div>
   <div class="mscroll" id="rlist"></div>
 </section>
 
@@ -393,21 +472,21 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 
 <section id="win" class="layer">
   <div class="card">
-    <h2 id="w-t">BÖLÜM 1</h2>
-    <div class="w-big">TAMAMLANDI</div>
+    <h2 id="w-t">Bölüm 1</h2>
+    <div class="w-big">Tamamlandı!</div>
     <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
     <div class="stats">
-      <div class="stat"><span class="k">KRİSTAL</span><b id="wk">0</b></div>
-      <div class="stat"><span class="k">EN İYİ KOMBO</span><b id="wc">0</b></div>
+      <div class="stat"><span class="k">Kristal</span><b id="wk">0</b></div>
+      <div class="stat"><span class="k">En İyi Kombo</span><b id="wc">0</b></div>
     </div>
-    <button class="primary" id="next">SONRAKİ BÖLÜM</button>
-    <button class="ghost" id="wagain">TEKRAR OYNA</button>
-    <button class="ghost" id="wmap">BÖLÜM HARİTASI</button>
+    <button class="primary" id="next">Sonraki Bölüm</button>
+    <button class="ghost" id="wagain">Tekrar Oyna</button>
+    <button class="ghost" id="wmap">Bölüm Haritası</button>
   </div>
 </section>
 
 <section id="map" class="layer">
-  <div class="mtop"><button class="ibtn2" id="mback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>BÖLÜMLER</h2><div class="mst" id="mst"></div></div>
+  <div class="mtop"><button class="ibtn2" id="mback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Bölümler</h2><div class="mst" id="mst"></div></div>
   <div class="mscroll" id="mscroll"></div>
 </section>
 
