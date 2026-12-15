@@ -430,7 +430,7 @@ function drawBg(){
     const sc = Math.max(W / BGS.width, H / BGS.height), w = BGS.width * sc, h = BGS.height * sc;
     ctx.drawImage(BGS, (W - w) / 2, (H - h) / 2, w, h);
     // orta alanı hafif koyult: ışın okunaklı kalsın
-    const vg = ctx.createRadialGradient(W / 2, H * .45, W * .1, W / 2, H * .45, W * .85); vg.addColorStop(0, 'rgba(4,6,40,.25)'); vg.addColorStop(1, 'rgba(14,20,90,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    const vg = ctx.createLinearGradient(0, 0, 0, H); vg.addColorStop(0, 'rgba(10,40,140,.12)'); vg.addColorStop(.45, 'rgba(20,60,170,.18)'); vg.addColorStop(.75, 'rgba(24,40,150,.5)'); vg.addColorStop(1, 'rgba(18,22,110,.72)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   }
   // yıldızlar (parıldayan) + kayan yıldız
   for (const s of stars){ s.y += (.012 + s.z * .03) * .016; if (s.y > 1) s.y = 0;
