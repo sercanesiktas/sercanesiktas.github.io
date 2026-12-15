@@ -560,6 +560,7 @@ function drawEnemies(){
   }
 }
 
+const EMT = new Image(); let EMT_OK = false; EMT.onload = () => { EMT_OK = true; }; EMT.src = 'emit.webp';
 const PRISM = new Image(); let prismOK = false; PRISM.onload = () => { prismOK = true; }; PRISM.src = 'prism.webp';
 const ORB = new Image(); let orbOK = false; ORB.onload = () => { orbOK = true; }; ORB.src = 'orb.webp';
 function drawCore(){
@@ -587,22 +588,9 @@ function drawCore(){
       ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
     ctx.restore();
     const R = 27 * S;
-    const hg = ctx.createRadialGradient(0, 0, R * .4, 0, 0, R * 2.2); hg.addColorStop(0, 'rgba(120,190,255,.4)'); hg.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 2.2, 0, TAU); ctx.fill();
+    const hg = ctx.createRadialGradient(0, 0, R * .4, 0, 0, R * 2.4); hg.addColorStop(0, 'rgba(120,200,255,.45)'); hg.addColorStop(1, 'rgba(120,200,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 2.4, 0, TAU); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
-    // dış halka (dönen renk geçişi)
-    ctx.save(); ctx.rotate(t * .9);
-    const rg = ctx.createLinearGradient(-R, -R, R, R); rg.addColorStop(0, '#7ff4ff'); rg.addColorStop(.5, '#7a7bff'); rg.addColorStop(1, '#ff7ad8'); ctx.strokeStyle = rg; ctx.lineWidth = 5 * S; ctx.lineCap = 'round';
-    for (let i = 0; i < 3; i++){ ctx.beginPath(); ctx.arc(0, 0, R, i * 2.0944 + .18, i * 2.0944 + 1.9); ctx.stroke(); }
-    ctx.restore();
-    // cam disk
-    const dg = ctx.createRadialGradient(-R * .3, -R * .35, 2, 0, 0, R * .9); dg.addColorStop(0, '#3b4fd0'); dg.addColorStop(1, '#0c1250'); ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, 0, R * .84, 0, TAU); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5 * S; ctx.stroke();
-    // dönen elmas çekirdek
-    const sx = Math.cos(t * 1.6), gw = R * .5 * (.35 + .65 * Math.abs(sx)), gh = R * .62;
-    ctx.beginPath(); ctx.moveTo(0, -gh); ctx.lineTo(gw, -gh * .1); ctx.lineTo(0, gh); ctx.lineTo(-gw, -gh * .1); ctx.closePath();
-    const gg = ctx.createLinearGradient(-gw, -gh, gw, gh); gg.addColorStop(0, '#ffffff'); gg.addColorStop(.5, '#8fdcff'); gg.addColorStop(1, '#5a7dff'); ctx.fillStyle = gg; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.2 * S; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-gw, -gh * .1); ctx.lineTo(gw, -gh * .1); ctx.moveTo(0, -gh); ctx.lineTo(sx * gw * .5, -gh * .1); ctx.lineTo(0, gh); ctx.strokeStyle = 'rgba(40,70,200,.45)'; ctx.stroke();
+    if (EMT_OK){ const f = Math.floor(((t * .5) % 1) * 16) % 16, d = R * 3.5; ctx.drawImage(EMT, f * 256, 0, 256, 256, -d / 2, -d / 2, d, d); }
     // yön ucu
     ctx.save(); ctx.rotate(ang); ctx.fillStyle = '#fff'; ctx.shadowColor = '#7fe4ff'; ctx.shadowBlur = 8 * S; ctx.beginPath(); ctx.moveTo(0, -R - 9 * S); ctx.lineTo(6 * S, -R + 1 * S); ctx.lineTo(-6 * S, -R + 1 * S); ctx.closePath(); ctx.fill(); ctx.restore();
     ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .5); sp.addColorStop(0, 'rgba(255,255,255,.45)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, 0, R * .5, 0, TAU); ctx.fill();
