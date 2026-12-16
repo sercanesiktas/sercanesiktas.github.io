@@ -101,7 +101,7 @@ for (let i = 0; i < 70; i++) stars.push({ x: Math.random(), y: Math.random(), z:
 const TYPES = {
   drone: { r: 17, hp: 1, spd: 1, c: '#ff6b9a', h: 340, s: 80, pts: 10 },
   brute: { r: 27, hp: 4, spd: .62, c: '#ff9d5e', h: 24, s: 84, pts: 40 },
-  split: { r: 21, hp: 2, spd: .85, c: '#b08cff', h: 300, s: 72, pts: 25 },
+  split: { r: 28, hp: 3, spd: .8, c: '#b08cff', h: 300, s: 72, pts: 25 },
   gold:  { r: 22, hp: 2, spd: .55, c: '#ffd45e', h: 46, s: 88, pts: 50 },
   boss:  { r: 46, hp: 30, spd: .26, c: '#ff4d6d', h: 350, s: 82, pts: 500 },
 };
@@ -265,16 +265,16 @@ function segDist(px, py, x1, y1, x2, y2){
 }
 
 /* ---------- oyun mantığı ---------- */
-function spawn(type, x){
-  const T = TYPES[type], r = T.r * S * 1.28;
-  const hp = type === 'boss' ? (mode === 'level' ? Math.round(LV.bossHp) : 22 + waveNo * 9) : T.hp;
-  const e = { type, x: x ?? rnd(LW + r + 6, RW - r - 6), y: -r - 10, r, hp, max: hp, ph: Math.random() * 6.28, hit: 0, vx: 0 };
+function spawn(type, x, sz){
+  const T = TYPES[type], r = T.r * S * 1.28 * (sz === 2 ? .78 : 1);
+  const hp = type === 'boss' ? (mode === 'level' ? Math.round(LV.bossHp) : 22 + waveNo * 9) : sz === 2 ? 2 : T.hp;
+  const e = { type, sz, x: x ?? rnd(LW + r + 6, RW - r - 6), y: -r - 10, r, hp, max: hp, ph: Math.random() * 6.28, hit: 0, vx: 0 };
   enemies.push(e); return e;
 }
 function levelDirector(dt){
   spawnT -= dt; goldT -= dt; waveT -= dt;
   if (state !== 'play') return;
-  const alive = enemies.filter(e => e.type !== 'boss').length;
+  const pot = e => e.type === 'split' ? 7 : e.type === 'brute' && e.sz === 2 ? 3 : 1, alive = enemies.filter(e => e.type !== 'boss').reduce((n, e) => n + pot(e), 0);
   if (LV.boss){
     if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
     if (spawnT <= 0){ spawnT = 1.5 + Math.random(); if (alive < 6) spawn(Math.random() < .25 ? 'brute' : 'drone'); }
@@ -284,7 +284,7 @@ function levelDirector(dt){
   if (waveT <= 0 && LV.rows && need > LV.rowN + 2 && t > 2){ waveT = LV.rowGap; const n = LV.rowN, gap = (RW - LW - 40 * S) / (n - 1); for (let i = 0; i < n; i++) spawn('drone', LW + 20 * S + i * gap); }
   if (spawnT <= 0){
     spawnT = LV.gap;
-    if (alive < need){ const r = Math.random(); spawn(r < LV.split ? 'split' : r < LV.split + LV.brute ? 'brute' : 'drone'); }
+    if (alive < need){ const r = Math.random(); spawn(r < LV.split && need - alive >= 7 ? 'split' : r < LV.split + LV.brute ? 'brute' : 'drone'); }
   }
   if (LV.gold && goldT <= 0){ goldT = 22 + Math.random() * 8; if (need > 8) { spawn('gold'); sfx('gem', .5); } }
 }
@@ -335,9 +335,9 @@ function kill(e){
     if (core < 3){ core++; sfx('revive', .8); addText(W / 2, TY - 90 * S, 'Kalkan +1', '#6cefff', 30); } else addText(W / 2, TY - 90 * S, 'Patron Yenildi!', '#ffd45e', 32);
     sfx('big_kill', .8); buzz(60);
   }
-  if (e.type === 'split'){
-    const a = spawn('drone', e.x - 22 * S), b = spawn('drone', e.x + 22 * S);
-    a.y = b.y = e.y; a.vx = -70 * S; b.vx = 70 * S;
+  if (e.type === 'split' || (e.type === 'brute' && e.sz === 2)){
+    const kid = e.type === 'split' ? ['brute', 2] : ['drone', 1], a = spawn(kid[0], clamp(e.x - 24 * S, LW + 20 * S, RW - 20 * S), kid[1]), b = spawn(kid[0], clamp(e.x + 24 * S, LW + 20 * S, RW - 20 * S), kid[1]);
+    a.y = b.y = e.y; a.vx = -90 * S; b.vx = 90 * S; a.vy = b.vy = 0; burst(e.x, e.y, '#ffffff', 10, .8);
   }
   if (e.type === 'gold'){
     power = 9; addText(W / 2, TY - 90 * S, 'Üçlü Işın!', '#ffd45e', 34);
