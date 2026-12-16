@@ -673,6 +673,17 @@ body:has(#menu.on) #snd{display:none!important}
 #menu .tabbar .tb+.tb{border-left:2px solid rgba(255,255,255,.1)!important}
 #menu .tabbar .tb.home{background:linear-gradient(#7c3ed6,#3b1a86)!important;border:4px solid #ffd24a!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;margin-top:-18px!important;height:calc(100% + 18px)!important;box-shadow:0 -4px 14px rgba(255,210,74,.25)!important}
 #menu .wm{font-size:60px!important;letter-spacing:.1em!important}
+/* v95 kucuk ekran uyumu */
+:root{--ri:clamp(44px,7.3vh,62px)}
+.rail{top:calc(env(safe-area-inset-top) + 62px)!important;gap:clamp(6px,1.6vh,14px)!important}
+.rbn{width:calc(var(--ri) + 8px)!important}
+.rbn>img,.rbn>svg{width:var(--ri)!important;height:var(--ri)!important}
+.rbn>img.plain{width:calc(var(--ri) - 6px)!important;height:calc(var(--ri) - 6px)!important;margin:2px 0}
+.rbn .lb{font-size:clamp(11px,1.8vh,14px)!important;min-width:calc(var(--ri) - 2px)!important;margin-top:-8px!important}
+#menu .wm{font-size:clamp(40px,7.4vh,60px)!important}
+#menu .mark img{width:clamp(150px,27vh,230px)!important;height:auto!important}
+#menu .primary{margin-top:clamp(14px,3.4vh,30px)!important;font-size:clamp(24px,3.8vh,30px)!important}
+.tb .dot{top:-2px!important;right:-2px!important}
 </style>
 </head>
 <body>
