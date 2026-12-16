@@ -215,11 +215,12 @@ function die(){
 function winLevel(){
   state = 'win'; winT = 1.5; stopHum(); const stars = core >= 3 ? 3 : core === 2 ? 2 : 1; LV.stars = stars;
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
-  addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz(60);
+  addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz([40, 50, 80]);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
   LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic();
 }
 function showWin(){
+  { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
   state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
   $('w-t').textContent = 'Bölüm ' + curLv; $('wk').textContent = kills; $('wc').textContent = maxCombo;
   $('next').textContent = curLv >= NLV ? 'Harita' : 'Sonraki Bölüm';
@@ -277,7 +278,7 @@ function levelDirector(dt){
   if (state !== 'play') return;
   const pot = e => e.type === 'split' ? 7 : e.type === 'brute' && e.sz === 2 ? 3 : 1, alive = enemies.filter(e => e.type !== 'boss').reduce((n, e) => n + pot(e), 0);
   if (LV.boss){
-    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
+    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); buzz([60, 40, 90]); shake = Math.max(shake, .5); }
     if (spawnT <= 0){ spawnT = 1.5 + Math.random(); if (alive < 6) spawn(Math.random() < .25 ? 'brute' : 'drone'); }
     return;
   }
@@ -296,7 +297,7 @@ function director(dt){
     const w = 1 + Math.floor(t / 26);
     if (w !== waveNo){ waveNo = w; addText(W / 2, TY - 130 * S, 'Dalga ' + waveNo, '#ffffff', 38); sfx('ui', .6, .8); }
     bossT -= dt;
-    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); shake = Math.max(shake, .5); }
+    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); buzz([60, 40, 90]); shake = Math.max(shake, .5); }
   }
   if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
     waveT = Math.max(4, 6.5 - t * .03);
@@ -331,7 +332,7 @@ function updatePickups(dt){
   for (const p of pickups.slice()){
     p.life += dt; p.y += 64 * S * dt; p.x += Math.sin(t * 2 + p.ph) * 14 * S * dt;
     let got = false; if (firing) for (const b of beams){ for (let i = 0; i < b.length - 1; i++){ const [d] = segDist(p.x, p.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]); if (d < 34 * S){ got = true; break; } } if (got) break; }
-    if (got){ pickups.splice(pickups.indexOf(p), 1); burst(p.x, p.y, PKT[p.ty][0], 14, 1); sfx('revive', .5, 1.3); addText(p.x, p.y - 20 * S, PKT[p.ty][1], PKT[p.ty][0], 24);
+    if (got){ pickups.splice(pickups.indexOf(p), 1); burst(p.x, p.y, PKT[p.ty][0], 14, 1); sfx('revive', .5, 1.3); buzz([15, 30, 25]); addText(p.x, p.y - 20 * S, PKT[p.ty][1], PKT[p.ty][0], 24);
       if (p.ty === 'heart'){ core = Math.min(3, core + 1); hud(); } else if (p.ty === 'bolt'){ en = Math.min(1, en + .6); overheat = false; } else power = 9; continue; }
     if (p.y > BY - 20 * S) pickups.splice(pickups.indexOf(p), 1);
   }
@@ -760,7 +761,7 @@ addEventListener('pointerdown', e => { if (e.target.closest('button')) return; u
 addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointerType === 'mouse')) setAim(e); });
 addEventListener('pointerup', () => down = false); addEventListener('pointercancel', () => down = false); addEventListener('blur', () => down = false);
 try { document.fonts && document.fonts.load('800 24px Baloo', 'Bölüm Başla İş'); } catch (e) {}
-const ui = () => { unlock(); sfx('ui', .6); };
+const ui = () => { unlock(); sfx('ui', .6); buzz(8); };
 /* ---------- sıralama ---------- */
 const RN = ['Ahmet', 'Mehmet', 'Elif', 'Zeynep', 'Burak', 'Emre', 'Selin', 'Can', 'Deniz', 'Ece', 'Kaan', 'Merve', 'Oğuz', 'Defne', 'Yiğit', 'Ayşe', 'Mert', 'Cem', 'İrem', 'Berk', 'Aslı', 'Onur', 'Naz', 'Arda', 'Sude', 'Barış', 'Hakan', 'Buse', 'Tuna', 'Ada', 'Kerem', 'Ceren', 'Efe', 'Gizem', 'Umut', 'Pelin', 'Ozan', 'Dilara', 'Eren', 'Melis'], RH = ['Pro', 'TR', 'Kral', 'Ninja', 'Star', 'Gölge', 'Kaplan', 'Şahin', 'Oyuncu', 'Usta', 'Efsane', 'X'];
 function rivals(kind){
