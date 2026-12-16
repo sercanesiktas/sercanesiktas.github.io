@@ -199,22 +199,38 @@ function renderHearts(){
   document.querySelectorAll('.hrt').forEach(h => { h.querySelector('b').textContent = LIFE.n; h.querySelector('small').textContent = LIFE.n >= LIFE_MAX ? 'DOLU' : fmtT(nx); h.classList.toggle('zero', LIFE.n === 0); });
   if ($('nolife').classList.contains('on')) renderNoLife();
 }
-function openNoLife(){
-  renderNoLife(); $('nolife').classList.add('on');
-}
+let NLMODE = 'life';
+function openNoLife(mode){ NLMODE = mode || 'life'; renderNoLife(); $('nolife').classList.add('on'); }
 function renderNoLife(){
+  const ad = $('nl-ad'), all = $('nl-all'), end = $('nl-end'), S = window.PRIZMA_SHOP || { packs: [] };
+  if (NLMODE === 'coin'){
+    $('nl-h').innerHTML = '<img src="ui-coin.svg" alt="" class="bigcoin">';
+    $('nl-t').textContent = 'Para Al'; $('nl-p').textContent = 'Bakiyen: ' + COINS + ' para';
+    ad.style.display = ''; ad.textContent = adLeft('coin') ? 'Reklam İzle · +25 Para' : 'Yarın tekrar gel'; ad.classList.toggle('off', !adLeft('coin'));
+    const p = S.packs[0]; all.style.display = p ? '' : 'none'; if (p) all.textContent = p.coins + ' Para · ' + p.price;
+    end.style.display = ''; end.textContent = 'Mağazayı Aç'; return;
+  }
   $('nl-h').innerHTML = Array.from({ length: LIFE_MAX }, (_, i) => `<img src="ui-heart.webp" alt="" class="${i < LIFE.n ? '' : 'off'}">`).join('');
   const full = LIFE.n >= LIFE_MAX;
   $('nl-t').textContent = LIFE.n === 0 ? 'Canların Bitti' : 'Canların';
   $('nl-p').textContent = full ? 'Canların dolu!' : 'Yeni can: ' + fmtT(lifeNext());
-  $('nl-ad').style.display = full ? 'none' : ''; $('nl-ad').textContent = adLeft('life') ? 'Reklam İzle · +1 Can' : 'Can Al · 🪙 40';
+  ad.classList.remove('off'); ad.style.display = full ? 'none' : ''; ad.textContent = adLeft('life') ? 'Reklam İzle · +1 Can' : 'Can Al · 🪙 40';
+  all.style.display = full ? 'none' : ''; all.textContent = 'Tüm Canlar · 🪙 120';
+  end.style.display = LIFE.n === 0 ? '' : 'none'; end.textContent = 'Sonsuz Modda Oyna';
 }
 setInterval(renderHearts, 1000); setTimeout(renderHearts, 50);
 document.addEventListener('click', e => {
-  if (e.target.closest('.hrt')){ ui(); openNoLife(); }
+  if (e.target.closest('.hrt')){ ui(); openNoLife('life'); }
+  else if (e.target.closest('.coinchip i')){ e.stopPropagation(); ui(); openNoLife('coin'); }
   else if (e.target.closest('#nl-no')){ ui(); $('nolife').classList.remove('on'); }
-  else if (e.target.closest('#nl-end')){ ui(); $('nolife').classList.remove('on'); startEndless(); }
-  else if (e.target.closest('#nl-ad')){ ui(); if (adLeft('life')) watchAd(() => { adUse('life'); lifeAdd(1); renderHearts(); renderNoLife(); }, () => {}); else if (COINS >= 40){ setCoins(COINS - 40); lifeAdd(1); renderHearts(); renderNoLife(); } else { say('Yetersiz para'); $('nolife').classList.remove('on'); openShop(); } }
+  else if (e.target.closest('#nl-end')){ ui(); $('nolife').classList.remove('on'); if (NLMODE === 'coin') openShop(); else startEndless(); }
+  else if (e.target.closest('#nl-all')){ ui();
+    if (NLMODE === 'coin'){ const p = (window.PRIZMA_SHOP || { packs: [] }).packs[0]; if (p) buy(p.id, p.coins); }
+    else if (COINS >= 120){ setCoins(COINS - 120); lifeAdd(LIFE_MAX); renderHearts(); renderNoLife(); say('Tüm canlar doldu'); }
+    else { say('Yetersiz para'); $('nolife').classList.remove('on'); openShop(); } }
+  else if (e.target.closest('#nl-ad')){ ui();
+    if (NLMODE === 'coin'){ if (!adLeft('coin')){ say('Yarın tekrar gel'); return; } watchAd(() => { adUse('coin'); setCoins(COINS + 25); renderNoLife(); say('+25 para'); }, () => {}); return; }
+    if (adLeft('life')) watchAd(() => { adUse('life'); lifeAdd(1); renderHearts(); renderNoLife(); }, () => {}); else if (COINS >= 40){ setCoins(COINS - 40); lifeAdd(1); renderHearts(); renderNoLife(); } else { say('Yetersiz para'); $('nolife').classList.remove('on'); openShop(); } }
 });
 let revived = false, reviveT = 0;
 function offerRevive(){ $('rv-yes').textContent = revTok && GIFT.t.revive > 0 ? 'Ücretsiz Devam' : 'Reklamla Devam Et'; state = 'revive'; reviveT = 4.5; $('revive').classList.add('on'); setMusic(); }
@@ -978,7 +994,7 @@ $('shoplist').addEventListener('click', e => {
   else if (a.startsWith('buy:')){ const [, id, c] = a.split(':'); buy(id, +c); return; }
   renderShop();
 });
-document.querySelectorAll('.coinchip').forEach(c => c.addEventListener('click', () => { ui(); openShop(); }));
+document.querySelectorAll('.coinchip:not(.st), .prow .coinchip').forEach(c => c.addEventListener('click', e => { if (e.target.closest('i')) return; ui(); openShop(); }));
 $('rstreak').addEventListener('click', () => { ui(); openShop(); });
 function dbl(btnId){ const b = $(btnId); b.disabled = true; watchAd(() => { const m = dblMult(), extra = lastReward * (m - 1); earnCoins(extra); const el = $(rewardId); el.querySelector('b').textContent = '+' + (lastReward * m); b.hidden = true; say('×' + m + ' para!'); }, () => { b.disabled = false; }); }
 $('wdbl').addEventListener('click', () => { ui(); dbl('wdbl'); }); $('odbl').addEventListener('click', () => { ui(); dbl('odbl'); });

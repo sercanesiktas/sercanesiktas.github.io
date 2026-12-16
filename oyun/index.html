@@ -789,6 +789,20 @@ body:has(#menu.on) #snd{display:none!important}
 .ec .stat .k{margin-bottom:6px}
 .ec .stat b{padding-top:0!important;margin-top:0}
 .wcoin{padding:5px 18px 3px 8px!important;gap:8px!important}
+/* v121 */
+#nl-h .bigcoin{width:78px;height:78px}
+#nl-ad.off{filter:grayscale(.8) brightness(.8)}
+#nl-all{padding-top:0!important;padding-bottom:1px!important}
+.coinchip i{cursor:pointer}
+/* v121 alt cubuk: cerceveli butonlar */
+.tabbar{height:calc(100px + env(safe-area-inset-bottom))!important;padding:0 6px calc(10px + env(safe-area-inset-bottom))!important;gap:6px!important;align-items:flex-end!important;background:linear-gradient(#3a1a80,#1c0c52)!important}
+#menu .tabbar .tb{flex:1 1 0!important;height:78px!important;margin:0!important;border:3px solid #ffd24a!important;border-radius:16px!important;background:linear-gradient(#5a42d8,#2c1c8a)!important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25)!important;padding:4px 0 5px!important;justify-content:center!important;gap:1px!important}
+#menu .tabbar .tb+.tb{border-left:3px solid #ffd24a!important}
+#menu .tabbar .tb.home{height:94px!important;margin-top:0!important;background:linear-gradient(#8a55ff,#4a28b8)!important;border-color:#fff3a6!important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35)!important;border-radius:18px!important}
+.tb b{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:11.5px!important;max-width:none!important;line-height:1.2!important}
+.tb img,.tb .ni,.tb .ni img{width:44px!important;height:44px!important}
+.tb.home img{width:54px!important;height:54px!important}
+.hrow img.bigcoin{width:78px!important;height:78px!important}
 </style>
 </head>
 <body>
@@ -876,7 +890,7 @@ body:has(#menu.on) #snd{display:none!important}
   </div>
 </section>
 
-<section id="nolife" class="layer"><div class="nlc ec"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-end">Sonsuz Modda Oyna</button><button class="ghost" id="nl-no">Kapat</button></div></section>
+<section id="nolife" class="layer"><div class="nlc ec"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-all">Tüm Canlar</button><button class="ghost" id="nl-end">Sonsuz Modda Oyna</button><button class="ghost" id="nl-no">Kapat</button></div></section>
 
 <section id="ad" class="layer"><div class="adc ec"><small>Ödülün hazırlanıyor</small><div class="adspin"><i></i><div class="adn" id="ad-n">3</div></div><p>Birazdan devam ediyorsun…</p></div></section>
 
