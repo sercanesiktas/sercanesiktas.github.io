@@ -641,6 +641,38 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 #rec.near{padding:4px 0!important}
 #noadsbtn{margin:14px auto 0;display:block;padding:9px 22px 6px;border-radius:18px;font:400 17px/1.1 Baloo,Rubik,sans-serif;color:#fff;background:linear-gradient(#7a4de0,#4a2aa8);border:3px solid #ffd24a;box-shadow:0 4px 0 #2a1470;text-shadow:0 2px 0 #2a1470;cursor:pointer}
 #noadsbtn.own{background:linear-gradient(#2b2f95,#171a63);color:#ffd23a;box-shadow:0 4px 0 #0a0c40}
+/* v93 yeni ana sayfa */
+#menu{padding:0!important;justify-content:center}
+#menu .mark{margin-top:-30px}
+#menu .primary{margin-top:30px!important;min-width:250px!important;font-size:30px!important}
+.rail{position:absolute;top:calc(env(safe-area-inset-top) + 74px);display:flex;flex-direction:column;gap:14px;z-index:3}
+.rail.l{left:8px}.rail.r{right:8px}
+.rbn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;width:70px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.rbn>img,.rbn>svg{width:62px;height:62px;filter:drop-shadow(0 4px 4px rgba(5,5,40,.55));transition:transform .12s}
+.rbn>img.plain{width:56px;height:56px;margin:3px 0}
+.rbn:active>img,.rbn:active>svg{transform:scale(.92)}
+.rbn .lb{margin-top:-9px;min-width:60px;padding:4px 8px 2px;border-radius:12px;background:linear-gradient(#5a42d8,#2c1c8a);border:2px solid #cbb8ff;box-shadow:0 3px 0 #14125a;font:400 14px/1 Baloo,Rubik,sans-serif;color:#fff;text-shadow:0 2px 0 #14125a;white-space:nowrap;text-align:center}
+#noadsbtn.own .lb{color:#ffd23a}
+#msnd.off>img{content:url(tl-sndoff.webp)}
+body:has(#menu.on) #snd{display:none!important}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;height:calc(84px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(#5b2aa0,#2b1264);border-top:4px solid #ffd24a;box-shadow:0 -8px 20px rgba(0,0,20,.5);z-index:3}
+.tb{flex:1;position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:none;border:0;padding:6px 0 4px;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}
+.tb+.tb{border-left:2px solid rgba(255,255,255,.1)}
+.tb img{width:50px;height:50px;filter:drop-shadow(0 3px 3px rgba(5,5,40,.5))}
+.tb b{font:400 14px/1 Baloo,Rubik,sans-serif;color:#fff;text-shadow:0 2px 0 #14125a;padding-top:2px}
+.tb .ni{position:relative;display:block;width:50px;height:50px}.tb .ni img{width:50px;height:50px}
+.tb .dot{display:none;position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#ff3b4e;border:3px solid #fff}
+.tb.ready .dot,#giftlink.ready .dot{display:block}
+.tb.home{margin-top:-18px;height:calc(100% + 18px);background:linear-gradient(#7c3ed6,#3b1a86);border:4px solid #ffd24a;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -4px 14px rgba(255,210,74,.25)}
+.tb.home+.tb{border-left:0}
+.tb.home img{width:60px;height:60px}
+#menu .hrt{left:12px!important}
+#noadsbtn{margin:0!important;display:flex!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:70px!important;font:inherit!important}
+#cont,#quest{display:none!important}
+#menu .tabbar .tb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;min-width:0!important;margin:0!important;height:100%!important;font-size:14px!important}
+#menu .tabbar .tb+.tb{border-left:2px solid rgba(255,255,255,.1)!important}
+#menu .tabbar .tb.home{background:linear-gradient(#7c3ed6,#3b1a86)!important;border:4px solid #ffd24a!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;margin-top:-18px!important;height:calc(100% + 18px)!important;box-shadow:0 -4px 14px rgba(255,210,74,.25)!important}
+#menu .wm{font-size:60px!important;letter-spacing:.1em!important}
 </style>
 </head>
 <body>
@@ -662,15 +694,23 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
-  <nav class="bnav">
-    <button class="nb" id="maplink"><span class="ni"><img src="tl-flag.webp" width="44" height="44" alt=""></span><b>Bölümler</b></button>
-    <button class="nb" id="ranklink"><span class="ni"><img src="tl-trophy.webp" width="44" height="44" alt=""></span><b>Sıralama</b></button>
-    <button class="nb" id="giftlink"><span class="ni"><img src="tl-gift.webp" width="44" height="44" alt=""><i class="dot"></i></span><b>Hediye</b></button>
-    <button class="nb" id="endless"><span class="ni"><img src="tl-inf.webp" width="44" height="44" alt=""></span><b>Sonsuz</b></button>
+  <div class="rail l">
+    <button class="rbn" id="rquest" aria-label="Görev"><img src="tl-shield.webp" alt=""><span class="lb" id="rq-l">0/12</span></button>
+    <button class="rbn" id="rstreak" aria-label="Seri"><img src="ui-star.webp" alt="" class="plain"><span class="lb" id="rs-l">Seri</span></button>
+  </div>
+  <div class="rail r">
+    <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
+    <button class="rbn" id="msnd" aria-label="Ses"><img src="tl-snd.webp" alt=""><span class="lb">Ses</span></button>
+  </div>
+  <nav class="tabbar">
+    <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
+    <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
+    <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
+    <button class="tb" id="endless"><img src="tl-inf.webp" alt=""><b>Sonsuz</b></button>
+    <button class="tb" id="giftlink"><span class="ni"><img src="tl-gift.webp" alt=""><i class="dot"></i></span><b>Hediye</b></button>
   </nav>
-  <button id="noadsbtn" class="noads">Reklamları Kaldır</button>
-  <small id="cont"></small>
-  <small id="quest" class="quest"></small>
+  <small id="cont" hidden></small>
+  <small id="quest" class="quest" hidden></small>
 </section>
 
 <button id="pausebtn" aria-label="Duraklat"></button>

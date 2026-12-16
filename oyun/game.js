@@ -807,7 +807,7 @@ const noAds = () => localStorage.getItem('prz2-noads') === '1';
 function say(t){ const tt = $('toast'); tt.textContent = t; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2400); }
 function grantNoAds(){ localStorage.setItem('prz2-noads', '1'); syncNoAds(); say('Reklamlar kaldırıldı. Teşekkürler!'); }
 window.PrizmaGrantNoAds = grantNoAds;
-function syncNoAds(){ const b = $('noadsbtn'); if (b){ b.classList.toggle('own', noAds()); b.textContent = noAds() ? '★ Reklamsız' : 'Reklamları Kaldır'; } }
+function syncNoAds(){ const b = $('noadsbtn'); if (b){ b.classList.toggle('own', noAds()); const l = b.querySelector('.lb'); if (l) l.textContent = noAds() ? '★ Aktif' : 'Reklamsız'; } }
 function watchAd(ok, no){
   if (noAds()){ ok(); return; }
   if (window.PrizmaAds && window.PrizmaAds.rewarded && navigator.onLine === false){ const tt = $('toast'); tt.textContent = 'Reklam için internet gerekli'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2200); no && no(); return; }
@@ -837,7 +837,8 @@ $('p-slots').addEventListener('click', e => {
 $('p-go').addEventListener('click', () => { ui(); lifeTick(); if (LIFE.n <= 0){ openNoLife(); return; } startLevel(preN); });
 $('pclose').addEventListener('click', () => { ui(); if (preFrom === 'menu') toMenu(); else openMap(); });
 function refreshMenu(){ giftDot();
-  const u = Math.min(NLV, LP.u); $('play').textContent = 'Oyna';
+  const u = Math.min(NLV, LP.u); $('play').textContent = 'Bölüm ' + u;
+  { const m = /(\d+)\/(\d+)\s*$/.exec(questText()); $('rq-l').textContent = m ? m[1] + '/' + m[2] : 'Tamam'; const sn = streakText(); $('rs-l').textContent = sn >= 1 ? sn + ' gün' : 'Seri'; }
   const n = streakText(); $('cont').textContent = totalStars() ? `Bölüm ${u} · ${totalStars()} yıldız` + (n >= 2 ? ` · ${n} günlük seri` : '') : `Bölüm ${u}` + (n >= 2 ? ` · ${n} günlük seri` : '');
 }
 const STAR = '<s></s>';
@@ -880,7 +881,7 @@ $('share').addEventListener('click', async () => {
   const txt = `Prizma'da ${score} puan yaptım! Sen geçebilir misin?`, url = location.href.split('?')[0], b = $('share');
   try { if (navigator.share) await navigator.share({ title: 'Prizma', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); { const tt = $('toast'); tt.textContent = 'Kopyalandı!'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 1600); } } } catch (e) {}
 });
-function setSnd(){ $('snd').classList.toggle('off', !soundOn); }
+function setSnd(){ $('snd').classList.toggle('off', !soundOn); $('msnd').classList.toggle('off', !soundOn); }
 $('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();
 $('quest').textContent = questText();
@@ -913,4 +914,9 @@ requestAnimationFrame(loop);
 window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
 syncNoAds();
+$('msnd').addEventListener('click', () => $('snd').click());
+$('homelink').addEventListener('click', ui);
+$('rquest').addEventListener('click', () => { ui(); say(questText()); });
+$('rstreak').addEventListener('click', () => { ui(); const n = streakText(); say(n >= 1 ? n + ' günlük seri! Her gün gel, hediyeler büyüsün.' : 'Her gün oyna, seri kur, hediyeler büyüsün.'); });
+setSnd();
 })();
