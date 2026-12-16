@@ -575,6 +575,33 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 .ec .stat b{padding-top:5px!important}
 .ec .primary{padding:4px 0 0!important}
 #revive .rv-n{padding-top:2px!important}
+/* kart iç boşlukları dengeli */
+.ec{padding-left:16px!important;padding-right:16px!important;padding-bottom:18px!important}
+#win .ec,#over .ec{padding-top:36px!important}
+#nolife .nlc{padding-top:10px!important}#nolife .hrow{margin:0 0 4px!important}
+#ad .adc{padding-top:14px!important;padding-bottom:18px!important}
+#revive .rv{padding-bottom:18px!important}
+.ec .primary,.ec .ghost{width:100%!important;margin-left:0!important;margin-right:0!important}
+.ec .stats{margin:12px 0 0!important}
+#nolife .primary,#nolife .ghost,#revive .ghost{width:100%!important;margin-left:0!important;margin-right:0!important}
+/* duraklat: kart */
+#pausel .rv{max-width:300px;padding-top:26px!important}
+#pausel h2{font:900 34px/1.1 Baloo,Rubik,sans-serif!important;margin:2px 0 18px!important;background:linear-gradient(#fff6b8,#ffc933 55%,#e8921a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 3px 0 #6a3a05);text-shadow:none!important}
+#pausel .primary{min-width:0!important;width:100%!important}
+#pausel .ghost{font-size:21px!important;height:52px!important;margin:12px 0 0!important;color:#fff!important}
+/* hazırlık kartı: güçlendirici isimleri */
+.slot .nm{font-size:14px!important;white-space:nowrap;letter-spacing:0!important;line-height:1.1}
+/* v83 hizalama */
+.slots{padding-left:0!important;gap:8px!important}
+.slot{width:92px!important}
+.slot .nm{font-size:13px!important;text-align:center;width:100%}
+.slot .tile{width:78px;margin:0 auto}
+.pbody{padding-left:10px!important;padding-right:10px!important}
+.pdiff{margin-top:6px!important}
+#pausel .rv{padding:30px 28px 30px!important}
+#pausel h2{margin:0 0 20px!important}
+#pausel .rv{padding:30px 18px 30px!important;max-width:310px!important}
+#pausel .ghost{font-size:19px!important;padding-left:8px!important;padding-right:8px!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -608,7 +635,7 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 
 <button id="pausebtn" aria-label="Duraklat"></button>
 <section id="pausel" class="layer">
-  <div class="rv"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
+  <div class="rv ec"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
 </section>
 <section id="revive" class="layer">
   <div class="rv ec">

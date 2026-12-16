@@ -185,7 +185,7 @@ function renderNoLife(){
   $('nl-h').innerHTML = Array.from({ length: LIFE_MAX }, (_, i) => `<img src="ui-heart.webp" alt="" class="${i < LIFE.n ? '' : 'off'}">`).join('');
   const full = LIFE.n >= LIFE_MAX;
   $('nl-t').textContent = LIFE.n === 0 ? 'Canların Bitti' : 'Canların';
-  $('nl-p').textContent = full ? 'Canların dolu!' : 'Yeni can: ' + fmtT(lifeNext()) + ' · İnternet olmasa da dolar.';
+  $('nl-p').textContent = full ? 'Canların dolu!' : 'Yeni can: ' + fmtT(lifeNext());
   $('nl-ad').style.display = full ? 'none' : '';
 }
 setInterval(renderHearts, 1000); setTimeout(renderHearts, 50);
