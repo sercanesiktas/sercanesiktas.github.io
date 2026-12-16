@@ -245,7 +245,7 @@ function showOver(){
 
 /* ---------- ışın ---------- */
 function trace(a){
-  const pts = [[PX, PY]]; let x = PX, y = PY, dx = Math.sin(a), dy = -Math.cos(a);
+  let dx = Math.sin(a), dy = -Math.cos(a); const ML = 88 * S; let x = PX + dx * ML, y = PY + dy * ML; const pts = [[x, y]];
   for (let i = 0; i < 4; i++){
     let tt = 1e9, wall = 0;
     if (dx > 1e-4){ const k = (RW - x) / dx; if (k < tt){ tt = k; wall = 1; } }
@@ -567,22 +567,25 @@ const EMT = new Image(); let EMT_OK = false; EMT.onload = () => { EMT_OK = true;
 const PRISM = new Image(); let prismOK = false; PRISM.onload = () => { prismOK = true; }; PRISM.src = 'prism.webp';
 const ORB = new Image(); let orbOK = false; ORB.onload = () => { orbOK = true; }; ORB.src = 'orb.webp';
 const ORBR = { im: new Image(), ok: false }; ORBR.im.onload = () => { ORBR.ok = true; }; ORBR.im.src = 'orb-ring.webp';
+const MUZ = { im: new Image(), ok: false }; MUZ.im.onload = () => { MUZ.ok = true; }; MUZ.im.src = 'muz.webp';
 const PAD = { im: new Image(), ok: false }; PAD.im.onload = () => { PAD.ok = true; }; PAD.im.src = 'pad.webp';
 function goldGrad(x0, y0, x1, y1){ const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#fff1b0'); g.addColorStop(.35, '#e8b34a'); g.addColorStop(.7, '#9a6420'); g.addColorStop(1, '#f2cf7a'); return g; }
 function armRing(R, rot, tilt, part){ // yarım halka (part 0: arka, 1: ön)
   ctx.save(); ctx.rotate(rot); ctx.scale(1, tilt); ctx.beginPath(); ctx.arc(0, 0, R, part ? 0 : Math.PI, part ? Math.PI : TAU); ctx.restore();
 }
 function drawPrism(){
-  const R = 30 * S, hue = power > 0 ? (t * 160) % 360 : beamHue();
+  const R = 38 * S, hue = power > 0 ? (t * 160) % 360 : beamHue();
   // küre
   const sg = ctx.createRadialGradient(-R * .3, -R * .35, R * .1, 0, 0, R * 1.5); sg.addColorStop(0, 'rgba(210,245,255,.28)'); sg.addColorStop(.7, 'rgba(70,170,230,.16)'); sg.addColorStop(1, 'rgba(90,200,255,.38)');
   ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, R * 1.5, 0, TAU); ctx.fill(); ctx.lineWidth = 1.5 * S; ctx.strokeStyle = 'rgba(190,240,255,.6)'; ctx.stroke();
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const og = ctx.createRadialGradient(0, 0, R * .2, 0, 0, R * 2.4); og.addColorStop(0, 'rgba(120,220,255,.35)'); og.addColorStop(1, 'rgba(120,220,255,0)'); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, R * 2.4, 0, TAU); ctx.fill(); ctx.restore();
   if (ORBR.ok){ const f = Math.floor(t * 16) % 24, sz = R * 4.5; ctx.drawImage(ORBR.im, (f % 6) * 256, Math.floor(f / 6) * 256, 256, 256, -sz / 2, -sz / 2, sz, sz); }
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .8); cg.addColorStop(0, 'rgba(255,255,255,.12)'); cg.addColorStop(.5, `hsla(${hue},100%,70%,.1)`); cg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, R * .8 * (1 + Math.sin(t * 4) * .06), 0, TAU); ctx.fill(); ctx.restore();
-  // ışığın çıkış noktaları: küre kenarında parlama (üçlüde 3)
+  // namlu / lens: ışığın çıktığı yer
   const tips = power > 0 ? [ang - .26, ang, ang + .26] : [ang];
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const a of tips){ const x = Math.sin(a) * R * 1.5, y = -Math.cos(a) * R * 1.5, fg = ctx.createRadialGradient(x, y, 0, x, y, 15 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.35, `hsla(${hue},100%,72%,.6)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x, y, 15 * S, 0, TAU); ctx.fill(); } ctx.restore();
+  for (const a of tips){ ctx.save(); ctx.rotate(a); const mw = 66 * S, mh = mw * 320 / 256, bx = 1.3 * R;
+    if (MUZ.ok) ctx.drawImage(MUZ.im, -mw / 2, -(bx + mh * .76), mw, mh);
+    ctx.globalCompositeOperation = 'lighter'; const ly = -88 * S, fg = ctx.createRadialGradient(0, ly, 0, 0, ly, 24 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.3, `hsla(${hue},100%,75%,.65)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, ly, 24 * S, 0, TAU); ctx.fill(); ctx.restore(); }
 }
 function drawPad(){
   if (!PAD.ok) return; const w = 215 * S, h = w * 360 / 640; ctx.drawImage(PAD.im, BX - w / 2, BY - h * .52 + 10 * S, w, h);
