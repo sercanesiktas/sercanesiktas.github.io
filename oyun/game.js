@@ -865,14 +865,20 @@ setSnd();
 $('quest').textContent = questText();
 refreshMenu();
 
-let last = performance.now();
+let paused = false, last = performance.now();
+function setPause(v){ if (v && state !== 'play') return; paused = v; down = false; $('pausel').classList.toggle('on', v); if (!v) last = performance.now(); }
+$('pausebtn').addEventListener('click', () => { ui(); setPause(true); });
+$('pz-go').addEventListener('click', () => { ui(); setPause(false); });
+$('pz-home').addEventListener('click', () => { ui(); setPause(false); toMenu(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
+addEventListener('keydown', e => { if (e.code === 'Escape') setPause(!paused); });
 let avgMs = 16, lowQ = false;
 function loop(now){
   const raw = now - last; avgMs = avgMs * .96 + Math.min(raw, 100) * .04; if (!lowQ && t > 3 && avgMs > 30) lowQ = true;
   let dt = Math.min(.033, raw / 1000) * (state === 'dying' ? slow : 1); last = now;
   if (freeze > 0){ freeze -= dt; dt *= .08; }
   if (state === 'revive'){ reviveT -= Math.min(.033, raw / 1000); const n = Math.max(0, Math.ceil(reviveT)); if ($('rv-n').textContent != n && reviveT < 90) $('rv-n').textContent = n; if (reviveT <= 0) declineRevive(); }
-  else step(dt);
+  else if (!paused) step(dt);
   draw(); requestAnimationFrame(loop);
 }
 { const sp = $('splash'), bar = sp.querySelector('.sbar i'), t0 = performance.now(); let n = 0;

@@ -445,6 +445,14 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 .hrt img{width:44px!important;height:44px!important;filter:drop-shadow(0 3px 3px rgba(5,5,40,.55))}
 .hrt b{font-size:26px!important;text-shadow:0 2px 0 #14125a,0 0 6px #14125a}
 .hrt small{display:none}
+
+/* duraklat / çıkış */
+#pausebtn{position:fixed;right:16px;bottom:calc(var(--safe-b) + 18px);width:56px;height:56px;border:0;padding:0;background:url(ui-pause.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(5,5,40,.6));opacity:0;pointer-events:none;transition:opacity .3s,transform .12s;z-index:5}
+body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:scale(.92)}
+#pausel{display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(5,8,30,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:30}
+#pausel .rv{width:100%;max-width:320px;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+#pausel h2{font-size:30px;font-weight:800;letter-spacing:.06em;margin-bottom:26px}
+#pausel .primary{min-width:230px}#pausel .ghost{margin-top:14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -476,6 +484,10 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
   <small id="quest" class="quest"></small>
 </section>
 
+<button id="pausebtn" aria-label="Duraklat"></button>
+<section id="pausel" class="layer">
+  <div class="rv"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
+</section>
 <section id="revive" class="layer">
   <div class="rv">
     <div class="rv-n" id="rv-n">4</div>
