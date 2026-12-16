@@ -245,7 +245,7 @@ function showOver(){
 
 /* ---------- ışın ---------- */
 function trace(a){
-  let dx = Math.sin(a), dy = -Math.cos(a); const ML = 95 * S; let x = PX + dx * ML, y = PY + dy * ML; const pts = [[x, y]];
+  let dx = Math.sin(a), dy = -Math.cos(a); const ML = 86 * S; let x = PX + dx * ML, y = PY + dy * ML; const pts = [[x, y]];
   for (let i = 0; i < 4; i++){
     let tt = 1e9, wall = 0;
     if (dx > 1e-4){ const k = (RW - x) / dx; if (k < tt){ tt = k; wall = 1; } }
@@ -620,7 +620,7 @@ function drawPrism(){
   const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, pr); cg.addColorStop(0, `rgba(255,255,255,${.08 + .18 * fireK})`); cg.addColorStop(.5, `hsla(${hue},100%,72%,${.1 + .2 * fireK})`); cg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, pr, 0, TAU); ctx.fill();
   if (fireK > .1){ ctx.globalAlpha = fireK; ctx.rotate(t * .8); for (let i = 0; i < 4; i++){ ctx.rotate(Math.PI / 4); const rg = ctx.createLinearGradient(-pr * 1.7, 0, pr * 1.7, 0); rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.5, `hsla(${hue},100%,88%,.55)`); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(-pr * 1.7, -1.1 * S, pr * 3.4, 2.2 * S); } }
   ctx.restore();
-  const k = 95 * S / 324;
+  const k = 86 * S / 324;
   if (imOK('body')){
     ctx.save(); ctx.shadowColor = 'rgba(4,10,60,.5)'; ctx.shadowBlur = 10 * S; ctx.shadowOffsetY = 4 * S; ctx.drawImage(EMI.body, -264 * k, -380 * k, 528 * k, 552 * k); ctx.restore();
     if (fireK > .05){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .28 * fireK; ctx.drawImage(EMI.body, -264 * k, -380 * k, 528 * k, 552 * k); ctx.restore(); }
@@ -630,7 +630,7 @@ function drawPrism(){
     ctx.save(); ctx.rotate(ang + o); ctx.shadowColor = 'rgba(4,10,60,.5)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S; ctx.drawImage(EMI.tower, -68 * k * xs, -340 * k, 136 * k * xs, 188 * k); ctx.restore(); }
   // lens parlaması
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .2 + .8 * fireK;
-  for (const o of offs){ const a = ang + o, x = Math.sin(a) * 95 * S, y = -Math.cos(a) * 95 * S, fg = ctx.createRadialGradient(x, y, 0, x, y, 20 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.3, `hsla(${hue},100%,75%,.6)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x, y, 20 * S, 0, TAU); ctx.fill(); }
+  for (const o of offs){ const a = ang + o, x = Math.sin(a) * 86 * S, y = -Math.cos(a) * 86 * S, fg = ctx.createRadialGradient(x, y, 0, x, y, 20 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.3, `hsla(${hue},100%,75%,.6)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x, y, 20 * S, 0, TAU); ctx.fill(); }
   ctx.restore();
 }
 function drawPad(){
