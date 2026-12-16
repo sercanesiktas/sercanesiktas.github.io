@@ -90,7 +90,7 @@ function lvCfg(n){
   const boss = n % 5 === 0, w = Math.floor((n - 1) / 10), r = mb(n * 2654435761 >>> 0), ramp = 1 - Math.exp(-n / 45), mod = n >= 6 && !boss ? 1 + Math.floor(r() * 5) : 0, lap = (n - 1) % 10;
   const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.1, 1.24, 1.42][diff] * (1 + .22 * late);
   return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : 10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3,
-    spd: (44 + 82 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm, gap: Math.max(.46, 1.2 - .74 * ramp) * (mod === 2 ? .72 : 1) / dm,
+    spd: (52 + 96 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm, gap: Math.max(.38, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm,
     brute: n >= 3 ? Math.min(.45, (.08 + .28 * ramp) * (mod === 3 ? 1.6 : 1) + diff * .02) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
     rows: n >= 2, rowGap: Math.max(4.2, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (16 + 38 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.35 : 1) * (tenth ? 1.5 : 1.15) };
 }
@@ -100,9 +100,9 @@ for (let i = 0; i < 70; i++) stars.push({ x: Math.random(), y: Math.random(), z:
 
 const TYPES = {
   drone: { r: 17, hp: 1, spd: 1, c: '#ff6b9a', h: 340, s: 80, pts: 10 },
-  brute: { r: 27, hp: 4, spd: .62, c: '#ff9d5e', h: 24, s: 84, pts: 40 },
-  split: { r: 28, hp: 3, spd: .8, c: '#b08cff', h: 300, s: 72, pts: 25 },
-  gold:  { r: 22, hp: 2, spd: .55, c: '#ffd45e', h: 46, s: 88, pts: 50 },
+  brute: { r: 27, hp: 5, spd: .62, c: '#ff9d5e', h: 24, s: 84, pts: 40 },
+  split: { r: 28, hp: 4, spd: .8, c: '#b08cff', h: 300, s: 72, pts: 25 },
+  gold:  { r: 22, hp: 3, spd: .55, c: '#ffd45e', h: 46, s: 88, pts: 50 },
   boss:  { r: 46, hp: 30, spd: .26, c: '#ff4d6d', h: 350, s: 82, pts: 500 },
 };
 
@@ -416,7 +416,7 @@ function step(dt){
       }
     }
     if (dmg && e.hit < .1 && performance.now() - lastHitSnd > 110){ lastHitSnd = performance.now(); sfx('hit', .22, .9 + Math.random() * .3); }
-    if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 2.6 : 3.2) * dt; e.hit = 1; hitAny++; }
+    if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 1.7 : 2.0) * dt; e.hit = 1; hitAny++; }
   }
   for (const e of enemies.slice()) if (e.hp <= 0){ enemies.splice(enemies.indexOf(e), 1); kill(e); }
   updatePickups(dt);
