@@ -462,10 +462,11 @@ function drawBgCrystals(dt){
   ctx.restore();
   const dk = ctx.createLinearGradient(0, 0, 0, H); dk.addColorStop(0, 'rgba(10,12,60,.35)'); dk.addColorStop(1, 'rgba(10,12,60,.1)'); ctx.fillStyle = dk; ctx.fillRect(0, 0, W, H);
 }
-const BGS = new Image(); let bgsOK = false; BGS.onload = () => { bgsOK = true; }; BGS.src = 'bg-scene.webp';
+const BGW = [0, 1, 2, 3, 4].map(i => { const im = new Image(); im.src = 'bg-w' + i + '.webp'; return im; });
 function drawBg(){
   const g = ctx.createLinearGradient(0, 0, 0, H); const pal = worldPal(mode === 'level' && LV ? LV.ch : 0); g.addColorStop(0, pal[0]); g.addColorStop(.55, pal[1]); g.addColorStop(1, pal[2]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  if (bgsOK){
+  const BGS = BGW[(mode === 'level' && LV ? LV.ch : 0) % 5];
+  if (BGS.complete && BGS.naturalWidth){
     const sc = Math.max(W / BGS.width, H / BGS.height), w = BGS.width * sc, h = BGS.height * sc;
     ctx.drawImage(BGS, (W - w) / 2, (H - h) / 2, w, h);
     // orta alanı hafif koyult: ışın okunaklı kalsın
@@ -868,7 +869,7 @@ function loop(now){
 }
 { const sp = $('splash'), bar = sp.querySelector('.sbar i'), t0 = performance.now(); let n = 0;
   const done = () => { if (!sp.classList.contains('off')){ bar.style.width = '100%'; setTimeout(() => sp.classList.add('off'), 250); } };
-  const poll = setInterval(() => { const k = (gemsOK ? 1 : 0) + (prismOK ? 1 : 0) + (orbOK ? 1 : 0) + (bgsOK ? 1 : 0); bar.style.width = Math.max(8, k * 22 + Math.min(12, (performance.now() - t0) / 100)) + '%';
+  const poll = setInterval(() => { const k = (gemsOK ? 1 : 0) + (prismOK ? 1 : 0) + (orbOK ? 1 : 0) + (BGW[0].complete ? 1 : 0); bar.style.width = Math.max(8, k * 22 + Math.min(12, (performance.now() - t0) / 100)) + '%';
     if ((k >= 4 && performance.now() - t0 > 1300) || performance.now() - t0 > 4000){ clearInterval(poll); done(); } }, 120);
   if (DEMO) sp.classList.add('off'); }
 reset(); state = 'menu';
