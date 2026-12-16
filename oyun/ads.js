@@ -20,3 +20,7 @@
     interstitial(){ window.adBreak({ type: 'next', name: 'prizma-next' }); }
   };
 })();
+
+/* ---- Satın alma (Reklamsız) ----
+   Gerçek ödeme için bir sağlayıcı bağla: window.PrizmaPay = { buy(id, cb){ ... cb(true/false) } }
+   (Google Play Faturalandırma / Stripe / iyzico). Ödeme doğrulanmadan PrizmaGrantNoAds() çağırma. */

@@ -803,7 +803,13 @@ $('gcards').addEventListener('click', e => {
 });
 $('giftlink').addEventListener('click', () => { ui(); openGift(); });
 $('gclose').addEventListener('click', () => { ui(); toMenu(); });
+const noAds = () => localStorage.getItem('prz2-noads') === '1';
+function say(t){ const tt = $('toast'); tt.textContent = t; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2400); }
+function grantNoAds(){ localStorage.setItem('prz2-noads', '1'); syncNoAds(); say('Reklamlar kaldırıldı. Teşekkürler!'); }
+window.PrizmaGrantNoAds = grantNoAds;
+function syncNoAds(){ const b = $('noadsbtn'); if (b){ b.classList.toggle('own', noAds()); b.textContent = noAds() ? '★ Reklamsız' : 'Reklamları Kaldır'; } }
 function watchAd(ok, no){
+  if (noAds()){ ok(); return; }
   if (window.PrizmaAds && window.PrizmaAds.rewarded && navigator.onLine === false){ const tt = $('toast'); tt.textContent = 'Reklam için internet gerekli'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2200); no && no(); return; }
   if (window.PrizmaAds && window.PrizmaAds.rewarded){ window.PrizmaAds.rewarded(g => g ? ok() : no && no()); return; }
   const el = $('ad'); el.classList.add('on'); let n = 3; $('ad-n').textContent = n;
@@ -862,7 +868,7 @@ $('endless').addEventListener('click', () => { ui(); startEndless(); });
 $('tomap').addEventListener('click', () => { ui(); $('over').classList.remove('on'); state = 'menu'; openMap(); });
 $('wmap').addEventListener('click', () => { ui(); $('win').classList.remove('on'); state = 'menu'; openMap(); });
 $('wagain').addEventListener('click', () => { ui(); openPre(curLv, 'map'); });
-let adTick = 0; function maybeInterstitial(){ const c = window.PRIZMA_ADS_CFG; if (c && window.PrizmaAds && window.PrizmaAds.interstitial && ++adTick % c.interstitialEvery === 0) window.PrizmaAds.interstitial(); }
+let adTick = 0; function maybeInterstitial(){ if (noAds()) return; const c = window.PRIZMA_ADS_CFG; if (c && window.PrizmaAds && window.PrizmaAds.interstitial && ++adTick % c.interstitialEvery === 0) window.PrizmaAds.interstitial(); }
 $('next').addEventListener('click', () => { ui(); maybeInterstitial(); if (curLv >= NLV){ $('win').classList.remove('on'); state = 'menu'; openMap(); } else openPre(curLv + 1, 'map'); });
 $('play').addEventListener('click', () => { ui(); openPre(Math.min(NLV, LP.u), 'menu'); });
 $('again').addEventListener('click', () => { maybeInterstitial(); if (mode === 'level') openPre(curLv, 'map'); else start(); });
@@ -905,4 +911,6 @@ reset(); state = 'menu';
 if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
 window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+$('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
+syncNoAds();
 })();
