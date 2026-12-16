@@ -443,17 +443,6 @@ function drawBg(){
   ctx.lineCap = 'round';
   for (const m of shooters){ m.x += m.vx * .016; m.y += m.vy * .016; m.life -= .016; ctx.strokeStyle = `rgba(190,230,255,${clamp(m.life, 0, 1) * .6})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * .07, m.y - m.vy * .07); ctx.stroke(); }
   shooters = shooters.filter(m => m.life > 0);
-  // alt zemin: perspektifli ızgara
-  const y0 = BY - 40 * S, vpY = y0 - 150 * S;
-  ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, H - y0); ctx.clip();
-  const fg = ctx.createLinearGradient(0, y0, 0, H); fg.addColorStop(0, 'rgba(94,231,255,0)'); fg.addColorStop(1, 'rgba(94,231,255,.09)');
-  ctx.strokeStyle = fg; ctx.lineWidth = 1.2;
-  for (let i = -9; i <= 9; i++){ ctx.beginPath(); ctx.moveTo(W / 2 + i * 7 * S, vpY); ctx.lineTo(W / 2 + i * 90 * S, H); ctx.stroke(); }
-  for (let i = 0; i < 9; i++){ const k = ((i + (t * .35) % 1) / 9), y = y0 + (H - y0) * k * k; ctx.globalAlpha = .05 + k * .22; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  ctx.restore(); ctx.globalAlpha = 1;
-  ctx.setLineDash([6 * S, 10 * S]); ctx.strokeStyle = 'rgba(255,107,154,.14)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(LW, BY - 26 * S); ctx.lineTo(RW, BY - 26 * S); ctx.stroke(); ctx.setLineDash([]);
-  const wl = ctx.createLinearGradient(0, 0, 0, H); wl.addColorStop(0, 'rgba(120,160,255,.04)'); wl.addColorStop(1, 'rgba(120,160,255,.14)');
-  ctx.strokeStyle = wl; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(LW, 0); ctx.lineTo(LW, H); ctx.moveTo(RW, 0); ctx.lineTo(RW, H); ctx.stroke();
 }
 
 function polyLen(b){ let L = 0; for (let i = 0; i < b.length - 1; i++) L += Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); return L; }
@@ -591,17 +580,23 @@ function drawPad(){
   if (!PAD.ok) return; const w = 215 * S, h = w * 360 / 640; ctx.drawImage(PAD.im, BX - w / 2, BY - h * .52 + 10 * S, w, h);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gg = ctx.createRadialGradient(BX, BY + 8 * S, 0, BX, BY + 8 * S, 46 * S); gg.addColorStop(0, 'rgba(160,240,255,.5)'); gg.addColorStop(1, 'rgba(70,200,255,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(BX, BY + 8 * S, 46 * S, 0, TAU); ctx.fill(); ctx.restore();
 }
+let coreV = 1;
+function drawEnergy(){
+  coreV += (core / 3 - coreV) * .12; const bw = 176 * S, bh = 15 * S, bx = BX - bw / 2, by = BY + 46 * S, low = core <= 1, pulse = low ? .5 + .5 * Math.sin(t * 9) : 0;
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  ctx.save(); rr(bx - 4 * S, by - 4 * S, bw + 8 * S, bh + 8 * S, 12 * S); ctx.fillStyle = goldGrad(bx, by, bx + bw, by + bh); ctx.fill(); ctx.lineWidth = 1.5 * S; ctx.strokeStyle = '#4a2a08'; ctx.stroke();
+  rr(bx, by, bw, bh, 8 * S); ctx.fillStyle = '#0b1230'; ctx.fill();
+  if (coreV > .01){ ctx.save(); rr(bx, by, bw, bh, 8 * S); ctx.clip(); const fw = bw * clamp(coreV, 0, 1), fg = ctx.createLinearGradient(0, by, 0, by + bh);
+    if (low){ fg.addColorStop(0, '#ff9a9a'); fg.addColorStop(.5, '#ff3b4e'); fg.addColorStop(1, '#a00a22'); } else { fg.addColorStop(0, '#c9f7ff'); fg.addColorStop(.5, '#3fd0ff'); fg.addColorStop(1, '#1a7fe0'); }
+    ctx.fillStyle = fg; ctx.fillRect(bx, by, fw, bh); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(bx, by + 1.5 * S, fw, bh * .35); ctx.restore(); }
+  ctx.strokeStyle = 'rgba(10,18,60,.85)'; ctx.lineWidth = 2 * S; ctx.beginPath(); for (let i = 1; i < 3; i++){ ctx.moveTo(bx + bw * i / 3, by); ctx.lineTo(bx + bw * i / 3, by + bh); } ctx.stroke();
+  if (low){ ctx.globalCompositeOperation = 'lighter'; rr(bx - 4 * S, by - 4 * S, bw + 8 * S, bh + 8 * S, 12 * S); ctx.strokeStyle = `rgba(255,60,80,${.15 + pulse * .5})`; ctx.lineWidth = 3 * S; ctx.stroke(); }
+  ctx.restore();
+}
 function drawCore(){
-  drawPad();
+  drawPad(); drawEnergy();
   ctx.save(); ctx.translate(BX, BY);
   const R = 40 * S;
-  ctx.setLineDash([3 * S, 9 * S]); ctx.strokeStyle = 'rgba(94,231,255,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, 0, R * 1.42, t * .5, t * .5 + TAU); ctx.stroke(); ctx.setLineDash([]);
-  for (let i = 0; i < 3; i++){
-    const a0 = -Math.PI / 2 + i * 2.0944 + .14, a1 = a0 + 2.0944 - .28, on = i < core;
-    ctx.lineCap = 'round'; ctx.lineWidth = 7 * S; ctx.strokeStyle = on ? '#6cefff' : 'rgba(255,255,255,.1)';
-    if (on){ ctx.shadowColor = 'rgba(94,231,255,.5)'; ctx.shadowBlur = 6 * S; }
-    ctx.beginPath(); ctx.arc(0, 0, R, a0, a1); ctx.stroke(); ctx.shadowBlur = 0;
-  }
   if (orbOK){ const os = 74 * S * (1 + Math.sin(t * 3) * .03); ctx.drawImage(ORB, -os / 2, -os / 2, os, os); ctx.globalCompositeOperation = 'lighter'; const og = ctx.createRadialGradient(0, 0, 0, 0, 0, 22 * S); og.addColorStop(0, 'rgba(255,255,255,.7)'); og.addColorStop(.5, 'rgba(94,231,255,.35)'); og.addColorStop(1, 'transparent'); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, 22 * S, 0, 7); ctx.fill(); } else {
   ctx.strokeStyle = 'rgba(190,235,255,.75)'; ctx.lineWidth = 1.6; poly(0, 0, 17 * S, 6, t * .8); ctx.stroke();
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 26 * S); g.addColorStop(0, '#fff'); g.addColorStop(.4, 'rgba(94,231,255,.9)'); g.addColorStop(1, 'rgba(94,231,255,0)');
@@ -818,5 +813,5 @@ function loop(now){
 reset(); state = 'menu';
 if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
-window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, set core(v){ core = v; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 })();
