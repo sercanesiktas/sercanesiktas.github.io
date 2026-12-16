@@ -825,7 +825,7 @@ $('ranklink').addEventListener('click', () => { ui(); openRank('lv'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
 /* ---------- günlük hediye ---------- */
-const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"ic-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ic-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
+const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"pw-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ui-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
 function giftDot(){ $('giftlink').classList.toggle('ready', giftReady()); }
 function openGift(){
@@ -856,7 +856,7 @@ function watchAd(ok, no){
 }
 /* ---------- bölüm başlangıç kartı ---------- */
 let preN = 1, preFrom = 'menu';
-const SLOTS = [['triple', 'Üçlü Işın', 'ic-beam.webp'], ['shield', 'Kalkan', 'ic-shield.webp'], ['revive', 'Devam Hakkı', 'ic-heart.webp']];
+const SLOTS = [['triple', 'Üçlü Işın', 'pw-beam.webp'], ['shield', 'Kalkan', 'ui-shield.webp'], ['revive', 'Devam Hakkı', 'ic-heart.webp']];
 const PRICE = { triple: 30, shield: 30, revive: 40 };
 function renderSlots(){
   $('p-slots').innerHTML = SLOTS.map(([k, nm, ic]) => { const c = GIFT.t[k] || 0;
@@ -973,7 +973,7 @@ function renderShop(){
   html += row('ui-heart.webp', '+1 Can', adLeft('life') ? 'Günde 1 kez reklamla ücretsiz' : 'Bugünkü ücretsiz hak bitti', full ? cb('life1', 40, 'dis') : (adb('adlife', 'life') || cb('life1', 40)));
   html += row('ui-heart.webp', 'Tüm Canlar', 'Hepsini doldur', cb('lifeall', 120, full ? 'dis' : ''));
   html += '<div class="shh">Güçlendiriciler</div>';
-  html += [['triple', 'ic-beam.webp', 'Üçlü Işın'], ['shield', 'ic-shield.webp', 'Kalkan'], ['revive', 'ic-heart.webp', 'Devam Hakkı']].map(([k, ic, nm]) => row(ic, nm, adLeft(k) ? 'Günde 1 kez reklamla ücretsiz' : 'Bölüm başında kullan', adb('adp_' + k, k) || cb('p_' + k, PRICE[k]))).join('');
+  html += [['triple', 'pw-beam.webp', 'Üçlü Işın'], ['shield', 'ui-shield.webp', 'Kalkan'], ['revive', 'ic-heart.webp', 'Devam Hakkı']].map(([k, ic, nm]) => row(ic, nm, adLeft(k) ? 'Günde 1 kez reklamla ücretsiz' : 'Bölüm başında kullan', adb('adp_' + k, k) || cb('p_' + k, PRICE[k]))).join('');
   html += '<div class="shh">Ücretsiz</div>' + row('ui-coin.svg', '+25 Para', adLeft('coin') ? 'Günde 1 kez' : 'Yarın tekrar gel', '<button class="shb" data-act="adcoin">İzle</button>');
   html += '<div class="shh">Para Paketleri</div>' + S.packs.map(p => row('ui-coin.svg', p.coins + ' Para', 'Daha fazla güçlendirici', `<button class="shb" data-act="buy:${p.id}:${p.coins}">${p.price}</button>`)).join('');
   if (!noAds()) html += '<div class="shh">Özel</div>' + row('ui-noads.svg', 'Reklamları Kaldır', 'Reklamsız oyna', `<button class="shb" data-act="buy:noads:0">${S.noads}</button>`);
