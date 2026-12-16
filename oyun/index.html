@@ -268,7 +268,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 #splash img{width:200px;height:auto;filter:drop-shadow(0 0 30px rgba(120,200,255,.55));animation:flo 2.4s ease-in-out infinite}
 @keyframes flo{50%{transform:translateY(-10px)}}
 #splash .sl{font:900 54px Rubik;letter-spacing:.06em;color:#fff;margin-top:8px;text-shadow:0 3px 0 #5a43d6,0 6px 0 #3b2fa6,0 10px 14px rgba(10,6,60,.6)}
-#splash .sbar{width:200px;height:14px;border-radius:7px;margin-top:46px;background:rgba(0,0,40,.5);border:3px solid #ffbf24;box-shadow:0 0 0 1.5px #6e3b00;overflow:hidden}
+#splash .sbar{width:200px;height:14px;border-radius:7px;margin-top:46px;background:rgba(0,0,40,.5);border:3px solid #ffbf24;box-shadow:0 0 0 1.5px #6e3b00;overflow:visible}
 #splash .sbar i{display:block;height:100%;width:8%;background:linear-gradient(#a6f75e,#2c9412);border-radius:5px;transition:width .3s}
 #splash small{margin-top:16px;font:800 15px Rubik;color:#fff;text-shadow:0 2px 0 #1a1270}
 .tabs{display:flex;gap:0;margin:14px 18px 6px;border-radius:18px;padding:4px;background:#2a0a2c;border:3px solid #ffbf24;box-shadow:0 0 0 1.5px #6e3b00}
@@ -290,7 +290,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
   text-shadow:-3px -3px 0 #0b2f9e,3px -3px 0 #0b2f9e,-3px 3px 0 #0b2f9e,3px 3px 0 #0b2f9e,0 -3px 0 #0b2f9e,0 3px 0 #0b2f9e,-3px 0 0 #0b2f9e,3px 0 0 #0b2f9e,0 7px 0 #0b2f9e,0 11px 10px rgba(0,0,60,.4)}
 .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:360px}
 .gcard{aspect-ratio:3/4;border-radius:20px;border:4px solid #ffa51a;background:linear-gradient(#c04cff,#7a1fd8 60%,#5a14b0);box-shadow:0 0 0 2px #6e3b00,0 6px 0 2px #6e3b00,0 12px 14px rgba(0,0,50,.4),inset 0 3px 0 rgba(255,255,255,.35);
-  font:900 58px Rubik;color:#ffc21a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 3px 0 #a86b00,0 6px 0 #6e3b00;transition:transform .35s,opacity .3s;position:relative;overflow:hidden}
+  font:900 58px Rubik;color:#ffc21a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 3px 0 #a86b00,0 6px 0 #6e3b00;transition:transform .35s,opacity .3s;position:relative;overflow:visible}
 .gcard:active{transform:translateY(5px)}
 .gcard.flip{background:linear-gradient(#fff6dc,#f1d79b);animation:gflip .5s both;font-size:12px;color:#4a2a05;text-shadow:none;letter-spacing:.04em}
 .gcard.dim{opacity:.55;filter:saturate(.6);pointer-events:none}
@@ -824,6 +824,9 @@ body:has(.layer.on) .pw{display:none!important}
 #pw-shield{background:radial-gradient(circle at 50% 35%,#2a4a9a,#0c1240 80%) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#b86a00) border-box!important;border:3.5px solid transparent!important;border-radius:50%!important;box-shadow:0 0 0 1.5px #5a3000,inset 0 0 14px rgba(110,210,255,.45)!important;width:70px!important;height:70px!important;filter:drop-shadow(0 3px 5px rgba(5,5,40,.6)) drop-shadow(0 0 12px rgba(120,220,255,.7))!important}
 #pw-shield img{width:38px!important;height:38px!important}
 .pw .pn{right:-4px!important;top:-4px!important}
+
+#pw-triple{background:radial-gradient(circle at 50% 35%,#2a4a9a,#0c1240 80%) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#b86a00) border-box!important;border:3.5px solid transparent!important;box-shadow:0 0 0 1.5px #5a3000,inset 0 0 14px rgba(110,210,255,.45)!important;overflow:visible}
+#pw-triple img{width:46px!important;height:46px!important;border-radius:50%}
 </style>
 </head>
 <body>
@@ -866,7 +869,7 @@ body:has(.layer.on) .pw{display:none!important}
 </section>
 
 <button id="pausebtn" aria-label="Duraklat"></button>
-<button id="pw-triple" class="pw" aria-label="Üçlü ışın"><span class="pn">0</span></button>
+<button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
 <button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
 <section id="pausel" class="layer">
   <div class="rv ec"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
