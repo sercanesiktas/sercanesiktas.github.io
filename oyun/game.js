@@ -79,7 +79,7 @@ const WA = ['Kristal', 'Neon', 'Prizma', 'Işık', 'Yıldız', 'Safir', 'Zümrü
 const worldName = w => w === 0 ? 'Kristal Ovası' : w === 1 ? 'Neon Mağara' : w === 2 ? 'Prizma Kalbi' : WA[w % WA.length] + ' ' + WB[(w * 7 + Math.floor(w / 15)) % WB.length] + (w >= 180 ? ' ' + (Math.floor(w / 180) + 1) : '');
 const worldPal = w => w === 0 ? ['#141a6a', '#1f1878', '#0a1348'] : w === 1 ? ['#0e4a6e', '#143a86', '#08203f'] : w === 2 ? ['#4a1466', '#2d1580', '#180a40'] : (h => [`hsl(${h},62%,24%)`, `hsl(${(h + 28) % 360},58%,22%)`, `hsl(${h},60%,11%)`])((w * 47 + 200) % 360);
 let mode = 'endless', curLv = 1, LV = null, winT = 0, wonAt = 0;
-let revTok = false; const PRE = { sel: {} };
+let revTok = false; const PRE = { sel: {} }; const ARM = { triple: false, shield: false };
 let GIFT = { day: '', t: { triple: 0, shield: 0, revive: 0 } }; try { const q = JSON.parse(localStorage.getItem('prz2-gift')); if (q) GIFT = Object.assign(GIFT, q, { t: Object.assign(GIFT.t, q.t) }); } catch (e) {}
 const giftSave = () => localStorage.setItem('prz2-gift', JSON.stringify(GIFT));
 let LP = { u: 1, s: {} }; try { LP = Object.assign(LP, JSON.parse(localStorage.getItem('prz2-lv'))); } catch (e) {}
@@ -152,7 +152,7 @@ function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
   unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
   if (mode === 'level'){ addText(W / 2, TY - 190 * S, LV.boss ? 'Patron Savaşı' : 'Bölüm ' + curLv, '#ffffff', 36); if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
-    revTok = false; if (PRE.sel.triple && GIFT.t.triple > 0){ GIFT.t.triple--; power = 10; } if (PRE.sel.shield && GIFT.t.shield > 0){ GIFT.t.shield--; inv = 6; } revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
+    revTok = false; ARM.triple = !!(PRE.sel.triple && GIFT.t.triple > 0); ARM.shield = !!(PRE.sel.shield && GIFT.t.shield > 0); armUI(); revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
   $('menu').classList.remove('on'); $('over').classList.remove('on');
   $('hud').style.opacity = 1; $('scorebox').style.opacity = 0; $('snd').classList.add('on');
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını basılı tut: ışın çıkar. Bırakınca dolar.'; $('toast').style.opacity = 1; }
@@ -1000,4 +1000,15 @@ function dbl(btnId){ const b = $(btnId); b.disabled = true; watchAd(() => { cons
 $('wdbl').addEventListener('click', () => { ui(); dbl('wdbl'); }); $('odbl').addEventListener('click', () => { ui(); dbl('odbl'); });
 $('sback').addEventListener('click', () => { ui(); toMenu(); });
 renderCoins();
+
+function armUI(){ ['triple','shield'].forEach(k => { const b = $('pw-' + k); if (!b) return; b.classList.toggle('on', !!ARM[k] && state === 'play'); const n = b.querySelector('.pn'); if (n) n.textContent = GIFT.t[k] || 0; }); }
+function usePower(k){
+  if (state !== 'play' || !ARM[k] || !(GIFT.t[k] > 0)) return;
+  GIFT.t[k]--; ARM[k] = false; giftSave();
+  if (k === 'triple') power = 10; else inv = 6;
+  buzz([20,30,20]); armUI();
+}
+$('pw-triple').addEventListener('click', e => { e.stopPropagation(); usePower('triple'); });
+$('pw-shield').addEventListener('click', e => { e.stopPropagation(); usePower('shield'); });
+setInterval(() => { if (state !== 'play') { ['triple','shield'].forEach(k => { const b=$('pw-'+k); if (b) b.classList.remove('on'); }); } }, 400);
 })();

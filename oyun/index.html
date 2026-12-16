@@ -323,8 +323,8 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 .chip{padding:0 12px 0 8px;gap:8px}
 </style>
 <style id="baloo">
-@font-face{font-family:Baloo;src:url(fonts/paytone-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Baloo;src:url(fonts/paytone-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Baloo;src:url(fonts/paytone2-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;src:url(fonts/paytone2-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--hf:Baloo,Rubik,system-ui,sans-serif}
 .primary,.ghost,#menu h1,#over h2,#win h2,.w-big,#score,.chap span,.tab,.node,.gt,#gmsg,#lvl,.v b,#combo,#fscore,.rn,.rv2,.rk,.av,.stat b,.stat .k,.mtop h2,#revive h2,#revive .rv-n,#splash .sl,#splash small,.mst,#over h2,#win h2,#pre h2,.pdiff,.ph,.ptag,.slot,.pnote,.adc,#cont,#quest,.gcard{font-family:var(--hf)!important;text-transform:none!important}
 .primary{font-size:26px!important;letter-spacing:.01em!important;padding-bottom:5px}
@@ -803,6 +803,14 @@ body:has(#menu.on) #snd{display:none!important}
 .tb img,.tb .ni,.tb .ni img{width:44px!important;height:44px!important}
 .tb.home img{width:54px!important;height:54px!important}
 .hrow img.bigcoin{width:78px!important;height:78px!important}
+.ptag{top:-76px!important}
+
+.pw{position:fixed;bottom:calc(var(--safe-b) + 84px);width:60px;height:60px;border-radius:50%;border:3px solid #ffd35a;background:radial-gradient(circle at 35% 30%,#7b4dff,#2a1670);padding:0;display:none;align-items:center;justify-content:center;z-index:30;box-shadow:0 0 18px rgba(255,211,90,.7);animation:pwp 1.1s ease-in-out infinite}
+.pw.on{display:flex}.pw img{width:36px;height:36px;object-fit:contain}
+#pw-triple{left:16px}#pw-shield{right:16px}
+.pw .pn{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:#ff4d6d;color:#fff;font:800 13px/22px Baloo,sans-serif;text-align:center;padding:0 4px}
+.pw:active{transform:scale(.9)}@keyframes pwp{50%{box-shadow:0 0 30px rgba(255,211,90,1);transform:scale(1.07)}}
+body:has(.layer.on) .pw{display:none!important}
 </style>
 </head>
 <body>
@@ -845,6 +853,8 @@ body:has(#menu.on) #snd{display:none!important}
 </section>
 
 <button id="pausebtn" aria-label="Duraklat"></button>
+<button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="ic-beam.webp" alt=""><span class="pn">0</span></button>
+<button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ic-shield.webp" alt=""><span class="pn">0</span></button>
 <section id="pausel" class="layer">
   <div class="rv ec"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
 </section>
