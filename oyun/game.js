@@ -114,7 +114,7 @@ function reset(){
 }
 const scoreTxt = () => mode === 'level' ? (LV.boss ? 'PATRON' : kills + '/' + LV.goal) : score;
 function hud(){
-  $('score').textContent = scoreTxt(); $('best').textContent = best;
+  $('score').textContent = scoreTxt(); $('best').textContent = state === 'menu' ? best : score;
   [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
   const c = $('combo'); c.textContent = 'KOMBO x' + combo; c.classList.toggle('on', combo >= 3);
 }
