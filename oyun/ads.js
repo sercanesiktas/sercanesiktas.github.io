@@ -24,3 +24,7 @@
 /* ---- Satın alma (Reklamsız) ----
    Gerçek ödeme için bir sağlayıcı bağla: window.PrizmaPay = { buy(id, cb){ ... cb(true/false) } }
    (Google Play Faturalandırma / Stripe / iyzico). Ödeme doğrulanmadan PrizmaGrantNoAds() çağırma. */
+
+/* Para paketleri ve reklamsız fiyatı (fiyatları kendine göre değiştir).
+   Satın alma: window.PrizmaPay.buy(id, cb) — id: 'coins_<adet>' veya 'noads'. */
+window.PRIZMA_SHOP = { packs: [ { id: 'coins_300', coins: 300, price: '₺29,99' }, { id: 'coins_1000', coins: 1000, price: '₺79,99' }, { id: 'coins_2500', coins: 2500, price: '₺149,99' } ], noads: '₺89,99' };

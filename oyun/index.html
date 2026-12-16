@@ -684,6 +684,28 @@ body:has(#menu.on) #snd{display:none!important}
 #menu .mark img{width:clamp(150px,27vh,230px)!important;height:auto!important}
 #menu .primary{margin-top:clamp(14px,3.4vh,30px)!important;font-size:clamp(24px,3.8vh,30px)!important}
 .tb .dot{top:-2px!important;right:-2px!important}
+/* v96 para + magaza */
+.coinchip{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:136px;height:40px;display:flex;align-items:center;gap:6px;padding:0 6px 0 4px;border-radius:20px;border:3px solid transparent;background:linear-gradient(#2b2f95,#171a63) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;box-shadow:0 0 0 1.5px #6e3b00,0 4px 0 1.5px #6e3b00,0 8px 10px rgba(6,4,40,.4);color:#fff;cursor:pointer;font:400 22px Baloo,Rubik,sans-serif}
+.coinchip img{width:32px;height:32px;margin-left:-2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.coinchip b{min-width:34px;text-align:center;padding-top:2px;text-shadow:0 2px 0 #14125a;font-weight:400}
+.coinchip i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(#7af08a,#1fb34a);border:2px solid #fff;font-size:20px;line-height:1;padding-bottom:2px}
+.coinchip.st{position:static;margin-left:auto;cursor:default}.coinchip.st b{min-width:44px;padding-right:8px}
+.wcoin{display:inline-flex;align-items:center;gap:6px;margin:8px auto 0;padding:4px 16px 2px 8px;border-radius:18px;background:linear-gradient(#2b2f95,#171a63);border:3px solid #ffd24a;box-shadow:0 3px 0 #6e3b00;font:400 24px/1 Baloo,Rubik,sans-serif;color:#ffe27a;text-shadow:0 2px 0 #3a1c00}
+.wcoin img{width:30px;height:30px}.wcoin b{font-weight:400;padding-top:3px}
+#ocoin[hidden],#wcoin[hidden]{display:none}
+#shop h2{flex:1;text-align:center}
+#shoplist{display:flex;flex-direction:column;gap:12px}
+.shh{font:400 20px Baloo,Rubik,sans-serif;color:#ffe27a;text-shadow:0 2px 0 #14125a;padding:10px 4px 0;text-align:left}
+.shc{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:linear-gradient(#2a3aa8,#162266);border:3px solid #ffd24a;box-shadow:0 4px 0 #6e3b00;color:#fff;font:400 18px Baloo,Rubik,sans-serif;text-align:left}
+.shc>img{width:46px;height:46px;flex:none}
+.shc .tx{flex:1;line-height:1.1}.shc .tx small{display:block;font:500 13px Rubik,sans-serif;color:#cfd8ff;margin-top:3px}
+.shb{flex:none;min-width:84px;padding:8px 10px 5px;border-radius:14px;border:3px solid #fff6;background:linear-gradient(#5ee86a,#1fa83a);box-shadow:0 4px 0 #0e6a20;color:#fff;font:400 19px/1 Baloo,Rubik,sans-serif;text-shadow:0 2px 0 #0e5a1c;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.shb img{width:22px;height:22px}
+.shb.gold{background:linear-gradient(#ffe27a,#f2a014);box-shadow:0 4px 0 #8a4a05;color:#4a2600;text-shadow:none}
+.shb.dis{filter:grayscale(.8) brightness(.8);pointer-events:none}
+.slot .pr{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:2px;font:400 13px Baloo,sans-serif;color:#8a4a05}.slot .pr img{width:14px;height:14px}
+#shop{display:flex;flex-direction:column;background:linear-gradient(rgba(4,6,36,.5),rgba(4,6,36,.7)),url(bg-rank.webp) center/cover!important}
+#shoplist{min-height:0}
 </style>
 </head>
 <body>
@@ -701,13 +723,14 @@ body:has(#menu.on) #snd{display:none!important}
 
 <section id="menu" class="layer on">
   <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
+  <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b id="coin-n">0</b><i>+</i></button>
   <div class="mark"><img src="logo-mark.webp" alt="" width="540" height="225"></div>
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
   <div class="rail l">
     <button class="rbn" id="rquest" aria-label="Görev"><img src="tl-shield.webp" alt=""><span class="lb" id="rq-l">0/12</span></button>
-    <button class="rbn" id="rstreak" aria-label="Seri"><img src="ui-star.webp" alt="" class="plain"><span class="lb" id="rs-l">Seri</span></button>
+    <button class="rbn" id="rstreak" aria-label="Mağaza"><img src="ui-coin.svg" alt="" class="plain"><span class="lb" id="rs-l">Mağaza</span></button>
   </div>
   <div class="rail r">
     <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
@@ -743,6 +766,7 @@ body:has(#menu.on) #snd{display:none!important}
     <h2>Skor</h2>
     <div id="fscore">0</div>
     <div id="rec">YENİ REKOR</div>
+    <div class="wcoin" id="ocoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
     <div class="stats">
       <div class="stat"><span class="k">Kristal</span><b id="fk">0</b></div>
       <div class="stat"><span class="k">En İyi Kombo</span><b id="fc">0</b></div>
@@ -772,6 +796,11 @@ body:has(#menu.on) #snd{display:none!important}
 
 <section id="ad" class="layer"><div class="adc ec"><small>Ödülün hazırlanıyor</small><div class="adspin"><i></i><div class="adn" id="ad-n">3</div></div><p>Birazdan devam ediyorsun…</p></div></section>
 
+<section id="shop" class="layer">
+  <div class="mtop"><button class="ibtn2" id="sback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Mağaza</h2><div class="coinchip st" id="shopcoin"><img src="ui-coin.svg" alt=""><b id="shop-n">0</b></div></div>
+  <div class="mscroll" id="shoplist"></div>
+</section>
+
 <section id="rank" class="layer">
   <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><span style="width:46px"></span></div>
   <div class="tabs"><button class="tab on" data-k="lv">Bölüm</button><button class="tab" data-k="en">Sonsuz</button></div>
@@ -789,6 +818,7 @@ body:has(#menu.on) #snd{display:none!important}
   <div class="card ec">
     <h2 id="w-t">Bölüm 1</h2>
     <div class="w-big">Tamamlandı!</div>
+    <div class="wcoin" id="wcoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
     <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
     <div class="stats">
       <div class="stat"><span class="k">Kristal</span><b id="wk">0</b></div>

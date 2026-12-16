@@ -160,6 +160,9 @@ function start(){
 }
 
 /* ---------- can sistemi (çevrimdışı çalışır) ---------- */
+let COINS = +localStorage.getItem('prz2-coins'); if (!(COINS >= 0)) COINS = 0; if (localStorage.getItem('prz2-coins') === null) COINS = 50;
+function setCoins(n){ COINS = Math.max(0, Math.round(n)); localStorage.setItem('prz2-coins', COINS); renderCoins(); }
+function renderCoins(){ ['coin-n', 'shop-n'].forEach(i => { const e = $(i); if (e) e.textContent = COINS; }); }
 const LIFE_MAX = 5, LIFE_MS = 20 * 60 * 1000;
 let LIFE = { n: LIFE_MAX, t: 0 }; try { const q = JSON.parse(localStorage.getItem('prz2-life')); if (q && typeof q.n === 'number') LIFE = q; } catch (e) {}
 const lifeSave = () => localStorage.setItem('prz2-life', JSON.stringify(LIFE));
@@ -221,6 +224,7 @@ function winLevel(){
 }
 function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
+  { const rw = 10 + 10 * (LV.stars || 1); setCoins(COINS + rw); const w = $('wcoin'); w.querySelector('b').textContent = '+' + rw; }
   state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
   $('w-t').textContent = 'Bölüm ' + curLv; $('wk').textContent = kills; $('wc').textContent = maxCombo;
   $('next').textContent = curLv >= NLV ? 'Harita' : 'Sonraki Bölüm';
@@ -233,9 +237,10 @@ function showOver(){
   if (mode === 'level'){
     lifeLose(); renderHearts();
     plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').textContent = 'Bölüm ' + curLv + ' Başarısız';
-    { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); $('qline').textContent = 'Kalan can: ' + LIFE.n + '/' + LIFE_MAX;
+    { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); $('ocoin').hidden = true; $('qline').textContent = 'Kalan can: ' + LIFE.n + '/' + LIFE_MAX;
     $('again').textContent = LIFE.n > 0 ? 'Tekrar Dene' : 'Can Al'; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; return;
   }
+  { const rw = Math.min(80, Math.floor(score / 120)); const oc = $('ocoin'); if (rw > 0){ setCoins(COINS + rw); oc.querySelector('b').textContent = '+' + rw; oc.hidden = false; } else oc.hidden = true; }
   $('over').classList.remove('lv'); $('over').querySelector('h2').textContent = 'Skor'; $('again').textContent = 'Tekrar';
   qSave(); checkQuests(); $('qline').textContent = questText();
   const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
@@ -786,7 +791,7 @@ $('ranklink').addEventListener('click', () => { ui(); openRank('lv'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
 /* ---------- günlük hediye ---------- */
-const GI = { triple: ['Üçlü Işın', '<img src=\"ic-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ic-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
+const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"ic-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ic-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
 function giftDot(){ $('giftlink').classList.toggle('ready', giftReady()); }
 function openGift(){
@@ -796,10 +801,10 @@ function openGift(){
 }
 $('gcards').addEventListener('click', e => {
   const c = e.target.closest('.gcard'); if (!c || !giftReady()) return; ui();
-  const bag = ['triple', 'triple', 'triple', 'shield', 'shield', 'revive', 'revive', 'triple', 'shield'].sort(() => Math.random() - .5), won = bag[+c.dataset.i];
-  GIFT.day = dayKey(); GIFT.t[won]++; giftSave(); giftDot();
+  const bag = ['coin50', 'coin50', 'coin100', 'life', 'triple', 'shield', 'revive', 'coin50', 'life'].sort(() => Math.random() - .5), won = bag[+c.dataset.i];
+  GIFT.day = dayKey(); if (won === 'coin50') setCoins(COINS + 50); else if (won === 'coin100') setCoins(COINS + 100); else if (won === 'life'){ lifeAdd(1); renderHearts(); } else GIFT.t[won]++; giftSave(); giftDot();
   document.querySelectorAll('#gcards .gcard').forEach((el, i) => { const k = bag[i]; el.innerHTML = GI[k][1] + GI[k][0]; el.classList.add('flip'); if (el !== c) el.classList.add('dim'); });
-  $('gmsg').textContent = GI[won][0] + ' kazandın! Bölüm başında seçebilirsin.';
+  $('gmsg').textContent = GI[won][0] + ' kazandın!' + (GIFT.t[won] !== undefined && /^(triple|shield|revive)$/.test(won) ? ' Bölüm başında seçebilirsin.' : '');
 });
 $('giftlink').addEventListener('click', () => { ui(); openGift(); });
 $('gclose').addEventListener('click', () => { ui(); toMenu(); });
@@ -818,9 +823,10 @@ function watchAd(ok, no){
 /* ---------- bölüm başlangıç kartı ---------- */
 let preN = 1, preFrom = 'menu';
 const SLOTS = [['triple', 'Üçlü Işın', 'ic-beam.webp'], ['shield', 'Kalkan', 'ic-shield.webp'], ['revive', 'Devam Hakkı', 'ic-heart.webp']];
+const PRICE = { triple: 30, shield: 30, revive: 40 };
 function renderSlots(){
   $('p-slots').innerHTML = SLOTS.map(([k, nm, ic]) => { const c = GIFT.t[k] || 0;
-    return `<button class="slot${PRE.sel[k] ? ' sel' : ''}" data-k="${k}"><div class="tile"><img src="${ic}" alt="">${c > 0 ? `<span class="bdg">${c}</span>` : '<span class="bdg pl"><img src="ic-plus.webp" alt=""></span>'}</div><div class="nm">${nm}</div></button>`; }).join('');
+    return `<button class="slot${PRE.sel[k] ? ' sel' : ''}" data-k="${k}"><div class="tile"><img src="${ic}" alt="">${c > 0 ? `<span class="bdg">${c}</span>` : '<span class="bdg pl"><img src="ic-plus.webp" alt=""></span>'}</div><div class="nm">${nm}</div>${c > 0 ? '' : `<div class="pr"><img src="ui-coin.svg" alt="">${PRICE[k]}</div>`}</button>`; }).join('');
 }
 function openPre(n, from){
   state = 'menu'; preN = clamp(n, 1, NLV); if (from) preFrom = from; const L = lvCfg(preN); PRE.sel = {};
@@ -832,13 +838,14 @@ function openPre(n, from){
 $('p-slots').addEventListener('click', e => {
   const b = e.target.closest('.slot'); if (!b) return; const k = b.dataset.k; ui();
   if ((GIFT.t[k] || 0) > 0){ PRE.sel[k] = !PRE.sel[k]; renderSlots(); }
+  else if (COINS >= PRICE[k]){ setCoins(COINS - PRICE[k]); GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); say('-' + PRICE[k] + ' para'); }
   else watchAd(() => { GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); });
 });
 $('p-go').addEventListener('click', () => { ui(); lifeTick(); if (LIFE.n <= 0){ openNoLife(); return; } startLevel(preN); });
 $('pclose').addEventListener('click', () => { ui(); if (preFrom === 'menu') toMenu(); else openMap(); });
 function refreshMenu(){ giftDot();
   const u = Math.min(NLV, LP.u); $('play').textContent = 'Bölüm ' + u;
-  { const m = /(\d+)\/(\d+)\s*$/.exec(questText()); $('rq-l').textContent = m ? m[1] + '/' + m[2] : 'Tamam'; const sn = streakText(); $('rs-l').textContent = sn >= 1 ? sn + ' gün' : 'Seri'; }
+  { const m = /(\d+)\/(\d+)\s*$/.exec(questText()); $('rq-l').textContent = m ? m[1] + '/' + m[2] : 'Tamam'; const sn = streakText(); }
   const n = streakText(); $('cont').textContent = totalStars() ? `Bölüm ${u} · ${totalStars()} yıldız` + (n >= 2 ? ` · ${n} günlük seri` : '') : `Bölüm ${u}` + (n >= 2 ? ` · ${n} günlük seri` : '');
 }
 const STAR = '<s></s>';
@@ -860,8 +867,8 @@ function openMap(from){
   box.innerHTML = html; $('mst').textContent = `${totalStars()}/${NLV * 3}`; showLayer('map'); box.scrollTop = 0;
   const cur = box.querySelector('.cur'); if (cur && cur.offsetTop > 420) box.scrollTop = cur.offsetTop - 260;
 }
-function showLayer(id){ for (const l of ['map', 'rank', 'gift', 'pre']) $(l).classList.toggle('on', l === id); $('menu').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); }
-function toMenu(){ $('pre').classList.remove('on'); $('map').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); $('menu').classList.add('on'); mode = 'endless'; LV = null; lvlUI(); document.body.classList.remove('playing'); state = 'menu'; reset(); state = 'menu'; refreshMenu(); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; $('snd').classList.remove('on'); setMusic(); }
+function showLayer(id){ for (const l of ['map', 'rank', 'gift', 'pre', 'shop']) $(l).classList.toggle('on', l === id); $('menu').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); }
+function toMenu(){ $('pre').classList.remove('on'); $('map').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on'); $('shop').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); $('menu').classList.add('on'); mode = 'endless'; LV = null; lvlUI(); document.body.classList.remove('playing'); state = 'menu'; reset(); state = 'menu'; refreshMenu(); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; $('snd').classList.remove('on'); setMusic(); }
 $('mscroll').addEventListener('click', e => { const m = e.target.closest('.mmore'); if (m){ ui(); openMap(+m.dataset.w); return; } const b = e.target.closest('.node'); if (b && !b.classList.contains('lock')){ ui(); openPre(+b.dataset.n, 'map'); } });
 $('mback').addEventListener('click', () => { ui(); toMenu(); });
 $('maplink').addEventListener('click', () => { ui(); openMap(); });
@@ -917,6 +924,40 @@ syncNoAds();
 $('msnd').addEventListener('click', () => $('snd').click());
 $('homelink').addEventListener('click', ui);
 $('rquest').addEventListener('click', () => { ui(); say(questText()); });
-$('rstreak').addEventListener('click', () => { ui(); const n = streakText(); say(n >= 1 ? n + ' günlük seri! Her gün gel, hediyeler büyüsün.' : 'Her gün oyna, seri kur, hediyeler büyüsün.'); });
 setSnd();
+
+/* ---------- mağaza ---------- */
+const COIN = '<img src="ui-coin.svg" alt="">';
+function openShop(){ renderShop(); showLayer('shop'); }
+function renderShop(){
+  renderCoins(); const S = window.PRIZMA_SHOP || { packs: [], noads: '' }, full = LIFE.n >= LIFE_MAX;
+  const row = (ic, t, sub, btn) => `<div class="shc"><img src="${ic}" alt=""><div class="tx">${t}<small>${sub}</small></div>${btn}</div>`;
+  const cb = (act, cost, extra) => `<button class="shb gold${COINS < cost || (extra === 'dis') ? ' dis' : ''}" data-act="${act}">${COIN}${cost}</button>`;
+  let html = '<div class="shh">Canlar</div>';
+  html += row('ui-heart.webp', '+1 Can', 'Hemen oyna', cb('life1', 40, full ? 'dis' : ''));
+  html += row('ui-heart.webp', 'Tüm Canlar', 'Hepsini doldur', cb('lifeall', 120, full ? 'dis' : ''));
+  html += '<div class="shh">Güçlendiriciler</div>';
+  html += row('ic-beam.webp', 'Üçlü Işın', 'Bölüm başında kullan', cb('p_triple', 30)) + row('ic-shield.webp', 'Kalkan', 'Bölüm başında kullan', cb('p_shield', 30)) + row('ic-heart.webp', 'Devam Hakkı', 'Ölünce devam et', cb('p_revive', 40));
+  html += '<div class="shh">Ücretsiz</div>' + row('ui-coin.svg', '+25 Para', 'Kısa bir reklam izle', '<button class="shb" data-act="adcoin">İzle</button>');
+  html += '<div class="shh">Para Paketleri</div>' + S.packs.map(p => row('ui-coin.svg', p.coins + ' Para', 'Daha fazla güçlendirici', `<button class="shb" data-act="buy:${p.id}:${p.coins}">${p.price}</button>`)).join('');
+  if (!noAds()) html += '<div class="shh">Özel</div>' + row('ui-noads.svg', 'Reklamları Kaldır', 'Reklamsız oyna', `<button class="shb" data-act="buy:noads:0">${S.noads}</button>`);
+  $('shoplist').innerHTML = html;
+}
+function buy(id, coins){
+  if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy(id, ok => { if (!ok){ say('Satın alma tamamlanmadı'); return; } if (id === 'noads') grantNoAds(); else { setCoins(COINS + coins); say('+' + coins + ' para eklendi'); } renderShop(); });
+  else say('Satın alma çok yakında açılıyor');
+}
+$('shoplist').addEventListener('click', e => {
+  const b = e.target.closest('.shb'); if (!b) return; ui(); const a = b.dataset.act;
+  if (a === 'life1'){ if (COINS >= 40 && LIFE.n < LIFE_MAX){ setCoins(COINS - 40); lifeAdd(1); renderHearts(); } }
+  else if (a === 'lifeall'){ if (COINS >= 120 && LIFE.n < LIFE_MAX){ setCoins(COINS - 120); lifeAdd(LIFE_MAX); renderHearts(); } }
+  else if (a.startsWith('p_')){ const k = a.slice(2), c = PRICE[k]; if (COINS >= c){ setCoins(COINS - c); GIFT.t[k] = (GIFT.t[k] || 0) + 1; giftSave(); say('Eklendi: ' + SLOTS.find(s => s[0] === k)[1]); } }
+  else if (a === 'adcoin'){ watchAd(() => { setCoins(COINS + 25); say('+25 para'); renderShop(); }, () => {}); return; }
+  else if (a.startsWith('buy:')){ const [, id, c] = a.split(':'); buy(id, +c); return; }
+  renderShop();
+});
+$('coinchip').addEventListener('click', () => { ui(); openShop(); });
+$('rstreak').addEventListener('click', () => { ui(); openShop(); });
+$('sback').addEventListener('click', () => { ui(); toMenu(); });
+renderCoins();
 })();
