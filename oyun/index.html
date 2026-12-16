@@ -425,7 +425,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 #nolife .hrow{display:flex;gap:6px;margin-bottom:18px}#nolife .hrow img{width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}#nolife .hrow img.off{filter:grayscale(1) brightness(.5);opacity:.6}
 #nolife h2{font:800 32px Baloo,sans-serif;color:#fff;text-shadow:0 3px 0 #14125a}#nolife p{margin:8px 0 26px;font:600 16px Rubik,sans-serif;color:#cfd8ff}
 #nolife .primary{min-width:250px}#nolife .ghost{margin-top:10px;min-width:250px}
-.hrt{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px 0 4px;border-radius:22px;border:3px solid #ffd24a;background:linear-gradient(#3b3fb8,#24267f);box-shadow:0 4px 0 #14125a;color:#fff;cursor:pointer;font:800 20px Baloo,sans-serif}
+.hrt{position:absolute;top:calc(10px + var(--safe-t));left:14px;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px 0 4px;border-radius:22px;border:3px solid #ffd24a;background:linear-gradient(#3b3fb8,#24267f);box-shadow:0 4px 0 #14125a;color:#fff;cursor:pointer;font:800 20px Baloo,sans-serif}
 .hrt img{width:32px;height:32px}.hrt b{min-width:14px;text-shadow:0 2px 0 #14125a}.hrt small{font:700 12px Rubik,sans-serif;color:#cfd8ff;min-width:34px;text-align:left}
 .hrt i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(#7af08a,#1fb34a);border:2px solid #fff;font-size:20px;line-height:1}
 .hrt.zero b{color:#ff8a9a}
@@ -645,7 +645,7 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 #menu{padding:0!important;justify-content:center}
 #menu .mark{margin-top:-30px}
 #menu .primary{margin-top:30px!important;min-width:250px!important;font-size:30px!important}
-.rail{position:absolute;top:calc(env(safe-area-inset-top) + 74px);display:flex;flex-direction:column;gap:14px;z-index:3}
+.rail{position:absolute;top:calc(var(--safe-t) + 74px);display:flex;flex-direction:column;gap:14px;z-index:3}
 .rail.l{left:8px}.rail.r{right:8px}
 .rbn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;width:70px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
 .rbn>img,.rbn>svg{width:62px;height:62px;filter:drop-shadow(0 4px 4px rgba(5,5,40,.55));transition:transform .12s}
@@ -675,7 +675,7 @@ body:has(#menu.on) #snd{display:none!important}
 #menu .wm{font-size:60px!important;letter-spacing:.1em!important}
 /* v95 kucuk ekran uyumu */
 :root{--ri:clamp(44px,7.3vh,62px)}
-.rail{top:calc(env(safe-area-inset-top) + 62px)!important;gap:clamp(6px,1.6vh,14px)!important}
+.rail{top:calc(var(--safe-t) + 62px)!important;gap:clamp(6px,1.6vh,14px)!important}
 .rbn{width:calc(var(--ri) + 8px)!important}
 .rbn>img,.rbn>svg{width:var(--ri)!important;height:var(--ri)!important}
 .rbn>img.plain{width:calc(var(--ri) - 6px)!important;height:calc(var(--ri) - 6px)!important;margin:2px 0}
@@ -685,7 +685,7 @@ body:has(#menu.on) #snd{display:none!important}
 #menu .primary{margin-top:clamp(14px,3.4vh,30px)!important;font-size:clamp(24px,3.8vh,30px)!important}
 .tb .dot{top:-2px!important;right:-2px!important}
 /* v96 para + magaza */
-.coinchip{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:136px;height:40px;display:flex;align-items:center;gap:6px;padding:0 6px 0 4px;border-radius:20px;border:3px solid transparent;background:linear-gradient(#2b2f95,#171a63) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;box-shadow:0 0 0 1.5px #6e3b00,0 4px 0 1.5px #6e3b00,0 8px 10px rgba(6,4,40,.4);color:#fff;cursor:pointer;font:400 22px Baloo,Rubik,sans-serif}
+.coinchip{position:absolute;top:calc(var(--safe-t) + 10px);left:136px;height:40px;display:flex;align-items:center;gap:6px;padding:0 6px 0 4px;border-radius:20px;border:3px solid transparent;background:linear-gradient(#2b2f95,#171a63) padding-box,linear-gradient(#fff3a6,#ffbf24 48%,#d47a00) border-box;box-shadow:0 0 0 1.5px #6e3b00,0 4px 0 1.5px #6e3b00,0 8px 10px rgba(6,4,40,.4);color:#fff;cursor:pointer;font:400 22px Baloo,Rubik,sans-serif}
 .coinchip img{width:32px;height:32px;margin-left:-2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .coinchip b{min-width:34px;text-align:center;padding-top:2px;text-shadow:0 2px 0 #14125a;font-weight:400}
 .coinchip i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(#7af08a,#1fb34a);border:2px solid #fff;font-size:20px;line-height:1;padding-bottom:2px}
@@ -706,6 +706,7 @@ body:has(#menu.on) #snd{display:none!important}
 .slot .pr{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:2px;font:400 13px Baloo,sans-serif;color:#8a4a05}.slot .pr img{width:14px;height:14px}
 #shop{display:flex;flex-direction:column;background:linear-gradient(rgba(4,6,36,.5),rgba(4,6,36,.7)),url(bg-rank.webp) center/cover!important}
 #shoplist{min-height:0}
+:root{--safe-t:max(env(safe-area-inset-top,0px),22px)}
 </style>
 </head>
 <body>
