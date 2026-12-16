@@ -1,7 +1,6 @@
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jandarma_simulator/engine/game_engine.dart';
-import 'package:jandarma_simulator/engine/models.dart';
 
 GameEvent ev(String id, int tier, Map<Stat, int> fx) => GameEvent(
       id: id,

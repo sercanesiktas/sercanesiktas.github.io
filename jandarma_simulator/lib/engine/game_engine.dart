@@ -15,6 +15,9 @@ class GameEngine {
   TurnResult? _finalResult;
   GameState state;
 
+  /// Aynı olay havuzuyla sıfırdan yeni bir oyun.
+  GameEngine restart() => GameEngine(_events, rng: _rng);
+
   GameEngine(List<GameEvent> events, {Random? rng, GameState? state})
       : _events = events,
         _rng = rng ?? Random(),
