@@ -323,8 +323,8 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 .chip{padding:0 12px 0 8px;gap:8px}
 </style>
 <style id="baloo">
-@font-face{font-family:Baloo;src:url(fonts/baloo-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Baloo;src:url(fonts/baloo-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Baloo;src:url(fonts/lilita-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;src:url(fonts/lilita-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--hf:Baloo,Rubik,system-ui,sans-serif}
 .primary,.ghost,#menu h1,#over h2,#win h2,.w-big,#score,.chap span,.tab,.node,.gt,#gmsg,#lvl,.v b,#combo,#fscore,.rn,.rv2,.rk,.av,.stat b,.stat .k,.mtop h2,#revive h2,#revive .rv-n,#splash .sl,#splash small,.mst,#over h2,#win h2,#pre h2,.pdiff,.ph,.ptag,.slot,.pnote,.adc,#cont,#quest,.gcard{font-family:var(--hf)!important;text-transform:none!important}
 .primary{font-size:26px!important;letter-spacing:.01em!important;padding-bottom:5px}
@@ -625,6 +625,20 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 #nolife p{margin:6px 0 14px!important}
 #nolife .primary,#nolife .ghost{margin-top:10px!important}
 #nolife .nlc{padding:14px 18px 22px!important;max-width:340px!important}
+/* v87 yeni yazi tipi (Lilita One) + skor/rekor tasarimi */
+.ec .stat .k{font-size:18px!important;letter-spacing:.02em!important}
+#over .ec>h2{font-size:26px!important;letter-spacing:.03em!important}
+#fscore{font-size:84px!important;line-height:1!important;margin:14px 0 0!important;padding:6px 0 2px;letter-spacing:.02em;background:linear-gradient(#fffbe0,#ffe066 45%,#ff9f1c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-stroke:0!important;filter:drop-shadow(0 4px 0 #6a3305) drop-shadow(0 0 18px rgba(255,190,60,.55))!important}
+#rec{display:none;position:relative;margin:10px auto 6px!important;padding:8px 30px 5px!important;border-radius:6px!important;font-size:20px!important;letter-spacing:.06em!important;color:#fff!important;background:linear-gradient(#ff5d73,#c91f43)!important;border:3px solid #ffd24a!important;box-shadow:0 4px 0 #7a1230,0 0 0 2px #7a1230!important;text-shadow:0 2px 0 #7a1230!important;animation:recp 1s ease-in-out infinite}
+#rec.on{display:inline-block!important}
+#rec::before,#rec::after{content:'★';position:absolute;top:50%;transform:translateY(-52%);font-size:20px;color:#ffe27a;text-shadow:0 2px 0 #7a4a08}
+#rec::before{left:8px}#rec::after{right:8px}
+#rec.near{background:none!important;border:0!important;box-shadow:none!important;color:#ffd978!important;font-size:16px!important;text-shadow:none!important;animation:none}
+#rec.near::before,#rec.near::after{content:none}
+#fscore{-webkit-text-fill-color:transparent!important}
+#fscore{text-shadow:none!important}
+#rec{height:auto!important;line-height:1.1!important;padding:9px 38px 7px!important;min-width:0}
+#rec.near{padding:4px 0!important}
 </style>
 </head>
 <body>
