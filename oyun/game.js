@@ -146,7 +146,8 @@ function startLevel(n){ mode = 'level'; curLv = clamp(n, 1, NLV); LV = lvCfg(cur
 function startEndless(){ mode = 'endless'; LV = null; start(); }
 let scoreTm = 0;
 function popScore(){ const b = $('scorebox'), sc = $('score'); b.style.opacity = 1; sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop'); clearTimeout(scoreTm); scoreTm = setTimeout(() => { if (state === 'play') b.style.opacity = 0; }, 1100); }
-function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); if (mode === 'level') $('lvl').textContent = 'Bölüm ' + curLv; $('score').style.fontSize = ''; }
+let lvlTimer = 0;
+function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); const lv = $('lvl'); lv.classList.remove('gone'); clearTimeout(lvlTimer); if (mode === 'level'){ lv.textContent = 'Bölüm ' + curLv; lvlTimer = setTimeout(() => lv.classList.add('gone'), 10000); } $('score').style.fontSize = ''; }
 function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
   unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
