@@ -337,10 +337,12 @@ function updatePickups(dt){
   }
 }
 const PKG = { heart: ['#ff7a8e', '#e11d48', '#7a0a26'], bolt: ['#9af0ff', '#1ab6ee', '#0a5a9a'], tri: ['#ffe58a', '#ffb300', '#a86200'] };
+const PKI = new Image(); let pkiOK = false; PKI.onload = () => { pkiOK = true; }; PKI.src = 'pick.webp'; const PKX = { bolt: 0, heart: 1, tri: 2 };
 function drawPickups(){
   for (const p of pickups){ const [c] = PKT[p.ty], [c1, c2, c3] = PKG[p.ty], r = 25 * S * (1 + Math.sin(t * 5 + p.ph) * .05), fade = clamp((BY - 30 * S - p.y) / (60 * S), .35, 1);
     ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = Math.min(1, fade + .3);
-    ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(0, 0, r * .5, 0, 0, r * 2.6); g.addColorStop(0, c + '55'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.1, 0, TAU); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+    ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(0, 0, r * .5, 0, 0, r * 2.6); g.addColorStop(0, c + "33"); g.addColorStop(1, c + "00"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.1, 0, TAU); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+    if (pkiOK){ ctx.shadowColor = 'rgba(0,0,40,.5)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S; const d = r * 3.1; ctx.drawImage(PKI, PKX[p.ty] * 192, 0, 192, 192, -d / 2, -d / 2, d, d); ctx.restore(); continue; }
     ctx.shadowColor = 'rgba(0,0,40,.5)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S;
     ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = goldGrad(-r, -r, r, r); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.lineWidth = 1.5 * S; ctx.strokeStyle = '#5a3606'; ctx.stroke();
     const ig = ctx.createRadialGradient(-r * .25, -r * .35, r * .1, 0, 0, r * .8); ig.addColorStop(0, c1); ig.addColorStop(.55, c2); ig.addColorStop(1, c3); ctx.beginPath(); ctx.arc(0, 0, r * .76, 0, TAU); ctx.fillStyle = ig; ctx.fill();
@@ -353,7 +355,7 @@ function drawPickups(){
 }
 
 function kill(e){
-  const T = TYPES[e.type]; kills++; if (e.type !== 'boss') dropPickup(e.x, e.y);
+  const T = TYPES[e.type]; if (G2[e.type] !== undefined) shat.push({ x: e.x, y: e.y, r: e.r, row: G2[e.type] * 256, a: 0 }); kills++; if (e.type !== 'boss') dropPickup(e.x, e.y);
   combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play') checkQuests();
   const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
   burst(e.x, e.y, T.c, 16 + e.max * 3); if (state !== 'menu') addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
@@ -545,11 +547,11 @@ function drawBeams(){
 }
 
 const GEMS = new Image(); let gemsOK = false; GEMS.onload = () => { gemsOK = true; }; GEMS.src = 'gems.webp';
-const GEMS2 = new Image(); let gems2OK = false; GEMS2.onload = () => { gems2OK = true; }; GEMS2.src = 'gems2.webp'; const G2 = { split: 0, brute: 1, drone: 2 };
+const GEMS2 = new Image(); let gems2OK = false; GEMS2.onload = () => { gems2OK = true; }; GEMS2.src = 'gems3.webp'; const G2 = { split: 0, brute: 1, drone: 2, gold: 3, boss: 4 }, shat = [];
 const GROW = { drone: 0, brute: 1, split: 2, gold: 3, boss: 4 }, GF = 16, GS = 192;
 function drawGemSprite(e){
-  if (gems2OK && G2[e.type] !== undefined){ const d = e.r * 2.45, sq = 1 + e.hit * .1; ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(Math.sin(t * 1.3 + e.ph) * .07); ctx.scale(sq, 1 / sq); ctx.drawImage(GEMS2, G2[e.type] * 256, 0, 256, 256, -d / 2, -d / 2, d, d);
-    if (e.hit > .02){ ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(.55, e.hit * .5); ctx.drawImage(GEMS2, G2[e.type] * 256, 0, 256, 256, -d / 2, -d / 2, d, d); } ctx.restore(); return; }
+  if (gems2OK && G2[e.type] !== undefined){ const d = e.r * 2.45, sq = 1 + e.hit * .1, row = G2[e.type] * 256, col = e.max > 1 && e.hp <= e.max * .55 ? 256 : 0; ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(Math.sin(t * 1.3 + e.ph) * .07); ctx.scale(sq, 1 / sq); ctx.drawImage(GEMS2, col, row, 256, 256, -d / 2, -d / 2, d, d);
+    if (e.hit > .02){ ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(.55, e.hit * .5); ctx.drawImage(GEMS2, col, row, 256, 256, -d / 2, -d / 2, d, d); } ctx.restore(); return; }
   const row = GROW[e.type], f = Math.floor(((t * .9 + e.ph) % 1 + 1) % 1 * GF) % GF, d = e.r * 2.8, hit = e.hit > .05;
   const sq = 1 + e.hit * .1, w = d * sq, h = d / sq, x = e.x - w / 2, y = e.y - h * .54;
   ctx.drawImage(GEMS, f * GS, row * GS, GS, GS, x, y, w, h);
@@ -596,6 +598,7 @@ function drawFace(e){
   }
   ctx.restore();
 }
+function drawShat(){ if (!gems2OK) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = shat.length - 1; i >= 0; i--){ const h = shat[i]; h.a += .016 / .38; if (h.a >= 1){ shat.splice(i, 1); continue; } const d = h.r * (2.6 + 2.2 * h.a); ctx.globalAlpha = 1 - h.a * h.a; ctx.drawImage(GEMS2, 512, h.row, 256, 256, h.x - d / 2, h.y - d / 2, d, d); } ctx.restore(); }
 function drawEnemies(){
   for (const e of enemies){
     const T = TYPES[e.type]; ctx.save(); drawGem(e);
@@ -727,7 +730,7 @@ function draw(){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.save();
   if (shake > 0) ctx.translate(rnd(-1, 1) * shake * 8 * S, rnd(-1, 1) * shake * 8 * S);
-  drawBg(); drawDebris(); drawBeams(); drawEnemies(); drawPickups(); drawCore(); drawFx();
+  drawBg(); drawDebris(); drawBeams(); drawEnemies(); drawShat(); drawPickups(); drawCore(); drawFx();
   ctx.restore();
   // parlama (bloom): küçültülmüş kopyayı üst üste bindir
   if (!lowQ){ bctx.drawImage(cv, 0, 0, bc.width, bc.height); bc2ctx.drawImage(bc, 0, 0, bc2.width, bc2.height); }
