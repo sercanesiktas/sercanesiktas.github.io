@@ -473,7 +473,7 @@ function drawBg(){
   }
   // canlı ışık huzmeleri
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 3; i++){ const x0 = W * (.2 + i * .3) + Math.sin(t * .25 + i * 2) * W * .06, w0 = W * (.07 + .03 * Math.sin(t * .4 + i)), g = ctx.createLinearGradient(0, 0, 0, H * .85); g.addColorStop(0, `rgba(${i === 1 ? '120,200,255' : '170,130,255'},${.16 + .05 * Math.sin(t * .8 + i)})`); g.addColorStop(1, 'rgba(120,160,255,0)');
+  for (let i = 0; i < 3; i++){ const x0 = W * (.2 + i * .3) + Math.sin(t * .25 + i * 2) * W * .06, w0 = W * (.07 + .03 * Math.sin(t * .4 + i)), g = ctx.createLinearGradient(0, 0, 0, H * .85); g.addColorStop(0, `rgba(${i === 1 ? '120,200,255' : '170,130,255'},${.06 + .03 * Math.sin(t * .8 + i)})`); g.addColorStop(1, 'rgba(120,160,255,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0 - w0 * .3, 0); ctx.lineTo(x0 + w0 * .3, 0); ctx.lineTo(x0 + w0 * 1.6 + W * .1, H * .85); ctx.lineTo(x0 - w0 * 1.6 + W * .1, H * .85); ctx.closePath(); ctx.fill(); }
   ctx.restore();
   // yıldızlar (parıldayan) + kayan yıldız
