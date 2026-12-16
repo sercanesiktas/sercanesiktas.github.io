@@ -624,7 +624,7 @@ function drawPrism(){
   // 1-2-3 ışın memesi (altın, ışının çıktığı yere doğru incelir)
   for (const o of offs){
     ctx.save(); ctx.rotate(ang + o);
-    const r0 = 52 * S, r1 = 93 * S, w0 = (nb > 2 ? 11 : 15) * S, w1 = (nb > 2 ? 5 : 7) * S;
+    const r0 = (nb > 1 ? 56 : 52) * S, r1 = 93 * S, w0 = (nb > 2 ? 5.5 : nb > 1 ? 7.5 : 15) * S, w1 = (nb > 2 ? 3.2 : nb > 1 ? 4 : 7) * S;
     ctx.shadowColor = 'rgba(8,16,90,.55)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S;
     const gg = ctx.createLinearGradient(-w0, 0, w0, 0); gg.addColorStop(0, '#7a4a10'); gg.addColorStop(.28, '#ffe9a0'); gg.addColorStop(.5, '#e0a43a'); gg.addColorStop(1, '#6a3c0c');
     ctx.fillStyle = gg; ctx.beginPath(); ctx.moveTo(-w0, -r0); ctx.lineTo(-w1, -r1); ctx.lineTo(w1, -r1); ctx.lineTo(w0, -r0); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent';
