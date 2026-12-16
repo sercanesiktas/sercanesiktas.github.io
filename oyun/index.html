@@ -776,6 +776,19 @@ body:has(#menu.on) #snd{display:none!important}
 #revive .rv-n{padding-top:5px!important}
 .adspin .adn{padding-top:3px!important}
 .ptag b{padding-top:2px!important}
+/* v119 hizalama */
+.prow{display:flex;width:100%;gap:12px;padding:0 6px;box-sizing:border-box;margin:2px 0 14px}
+.prow .hrt,.prow .coinchip.st{flex:1 1 0;min-width:0;justify-content:center;margin:0!important;height:42px!important;box-sizing:border-box}
+.prow .hrt img{margin-left:0!important}
+.prow .coinchip{cursor:pointer}
+.slots{gap:10px!important}
+.slot{width:98px!important}
+.slot .tile{width:80px!important}
+.slot .nm{font-size:12.5px!important}
+.ec .stat{gap:0!important;min-height:0!important;padding:14px 4px 12px!important}
+.ec .stat .k{margin-bottom:6px}
+.ec .stat b{padding-top:0!important;margin-top:0}
+.wcoin{padding:5px 18px 3px 8px!important;gap:8px!important}
 </style>
 </head>
 <body>
@@ -858,7 +871,7 @@ body:has(#menu.on) #snd{display:none!important}
       <div class="slots" id="p-slots"></div>
       <div class="pnote" id="p-note"></div>
     </div>
-    <div class="prow"><button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button><div class="coinchip st"><img src="ui-coin.svg" alt=""><b class="cn">0</b></div></div>
+    <div class="prow"><button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button><div class="coinchip st"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></div></div>
     <button class="primary" id="p-go">Oyna</button>
   </div>
 </section>

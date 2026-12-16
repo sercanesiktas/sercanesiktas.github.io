@@ -978,7 +978,7 @@ $('shoplist').addEventListener('click', e => {
   else if (a.startsWith('buy:')){ const [, id, c] = a.split(':'); buy(id, +c); return; }
   renderShop();
 });
-$('coinchip').addEventListener('click', () => { ui(); openShop(); });
+document.querySelectorAll('.coinchip').forEach(c => c.addEventListener('click', () => { ui(); openShop(); }));
 $('rstreak').addEventListener('click', () => { ui(); openShop(); });
 function dbl(btnId){ const b = $(btnId); b.disabled = true; watchAd(() => { const m = dblMult(), extra = lastReward * (m - 1); earnCoins(extra); const el = $(rewardId); el.querySelector('b').textContent = '+' + (lastReward * m); b.hidden = true; say('×' + m + ' para!'); }, () => { b.disabled = false; }); }
 $('wdbl').addEventListener('click', () => { ui(); dbl('wdbl'); }); $('odbl').addEventListener('click', () => { ui(); dbl('odbl'); });
