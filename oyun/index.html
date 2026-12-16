@@ -483,6 +483,82 @@ body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:
 .ptag{left:auto!important;right:2px;top:-62px!important;width:66px!important;transform:rotate(3deg)!important}
 .ptag small{font-size:12px!important}.ptag b{font-size:26px!important}
 body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
+
+/* ===== son ekranlar: ortak süslü kart ===== */
+.ec{background:none!important;border:34px solid transparent!important;border-image:url(pnl.webp) 120 fill / 34px stretch!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6));text-align:center;width:100%;max-width:340px;padding:34px 8px 6px!important;position:relative;box-sizing:border-box}
+.ec h2{font-family:Baloo,Rubik,sans-serif!important}
+/* başlık kurdelesi */
+#win .ec>h2,#over .ec>h2{position:absolute;left:50%;top:-30px;transform:translateX(-50%);margin:0!important;padding:10px 26px 4px!important;min-width:150px;border-radius:14px;background:linear-gradient(#ff6b8e,#c3174d 70%,#8d0b36)!important;border:3px solid #ffd24a;box-shadow:0 0 0 2px #6e3b00,0 5px 0 2px #6e3b00;font-size:19px!important;letter-spacing:.06em!important;color:#fff!important;text-shadow:0 2px 0 #6a0a2c!important;white-space:nowrap;z-index:2}
+/* altın başlık */
+.w-big{font:900 38px/1.05 Baloo,Rubik,sans-serif!important;margin:14px 0 0!important;background:linear-gradient(#fff6b8,#ffc933 55%,#e8921a);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-stroke:0;text-shadow:none!important;filter:drop-shadow(0 3px 0 #6a3a05) drop-shadow(0 0 14px rgba(255,200,60,.5));letter-spacing:.01em}
+/* yıldızlar */
+.stars{display:flex!important;justify-content:center;align-items:flex-end;gap:4px;margin:14px 0 6px!important;position:relative}
+.stars:before{content:"";position:absolute;left:50%;top:50%;width:230px;height:120px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,210,90,.38),transparent);pointer-events:none}
+.stars i{width:74px!important;height:74px!important;margin:0!important;background:url(ui-star-off.webp) center/contain no-repeat!important;filter:none!important;animation:none!important;position:relative;opacity:.9}
+.stars i:nth-child(2){width:96px!important;height:96px!important;margin-bottom:10px!important}
+.stars i.on{background-image:url(ui-star.webp)!important;opacity:1;filter:drop-shadow(0 4px 6px rgba(70,30,0,.55)) drop-shadow(0 0 10px rgba(255,200,60,.7))!important;animation:starpop .5s cubic-bezier(.2,1.6,.4,1) both!important}
+.stars i.on:nth-child(2){animation-delay:.2s!important}.stars i.on:nth-child(3){animation-delay:.4s!important}
+@keyframes starpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+/* istatistik hapları */
+.ec .stats{display:flex;gap:10px;justify-content:center;margin:12px 6px 0!important}
+.ec .stat{flex:1;min-width:0;padding:9px 4px 6px!important;border-radius:16px!important;background:linear-gradient(rgba(6,10,52,.85),rgba(18,26,92,.7))!important;border:2px solid rgba(255,206,90,.6)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.4)!important;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ec .stat .k{color:#ffd978!important;font:800 11.5px Baloo,Rubik,sans-serif!important;letter-spacing:.04em!important;text-transform:none}
+.ec .stat b{color:#fff!important;font:900 30px/1 Baloo,Rubik,sans-serif!important;text-shadow:0 2px 0 #0a0f4a!important;padding-top:3px}
+.ec .primary{width:calc(100% - 12px)!important;margin:16px 6px 0!important}
+/* yuvarlak ikon butonlar */
+.rbs{display:flex;justify-content:center;gap:26px;margin:14px 0 4px}
+.rb{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;cursor:pointer;color:#ffe9a8;font:800 12px Baloo,Rubik,sans-serif;text-shadow:0 2px 0 #14125a;-webkit-tap-highlight-color:transparent}
+.rb img{width:58px;height:58px;filter:drop-shadow(0 4px 4px rgba(5,5,40,.6));transition:transform .12s}.rb:active img{transform:scale(.92)}
+#over #tomap{display:none!important}#over.lv #tomap{display:flex!important}#over.lv #share{display:none!important}
+#over.on:not(.lv) #share{display:flex!important}
+/* skor ekranı */
+#fscore{font:900 64px/1 Baloo,Rubik,sans-serif!important;margin:16px 0 0!important;background:linear-gradient(#fff,#bfe6ff 55%,#6cb8ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 4px 0 #0b1f6a) drop-shadow(0 0 16px rgba(120,200,255,.5));padding-top:6px}
+#rec{display:inline-block;margin:8px auto 0;padding:5px 16px 2px;border-radius:12px;font:900 13px Baloo,Rubik,sans-serif!important;letter-spacing:.08em;color:#4a2a00;background:linear-gradient(#fff3a6,#ffb81f);border:2px solid #fff6;box-shadow:0 3px 0 #7a4a08;animation:recp 1s ease-in-out infinite}
+#rec:empty{display:none}#rec.near{background:none;border:0;box-shadow:none;color:#ffd978;animation:none;font-size:13px!important}
+@keyframes recp{50%{transform:scale(1.06)}}
+.qline{color:#ffd978;font:700 12px Rubik;margin-top:6px}
+/* devam et */
+#revive{display:flex;align-items:center;justify-content:center;padding:24px}
+#revive .rv{max-width:320px;padding:34px 8px 8px!important}
+.rvring{position:relative;width:116px;height:116px;margin:-62px auto 6px;border-radius:50%;background:radial-gradient(circle,#1c2a78,#0c1346);box-shadow:0 0 0 4px #ffbf24,0 0 0 6px #6e3b00,0 6px 0 6px #6e3b00,0 0 24px rgba(94,231,255,.4)}
+.rvring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rvring circle{fill:none;stroke-width:7}.rvring .bg{stroke:rgba(255,255,255,.12)}.rvring .fg{stroke:#6cefff;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:0;filter:drop-shadow(0 0 6px #6cefff)}
+#revive.on .rvring .fg{animation:ringrun 4.5s linear forwards}@keyframes ringrun{to{stroke-dashoffset:327}}
+#revive .rv-n{position:absolute;inset:0;width:auto!important;height:auto!important;border:0!important;background:none!important;box-shadow:none!important;display:grid;place-items:center;font:900 52px/1 Baloo,Rubik,sans-serif!important;color:#fff;text-shadow:0 3px 0 #0a0f4a;padding-top:6px}
+#revive h2{font-size:32px!important;letter-spacing:.02em!important;margin:8px 0 0!important;background:linear-gradient(#fff6b8,#ffc933 55%,#e8921a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 3px 0 #6a3a05)}
+#revive p{color:#cfd8ff!important;font:600 14px Rubik!important;margin:6px 10px 0!important}
+#revive .primary{margin-top:18px!important;min-width:0!important}#revive .ghost{width:calc(100% - 12px);margin:10px 6px 4px!important;color:#ffb0bb!important;background:none!important;border:0!important}
+/* canların bitti */
+#nolife{display:flex;align-items:center;justify-content:center;padding:24px}
+#nolife .nlc{max-width:330px;padding:30px 8px 8px!important}
+#nolife .hrow{display:flex;justify-content:center;gap:2px;margin:2px 0 4px}#nolife .hrow img{width:38px!important;height:38px!important;filter:drop-shadow(0 3px 3px rgba(5,5,40,.55))}#nolife .hrow img.off{filter:grayscale(1) brightness(.45) drop-shadow(0 2px 2px rgba(0,0,0,.5))!important;opacity:.8}
+#nolife h2{font:900 32px/1.1 Baloo,Rubik,sans-serif!important;margin:8px 0 0!important;background:linear-gradient(#fff6b8,#ffc933 55%,#e8921a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 3px 0 #6a3a05)}
+#nolife p{display:inline-block;margin:10px auto 0!important;padding:6px 14px 3px;border-radius:12px;background:rgba(6,10,52,.7);border:2px solid rgba(255,206,90,.5);color:#ffe9a8!important;font:700 13px Rubik!important}
+#nolife .primary{margin:16px 6px 0!important;width:calc(100% - 12px)!important;min-width:0!important}
+#nolife .ghost{width:calc(100% - 12px)!important;min-width:0!important;margin:10px 6px 0!important}
+/* ödül geri sayım */
+#ad{display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,5,30,.8)}
+#ad .adc{max-width:300px;padding:30px 8px 14px!important;border-radius:0!important}
+#ad .adc small{font:800 18px Baloo,Rubik,sans-serif!important;color:#ffe9a8!important;letter-spacing:.02em}
+.adspin{position:relative;width:96px;height:96px;margin:14px auto 8px}
+.adspin i{position:absolute;inset:0;border-radius:50%;border:7px solid rgba(255,255,255,.12);border-top-color:#6cefff;border-right-color:#8b6bff;animation:spin 1s linear infinite;filter:drop-shadow(0 0 8px rgba(94,231,255,.7))}
+.adspin .adn{position:absolute;inset:0;display:grid;place-items:center;font:900 44px/1 Baloo,Rubik,sans-serif!important;color:#fff!important;text-shadow:0 3px 0 #0a0f4a;padding-top:5px;margin:0!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ad .adc p{color:#cfd8ff!important;margin:4px 0 0!important}
+/* sıralama düzeltmeleri */
+.rv2{width:112px!important;min-width:112px!important;flex:none;text-align:center;box-sizing:border-box}
+.rk,.rk.m{padding:0!important;display:grid!important;place-items:center;line-height:1}
+.rk.m{padding-top:2px!important}
+.hrt{transform:scale(.82);transform-origin:left top}
+.pcard .hrt{transform:scale(.8);transform-origin:center}
+#revive h2{text-shadow:none!important;-webkit-text-stroke:0!important}
+#revive .ghost{box-shadow:none!important;background-image:none!important;height:40px}
+.rv2{width:96px!important;min-width:96px!important;font-size:14.5px!important;padding:4px 6px 6px!important}
+.rn{min-width:0}
+#nolife h2{text-shadow:none!important;-webkit-text-stroke:0!important}
+#revive .ghost{background:transparent!important;border:0!important;box-shadow:none!important;height:40px;padding-top:0!important}
+#revive .ghost:before,#revive .ghost:after{display:none!important;content:none!important}
+#over{align-items:center!important;padding-bottom:24px!important}
 </style>
 </head>
 <body>
@@ -519,8 +595,8 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
   <div class="rv"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
 </section>
 <section id="revive" class="layer">
-  <div class="rv">
-    <div class="rv-n" id="rv-n">4</div>
+  <div class="rv ec">
+    <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
     <h2>Devam Et?</h2>
     <p>1 kalkanla kaldığın yerden sürdür.</p>
     <button class="primary" id="rv-yes">Devam Et</button>
@@ -529,7 +605,7 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 </section>
 
 <section id="over" class="layer">
-  <div class="card">
+  <div class="card ec">
     <h2>Skor</h2>
     <div id="fscore">0</div>
     <div id="rec">YENİ REKOR</div>
@@ -538,8 +614,7 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
       <div class="stat"><span class="k">En İyi Kombo</span><b id="fc">0</b></div>
     </div>
     <button class="primary" id="again">Tekrar</button>
-    <button class="ghost" id="share">Skoru Paylaş</button>
-    <button class="ghost" id="tomap">Bölüm Haritası</button>
+    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-home.webp" alt=""><span>Harita</span></button></div>
     <div id="qline" class="qline"></div>
   </div>
 </section>
@@ -559,9 +634,9 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
   </div>
 </section>
 
-<section id="nolife" class="layer"><div class="nlc"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-end">Sonsuz Mod (Can Harcamaz)</button><button class="ghost" id="nl-no">Kapat</button></div></section>
+<section id="nolife" class="layer"><div class="nlc ec"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-end">Sonsuz Modda Oyna</button><button class="ghost" id="nl-no">Kapat</button></div></section>
 
-<section id="ad" class="layer"><div class="adc"><small>Ödül hazırlanıyor</small><div class="adn" id="ad-n">3</div><p>Birazdan devam ediyorsun…</p></div></section>
+<section id="ad" class="layer"><div class="adc ec"><small>Ödülün hazırlanıyor</small><div class="adspin"><i></i><div class="adn" id="ad-n">3</div></div><p>Birazdan devam ediyorsun…</p></div></section>
 
 <section id="rank" class="layer">
   <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><span style="width:46px"></span></div>
@@ -577,7 +652,7 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 </section>
 
 <section id="win" class="layer">
-  <div class="card">
+  <div class="card ec">
     <h2 id="w-t">Bölüm 1</h2>
     <div class="w-big">Tamamlandı!</div>
     <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
@@ -586,8 +661,7 @@ body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
       <div class="stat"><span class="k">En İyi Kombo</span><b id="wc">0</b></div>
     </div>
     <button class="primary" id="next">Sonraki Bölüm</button>
-    <button class="ghost" id="wagain">Tekrar Oyna</button>
-    <button class="ghost" id="wmap">Bölüm Haritası</button>
+    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-home.webp" alt=""><span>Harita</span></button></div>
   </div>
 </section>
 
