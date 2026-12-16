@@ -588,7 +588,7 @@ function drawPad(){
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gg = ctx.createRadialGradient(BX, BY + 8 * S, 0, BX, BY + 8 * S, 46 * S); gg.addColorStop(0, 'rgba(160,240,255,.5)'); gg.addColorStop(1, 'rgba(70,200,255,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(BX, BY + 8 * S, 46 * S, 0, TAU); ctx.fill(); ctx.restore();
 }
 function drawEnergy(){
-  const bw = 112 * S, bh = 11 * S, bx = BX - bw / 2, by = H - 26 * S - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0), pulse = overheat ? .5 + .5 * Math.sin(t * 12) : 0;
+  const bw = 72 * S, bh = 7 * S, bx = BX - bw / 2, by = H - 20 * S - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0), pulse = overheat ? .5 + .5 * Math.sin(t * 12) : 0;
   const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
   ctx.save(); rr(bx - 3 * S, by - 3 * S, bw + 6 * S, bh + 6 * S, 9 * S); ctx.fillStyle = goldGrad(bx, by, bx + bw, by + bh); ctx.fill(); ctx.lineWidth = 1.2 * S; ctx.strokeStyle = '#4a2a08'; ctx.stroke();
   rr(bx, by, bw, bh, 6 * S); ctx.fillStyle = '#0b1230'; ctx.fill();
