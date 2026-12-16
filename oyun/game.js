@@ -465,15 +465,17 @@ function drawBgCrystals(dt){
   ctx.restore();
   const dk = ctx.createLinearGradient(0, 0, 0, H); dk.addColorStop(0, 'rgba(10,12,60,.35)'); dk.addColorStop(1, 'rgba(10,12,60,.1)'); ctx.fillStyle = dk; ctx.fillRect(0, 0, W, H);
 }
-const BGW = [0, 1, 2, 3, 4].map(i => { const im = new Image(); im.src = 'bg-w' + i + '.webp'; return im; });
+const BGW = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const im = new Image(); im.src = 'bg-w' + i + '.webp'; return im; });
 // arka plan: aşağı süzülen taş ve kristal parçaları (3 derinlik katmanı)
 const DEB = Array.from({ length: 26 }, (_, i) => { const z = i % 3, shape = []; const n = 5 + (i * 7) % 3; for (let k = 0; k < n; k++){ const a = k / n * TAU + ((i * 13 + k * 31) % 10) / 10 * .5, rr = .55 + ((i * 17 + k * 29) % 10) / 10 * .45; shape.push([Math.cos(a) * rr, Math.sin(a) * rr * (.7 + (i % 4) * .1)]); }
   return { x: Math.random(), y: Math.random(), z, sz: [7, 12, 20][z] * (.7 + Math.random() * .7), vy: [14, 26, 46][z] * (.8 + Math.random() * .5), sw: Math.random() * 6, rot: Math.random() * TAU, vr: (Math.random() - .5) * [.6, 1, 1.6][z], cry: i % 3 === 0, shape }; });
+const DBI = new Image(); let dbOK = false; DBI.onload = () => { dbOK = true; }; DBI.src = 'debris.webp';
 function drawDebris(dt = .016){
-  const hue = [262, 200, 150, 320, 40][(mode === 'level' && LV ? LV.ch : 0) % 5], cnt = lowQ ? 12 : DEB.length;
+  const hue = [262, 200, 150, 320, 40, 8, 270, 185][(mode === 'level' && LV ? LV.ch : 0) % 8], cnt = lowQ ? 12 : DEB.length;
   for (let i = 0; i < cnt; i++){ const d = DEB[i]; d.y += d.vy * dt / H * S * 1.1; d.rot += d.vr * dt; if (d.y > 1.06){ d.y = -.06; d.x = Math.random(); }
     const x = d.x * W + Math.sin(t * .7 + d.sw) * 10 * S * (d.z + 1) / 3, y = d.y * H, sz = d.sz * S; if (x < -30 || x > W + 30) continue;
     ctx.save(); ctx.translate(x, y); ctx.rotate(d.rot); ctx.globalAlpha = [.5, .75, 1][d.z];
+    if (dbOK){ const ci = d.cry ? 6 + (DEB.indexOf(d) * 5) % 6 : DEB.indexOf(d) % 6, ds = sz * 2.7; ctx.drawImage(DBI, ci * 128, 0, 128, 128, -ds / 2, -ds / 2, ds, ds); ctx.restore(); continue; }
     ctx.beginPath(); d.shape.forEach(([px, py], k) => k ? ctx.lineTo(px * sz, py * sz) : ctx.moveTo(px * sz, py * sz)); ctx.closePath();
     const g = ctx.createLinearGradient(-sz, -sz, sz, sz);
     if (d.cry){ g.addColorStop(0, `hsl(${hue},80%,75%)`); g.addColorStop(1, `hsl(${hue},75%,38%)`); ctx.shadowColor = `hsla(${hue},100%,70%,.7)`; ctx.shadowBlur = 8 * S; } else { g.addColorStop(0, `hsl(${hue},22%,56%)`); g.addColorStop(1, `hsl(${hue},28%,22%)`); }
@@ -482,7 +484,7 @@ function drawDebris(dt = .016){
 }
 function drawBg(){
   const g = ctx.createLinearGradient(0, 0, 0, H); const pal = worldPal(mode === 'level' && LV ? LV.ch : 0); g.addColorStop(0, pal[0]); g.addColorStop(.55, pal[1]); g.addColorStop(1, pal[2]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const BGS = BGW[(mode === 'level' && LV ? LV.ch : 0) % 5];
+  const BGS = BGW[(mode === 'level' && LV ? LV.ch : 0) % 8];
   if (BGS.complete && BGS.naturalWidth){
     const sc = Math.max(W / BGS.width, H / BGS.height), w = BGS.width * sc, h = BGS.height * sc;
     ctx.drawImage(BGS, (W - w) / 2, (H - h) / 2, w, h);
