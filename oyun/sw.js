@@ -1,4 +1,4 @@
-const V = 'prizma-v30';
+const V = 'prizma-v31';
 const FILES = ['./', 'index.html', 'game.js', 'gems.webp', 'orb-ring.webp', 'muz.webp', 'pad.webp', 'prism.webp', 'logo-mark.webp','emit.webp','bg-scene.webp', 'orb.webp', 'ic-back.webp', 'ic-warn.webp','ic-gift.webp','ic-flag.webp','ic-inf.webp', 'ic-plus.webp', 'fonts/baloo-latin.woff2', 'fonts/baloo-latin-ext.woff2', 'ic-beam.webp', 'ic-close.webp', 'ic-heart.webp', 'ic-lock.webp', 'ic-shield.webp', 'ic-snd.webp', 'ic-sndoff.webp', 'ic-star.webp', 'ic-trophy.webp', 'bgcrystals.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/rubik-500.woff2', 'fonts/rubik-700.woff2', 'fonts/rubik-900.woff2',
   ...['big_kill', 'boss', 'gem', 'hit', 'hurt', 'kill', 'level_up', 'music', 'revive', 'ui'].map(n => `sfx/${n}.mp3`)];
