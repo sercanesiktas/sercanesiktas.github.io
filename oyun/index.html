@@ -454,6 +454,32 @@ body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:
 #pausel .rv{width:100%;max-width:320px;padding:0 24px;display:flex;flex-direction:column;align-items:center}
 #pausel h2{font-size:30px;font-weight:800;letter-spacing:.06em;margin-bottom:26px}
 #pausel .primary{min-width:230px}#pausel .ghost{margin-top:14px;font-size:14px}
+
+/* ekran arka planları + GPT ikonları */
+#map{background:linear-gradient(rgba(4,6,36,.35),rgba(4,6,36,.55)),url(bg-map.webp) center/cover!important}
+#win{background:linear-gradient(rgba(4,6,30,.35),rgba(4,6,30,.55)),url(bg-win.webp) center/cover!important}
+#over{background:linear-gradient(rgba(5,8,22,.5),rgba(5,8,22,.82)),url(bg-over.webp) center/cover!important}
+#rank,#gift{background:linear-gradient(rgba(4,6,36,.5),rgba(4,6,36,.7)),url(bg-rank.webp) center/cover!important}
+#splash{background:linear-gradient(rgba(4,6,36,.25),rgba(4,6,36,.5)),url(bg-splash.webp) center/cover!important}
+.nb .ni{width:66px!important;height:66px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.nb .ni img{width:66px!important;height:66px!important;filter:drop-shadow(0 4px 4px rgba(5,5,40,.55))}
+#snd,#snd.off{background:url(tl-snd.webp) center/contain no-repeat!important;border:0!important;box-shadow:none!important;width:56px!important;height:56px!important;filter:drop-shadow(0 3px 4px rgba(5,5,40,.55))}
+#snd.off{background-image:url(tl-sndoff.webp)!important}
+#snd .ic{display:none!important}
+
+#win .card,#over .card{background:none!important;border:34px solid transparent!important;border-image:url(pnl.webp) 120 fill / 34px stretch!important;border-radius:0!important;box-shadow:none!important;padding:30px 6px 6px!important;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+
+/* ortalama düzeltmeleri (yazı tipi alt boşluğu telafisi) */
+.primary{padding:0!important;padding-top:1px!important}
+.ghost{padding:0!important;padding-top:1px!important}
+.tab{padding-top:6px!important}
+#over h2,#win h2,#pre h2,#map h2,#rank h2,.mtop h2,#w-t,#p-t{padding-top:5px!important}
+.ph{padding-left:0!important}
+#score{padding-top:6px!important}
+.wm{padding-left:calc(.14em + 4px)!important}
+#splash .sl.wm{padding-left:calc(.14em + 4px)!important}
+.chip.bs{padding:0 10px!important}
+#lvl{top:calc(var(--safe-t) + 18px)!important}
 </style>
 </head>
 <body>
@@ -476,10 +502,10 @@ body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
   <nav class="bnav">
-    <button class="nb" id="maplink"><span class="ni"><img src="ic-flag.webp" width="44" height="44" alt=""></span><b>Bölümler</b></button>
-    <button class="nb" id="ranklink"><span class="ni"><img src="ic-trophy.webp" width="44" height="44" alt=""></span><b>Sıralama</b></button>
-    <button class="nb" id="giftlink"><span class="ni"><img src="ic-gift.webp" width="44" height="44" alt=""><i class="dot"></i></span><b>Hediye</b></button>
-    <button class="nb" id="endless"><span class="ni"><img src="ic-inf.webp" width="44" height="44" alt=""></span><b>Sonsuz</b></button>
+    <button class="nb" id="maplink"><span class="ni"><img src="tl-flag.webp" width="44" height="44" alt=""></span><b>Bölümler</b></button>
+    <button class="nb" id="ranklink"><span class="ni"><img src="tl-trophy.webp" width="44" height="44" alt=""></span><b>Sıralama</b></button>
+    <button class="nb" id="giftlink"><span class="ni"><img src="tl-gift.webp" width="44" height="44" alt=""><i class="dot"></i></span><b>Hediye</b></button>
+    <button class="nb" id="endless"><span class="ni"><img src="tl-inf.webp" width="44" height="44" alt=""></span><b>Sonsuz</b></button>
   </nav>
   <small id="cont"></small>
   <small id="quest" class="quest"></small>
