@@ -612,18 +612,28 @@ const imOK = n => EMI[n].complete && EMI[n].naturalWidth;
 function drawPrism(){
   const u = 34 * S, hue = power > 0 ? (t * 160) % 360 : beamHue(), nb = beamN(), offs = beamOffs();
   { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const og = ctx.createRadialGradient(0, 0, u * .6, 0, 0, u * 2.6); og.addColorStop(0, `hsla(${hue},100%,70%,${.12 + .22 * fireK})`); og.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, u * 2.6, 0, TAU); ctx.fill(); ctx.restore(); }
-  if (imOK('dia')) ctx.drawImage(EMI.dia, -3.17 * u, -3.17 * u, 6.34 * u, 6.34 * u);
-  // elmas parıltısı
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const pr = u * (1 + .55 * fireK) * (1 + Math.sin(t * 7) * .05 * fireK);
-  const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, pr); cg.addColorStop(0, `rgba(255,255,255,${.02 + .07 * fireK})`); cg.addColorStop(.45, `hsla(${hue},100%,72%,${.04 + .1 * fireK})`); cg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, pr, 0, TAU); ctx.fill();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const pr = u * (1.6 + .7 * fireK);
+  const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, pr); cg.addColorStop(0, `rgba(255,255,255,${.08 + .18 * fireK})`); cg.addColorStop(.5, `hsla(${hue},100%,72%,${.1 + .2 * fireK})`); cg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, pr, 0, TAU); ctx.fill();
   if (fireK > .1){ ctx.globalAlpha = fireK; ctx.rotate(t * .8); for (let i = 0; i < 4; i++){ ctx.rotate(Math.PI / 4); const rg = ctx.createLinearGradient(-pr * 1.7, 0, pr * 1.7, 0); rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.5, `hsla(${hue},100%,88%,.55)`); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(-pr * 1.7, -1.1 * S, pr * 3.4, 2.2 * S); } }
   ctx.restore();
-  // sabit gövde (küre + elmas + çerçeve)
-  if (imOK('base')){ ctx.save(); ctx.shadowColor = 'rgba(8,16,90,.55)'; ctx.shadowBlur = 12 * S; ctx.shadowOffsetY = 4 * S; ctx.drawImage(EMI.base, -3.6 * u, -3.6 * u, 7.2 * u, 7.2 * u); ctx.restore(); }
-  // dönen halka (elmasın etrafında)
-  if (imOK('rings')){ const f = Math.floor(t * 16) % 24, sz = 3.7 * u; ctx.drawImage(EMI.rings, (f % 6) * 256, Math.floor(f / 6) * 256, 256, 256, -sz / 2, -sz / 2, sz, sz); }
-  // dönen başlık: 1-2-3 ışın yuvası
-  const hn = 'h' + nb; if (imOK(hn)){ ctx.save(); ctx.rotate(ang); ctx.shadowColor = 'rgba(8,16,90,.5)'; ctx.shadowBlur = 8 * S; ctx.drawImage(EMI[hn], -3.6 * u, -3.6 * u, 7.2 * u, 7.2 * u); ctx.restore(); }
+  // elmas (net, ortada)
+  { const dz = 4.6 * u * (1 + Math.sin(t * 2) * .015 + .05 * fireK); if (imOK('dia')) ctx.drawImage(EMI.dia, -dz / 2, -dz / 2 - u * .1, dz, dz); }
+  if (fireK > .05){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .25 * fireK; if (imOK('dia')){ const dz = 4.6 * u; ctx.drawImage(EMI.dia, -dz / 2, -dz / 2 - u * .1, dz, dz); } ctx.restore(); }
+  // dönen tek halka
+  if (imOK('rings')){ const f = Math.floor(t * 16) % 24, sz = 4.6 * u; ctx.drawImage(EMI.rings, (f % 6) * 256, Math.floor(f / 6) * 256, 256, 256, -sz / 2, -sz / 2, sz, sz); }
+  // 1-2-3 ışın memesi (altın, ışının çıktığı yere doğru incelir)
+  for (const o of offs){
+    ctx.save(); ctx.rotate(ang + o);
+    const r0 = 52 * S, r1 = 93 * S, w0 = (nb > 2 ? 11 : 15) * S, w1 = (nb > 2 ? 5 : 7) * S;
+    ctx.shadowColor = 'rgba(8,16,90,.55)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S;
+    const gg = ctx.createLinearGradient(-w0, 0, w0, 0); gg.addColorStop(0, '#7a4a10'); gg.addColorStop(.28, '#ffe9a0'); gg.addColorStop(.5, '#e0a43a'); gg.addColorStop(1, '#6a3c0c');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.moveTo(-w0, -r0); ctx.lineTo(-w1, -r1); ctx.lineTo(w1, -r1); ctx.lineTo(w0, -r0); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = '#4a2a08'; ctx.lineWidth = 1.1 * S; ctx.stroke();
+    ctx.fillStyle = '#5a3208'; ctx.beginPath(); ctx.ellipse(0, -r1, w1 + 1.5 * S, 3 * S, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = `hsl(${hue},100%,88%)`; ctx.beginPath(); ctx.ellipse(0, -r1, w1 - .5 * S, 2.1 * S, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -r0 + 2 * S, w0 * .85, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
   // lens parlaması
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .2 + .8 * fireK;
   for (const o of offs){ const a = ang + o, x = Math.sin(a) * 95 * S, y = -Math.cos(a) * 95 * S, fg = ctx.createRadialGradient(x, y, 0, x, y, 20 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.3, `hsla(${hue},100%,75%,.6)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x, y, 20 * S, 0, TAU); ctx.fill(); }
