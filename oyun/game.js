@@ -144,14 +144,16 @@ function updateStreak(){
 function streakText(){ let s = {}; try { s = JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) {} const y = new Date(); y.setDate(y.getDate() - 1); return s.n && (s.last === dayKey() || s.last === dayKey(y)) ? s.n : 0; }
 function startLevel(n){ mode = 'level'; curLv = clamp(n, 1, NLV); LV = lvCfg(curLv); start(); }
 function startEndless(){ mode = 'endless'; LV = null; start(); }
-function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); if (mode === 'level') $('lvl').textContent = 'Bölüm ' + curLv; $('score').style.fontSize = mode === 'level' ? (LV.boss ? '44px' : '62px') : ''; }
+let scoreTm = 0;
+function popScore(){ const b = $('scorebox'), sc = $('score'); b.style.opacity = 1; sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop'); clearTimeout(scoreTm); scoreTm = setTimeout(() => { if (state === 'play') b.style.opacity = 0; }, 1100); }
+function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); if (mode === 'level') $('lvl').textContent = 'Bölüm ' + curLv; $('score').style.fontSize = ''; }
 function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
   unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
   if (mode === 'level'){ addText(W / 2, TY - 190 * S, LV.boss ? 'Patron Savaşı' : 'Bölüm ' + curLv, '#ffffff', 36); if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
     revTok = false; if (PRE.sel.triple && GIFT.t.triple > 0){ GIFT.t.triple--; power = 10; } if (PRE.sel.shield && GIFT.t.shield > 0){ GIFT.t.shield--; inv = 6; } revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
   $('menu').classList.remove('on'); $('over').classList.remove('on');
-  $('hud').style.opacity = 1; $('scorebox').style.opacity = 1; $('snd').classList.add('on');
+  $('hud').style.opacity = 1; $('scorebox').style.opacity = 0; $('snd').classList.add('on');
   if (!+localStorage.getItem('prz2-seen') && !DEMO){ $('toast').textContent = 'Parmağını sürükle. Işın seni takip eder.'; $('toast').style.opacity = 1; }
   startHum(); setMusic();
 }
@@ -402,7 +404,7 @@ function step(dt){
   for (const x of texts){ x.y -= (x.big ? 14 : 44) * S * dt; x.life -= dt; }
   texts = texts.filter(x => x.life > 0);
 
-  if (state === 'play' && (mode === 'level' ? kills : score) !== lastScore){ lastScore = mode === 'level' ? kills : score; $('score').textContent = scoreTxt(); }
+  if (state === 'play' && (mode === 'level' ? kills : score) !== lastScore){ lastScore = mode === 'level' ? kills : score; $('score').textContent = scoreTxt(); popScore(); }
   if (state === 'win'){ winT -= dt; if (winT <= 0) showWin(); }
   if (state === 'dying'){ overT += dt; if (overT > .22){ slow = 1; if (!revived && (mode === 'level' ? kills >= 3 : score >= 60)){ offerRevive(); } else showOver(); } }
   if (moved && state === 'play' && !seen){ seen = 1; localStorage.setItem('prz2-seen', 1); $('toast').style.opacity = 0; }
@@ -456,12 +458,13 @@ function drawBg(){
 
 function polyLen(b){ let L = 0; for (let i = 0; i < b.length - 1; i++) L += Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); return L; }
 function pointAt(b, d){ for (let i = 0; i < b.length - 1; i++){ const l = Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); if (d <= l){ const k = d / l; return [b[i][0] + (b[i + 1][0] - b[i][0]) * k, b[i][1] + (b[i + 1][1] - b[i][1]) * k]; } d -= l; } return b[b.length - 1]; }
+function beamHue(){ if (Q.theme != null) return Q.theme; if (mode === 'level' && LV){ const n = curLv; return n % 10 === 0 ? 350 : n % 5 === 0 ? 22 : [190, 150, 55][Math.min(2, Math.floor(n / 15) % 3)]; } return score > 400 ? 350 : score > 220 ? 22 : score > 100 ? 55 : score > 40 ? 150 : 190; }
 function drawBeams(){
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const fl = .92 + Math.sin(t * 40) * .05, k = S * (1 + Math.min(.35, combo * .02));
   const all = [[[BX, BY], [PX, PY]], ...beams];
   all.forEach((b, bi) => {
-    const hue = power > 0 ? (t * 160 + bi * 120) % 360 : Q.theme != null ? Q.theme : 190;
+    const hue = power > 0 ? (t * 160 + bi * 120) % 360 : beamHue();
     // gökkuşağı kenarı (ışık kırılması): kırmızı ve mavi kaymış kopyalar
     if (bi > 0 && power > 0) for (const [off, col] of [[-2.8, 'rgba(255,70,120,.16)'], [2.8, 'rgba(70,150,255,.16)']]){
       ctx.strokeStyle = col; ctx.lineWidth = 3.4 * k; ctx.beginPath();
@@ -563,6 +566,31 @@ function drawEnemies(){
 const EMT = new Image(); let EMT_OK = false; EMT.onload = () => { EMT_OK = true; }; EMT.src = 'emit.webp';
 const PRISM = new Image(); let prismOK = false; PRISM.onload = () => { prismOK = true; }; PRISM.src = 'prism.webp';
 const ORB = new Image(); let orbOK = false; ORB.onload = () => { orbOK = true; }; ORB.src = 'orb.webp';
+function blade(len, w, hue){
+  const g = ctx.createLinearGradient(-w, 0, w, 0); g.addColorStop(0, '#d9f1ff'); g.addColorStop(.38, '#7ec0ff'); g.addColorStop(.5, '#4f86ff'); g.addColorStop(1, '#2a2fc4');
+  ctx.beginPath(); ctx.moveTo(-w, 6 * S); ctx.lineTo(-w * .34, -len * .82); ctx.quadraticCurveTo(0, -len * 1.02, w * .34, -len * .82); ctx.lineTo(w, 6 * S); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
+  ctx.save(); ctx.clip();
+  const sh = ctx.createLinearGradient(0, 0, 0, -len); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,.55)'); ctx.fillStyle = sh; ctx.fillRect(-w, -len * 1.1, w * 1.05, len * 1.2);
+  ctx.fillStyle = 'rgba(10,20,120,.28)'; ctx.fillRect(0, -len * 1.1, w, len * 1.2);
+  ctx.globalCompositeOperation = 'lighter'; const rb = ctx.createLinearGradient(-w, 0, w, 0); ['255,77,109', '255,200,70', '90,240,150', '94,200,255', '139,107,255'].forEach((c, i) => rb.addColorStop(i / 4, `rgba(${c},.55)`));
+  ctx.fillStyle = rb; ctx.fillRect(-w, -len * .5, w * 2, 5 * S);
+  ctx.restore();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 2.2 * S; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 4 * S); ctx.lineTo(0, -len * .94); ctx.lineWidth = 1.4 * S; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.stroke();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const tg = ctx.createRadialGradient(0, -len, 0, 0, -len, 16 * S); tg.addColorStop(0, `hsla(${hue},100%,85%,.95)`); tg.addColorStop(.4, `hsla(${hue},100%,65%,.5)`); tg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0, -len, 16 * S, 0, TAU); ctx.fill(); ctx.restore();
+}
+function drawPrism(){
+  const R = 34 * S, hue = power > 0 ? (t * 160) % 360 : beamHue(), tips = power > 0 ? [ang - .26, ang + .26, ang] : [ang];
+  { const dg = ctx.createRadialGradient(0, 0, R * .2, 0, 0, R * 2); dg.addColorStop(0, 'rgba(120,190,255,.35)'); dg.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, 0, R * 2, 0, TAU); ctx.fill(); }
+  ctx.shadowColor = 'rgba(10,20,110,.6)'; ctx.shadowBlur = 12 * S; ctx.shadowOffsetY = 4 * S;
+  tips.forEach((a, i) => { const main = i === tips.length - 1; ctx.save(); ctx.rotate(a); blade(R * (main ? 1.7 : 1.35), R * (main ? .74 : .5), hue); ctx.restore(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; });
+  // taban: yüzlü gem
+  ctx.save(); ctx.rotate(ang * .5); ctx.beginPath(); for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3 + Math.PI / 6; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * .52, Math.sin(a) * R * .52); } ctx.closePath();
+  const bg = ctx.createLinearGradient(-R * .6, -R * .6, R * .6, R * .6); bg.addColorStop(0, '#e8f6ff'); bg.addColorStop(.45, '#6fb2ff'); bg.addColorStop(1, '#2b3fd0'); ctx.fillStyle = bg; ctx.fill(); ctx.lineJoin = 'round'; ctx.lineWidth = 2.2 * S; ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.lineWidth = 1.2 * S; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3 + Math.PI / 6; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * .6, Math.sin(a) * R * .6); } ctx.stroke();
+  ctx.globalCompositeOperation = 'lighter'; const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .32); cg.addColorStop(0, `hsla(${hue},100%,88%,.95)`); cg.addColorStop(1, `hsla(${hue},100%,70%,0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, R * .32, 0, TAU); ctx.fill(); ctx.restore();
+}
 function drawCore(){
   ctx.save(); ctx.translate(BX, BY);
   const R = 40 * S;
@@ -588,13 +616,7 @@ function drawCore(){
       const gr = ctx.createLinearGradient(0, -14 * S, 0, -92 * S); gr.addColorStop(0, `rgba(${c},.55)`); gr.addColorStop(1, `rgba(${c},0)`); ctx.strokeStyle = gr; ctx.lineWidth = 3 * S;
       ctx.beginPath(); ctx.moveTo(0, -14 * S); ctx.lineTo(Math.sin(da) * 92 * S, -Math.cos(da) * 92 * S); ctx.stroke(); });
     ctx.restore();
-    ctx.rotate(ang * .35); const R = 36 * S, tri = (k) => { ctx.beginPath(); for (let i = 0; i < 3; i++){ const a = -Math.PI / 2 + i * 2.0944; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * k, Math.sin(a) * R * k + R * .12); } ctx.closePath(); };
-    const hg = ctx.createRadialGradient(0, 0, R * .3, 0, 0, R * 1.9); hg.addColorStop(0, 'rgba(150,200,255,.35)'); hg.addColorStop(1, 'rgba(150,200,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * 1.9, 0, TAU); ctx.fill();
-    tri(1); const bg = ctx.createLinearGradient(-R, -R, R, R); bg.addColorStop(0, 'rgba(210,235,255,.62)'); bg.addColorStop(.5, 'rgba(90,140,255,.34)'); bg.addColorStop(1, 'rgba(40,60,200,.55)'); ctx.fillStyle = bg; ctx.fill();
-    ctx.save(); tri(1); ctx.clip(); const sh = ctx.createLinearGradient(-R, -R * .2, R * .1, R * .6); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.45, 'rgba(255,255,255,.5)'); sh.addColorStop(.6, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.restore();
-    tri(.62); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2 * S; ctx.stroke();
-    tri(1); ctx.lineJoin = 'round'; const eg = ctx.createLinearGradient(-R, -R, R, R); eg.addColorStop(0, '#ffffff'); eg.addColorStop(.5, '#9fd0ff'); eg.addColorStop(1, '#ffffff'); ctx.strokeStyle = eg; ctx.lineWidth = 2.4 * S; ctx.stroke();
-    ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createRadialGradient(0, -R * .88, 0, 0, -R * .88, 9 * S); sp.addColorStop(0, 'rgba(255,255,255,.9)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(0, -R * .88, 9 * S, 0, TAU); ctx.fill();
+    drawPrism(); 
     ctx.restore(); return;
   }
   ctx.rotate(ang * .5);
@@ -795,5 +817,5 @@ function loop(now){
 reset(); state = 'menu';
 if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
-window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get core(){ return core; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 })();
