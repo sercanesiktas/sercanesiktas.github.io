@@ -480,6 +480,9 @@ body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:
 #splash .sl.wm{padding-left:calc(.14em + 4px)!important}
 .chip.bs{padding:0 10px!important}
 #lvl{top:calc(var(--safe-t) + 18px)!important}
+.ptag{left:auto!important;right:2px;top:-62px!important;width:66px!important;transform:rotate(3deg)!important}
+.ptag small{font-size:12px!important}.ptag b{font-size:26px!important}
+body:has(.layer.on) #pausebtn{opacity:0!important;pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -558,7 +561,7 @@ body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:
 
 <section id="nolife" class="layer"><div class="nlc"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-end">Sonsuz Mod (Can Harcamaz)</button><button class="ghost" id="nl-no">Kapat</button></div></section>
 
-<section id="ad" class="layer"><div class="adc"><small>Reklam</small><div class="adn" id="ad-n">3</div><p>Örnek reklam alanı. Gerçek reklam SDK'sı bağlanınca burada video oynar.</p></div></section>
+<section id="ad" class="layer"><div class="adc"><small>Ödül hazırlanıyor</small><div class="adn" id="ad-n">3</div><p>Birazdan devam ediyorsun…</p></div></section>
 
 <section id="rank" class="layer">
   <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><span style="width:46px"></span></div>
@@ -593,6 +596,7 @@ body.playing #pausebtn{opacity:1;pointer-events:auto}#pausebtn:active{transform:
   <div class="mscroll" id="mscroll"></div>
 </section>
 
+<script src="ads.js"></script>
 <script src="game.js"></script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
