@@ -431,6 +431,17 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 .hrt.zero b{color:#ff8a9a}
 .pcard .hrt{position:static;margin:0 auto 12px}
 #nolife .primary,#nolife .ghost{white-space:nowrap;font-size:20px!important;padding:0 14px}
+
+/* üst bar: sade ikonlar */
+.chip.sh{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important}
+.chip.sh .ic{display:none}
+#pips{gap:2px!important}
+#pips i{width:34px!important;height:34px!important;border-radius:0!important;background:url(ui-shield.webp) center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 3px 3px rgba(5,5,40,.55));transition:transform .25s,opacity .25s}
+#pips i.off{background-image:url(ui-shield-off.webp)!important;opacity:.85;transform:scale(.88)}
+.hrt{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important}
+.hrt img{width:44px!important;height:44px!important;filter:drop-shadow(0 3px 3px rgba(5,5,40,.55))}
+.hrt b{font-size:26px!important;text-shadow:0 2px 0 #14125a,0 0 6px #14125a}
+.hrt small{display:none}
 </style>
 </head>
 <body>
@@ -447,7 +458,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 <button class="ibtn" id="snd" aria-label="Ses"><i class="ic"></i></button>
 
 <section id="menu" class="layer on">
-  <button class="hrt" aria-label="Can"><img src="ic-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
+  <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
   <div class="mark"><img src="logo-mark.webp" alt="" width="540" height="225"></div>
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
@@ -498,7 +509,7 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
       <div class="slots" id="p-slots"></div>
       <div class="pnote" id="p-note"></div>
     </div>
-    <button class="hrt" aria-label="Can"><img src="ic-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
+    <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
     <button class="primary" id="p-go">Oyna</button>
   </div>
 </section>
