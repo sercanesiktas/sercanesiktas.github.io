@@ -245,7 +245,7 @@ function showOver(){
 
 /* ---------- ışın ---------- */
 function trace(a){
-  let dx = Math.sin(a), dy = -Math.cos(a); const ML = 73 * S; let x = PX + dx * ML, y = PY + dy * ML; const pts = [[x, y]];
+  let dx = Math.sin(a), dy = -Math.cos(a); const ML = 95 * S; let x = PX + dx * ML, y = PY + dy * ML; const pts = [[x, y]];
   for (let i = 0; i < 4; i++){
     let tt = 1e9, wall = 0;
     if (dx > 1e-4){ const k = (RW - x) / dx; if (k < tt){ tt = k; wall = 1; } }
@@ -329,23 +329,28 @@ function dropPickup(x, y){
 function updatePickups(dt){
   for (const p of pickups.slice()){
     p.life += dt; p.y += 64 * S * dt; p.x += Math.sin(t * 2 + p.ph) * 14 * S * dt;
-    let got = false; if (firing) for (const b of beams){ for (let i = 0; i < b.length - 1; i++){ const [d] = segDist(p.x, p.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]); if (d < 22 * S){ got = true; break; } } if (got) break; }
+    let got = false; if (firing) for (const b of beams){ for (let i = 0; i < b.length - 1; i++){ const [d] = segDist(p.x, p.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]); if (d < 34 * S){ got = true; break; } } if (got) break; }
     if (got){ pickups.splice(pickups.indexOf(p), 1); burst(p.x, p.y, PKT[p.ty][0], 14, 1); sfx('revive', .5, 1.3); addText(p.x, p.y - 20 * S, PKT[p.ty][1], PKT[p.ty][0], 24);
       if (p.ty === 'heart'){ core = Math.min(3, core + 1); hud(); } else if (p.ty === 'bolt'){ en = Math.min(1, en + .6); overheat = false; } else power = 9; continue; }
     if (p.y > BY - 20 * S) pickups.splice(pickups.indexOf(p), 1);
   }
 }
+const PKG = { heart: ['#ff7a8e', '#e11d48', '#7a0a26'], bolt: ['#9af0ff', '#1ab6ee', '#0a5a9a'], tri: ['#ffe58a', '#ffb300', '#a86200'] };
 function drawPickups(){
-  for (const p of pickups){ const [c] = PKT[p.ty], r = 15 * S * (1 + Math.sin(t * 6 + p.ph) * .06);
-    ctx.save(); ctx.translate(p.x, p.y);
-    ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(0, 0, r * .3, 0, 0, r * 2.4); g.addColorStop(0, c + 'aa'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.4, 0, TAU); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = '#0d1840'; ctx.fill(); ctx.lineWidth = 3 * S; ctx.strokeStyle = c; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1 * S; ctx.beginPath(); ctx.arc(0, 0, r * .84, 0, TAU); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    if (p.ty === 'bolt'){ ctx.beginPath(); ctx.moveTo(2 * S, -9 * S); ctx.lineTo(-5 * S, 2 * S); ctx.lineTo(0, 2 * S); ctx.lineTo(-2 * S, 9 * S); ctx.lineTo(6 * S, -3 * S); ctx.lineTo(1 * S, -3 * S); ctx.closePath(); ctx.fill(); }
-    else if (p.ty === 'heart'){ ctx.beginPath(); ctx.moveTo(0, 8 * S); ctx.bezierCurveTo(-11 * S, 0, -8 * S, -8 * S, 0, -3 * S); ctx.bezierCurveTo(8 * S, -8 * S, 11 * S, 0, 0, 8 * S); ctx.fill(); }
-    else { ctx.lineWidth = 2.4 * S; ctx.beginPath(); ctx.moveTo(0, 8 * S); ctx.lineTo(0, -8 * S); ctx.moveTo(0, 6 * S); ctx.lineTo(-7 * S, -6 * S); ctx.moveTo(0, 6 * S); ctx.lineTo(7 * S, -6 * S); ctx.stroke(); }
+  for (const p of pickups){ const [c] = PKT[p.ty], [c1, c2, c3] = PKG[p.ty], r = 25 * S * (1 + Math.sin(t * 5 + p.ph) * .05), fade = clamp((BY - 30 * S - p.y) / (60 * S), .35, 1);
+    ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = Math.min(1, fade + .3);
+    ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(0, 0, r * .5, 0, 0, r * 2.6); g.addColorStop(0, c + '55'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.1, 0, TAU); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+    ctx.shadowColor = 'rgba(0,0,40,.5)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = goldGrad(-r, -r, r, r); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.lineWidth = 1.5 * S; ctx.strokeStyle = '#5a3606'; ctx.stroke();
+    const ig = ctx.createRadialGradient(-r * .25, -r * .35, r * .1, 0, 0, r * .8); ig.addColorStop(0, c1); ig.addColorStop(.55, c2); ig.addColorStop(1, c3); ctx.beginPath(); ctx.arc(0, 0, r * .76, 0, TAU); ctx.fillStyle = ig; ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.ellipse(0, -r * .38, r * .5, r * .24, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 3 * S; const k = S * 1.45;
+    if (p.ty === 'bolt'){ ctx.beginPath(); ctx.moveTo(2 * k, -9 * k); ctx.lineTo(-5 * k, 2 * k); ctx.lineTo(0, 2 * k); ctx.lineTo(-2 * k, 9 * k); ctx.lineTo(6 * k, -3 * k); ctx.lineTo(1 * k, -3 * k); ctx.closePath(); ctx.fill(); }
+    else if (p.ty === 'heart'){ ctx.beginPath(); ctx.moveTo(0, 8 * k); ctx.bezierCurveTo(-11 * k, 0, -8 * k, -8 * k, 0, -3 * k); ctx.bezierCurveTo(8 * k, -8 * k, 11 * k, 0, 0, 8 * k); ctx.fill(); }
+    else { ctx.lineWidth = 2.6 * k; ctx.beginPath(); ctx.moveTo(0, 8 * k); ctx.lineTo(0, -8 * k); ctx.moveTo(0, 6 * k); ctx.lineTo(-7 * k, -6 * k); ctx.moveTo(0, 6 * k); ctx.lineTo(7 * k, -6 * k); ctx.stroke(); }
     ctx.restore(); }
 }
+
 function kill(e){
   const T = TYPES[e.type]; kills++; if (e.type !== 'boss') dropPickup(e.x, e.y);
   combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play') checkQuests();
@@ -602,25 +607,26 @@ function goldGrad(x0, y0, x1, y1){ const g = ctx.createLinearGradient(x0, y0, x1
 function armRing(R, rot, tilt, part){ // yarım halka (part 0: arka, 1: ön)
   ctx.save(); ctx.rotate(rot); ctx.scale(1, tilt); ctx.beginPath(); ctx.arc(0, 0, R, part ? 0 : Math.PI, part ? Math.PI : TAU); ctx.restore();
 }
-const EMI = {}; for (const n of ['base', 'h1', 'h2', 'h3', 'rings']){ const im = new Image(); im.src = 'emit-' + n + '.webp'; EMI[n] = im; }
+const EMI = {}; for (const n of ['base', 'h1', 'h2', 'h3', 'dia', 'rings']){ const im = new Image(); im.src = 'emit-' + n + '.webp'; EMI[n] = im; }
 const imOK = n => EMI[n].complete && EMI[n].naturalWidth;
 function drawPrism(){
-  const u = 26 * S, hue = power > 0 ? (t * 160) % 360 : beamHue(), nb = beamN(), offs = beamOffs();
+  const u = 34 * S, hue = power > 0 ? (t * 160) % 360 : beamHue(), nb = beamN(), offs = beamOffs();
   { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const og = ctx.createRadialGradient(0, 0, u * .6, 0, 0, u * 2.6); og.addColorStop(0, `hsla(${hue},100%,70%,${.12 + .22 * fireK})`); og.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, u * 2.6, 0, TAU); ctx.fill(); ctx.restore(); }
   // sabit gövde (küre + elmas + çerçeve)
   if (imOK('base')){ ctx.save(); ctx.shadowColor = 'rgba(8,16,90,.55)'; ctx.shadowBlur = 12 * S; ctx.shadowOffsetY = 4 * S; ctx.drawImage(EMI.base, -3.6 * u, -3.6 * u, 7.2 * u, 7.2 * u); ctx.restore(); }
+  // dönen halka (elmasın etrafında)
+  if (imOK('rings')){ const f = Math.floor(t * 16) % 24, sz = 3.7 * u; ctx.drawImage(EMI.rings, (f % 6) * 256, Math.floor(f / 6) * 256, 256, 256, -sz / 2, -sz / 2, sz, sz); }
+  // dönen başlık: 1-2-3 ışın yuvası
+  const hn = 'h' + nb; if (imOK(hn)){ ctx.save(); ctx.rotate(ang); ctx.shadowColor = 'rgba(8,16,90,.5)'; ctx.shadowBlur = 8 * S; ctx.drawImage(EMI[hn], -3.6 * u, -3.6 * u, 7.2 * u, 7.2 * u); ctx.restore(); }
+  if (imOK('dia')) ctx.drawImage(EMI.dia, -3.6 * u, -3.6 * u, 7.2 * u, 7.2 * u);
   // elmas parıltısı
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const pr = u * (1 + .55 * fireK) * (1 + Math.sin(t * 7) * .05 * fireK);
   const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, pr); cg.addColorStop(0, `rgba(255,255,255,${.02 + .07 * fireK})`); cg.addColorStop(.45, `hsla(${hue},100%,72%,${.04 + .1 * fireK})`); cg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, pr, 0, TAU); ctx.fill();
   if (fireK > .1){ ctx.globalAlpha = fireK; ctx.rotate(t * .8); for (let i = 0; i < 4; i++){ ctx.rotate(Math.PI / 4); const rg = ctx.createLinearGradient(-pr * 1.7, 0, pr * 1.7, 0); rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.5, `hsla(${hue},100%,88%,.55)`); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(-pr * 1.7, -1.1 * S, pr * 3.4, 2.2 * S); } }
   ctx.restore();
-  // dönen 2 halka (elmasın etrafında)
-  if (imOK('rings')){ const f = Math.floor(t * 16) % 24, sz = 3.7 * u; ctx.drawImage(EMI.rings, (f % 6) * 256, Math.floor(f / 6) * 256, 256, 256, -sz / 2, -sz / 2, sz, sz); }
-  // dönen başlık: 1-2-3 ışın yuvası
-  const hn = 'h' + nb; if (imOK(hn)){ ctx.save(); ctx.rotate(ang); ctx.shadowColor = 'rgba(8,16,90,.5)'; ctx.shadowBlur = 8 * S; ctx.drawImage(EMI[hn], -3.6 * u, -3.6 * u, 7.2 * u, 7.2 * u); ctx.restore(); }
   // lens parlaması
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .2 + .8 * fireK;
-  for (const o of offs){ const a = ang + o, x = Math.sin(a) * 73 * S, y = -Math.cos(a) * 73 * S, fg = ctx.createRadialGradient(x, y, 0, x, y, 20 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.3, `hsla(${hue},100%,75%,.6)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x, y, 20 * S, 0, TAU); ctx.fill(); }
+  for (const o of offs){ const a = ang + o, x = Math.sin(a) * 95 * S, y = -Math.cos(a) * 95 * S, fg = ctx.createRadialGradient(x, y, 0, x, y, 20 * S); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(.3, `hsla(${hue},100%,75%,.6)`); fg.addColorStop(1, `hsla(${hue},100%,60%,0)`); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x, y, 20 * S, 0, TAU); ctx.fill(); }
   ctx.restore();
 }
 function drawPad(){
