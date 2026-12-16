@@ -1,0 +1,370 @@
+[
+ {
+  "id": "t3-01",
+  "tier": 3,
+  "text": "İl genelinde büyük bir sel uyarısı verildi.",
+  "choices": [
+   {
+    "text": "Önceden tahliye planını işlet",
+    "effects": {
+     "trust": 6,
+     "order": 3,
+     "morale": -2,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Sadece hazırlık yap",
+    "effects": {
+     "trust": 1,
+     "order": 1,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Gelişmelere göre karar ver",
+    "effects": {
+     "trust": -7,
+     "order": -4,
+     "morale": 1,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-02",
+  "tier": 3,
+  "text": "İl komutanı yokken büyük bir olay çıkıyor, kararı senin vermen gerek.",
+  "choices": [
+   {
+    "text": "Hızlıca karar ver, sonra raporla",
+    "effects": {
+     "trust": 2,
+     "order": 5,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Komutanı arayıp onay iste",
+    "effects": {
+     "order": 1,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Karardan kaçın",
+    "effects": {
+     "trust": -3,
+     "order": -5,
+     "morale": -2,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-03",
+  "tier": 3,
+  "text": "İlçe komutanları arasında kaynak paylaşımı kavgası var.",
+  "choices": [
+   {
+    "text": "Ortak toplantı yap, ölçütleri açıkla",
+    "effects": {
+     "order": 2,
+     "morale": 5,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Her ilçeye eşit pay ver",
+    "effects": {
+     "morale": 2
+    }
+   },
+   {
+    "text": "Kayırdığın ilçeyi destekle",
+    "effects": {
+     "order": -2,
+     "morale": -6,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-04",
+  "tier": 3,
+  "text": "Yeni bir personel tayin dalgası geliyor.",
+  "choices": [
+   {
+    "text": "Görüş al, tercihleri değerlendir",
+    "effects": {
+     "order": 1,
+     "morale": 6,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Sadece ihtiyaca göre dağıt",
+    "effects": {
+     "order": 3,
+     "morale": -4,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Listeyi üstten aynen uygula",
+    "effects": {
+     "morale": -6,
+     "standing": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-05",
+  "tier": 3,
+  "text": "Basında jandarma aleyhine bir haber çıktı.",
+  "choices": [
+   {
+    "text": "Hızlıca belgeleri paylaşıp açıklama yap",
+    "effects": {
+     "trust": 4,
+     "morale": 1,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Hukuki yola başvur",
+    "effects": {
+     "standing": 2
+    }
+   },
+   {
+    "text": "Cevap verme",
+    "effects": {
+     "trust": -5,
+     "morale": -2,
+     "standing": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-06",
+  "tier": 3,
+  "text": "Büyük bir terör ihbarı: şehir merkezinde şüpheli paket.",
+  "choices": [
+   {
+    "text": "Bölgeyi tahliye et, uzmanları çağır",
+    "effects": {
+     "trust": 5,
+     "order": 6,
+     "morale": -2,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Sessizce önlem al",
+    "effects": {
+     "trust": 1,
+     "order": 3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Sahte alarm say",
+    "effects": {
+     "trust": -10,
+     "order": -8,
+     "standing": -8
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-07",
+  "tier": 3,
+  "text": "Vali, yeni bir güvenlik politikasını acilen uygulamanı istiyor.",
+  "choices": [
+   {
+    "text": "Hemen uygula",
+    "effects": {
+     "order": 4,
+     "morale": -4,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Kısmen uygula, gerekçeyi anlat",
+    "effects": {
+     "trust": 2,
+     "order": 3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Tartış ve ertele",
+    "effects": {
+     "order": -1,
+     "morale": 1,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-08",
+  "tier": 3,
+  "text": "Bir personelin ağır bir disiplin ihlali ortaya çıkıyor.",
+  "choices": [
+   {
+    "text": "Adil soruşturma, gerekçeli karar",
+    "effects": {
+     "trust": 1,
+     "order": 2,
+     "morale": 3,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Örnek olması için ağır ceza",
+    "effects": {
+     "order": 3,
+     "morale": -6,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Örtbas et",
+    "effects": {
+     "trust": -5,
+     "order": -3,
+     "morale": -4,
+     "standing": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-09",
+  "tier": 3,
+  "text": "Sınır ilçesinde gerginlik yükseliyor.",
+  "choices": [
+   {
+    "text": "Takviye gönder, diplomatik temas kur",
+    "effects": {
+     "trust": 2,
+     "order": 6,
+     "morale": -3,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Yerel komutana yetki ver",
+    "effects": {
+     "order": 2,
+     "morale": 2
+    }
+   },
+   {
+    "text": "Beklemede kal",
+    "effects": {
+     "trust": -4,
+     "order": -6,
+     "standing": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-10",
+  "tier": 3,
+  "text": "Büyük bir spor müsabakası için güvenlik planı gerekiyor.",
+  "choices": [
+   {
+    "text": "Çok katmanlı plan, drone ve yedek",
+    "effects": {
+     "trust": 4,
+     "order": 5,
+     "morale": -3,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Geçen yılki planı kullan",
+    "effects": {
+     "order": 2
+    }
+   },
+   {
+    "text": "Yerel ekibe bırak",
+    "effects": {
+     "trust": -3,
+     "order": -4,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-11",
+  "tier": 3,
+  "text": "Medya, ilçe komutanlarından birinin başarısını öne çıkarmak istiyor.",
+  "choices": [
+   {
+    "text": "Ekibi öne çıkar",
+    "effects": {
+     "trust": 3,
+     "morale": 6,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Kendini öne çıkar",
+    "effects": {
+     "trust": 1,
+     "morale": -6,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Haber değeri yok de",
+    "effects": {
+     "morale": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3-12",
+  "tier": 3,
+  "text": "Bütçe kesintisi: araç yenileme ertelenebilir.",
+  "choices": [
+   {
+    "text": "Kritik araçları yenile, diğerlerini ertele",
+    "effects": {
+     "order": 3,
+     "morale": 1,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Hepsini ertele, tasarruf et",
+    "effects": {
+     "order": -3,
+     "morale": -3,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Ek bütçe iste",
+    "effects": {
+     "order": 2,
+     "standing": -3
+    }
+   }
+  ]
+ }
+]

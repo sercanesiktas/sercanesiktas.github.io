@@ -1,0 +1,383 @@
+[
+ {
+  "id": "t0-01",
+  "tier": 0,
+  "text": "Köy muhtarı, tarlalardan tekrar tekrar traktör aküsü çalındığını söylüyor.",
+  "choices": [
+   {
+    "text": "Gece devriyelerini artır",
+    "effects": {
+     "trust": 3,
+     "order": 5,
+     "morale": -4,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Köylülerle nöbet düzeni kur",
+    "effects": {
+     "trust": 5,
+     "order": 2,
+     "standing": -1
+    }
+   },
+   {
+    "text": "Tutanak tutup işlemi uzat",
+    "effects": {
+     "trust": -5,
+     "order": -3,
+     "morale": 2,
+     "standing": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-02",
+  "tier": 0,
+  "text": "Okul önünde trafik yoğunluğu nedeniyle velilerden şikâyet geliyor.",
+  "choices": [
+   {
+    "text": "Sabah ve akşam personel görevlendir",
+    "effects": {
+     "trust": 4,
+     "order": 2,
+     "morale": -3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Okul müdürüyle plan yap",
+    "effects": {
+     "trust": 3,
+     "order": 3
+    }
+   },
+   {
+    "text": "Şikâyeti dikkate alma",
+    "effects": {
+     "trust": -5,
+     "order": -2,
+     "morale": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-03",
+  "tier": 0,
+  "text": "Bir vatandaş komşusunun kaçak ağaç kestiğini ihbar ediyor.",
+  "choices": [
+   {
+    "text": "Hemen yerinde tespit yap",
+    "effects": {
+     "trust": 2,
+     "order": 4,
+     "morale": -2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Önce orman işletmesine bilgi ver",
+    "effects": {
+     "trust": 1,
+     "order": 2,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Gelişmeleri bekle",
+    "effects": {
+     "trust": -3,
+     "order": -3,
+     "morale": 1,
+     "standing": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-04",
+  "tier": 0,
+  "text": "Yaşlı bir vatandaş dağda kaybolmuş, gece bastırıyor.",
+  "choices": [
+   {
+    "text": "Tüm personelle arama başlat",
+    "effects": {
+     "trust": 6,
+     "morale": -4,
+     "standing": 2
+    }
+   },
+   {
+    "text": "AFAD ve köylülerle ortak arama kur",
+    "effects": {
+     "trust": 5,
+     "order": 1,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Sabaha kadar bekle",
+    "effects": {
+     "trust": -12,
+     "order": -2,
+     "morale": 2,
+     "standing": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-05",
+  "tier": 0,
+  "text": "Personelden biri nöbette uyuyakalmış.",
+  "choices": [
+   {
+    "text": "Disiplin işlemi başlat",
+    "effects": {
+     "order": 2,
+     "morale": -6,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Sözlü uyarı ve nöbet düzenini gözden geçir",
+    "effects": {
+     "order": 1,
+     "morale": 3
+    }
+   },
+   {
+    "text": "Görmezden gel",
+    "effects": {
+     "trust": -1,
+     "order": -3,
+     "morale": 4,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-06",
+  "tier": 0,
+  "text": "Düğünde havaya ateş açıldığı ihbar ediliyor.",
+  "choices": [
+   {
+    "text": "Hemen müdahale et, silahı al",
+    "effects": {
+     "trust": -2,
+     "order": 6,
+     "morale": -1,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Muhtarla birlikte uyarıya git",
+    "effects": {
+     "trust": 3,
+     "order": 3
+    }
+   },
+   {
+    "text": "Düğün bitince ilgilen",
+    "effects": {
+     "trust": -4,
+     "order": -4,
+     "morale": 2,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-07",
+  "tier": 0,
+  "text": "İki aile arasında arazi sınırı kavgası çıkıyor.",
+  "choices": [
+   {
+    "text": "İki aileyi karakolda uzlaştır",
+    "effects": {
+     "trust": 5,
+     "order": 4,
+     "morale": -2,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Tapu kadastroya yönlendir",
+    "effects": {
+     "trust": 1,
+     "order": 2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Taraflardan birini tut",
+    "effects": {
+     "trust": -8,
+     "order": -4,
+     "morale": 1,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-08",
+  "tier": 0,
+  "text": "Karakolun ısıtma sistemi bozuldu, personel üşüyor.",
+  "choices": [
+   {
+    "text": "Kendi imkânlarınla onar",
+    "effects": {
+     "morale": 6,
+     "standing": -3
+    }
+   },
+   {
+    "text": "Resmî talep gönder, geçici çözüm bul",
+    "effects": {
+     "morale": 3,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Bekle, bütçe yok de",
+    "effects": {
+     "order": -1,
+     "morale": -8
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-09",
+  "tier": 0,
+  "text": "Köyde şüpheli bir araç sürekli dolaşıyor.",
+  "choices": [
+   {
+    "text": "Aracı durdurup kimlik kontrolü yap",
+    "effects": {
+     "trust": -1,
+     "order": 6,
+     "morale": -1,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Plakayı ilçeye bildir, takip et",
+    "effects": {
+     "trust": 1,
+     "order": 4,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Önemsiz say",
+    "effects": {
+     "order": -5,
+     "morale": 1,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-10",
+  "tier": 0,
+  "text": "Bir çocuk köy yolunda bisikletle kaza yaptı.",
+  "choices": [
+   {
+    "text": "İlk yardım ve sevk, ardından aileyi ziyaret et",
+    "effects": {
+     "trust": 7,
+     "order": 1,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Sadece tutanak tut",
+    "effects": {
+     "trust": -2,
+     "morale": 1,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Ambulans gelene kadar bekle",
+    "effects": {
+     "trust": -6,
+     "order": -1,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-11",
+  "tier": 0,
+  "text": "Üst makam, haftalık rapor için istatistik şişirmeni ima ediyor.",
+  "choices": [
+   {
+    "text": "Doğru verileri gönder",
+    "effects": {
+     "trust": 2,
+     "morale": 2,
+     "standing": -4
+    }
+   },
+   {
+    "text": "Verileri biraz yumuşatarak sun",
+    "effects": {
+     "trust": -1,
+     "order": -2,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Açıkça reddet ve yazı yaz",
+    "effects": {
+     "trust": 3,
+     "order": 1,
+     "morale": 3,
+     "standing": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "t0-12",
+  "tier": 0,
+  "text": "Seçim öncesi köyde gerginlik yükseliyor.",
+  "choices": [
+   {
+    "text": "Tarafsız kal, her iki tarafa da uyarı yap",
+    "effects": {
+     "trust": 4,
+     "order": 4,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Devriyeyi artır",
+    "effects": {
+     "trust": 1,
+     "order": 5,
+     "morale": -4,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Müdahale etme",
+    "effects": {
+     "trust": -6,
+     "order": -6,
+     "morale": 1,
+     "standing": -2
+    }
+   }
+  ]
+ }
+]

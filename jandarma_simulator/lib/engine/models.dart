@@ -64,3 +64,33 @@ class GameState {
 }
 
 enum TurnResult { continued, promoted, dismissed, completed }
+
+extension GameStateJson on GameState {
+  Map<String, dynamic> toJson() => {
+        'tier': tier,
+        'rankIndex': rankIndex,
+        'turn': turn,
+        'turnsInTier': turnsInTier,
+        'stats': {for (final e in stats.entries) e.key.name: e.value},
+      };
+}
+
+/// Geçersiz veride null döner.
+GameState? gameStateFromJson(Map<String, dynamic> j) {
+  final tier = j['tier'];
+  final rank = j['rankIndex'];
+  final turn = j['turn'];
+  final tit = j['turnsInTier'];
+  final raw = j['stats'];
+  if (tier is! int || tier < 0 || tier >= kTierTitles.length) return null;
+  if (rank is! int || rank < 0 || rank >= kRanks.length) return null;
+  if (turn is! int || tit is! int || raw is! Map) return null;
+  final stats = <Stat, int>{};
+  for (final s in Stat.values) {
+    final v = raw[s.name];
+    if (v is! int || v < 0 || v > 100) return null;
+    stats[s] = v;
+  }
+  return GameState(
+      tier: tier, rankIndex: rank, turn: turn, turnsInTier: tit, stats: stats);
+}

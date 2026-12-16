@@ -1,0 +1,389 @@
+[
+ {
+  "id": "t1-01",
+  "tier": 1,
+  "text": "İlçede pazar yerinde cebir ve hırsızlık olayları artıyor.",
+  "choices": [
+   {
+    "text": "Sivil ekiplerle pazar operasyonu",
+    "effects": {
+     "trust": 3,
+     "order": 6,
+     "morale": -4,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Esnafla toplantı yap, önlem birlikte planla",
+    "effects": {
+     "trust": 5,
+     "order": 3
+    }
+   },
+   {
+    "text": "Karakollara talimat yaz, bekle",
+    "effects": {
+     "trust": -4,
+     "order": -3,
+     "morale": 1,
+     "standing": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-02",
+  "tier": 1,
+  "text": "Kaymakam, bir etkinlik için tüm devriyelerin çekilmesini istiyor.",
+  "choices": [
+   {
+    "text": "Talebi tam karşıla",
+    "effects": {
+     "order": -5,
+     "morale": -3,
+     "standing": 5
+    }
+   },
+   {
+    "text": "Yarı yarıya karşıla, sorumluluğu paylaş",
+    "effects": {
+     "trust": 1,
+     "order": 1,
+     "morale": 1,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Ret et, gerekçeyle bildir",
+    "effects": {
+     "trust": 2,
+     "order": 4,
+     "morale": 2,
+     "standing": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-03",
+  "tier": 1,
+  "text": "Dağ köylerinde kar yüzünden yollar kapanıyor.",
+  "choices": [
+   {
+    "text": "Paletli araçla ulaşım ekibi kur",
+    "effects": {
+     "trust": 6,
+     "morale": -4,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Belediye iş makineleriyle koordine ol",
+    "effects": {
+     "trust": 4,
+     "order": 2,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Yolların açılmasını bekle",
+    "effects": {
+     "trust": -8,
+     "order": -3,
+     "morale": 2,
+     "standing": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-04",
+  "tier": 1,
+  "text": "Bir karakol komutanı hakkında rüşvet ihbarı geliyor.",
+  "choices": [
+   {
+    "text": "Hemen idari soruşturma aç",
+    "effects": {
+     "trust": 4,
+     "order": 3,
+     "morale": -5,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Önce gizli doğrulama yap",
+    "effects": {
+     "trust": 2,
+     "order": 3,
+     "morale": -1,
+     "standing": 2
+    }
+   },
+   {
+    "text": "İhbarı yok say",
+    "effects": {
+     "trust": -7,
+     "order": -5,
+     "morale": 3,
+     "standing": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-05",
+  "tier": 1,
+  "text": "Kaçak göçmen taşıyan bir araç ihbarı var.",
+  "choices": [
+   {
+    "text": "Yol kontrol noktası kur, operasyon yap",
+    "effects": {
+     "trust": 1,
+     "order": 7,
+     "morale": -3,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Bölge komutanlığı ve emniyetle ortak çalış",
+    "effects": {
+     "trust": 1,
+     "order": 4,
+     "standing": 5
+    }
+   },
+   {
+    "text": "Karakola bildir",
+    "effects": {
+     "order": -4,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-06",
+  "tier": 1,
+  "text": "Esnaf, gece güvenliği için ek devriye istiyor.",
+  "choices": [
+   {
+    "text": "Devriyeyi artır, personel nöbetleri uzasın",
+    "effects": {
+     "trust": 5,
+     "order": 4,
+     "morale": -6,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Güvenlik kameraları için belediyeyle protokol",
+    "effects": {
+     "trust": 4,
+     "order": 3,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Talebi reddet",
+    "effects": {
+     "trust": -5,
+     "order": -3,
+     "morale": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-07",
+  "tier": 1,
+  "text": "Büyük bir trafik kazasında yaralılar var, medya geliyor.",
+  "choices": [
+   {
+    "text": "Önce kurtarma, sonra açıklama",
+    "effects": {
+     "trust": 4,
+     "order": 2,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Hızlı basın açıklaması yap",
+    "effects": {
+     "trust": 2,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Gazetecileri uzak tut",
+    "effects": {
+     "trust": -5,
+     "order": -1,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-08",
+  "tier": 1,
+  "text": "Personelin izinleri yaklaşan bayramda iptal edilmek isteniyor.",
+  "choices": [
+   {
+    "text": "İzinleri aynen tut",
+    "effects": {
+     "order": -3,
+     "morale": 6,
+     "standing": -3
+    }
+   },
+   {
+    "text": "Dönüşümlü izin planı yap",
+    "effects": {
+     "trust": 1,
+     "order": 1,
+     "morale": 3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "İzinleri iptal et",
+    "effects": {
+     "order": 3,
+     "morale": -9,
+     "standing": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-09",
+  "tier": 1,
+  "text": "Ormanda yangın çıktı, köyler tehlikede.",
+  "choices": [
+   {
+    "text": "Tahliyeyi hemen başlat",
+    "effects": {
+     "trust": 6,
+     "order": 1,
+     "morale": -2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Orman işletme ve itfaiyeyle ortak komuta",
+    "effects": {
+     "trust": 4,
+     "order": 2,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Rüzgârı bekle",
+    "effects": {
+     "trust": -10,
+     "order": -3,
+     "morale": 1,
+     "standing": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-10",
+  "tier": 1,
+  "text": "İlçede organize hırsızlık çetesi şüphesi var.",
+  "choices": [
+   {
+    "text": "Teknik takip ve savcılıkla operasyon planla",
+    "effects": {
+     "trust": 2,
+     "order": 6,
+     "morale": -2,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Hemen baskın yap",
+    "effects": {
+     "order": 3,
+     "morale": -3,
+     "standing": -2
+    }
+   },
+   {
+    "text": "Şikâyetçileri bekle",
+    "effects": {
+     "trust": -3,
+     "order": -5,
+     "morale": 1,
+     "standing": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-11",
+  "tier": 1,
+  "text": "Belediye başkanı, bir kaçak yapıya göz yummanı istiyor.",
+  "choices": [
+   {
+    "text": "Nazikçe reddet, kanuna uy",
+    "effects": {
+     "trust": 2,
+     "order": 4,
+     "morale": 2,
+     "standing": -3
+    }
+   },
+   {
+    "text": "Savcılığa bildir",
+    "effects": {
+     "trust": 3,
+     "order": 4,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Göz yum",
+    "effects": {
+     "trust": -6,
+     "order": -5,
+     "morale": -3,
+     "standing": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t1-12",
+  "tier": 1,
+  "text": "Bir köyde su kıtlığı yüzünden kavga çıkacak gibi.",
+  "choices": [
+   {
+    "text": "Taraflarla ve DSİ ile toplantı kur",
+    "effects": {
+     "trust": 5,
+     "order": 3,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Nöbetçi ekip yerleştir",
+    "effects": {
+     "trust": 1,
+     "order": 4,
+     "morale": -3
+    }
+   },
+   {
+    "text": "Olay çıkarsa müdahale ederiz",
+    "effects": {
+     "trust": -3,
+     "order": -4,
+     "morale": 1,
+     "standing": -1
+    }
+   }
+  ]
+ }
+]

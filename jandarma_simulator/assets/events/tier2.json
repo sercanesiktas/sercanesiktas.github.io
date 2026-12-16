@@ -1,0 +1,373 @@
+[
+ {
+  "id": "t2-01",
+  "tier": 2,
+  "text": "Asayiş şubesi: son ayda motosiklet hırsızlığı iki katına çıktı.",
+  "choices": [
+   {
+    "text": "Motorlu devriye ve plaka okuma sistemi",
+    "effects": {
+     "trust": 3,
+     "order": 6,
+     "morale": -3,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Mahalle muhtarlarıyla önlem planı",
+    "effects": {
+     "trust": 5,
+     "order": 3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "İlçelerden rapor iste",
+    "effects": {
+     "trust": -2,
+     "order": -2,
+     "morale": 1,
+     "standing": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-02",
+  "tier": 2,
+  "text": "Trafik şubesi: bayram trafiğinde ölümlü kazalar arttı.",
+  "choices": [
+   {
+    "text": "Radar ve hız kontrolünü artır",
+    "effects": {
+     "trust": 2,
+     "order": 5,
+     "morale": -3,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Sürücü bilgilendirme kampanyası",
+    "effects": {
+     "trust": 5,
+     "order": 2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Standart denetimle yetin",
+    "effects": {
+     "trust": -4,
+     "order": -3,
+     "morale": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-03",
+  "tier": 2,
+  "text": "İstihbarat şubesi: gençler arasında uyuşturucu yayıldığı bilgisi geliyor.",
+  "choices": [
+   {
+    "text": "Okul çevrelerinde operasyon",
+    "effects": {
+     "trust": 1,
+     "order": 7,
+     "morale": -2,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Aile ve okul eğitimi programı",
+    "effects": {
+     "trust": 6,
+     "order": 2,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Bilgiyi doğrulanmaya bırak",
+    "effects": {
+     "trust": -3,
+     "order": -4,
+     "morale": 1,
+     "standing": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-04",
+  "tier": 2,
+  "text": "Personel şubesi: bir ilçede hızlı yıpranma ve istifa var.",
+  "choices": [
+   {
+    "text": "Tayin ve dinlenme hakkını yeniden düzenle",
+    "effects": {
+     "order": -1,
+     "morale": 7
+    }
+   },
+   {
+    "text": "Moral gezileri ve ödül sistemi",
+    "effects": {
+     "morale": 5,
+     "standing": -2
+    }
+   },
+   {
+    "text": "Görevi hatırlat, devam et",
+    "effects": {
+     "order": 2,
+     "morale": -8,
+     "standing": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-05",
+  "tier": 2,
+  "text": "Operasyon şubesi: büyük bir miting için güvenlik planı hazırlanmalı.",
+  "choices": [
+   {
+    "text": "Ayrıntılı plan, yedek ekip, tahliye yolları",
+    "effects": {
+     "trust": 3,
+     "order": 4,
+     "morale": -3,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Standart planı uygula",
+    "effects": {
+     "order": 1
+    }
+   },
+   {
+    "text": "Son anda karar ver",
+    "effects": {
+     "trust": -5,
+     "order": -5,
+     "standing": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-06",
+  "tier": 2,
+  "text": "Bir mahalleli, jandarma aracının hız yaptığını bildiriyor.",
+  "choices": [
+   {
+    "text": "Şeffaf soruşturma yap, sonucu açıkla",
+    "effects": {
+     "trust": 5,
+     "order": 2,
+     "morale": -2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "İç denetimle sessizce çöz",
+    "effects": {
+     "trust": 1,
+     "order": 1,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Gerek yok de",
+    "effects": {
+     "trust": -6,
+     "order": -2,
+     "morale": 2,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-07",
+  "tier": 2,
+  "text": "Sınır güvenliği için ek bütçe talep edebilirsin.",
+  "choices": [
+   {
+    "text": "Gerekçeli ve rakamlı rapor sun",
+    "effects": {
+     "order": 4,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Mevcut kaynaklarla idare et",
+    "effects": {
+     "morale": -3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Abartılı talep gönder",
+    "effects": {
+     "order": 3,
+     "standing": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-08",
+  "tier": 2,
+  "text": "Bir uzman jandarma terfi sıralamasının haksız olduğunu söylüyor.",
+  "choices": [
+   {
+    "text": "Sıralamayı şeffaf ölçütle yeniden incele",
+    "effects": {
+     "morale": 6,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Gerekçeyi yazılı açıkla",
+    "effects": {
+     "morale": 3,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Şikâyeti kapat",
+    "effects": {
+     "order": -1,
+     "morale": -7,
+     "standing": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-09",
+  "tier": 2,
+  "text": "Siber dolandırıcılık ihbarları şubeni zorluyor.",
+  "choices": [
+   {
+    "text": "Uzman ekip kur, bankalarla işbirliği",
+    "effects": {
+     "trust": 4,
+     "order": 5,
+     "morale": -2,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Bilgilendirme afişleri ve mesajlar",
+    "effects": {
+     "trust": 5,
+     "order": 1,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Emniyete devret",
+    "effects": {
+     "trust": -3,
+     "order": -2,
+     "morale": 2,
+     "standing": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-10",
+  "tier": 2,
+  "text": "Bir ilçede asayiş artıyor ama personel çok yoruldu.",
+  "choices": [
+   {
+    "text": "Takviye ekip gönder, mola düzeni kur",
+    "effects": {
+     "trust": 2,
+     "order": 3,
+     "morale": 4
+    }
+   },
+   {
+    "text": "Personeli motive eden konuşma yap",
+    "effects": {
+     "order": 1,
+     "morale": 3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Aynı tempoda devam",
+    "effects": {
+     "order": 3,
+     "morale": -7,
+     "standing": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-11",
+  "tier": 2,
+  "text": "Bir iş insanı, 'özel koruma' karşılığında bağış öneriyor.",
+  "choices": [
+   {
+    "text": "Nazikçe reddet, kurala uy",
+    "effects": {
+     "trust": 2,
+     "morale": 2,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Resmî kanallara yönlendir",
+    "effects": {
+     "trust": 1,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Kabul et",
+    "effects": {
+     "trust": -6,
+     "order": -2,
+     "morale": -3,
+     "standing": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2-12",
+  "tier": 2,
+  "text": "Gece operasyonunda bir personel hafif yaralandı.",
+  "choices": [
+   {
+    "text": "Hastaneye git, aileyi ziyaret et",
+    "effects": {
+     "morale": 7,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Resmî tebrik yaz",
+    "effects": {
+     "morale": 3,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Operasyona devam",
+    "effects": {
+     "order": 2,
+     "morale": -6,
+     "standing": 1
+    }
+   }
+  ]
+ }
+]

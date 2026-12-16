@@ -1,0 +1,371 @@
+[
+ {
+  "id": "t4-01",
+  "tier": 4,
+  "text": "Şehirde büyük bir deprem oldu, tüm birimler seferber.",
+  "choices": [
+   {
+    "text": "Tüm ekipleri bölgeye gönder, merkez kur",
+    "effects": {
+     "trust": 7,
+     "order": 2,
+     "morale": -4,
+     "standing": 4
+    }
+   },
+   {
+    "text": "AFAD ile ortak komuta, kademeli sevk",
+    "effects": {
+     "trust": 5,
+     "order": 3,
+     "standing": 5
+    }
+   },
+   {
+    "text": "Mevcut devriyelerle yetin",
+    "effects": {
+     "trust": -12,
+     "order": -5,
+     "morale": 2,
+     "standing": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-02",
+  "tier": 4,
+  "text": "Bakanlık, ilde bir operasyonu hemen başlatmanı istiyor.",
+  "choices": [
+   {
+    "text": "Planı hızla hazırla ve başlat",
+    "effects": {
+     "order": 6,
+     "morale": -3,
+     "standing": 5
+    }
+   },
+   {
+    "text": "Planı tamamlanana kadar ertele",
+    "effects": {
+     "order": 2,
+     "morale": 1,
+     "standing": -2
+    }
+   },
+   {
+    "text": "Operasyonu reddet",
+    "effects": {
+     "order": -3,
+     "morale": 2,
+     "standing": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-03",
+  "tier": 4,
+  "text": "Seçim günü ilin tüm sandık güvenliği senin sorumluluğunda.",
+  "choices": [
+   {
+    "text": "Tarafsızlık talimatı ver, yedek ekip kur",
+    "effects": {
+     "trust": 5,
+     "order": 6,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Standart plan uygula",
+    "effects": {
+     "trust": 1,
+     "order": 2
+    }
+   },
+   {
+    "text": "Siyasi baskıya boyun eğ",
+    "effects": {
+     "trust": -9,
+     "order": -6,
+     "morale": -3,
+     "standing": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-04",
+  "tier": 4,
+  "text": "Bir ilçe komutanı büyük bir başarı elde etti.",
+  "choices": [
+   {
+    "text": "Törenle ödüllendir",
+    "effects": {
+     "trust": 2,
+     "morale": 7,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Kısa bir tebrik yaz",
+    "effects": {
+     "morale": 3,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Önemseme",
+    "effects": {
+     "morale": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-05",
+  "tier": 4,
+  "text": "Kamuoyunda jandarmaya güven azalıyor.",
+  "choices": [
+   {
+    "text": "Şeffaflık programı ve halkla buluşma",
+    "effects": {
+     "trust": 7,
+     "order": 1,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Medya kampanyası yürüt",
+    "effects": {
+     "trust": 3,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Zamanla düzelir",
+    "effects": {
+     "trust": -5,
+     "order": -2,
+     "morale": 1,
+     "standing": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-06",
+  "tier": 4,
+  "text": "Büyük bir organize suç soruşturması tehlikeli bir aşamada.",
+  "choices": [
+   {
+    "text": "Savcılıkla birlikte geniş operasyon yap",
+    "effects": {
+     "trust": 3,
+     "order": 7,
+     "morale": -3,
+     "standing": 5
+    }
+   },
+   {
+    "text": "Kademeli operasyonla ilerle",
+    "effects": {
+     "trust": 2,
+     "order": 4,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Soruşturmayı dondur",
+    "effects": {
+     "trust": -4,
+     "order": -6,
+     "morale": 1,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-07",
+  "tier": 4,
+  "text": "İl genelinde personel eğitimi için bütçe ayırabilirsin.",
+  "choices": [
+   {
+    "text": "Eğitim programını genişlet",
+    "effects": {
+     "trust": 1,
+     "order": 2,
+     "morale": 6,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Sadece zorunlu eğitimi ver",
+    "effects": {
+     "order": 1
+    }
+   },
+   {
+    "text": "Bütçeyi başka işe harca",
+    "effects": {
+     "morale": -5,
+     "standing": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-08",
+  "tier": 4,
+  "text": "Bir ilçede ağır bir yolsuzluk iddiası var, kendi ekibinden biri.",
+  "choices": [
+   {
+    "text": "Hemen soruşturma, kimseyi kayırma",
+    "effects": {
+     "trust": 5,
+     "order": 3,
+     "morale": -3,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Önce özel inceleme yap",
+    "effects": {
+     "trust": 2,
+     "order": 2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Örtbas et",
+    "effects": {
+     "trust": -8,
+     "order": -4,
+     "morale": -4,
+     "standing": -7
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-09",
+  "tier": 4,
+  "text": "Vali ve belediye başkanı farklı güvenlik talepleriyle çelişiyor.",
+  "choices": [
+   {
+    "text": "Her ikisini dinleyip ortak plan öner",
+    "effects": {
+     "trust": 3,
+     "order": 3,
+     "standing": 4
+    }
+   },
+   {
+    "text": "Valinin dediğini yap",
+    "effects": {
+     "order": 2,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Belediye başkanını destekle",
+    "effects": {
+     "trust": 1,
+     "order": -2,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-10",
+  "tier": 4,
+  "text": "Tarihî bir bayram töreni için il güvenliği planlanıyor.",
+  "choices": [
+   {
+    "text": "Detaylı plan, tören provası ve yedek",
+    "effects": {
+     "trust": 4,
+     "order": 3,
+     "standing": 5
+    }
+   },
+   {
+    "text": "Standart plan",
+    "effects": {
+     "trust": 1,
+     "order": 1,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Plansız git",
+    "effects": {
+     "trust": -4,
+     "order": -5,
+     "standing": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-11",
+  "tier": 4,
+  "text": "Personel sendikası haklar için toplantı istiyor.",
+  "choices": [
+   {
+    "text": "Toplantıyı yap, talepleri dinle",
+    "effects": {
+     "morale": 7,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Yazılı yanıt ver",
+    "effects": {
+     "morale": 2,
+     "standing": 1
+    }
+   },
+   {
+    "text": "Reddet",
+    "effects": {
+     "order": -1,
+     "morale": -7,
+     "standing": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4-12",
+  "tier": 4,
+  "text": "Emekliliğine yakın bir komutan, yerine kimin geleceğini soruyor.",
+  "choices": [
+   {
+    "text": "Liyakate göre en uygununu belirle",
+    "effects": {
+     "order": 2,
+     "morale": 5,
+     "standing": 3
+    }
+   },
+   {
+    "text": "Yakın arkadaşını öner",
+    "effects": {
+     "order": -2,
+     "morale": -5,
+     "standing": 2
+    }
+   },
+   {
+    "text": "Karar vermeden ertele",
+    "effects": {
+     "morale": -2,
+     "standing": -1
+    }
+   }
+  ]
+ }
+]
