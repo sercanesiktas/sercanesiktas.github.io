@@ -323,8 +323,8 @@ body.lvl #scorebox{top:calc(var(--safe-t) + 74px)}
 .chip{padding:0 12px 0 8px;gap:8px}
 </style>
 <style id="baloo">
-@font-face{font-family:Baloo;src:url(fonts/lilita-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Baloo;src:url(fonts/lilita-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Baloo;src:url(fonts/paytone-latin-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;src:url(fonts/paytone-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--hf:Baloo,Rubik,system-ui,sans-serif}
 .primary,.ghost,#menu h1,#over h2,#win h2,.w-big,#score,.chap span,.tab,.node,.gt,#gmsg,#lvl,.v b,#combo,#fscore,.rn,.rv2,.rk,.av,.stat b,.stat .k,.mtop h2,#revive h2,#revive .rv-n,#splash .sl,#splash small,.mst,#over h2,#win h2,#pre h2,.pdiff,.ph,.ptag,.slot,.pnote,.adc,#cont,#quest,.gcard{font-family:var(--hf)!important;text-transform:none!important}
 .primary{font-size:26px!important;letter-spacing:.01em!important;padding-bottom:5px}
@@ -743,6 +743,17 @@ body:has(#menu.on) #snd{display:none!important}
 .rbn .lb{font-size:clamp(12px,1.8vh,14px)!important}
 .tb b{height:16px;display:flex;align-items:center}
 .tb.home{justify-content:center}
+/* v108 alt menu yazi kutulari */
+.tb b{height:auto!important;display:block!important;margin-top:2px;padding:4px 7px 2px!important;border-radius:11px;background:linear-gradient(#5a42d8,#2c1c8a);border:2px solid #cbb8ff;box-shadow:0 3px 0 #14125a;font-size:12.5px!important;line-height:1.2;white-space:nowrap;max-width:calc(100% - 6px)}
+.tb.home b{border-color:#ffd24a;background:linear-gradient(#7a4de0,#3b1f9a)}
+.tb img{width:46px!important;height:46px!important}.tb .ni,.tb .ni img{width:46px!important;height:46px!important}
+.tb.home img{width:56px!important;height:56px!important}
+.tb b{font-size:11px!important;padding:4px 5px 2px!important;letter-spacing:0!important}
+.rbn .lb{font-size:clamp(10.5px,1.55vh,12px)!important;letter-spacing:0!important}
+/* v111 gradyan yazilar kutu disina tasmasin */
+.w-big,#revive h2,#fscore{display:table!important;margin-left:auto!important;margin-right:auto!important;white-space:nowrap;padding-left:4px;padding-right:4px}
+.w-big{font-size:35px!important}
+#nolife h2{display:table!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;padding:0 4px}
 </style>
 </head>
 <body>
