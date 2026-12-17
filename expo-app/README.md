@@ -9,6 +9,11 @@ npm install
 npx expo start          # telefonda Expo Go ile oyun açılır (reklam kapalı, sahte sayaç çalışır)
 ```
 
+## Kısayollar (Windows)
+- `yerel.bat` : oyunu telefonda test et (Expo Go)
+- `yayin.bat` (= `eas-yukle.bat`) : oyunu kopyalar, build alır ve Play Store'a otomatik yollar. `yayin ios` App Store için, `yayin test` test APK içindir.
+- İlk seferde bir kez: `eas login` ve Play Console'da uygulamayı oluşturup ilk .aab'i elle yüklemek gerekir (Google kuralı), sonrası otomatik.
+
 ## Reklamı açmak (akşam yapılacak tek iş)
 1. AdMob'da uygulamayı ekle, **App ID** ve **Ödüllü** + **Geçiş** reklam birimi ID'lerini al.
 2. `ads.config.js` dosyasını doldur (hepsi tek dosyada, yorumlar içinde anlatıyor).
