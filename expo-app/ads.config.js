@@ -5,7 +5,7 @@
 // Test ID'leri Google'in resmi test reklamlaridir; yayinlamadan once mutlaka useTestAds:false yap.
 module.exports = {
   enabled: true,        // false: gercek reklam yok, oyundaki 3 sn'lik sahte sayac calisir
-  useTestAds: true,     // true: Google test reklamlari (tiklayinca gelir kaybi/ban riski yok)
+  useTestAds: false,    // true: Google test reklamlari (gelistirirken kendi reklamina TIKLAMA: hesap kapanabilir)
   android: {
     appId: 'ca-app-pub-3850786497771340~9746249536',
     rewarded: 'ca-app-pub-3850786497771340/9429041991',        // Odullu reklam birimi
