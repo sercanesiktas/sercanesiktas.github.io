@@ -7,13 +7,13 @@ module.exports = {
   enabled: true,        // false: gercek reklam yok, oyundaki 3 sn'lik sahte sayac calisir
   useTestAds: true,     // true: Google test reklamlari (tiklayinca gelir kaybi/ban riski yok)
   android: {
-    appId: 'ca-app-pub-3940256099942544~3347511713',          // TEST app id — kendininkini yaz
-    rewarded: 'ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX',        // Odullu reklam birimi
-    interstitial: 'ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX',    // Gecis reklami birimi
+    appId: 'ca-app-pub-3850786497771340~9746249536',
+    rewarded: 'ca-app-pub-3850786497771340/9429041991',        // Odullu reklam birimi
+    interstitial: 'ca-app-pub-3850786497771340/1215830855',    // Gecis reklami birimi
   },
   ios: {
-    appId: 'ca-app-pub-3940256099942544~1458002511',           // TEST app id — kendininkini yaz
-    rewarded: 'ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX',
-    interstitial: 'ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX',
+    appId: 'ca-app-pub-3850786497771340~5298225299',
+    rewarded: 'ca-app-pub-3850786497771340/1901905765',
+    interstitial: 'ca-app-pub-3850786497771340/5531672352',
   },
 };

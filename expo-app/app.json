@@ -56,8 +56,8 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
-          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "androidAppId": "ca-app-pub-3850786497771340~9746249536",
+          "iosAppId": "ca-app-pub-3850786497771340~5298225299",
           "userTrackingUsageDescription": "Sana daha ilgili reklamlar göstermek için kullanılıyor. İzin vermezsen de reklamlar görünür, yalnızca kişiselleştirilmez."
         }
       ]
@@ -65,7 +65,7 @@
     "extra": {}
   },
   "react-native-google-mobile-ads": {
-    "android_app_id": "ca-app-pub-3940256099942544~3347511713",
-    "ios_app_id": "ca-app-pub-3940256099942544~1458002511"
+    "android_app_id": "ca-app-pub-3850786497771340~9746249536",
+    "ios_app_id": "ca-app-pub-3850786497771340~5298225299"
   }
 }
