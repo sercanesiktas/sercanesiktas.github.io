@@ -1,5 +1,5 @@
 // OTOMATIK URETILIR: npm run sync
-export const GAME_VERSION = "mxr4xflr";
+export const GAME_VERSION = "mxsg8b2c";
 export const GAME_FILES = [
   ["ads.js", require('./assets/game/ads.gjs')],
   ["apple-touch-icon.png", require('./assets/game/apple-touch-icon.png')],

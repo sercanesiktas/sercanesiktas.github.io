@@ -9,3 +9,12 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 .DS_Store
+
+# Prizma yayin
+android/
+ios/
+cikti/
+anahtarlar/
+apple-anahtar.bat
+derleme-hatasi.txt
+.env*

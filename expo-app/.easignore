@@ -1,0 +1,32 @@
+# Expo'nun iOS derleme sunucusuna GITMEYECEK dosyalar.
+# Bu dosya varken .gitignore okunmuyor; o yuzden hepsi burada.
+
+# Her makinede yeniden uretilenler
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+cikti/
+*.tsbuildinfo
+derleme-hatasi.txt
+
+# Anahtarlar ve sifreler - hicbiri projede olmamali, olsa da gitmez
+.env
+.env*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+google-services.json
+apple-anahtar.bat
+anahtarlar/
+
+# Duzenleyici ayarlari
+.idea/
+.vscode/
+.DS_Store

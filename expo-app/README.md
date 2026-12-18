@@ -1,39 +1,41 @@
 # Prizma — Expo uygulaması
 
-Oyun (`../oyun`) bir WebView içinde, tamamen çevrimdışı çalışır. Uygulamaya paketlenir, internet gerekmez.
+Oyun (`../oyun`) bir WebView içinde, çevrimdışı çalışır (uygulamaya paketlenir). HayalAI ile aynı yayın düzeni:
 
-## Kurulum
-```bash
-cd expo-app
-npm install
-npx expo start          # telefonda Expo Go ile oyun açılır (reklam kapalı, sahte sayaç çalışır)
-```
+| Dosya | Ne yapar |
+|---|---|
+| `yerel.bat` | Telefonda/emülatörde dene (Android, bu bilgisayarda derler) |
+| `yerel.bat yayin` | Play'e gidecek **AAB** + test **APK** (`cikti\` klasörü) |
+| `eas-ios.bat` | iOS'u Expo'nun Mac'inde derler, App Store Connect'e yükler |
+| `yayinla.bat` | İkisini art arda yapar |
+| `ios-yukle.bat` | Bitmiş iOS derlemesini sadece yükler |
 
-## Kısayollar (Windows)
-- `yerel.bat` : oyunu telefonda test et (Expo Go)
-- `yayin.bat` (= `eas-yukle.bat`) : oyunu kopyalar, build alır ve Play Store'a otomatik yollar. `yayin ios` App Store için, `yayin test` test APK içindir.
-- İlk seferde bir kez: `eas login` ve Play Console'da uygulamayı oluşturup ilk .aab'i elle yüklemek gerekir (Google kuralı), sonrası otomatik.
+## İlk kurulum (bir kez)
+1. `npm install`
+2. **Android imzası** (HayalAI'dan AYRI anahtar yap!): `%USERPROFILE%\.gradle\gradle.properties` dosyasına
+   ```
+   PRIZMA_UPLOAD_STORE_FILE=C:/PrizmaAnahtar/prizma-yukleme.keystore
+   PRIZMA_UPLOAD_STORE_PASSWORD=SIFREN
+   PRIZMA_UPLOAD_KEY_ALIAS=prizma
+   PRIZMA_UPLOAD_KEY_PASSWORD=SIFREN
+   ```
+   Anahtar yoksa: `keytool -genkeypair -v -storetype PKCS12 -keystore prizma-yukleme.keystore -alias prizma -keyalg RSA -keysize 2048 -validity 10000`
+   (Anahtarı ve şifreyi kaybetme, yedekle.)
+3. **iOS**: `apple-anahtar.ornek.bat` → `apple-anahtar.bat` kopyala, doldur (HayalAI'daki gibi). App Store Connect'te Prizma uygulamasını oluştur (bundle id: `app.hayalai.prizma`).
+4. **Paket adı** `app.hayalai.prizma` yer tutucu: Play'e ilk yüklemeden önce `app.json` içinde (ios.bundleIdentifier + android.package) istediğin gibi değiştir; sonra değişmez.
 
-## Reklamı açmak (akşam yapılacak tek iş)
-1. AdMob'da uygulamayı ekle, **App ID** ve **Ödüllü** + **Geçiş** reklam birimi ID'lerini al.
-2. `ads.config.js` dosyasını doldur (hepsi tek dosyada, yorumlar içinde anlatıyor).
-3. Test için `useTestAds: true` kalsın, yayından önce `false` yap.
-4. Reklam modülü Expo Go'da çalışmaz, build al:
-```bash
-npm i -g eas-cli && eas login
-eas build -p android --profile preview     # test APK
-eas build -p android --profile production  # Play Store (.aab)
-eas build -p ios --profile production      # App Store
-eas submit -p android   /   eas submit -p ios
-```
-Bundle id / paket adı `com.prizma.game` (`app.config.js`), istersen değiştir.
+## Reklamı açmak
+`ads.config.js` içine AdMob'dan Prizma'nın **App ID** + **Ödüllü** + **Geçiş** kimliklerini yaz (Android ve iOS ayrı), `useTestAds: false` yap, `yayinla.bat`. `useTestAds:false` iken eksik kimlik varsa derleme durur (test kimliğiyle yayına çıkmasın diye). Kimlikler `app.json`'a betik tarafından yazılır, elle dokunma.
+
+## Sürüm
+Her yayında `app.json`: `android.versionCode` ve `ios.buildNumber` bir artır (Play/Apple aynı numarayı ikinci kez kabul etmez).
 
 ## Oyunu güncellemek
-`../oyun` içinde değişiklik yapınca: `npm run sync` (dosyaları uygulamaya kopyalar), sonra yeni build.
+`../oyun` değişince: `npm run sync`, sonra yayın.
 
 ## Nasıl çalışır
-- `App.js`: oyun dosyalarını ilk açılışta cihaza açar, WebView ile yükler.
-- `src/bridge.js`: oyuna `window.PrizmaAds` (ödüllü / geçiş reklamı) enjekte eder.
-- `src/ads.js`: AdMob (react-native-google-mobile-ads). Reklam yüklenmezse veya izlenmezse ödül verilmez.
-- Reklamsız satın alma ve para paketleri henüz bağlı değil; oyunda "çok yakında" der (RevenueCat / `expo-iap` ile bağlanabilir, oyundaki kanca: `window.PrizmaPay.buy(id, cb)`).
+- `App.js`: oyun dosyalarını ilk açılışta cihaza açar, WebView ile yükler. `src/bridge.js`: oyuna `window.PrizmaAds` enjekte eder; `src/ads.js`: AdMob (ödüllü/geçiş).
+- Reklam yüklenmez veya sonuna kadar izlenmezse ödül verilmez. Expo Go'da reklam modülü yok, oyun sahte sayaçla çalışır.
+- Satın alma (para paketleri, reklamsız) bağlı değil, oyunda "çok yakında" der; kanca `window.PrizmaPay.buy(id, cb)`.
 - Ses/müzik lisansı: `../oyun/sfx/LISANS.txt` (CC0).
+- app-ads.txt: HayalAI ile aynı AdMob hesabı kullanılıyorsa `hayalai.app/app-ads.txt` içinde zaten bulunan yayıncı satırı yeterli; yeni satır gerekmez.

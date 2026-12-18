@@ -1,8 +1,9 @@
 {
-  "cli": { "version": ">= 12.0.0", "appVersionSource": "remote" },
+  "cli": { "version": ">= 12.0.0", "appVersionSource": "local" },
   "build": {
-    "preview": { "distribution": "internal", "android": { "buildType": "apk" } },
-    "production": { "autoIncrement": true }
+    "ios-yayin": { "distribution": "store", "ios": { "image": "latest" } }
   },
-  "submit": { "production": {} }
+  "submit": {
+    "ios-yayin": { "ios": {} }
+  }
 }
