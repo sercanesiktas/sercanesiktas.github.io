@@ -12,7 +12,7 @@ Oyun (`../oyun`) bir WebView içinde, çevrimdışı çalışır (uygulamaya pak
 
 ## İlk kurulum (bir kez)
 1. `npm install`
-2. **Android imzası** (HayalAI'dan AYRI anahtar yap!): `%USERPROFILE%\.gradle\gradle.properties` dosyasına
+2. **Android imzası**: `anahtar-uret.bat` çalıştır (anahtarı üretir, ayarı yazar; HayalAI'dan ayrı anahtar). Elle yapmak istersen: `%USERPROFILE%\.gradle\gradle.properties` dosyasına
    ```
    PRIZMA_UPLOAD_STORE_FILE=C:/PrizmaAnahtar/prizma-yukleme.keystore
    PRIZMA_UPLOAD_STORE_PASSWORD=SIFREN
