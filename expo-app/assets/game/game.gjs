@@ -207,7 +207,7 @@ function renderNoLife(){
     $('nl-h').innerHTML = '<img src="ui-coin.svg" alt="" class="bigcoin">';
     $('nl-t').textContent = 'Para Al'; $('nl-p').textContent = 'Bakiyen: ' + COINS + ' para';
     ad.style.display = ''; ad.textContent = adLeft('coin') ? 'Reklam İzle · +25 Para' : 'Yarın tekrar gel'; ad.classList.toggle('off', !adLeft('coin'));
-    const p = S.packs[0]; all.style.display = p ? '' : 'none'; if (p) all.textContent = p.coins + ' Para · ' + p.price;
+    const p = payOK() ? S.packs[0] : null; all.style.display = p ? '' : 'none'; if (p) all.textContent = p.coins + ' Para · ' + p.price;
     end.style.display = ''; end.textContent = 'Mağazayı Aç'; return;
   }
   $('nl-h').innerHTML = Array.from({ length: LIFE_MAX }, (_, i) => `<img src="ui-heart.webp" alt="" class="${i < LIFE.n ? '' : 'off'}">`).join('');
@@ -225,7 +225,7 @@ document.addEventListener('click', e => {
   else if (e.target.closest('#nl-no')){ ui(); $('nolife').classList.remove('on'); }
   else if (e.target.closest('#nl-end')){ ui(); $('nolife').classList.remove('on'); if (NLMODE === 'coin') openShop(); else startEndless(); }
   else if (e.target.closest('#nl-all')){ ui();
-    if (NLMODE === 'coin'){ const p = (window.PRIZMA_SHOP || { packs: [] }).packs[0]; if (p) buy(p.id, p.coins); }
+    if (NLMODE === 'coin'){ const p = payOK() ? (window.PRIZMA_SHOP || { packs: [] }).packs[0] : null; if (p) buy(p.id, p.coins); }
     else if (COINS >= 120){ setCoins(COINS - 120); lifeAdd(LIFE_MAX); renderHearts(); renderNoLife(); say('Tüm canlar doldu'); }
     else { say('Yetersiz para'); $('nolife').classList.remove('on'); openShop(); } }
   else if (e.target.closest('#nl-ad')){ ui();
@@ -846,7 +846,8 @@ const noAds = () => localStorage.getItem('prz2-noads') === '1';
 function say(t){ const tt = $('toast'); tt.textContent = t; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2400); }
 function grantNoAds(){ localStorage.setItem('prz2-noads', '1'); syncNoAds(); say('Reklamlar kaldırıldı. Teşekkürler!'); }
 window.PrizmaGrantNoAds = grantNoAds;
-function syncNoAds(){ const b = $('noadsbtn'); if (b){ b.classList.toggle('own', noAds()); const l = b.querySelector('.lb'); if (l) l.textContent = noAds() ? '★ Aktif' : 'Reklamsız'; } }
+function payOK(){ return !!(window.PrizmaPay && window.PrizmaPay.buy); }
+function syncNoAds(){ const b = $('noadsbtn'); if (b){ if (payOK()) b.style.removeProperty('display'); else b.style.setProperty('display', 'none', 'important'); b.classList.toggle('own', noAds()); const l = b.querySelector('.lb'); if (l) l.textContent = noAds() ? '★ Aktif' : 'Reklamsız'; } }
 function watchAd(ok, no){
   if (noAds()){ ok(); return; }
   if (window.PrizmaAds && window.PrizmaAds.rewarded && navigator.onLine === false){ const tt = $('toast'); tt.textContent = 'Reklam için internet gerekli'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 2200); no && no(); return; }
@@ -975,8 +976,8 @@ function renderShop(){
   html += '<div class="shh">Güçlendiriciler</div>';
   html += [['triple', 'pw-beam.webp', 'Üçlü Işın'], ['shield', 'ui-shield.webp', 'Kalkan'], ['revive', 'ic-heart.webp', 'Devam Hakkı']].map(([k, ic, nm]) => row(ic, nm, adLeft(k) ? 'Günde 1 kez reklamla ücretsiz' : 'Bölüm başında kullan', adb('adp_' + k, k) || cb('p_' + k, PRICE[k]))).join('');
   html += '<div class="shh">Ücretsiz</div>' + row('ui-coin.svg', '+25 Para', adLeft('coin') ? 'Günde 1 kez' : 'Yarın tekrar gel', '<button class="shb" data-act="adcoin">İzle</button>');
-  html += '<div class="shh">Para Paketleri</div>' + S.packs.map(p => row('ui-coin.svg', p.coins + ' Para', 'Daha fazla güçlendirici', `<button class="shb" data-act="buy:${p.id}:${p.coins}">${p.price}</button>`)).join('');
-  if (!noAds()) html += '<div class="shh">Özel</div>' + row('ui-noads.svg', 'Reklamları Kaldır', 'Reklamsız oyna', `<button class="shb" data-act="buy:noads:0">${S.noads}</button>`);
+  if (payOK()) html += '<div class="shh">Para Paketleri</div>' + S.packs.map(p => row('ui-coin.svg', p.coins + ' Para', 'Daha fazla güçlendirici', `<button class="shb" data-act="buy:${p.id}:${p.coins}">${p.price}</button>`)).join('');
+  if (!noAds() && payOK()) html += '<div class="shh">Özel</div>' + row('ui-noads.svg', 'Reklamları Kaldır', 'Reklamsız oyna', `<button class="shb" data-act="buy:noads:0">${S.noads}</button>`);
   $('shoplist').innerHTML = html;
 }
 function buy(id, coins){
