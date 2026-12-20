@@ -20,6 +20,8 @@ rem ---------------------------------------------------------------
 rem Proje git deposu degil; EAS dosyalari .easignore'a gore topluyor.
 set EAS_NO_VCS=1
 set EXPO_NO_GIT_STATUS=1
+rem Apple gelistirici portalina yetenek senkronizasyonu KAPALI: yerel imza kullaniliyor, Apple ID sifresi sorulmasin.
+set EXPO_NO_CAPABILITY_SYNC=1
 
 where node >nul 2>&1 || goto nodeyok
 

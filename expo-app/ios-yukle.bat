@@ -14,6 +14,7 @@ rem ---------------------------------------------------------------
 
 set EAS_NO_VCS=1
 set EXPO_NO_GIT_STATUS=1
+set EXPO_NO_CAPABILITY_SYNC=1
 
 if not exist "apple-anahtar.bat" goto anahtaryok
 call "apple-anahtar.bat"
