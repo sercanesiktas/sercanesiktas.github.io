@@ -30,3 +30,4 @@ anahtarlar/
 .idea/
 .vscode/
 .DS_Store
+credentials.json

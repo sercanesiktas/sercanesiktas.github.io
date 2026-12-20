@@ -18,3 +18,4 @@ anahtarlar/
 apple-anahtar.bat
 derleme-hatasi.txt
 .env*
+credentials.json

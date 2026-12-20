@@ -20,5 +20,8 @@
     "ios": "expo start --ios",
     "sync": "node scripts/sync-game.js"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "node-forge": "^1.4.5"
+  }
 }
