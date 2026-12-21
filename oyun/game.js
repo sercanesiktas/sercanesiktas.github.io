@@ -12,6 +12,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 let W, H, DPR, S, BX, BY, PX, PY, TY, LW, RW;
 const bc = document.createElement('canvas'), bc2 = document.createElement('canvas'), bctx = bc.getContext('2d'), bc2ctx = bc2.getContext('2d');
 function resize(){
+  if (!innerWidth || !innerHeight) return; // WebView ilk anda 0x0 olabilir; sonraki resize'da dolar
   DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   bc.width = Math.ceil(cv.width / 6); bc.height = Math.ceil(cv.height / 6); bc2.width = Math.ceil(cv.width / 16); bc2.height = Math.ceil(cv.height / 16);
@@ -939,12 +940,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) setPa
 addEventListener('keydown', e => { if (e.code === 'Escape') setPause(!paused); });
 let avgMs = 16, lowQ = false;
 function loop(now){
+  if (cv.width < 2 || W !== innerWidth || H !== innerHeight) resize();
+  if (!(W > 0 && H > 0 && cv.width >= 2)) { last = now; requestAnimationFrame(loop); return; } // WebView henuz boyutlanmadi: bekle
   const raw = now - last; avgMs = avgMs * .96 + Math.min(raw, 100) * .04; if (!lowQ && t > 3 && avgMs > 30) lowQ = true;
   let dt = Math.min(.033, raw / 1000) * (state === 'dying' ? slow : 1); last = now;
   if (freeze > 0){ freeze -= dt; dt *= .08; }
   if (state === 'revive'){ reviveT -= Math.min(.033, raw / 1000); const n = Math.max(0, Math.ceil(reviveT)); if ($('rv-n').textContent != n && reviveT < 90) $('rv-n').textContent = n; if (reviveT <= 0) declineRevive(); }
   else if (!paused) step(dt);
-  draw(); requestAnimationFrame(loop);
+  if (cv.width >= 2 && bc.width >= 1) { try { draw(); } catch (e) { if (!window.__drawErr) { window.__drawErr = 1; (window.__errs = window.__errs || []).push('draw: ' + (e && e.message)); } } }
+  requestAnimationFrame(loop);
 }
 { const sp = $('splash'), bar = sp.querySelector('.sbar i'), t0 = performance.now(); let n = 0;
   const done = () => { if (!sp.classList.contains('off')){ bar.style.width = '100%'; setTimeout(() => sp.classList.add('off'), 250); } };

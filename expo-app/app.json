@@ -17,7 +17,7 @@
       "bundleIdentifier": "app.hayalai.prizma",
       "appleTeamId": "64DALS68Z9",
       "supportsTablet": false,
-      "buildNumber": "5",
+      "buildNumber": "6",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -31,7 +31,7 @@
     },
     "android": {
       "package": "app.hayalai.prizma",
-      "versionCode": 5,
+      "versionCode": 6,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "permissions": [
