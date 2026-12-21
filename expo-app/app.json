@@ -3,7 +3,7 @@
     "owner": "sercanesiktas",
     "name": "Prizma",
     "slug": "prizma",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "prizma",
@@ -17,7 +17,7 @@
       "bundleIdentifier": "app.hayalai.prizma",
       "appleTeamId": "64DALS68Z9",
       "supportsTablet": false,
-      "buildNumber": "6",
+      "buildNumber": "7",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -31,7 +31,7 @@
     },
     "android": {
       "package": "app.hayalai.prizma",
-      "versionCode": 6,
+      "versionCode": 7,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "permissions": [
