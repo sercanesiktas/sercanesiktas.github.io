@@ -52,6 +52,14 @@
     },
     "plugins": [
       "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "enableSceneSupport": true
+          }
+        }
+      ],
       "./eklentiler/yerel-imza",
       [
         "react-native-google-mobile-ads",
