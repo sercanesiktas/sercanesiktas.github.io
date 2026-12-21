@@ -12,8 +12,9 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 let W, H, DPR, S, BX, BY, PX, PY, TY, LW, RW;
 const bc = document.createElement('canvas'), bc2 = document.createElement('canvas'), bctx = bc.getContext('2d'), bc2ctx = bc2.getContext('2d');
 function resize(){
-  if (!innerWidth || !innerHeight) return; // WebView ilk anda 0x0 olabilir; sonraki resize'da dolar
-  DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  const iw = innerWidth || document.documentElement.clientWidth || (window.screen && screen.width) || 0, ih = innerHeight || document.documentElement.clientHeight || (window.screen && screen.height) || 0;
+  if (!iw || !ih) return; // WebView ilk anda 0x0 olabilir; sonraki resize'da dolar
+  DPR = Math.min(devicePixelRatio || 1, 2); W = iw; H = ih;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   bc.width = Math.ceil(cv.width / 6); bc.height = Math.ceil(cv.height / 6); bc2.width = Math.ceil(cv.width / 16); bc2.height = Math.ceil(cv.height / 16);
   S = Math.min(W / 400, H / 780);
@@ -940,7 +941,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) setPa
 addEventListener('keydown', e => { if (e.code === 'Escape') setPause(!paused); });
 let avgMs = 16, lowQ = false;
 function loop(now){
-  if (cv.width < 2 || W !== innerWidth || H !== innerHeight) resize();
+  if (cv.width < 2 || (innerWidth && (W !== innerWidth || H !== innerHeight))) resize();
   if (!(W > 0 && H > 0 && cv.width >= 2)) { last = now; requestAnimationFrame(loop); return; }
   window.__fr = (window.__fr || 0) + 1; // WebView henuz boyutlanmadi: bekle
   const raw = now - last; avgMs = avgMs * .96 + Math.min(raw, 100) * .04; if (!lowQ && t > 3 && avgMs > 30) lowQ = true;
