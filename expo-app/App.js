@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BackHandler, Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { Animated, BackHandler, Easing, Image, Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { Asset } from 'expo-asset';
 import * as FS from 'expo-file-system/legacy';
@@ -13,14 +13,16 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const DIR = FS.documentDirectory + 'prizma-game/';
 
 // Oyun dosyalarini uygulama icinden cihaz klasorune acar (sadece ilk acilista / guncellemede)
-async function prepare() {
+async function prepare(onProg) {
   const stamp = DIR + '.v';
   let cur = '';
   try { cur = await FS.readAsStringAsync(stamp); } catch (e) {}
   if (cur === GAME_VERSION) return;
   await FS.deleteAsync(DIR, { idempotent: true });
   await FS.makeDirectoryAsync(DIR, { intermediates: true });
+  let i = 0;
   for (const [name, mod] of GAME_FILES) {
+    onProg && onProg(++i / GAME_FILES.length);
     const a = Asset.fromModule(mod);
     await a.downloadAsync();
     const to = DIR + name;
@@ -35,13 +37,34 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const [err, setErr] = useState('');
   const web = useRef(null);
+  const [prog, setProg] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const [gone, setGone] = useState(false);
+  const [diag, setDiag] = useState('');
+  const fade = useRef(new Animated.Value(1)).current;
+  const pulse = useRef(new Animated.Value(0)).current;
+  const t0 = useRef(Date.now()).current;
+  useEffect(() => {
+    Animated.loop(Animated.sequence([
+      Animated.timing(pulse, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+      Animated.timing(pulse, { toValue: 0, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+    ])).start();
+  }, []);
+  useEffect(() => { const id = setTimeout(() => setDiag(d => d || 'Oyun sayfası 10 sn içinde yüklenmedi'), 10000); return () => clearTimeout(id); }, []);
+  // Oyun yuklendikten sonra en az 1.8 sn marka ekrani, sonra yumusak gecis
+  useEffect(() => {
+    if (!loaded) return;
+    const wait = Math.max(0, 1800 - (Date.now() - t0));
+    const id = setTimeout(() => Animated.timing(fade, { toValue: 0, duration: 600, useNativeDriver: true }).start(() => setGone(true)), wait);
+    return () => clearTimeout(id);
+  }, [loaded]);
 
   useEffect(() => {
     activateKeepAwakeAsync().catch(() => {});
     initAds();
-    prepare().then(() => setReady(true)).catch(e => setErr(String(e && e.message || e)));
+    prepare(setProg).then(() => setReady(true)).catch(e => setErr(String(e && e.message || e)));
   }, []);
-  useEffect(() => { if (ready || err) SplashScreen.hideAsync().catch(() => {}); }, [ready, err]);
+  useEffect(() => { SplashScreen.hideAsync().catch(() => {}); }, []);
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
@@ -55,38 +78,54 @@ export default function App() {
   const reply = (id, ok) => web.current && web.current.injectJavaScript(`window.__prizmaAd&&window.__prizmaAd(${id},${ok ? 'true' : 'false'});true;`);
   const onMessage = e => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.t === 'rewarded') showRewarded(ok => reply(m.id, ok));
+    if (m.t === 'loaded') { setDiag(m.errs && m.errs.length ? 'JS: ' + m.errs.join(' | ') : ''); setLoaded(true); }
+    else if (m.t === 'err') setDiag('JS: ' + m.msg);
+    else if (m.t === 'rewarded') showRewarded(ok => reply(m.id, ok));
     else if (m.t === 'interstitial') showInterstitial();
   };
 
-  if (err) return <View style={s.c}><Text style={s.t}>Oyun açılamadı{'\n'}{err}</Text></View>;
-  if (!ready) return <View style={s.c} />;
+  const intro = !gone && (
+    <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
+      <Image source={require('./assets/splash-icon.png')} style={s.logo} resizeMode="contain" />
+      <Text style={s.title}>PRİZMA</Text>
+      <Text style={s.sub}>Işını yönlendir, kristalleri kır!</Text>
+      <View style={s.bar}><Animated.View style={[s.barIn, { width: (ready ? 100 : Math.round(prog * 90)) + '%', opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }]} /></View>
+      {(err || diag) ? <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text> : null}
+    </Animated.View>
+  );
   return (
     <View style={s.c}>
       <StatusBar hidden />
-      <WebView
-        ref={web}
-        source={{ uri: DIR + 'index.html' }}
-        originWhitelist={['*']}
-        style={s.w}
-        javaScriptEnabled
-        domStorageEnabled
-        allowFileAccess
-        allowFileAccessFromFileURLs
-        allowUniversalAccessFromFileURLs
-        allowingReadAccessToURL={DIR}
-        mediaPlaybackRequiresUserAction={false}
-        allowsInlineMediaPlayback
-        bounces={false}
-        overScrollMode="never"
-        scrollEnabled={false}
-        showsVerticalScrollIndicator={false}
-        contentInsetAdjustmentBehavior="never"
-        setSupportMultipleWindows={false}
-        injectedJavaScriptBeforeContentLoaded={bridgeScript(adsAvailable)}
-        onMessage={onMessage}
-      />
+      {ready && (
+        <WebView
+          ref={web}
+          source={{ uri: DIR + 'index.html' }}
+          originWhitelist={['*']}
+          style={s.w}
+          javaScriptEnabled
+          domStorageEnabled
+          allowFileAccess
+          allowFileAccessFromFileURLs
+          allowUniversalAccessFromFileURLs
+          allowingReadAccessToURL={DIR}
+          mediaPlaybackRequiresUserAction={false}
+          allowsInlineMediaPlayback
+          bounces={false}
+          overScrollMode="never"
+          scrollEnabled={false}
+          showsVerticalScrollIndicator={false}
+          contentInsetAdjustmentBehavior="never"
+          setSupportMultipleWindows={false}
+          injectedJavaScriptBeforeContentLoaded={bridgeScript(adsAvailable)}
+          injectedJavaScript={LOADED_JS}
+          onError={e => setDiag('WebView: ' + (e.nativeEvent.description || e.nativeEvent.code))}
+          onHttpError={e => setDiag('HTTP ' + e.nativeEvent.statusCode)}
+          onMessage={onMessage}
+        />
+      )}
+      {intro}
     </View>
   );
 }
-const s = StyleSheet.create({ c: { flex: 1, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, w: { flex: 1, alignSelf: 'stretch', backgroundColor: '#0b0830' }, t: { color: '#fff', textAlign: 'center', padding: 24 } });
+const LOADED_JS = `(function(){var go=function(){try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'loaded',errs:window.__errs||[]}))}catch(e){}};setTimeout(go,600);})();true;`;
+const s = StyleSheet.create({ intro: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, logo: { width: 220, height: 220 }, title: { color: '#fff', fontSize: 44, fontWeight: '900', letterSpacing: 4, marginTop: 8 }, sub: { color: '#ffd24a', fontSize: 16, fontWeight: '700', marginTop: 8 }, bar: { width: 200, height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,.15)', marginTop: 36, overflow: 'hidden' }, barIn: { height: 8, borderRadius: 4, backgroundColor: '#ffd24a' }, err: { color: '#ff9a9a', textAlign: 'center', paddingHorizontal: 28, marginTop: 24, fontSize: 12 }, c: { flex: 1, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, w: { flex: 1, alignSelf: 'stretch', backgroundColor: '#0b0830' }, t: { color: '#fff', textAlign: 'center', padding: 24 } });
