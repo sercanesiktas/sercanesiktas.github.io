@@ -91,10 +91,10 @@ const MODS = [null, 'Hızlı Dalga', 'Kristal Yağmuru', 'Zırhlı Kristaller', 
 function lvCfg(n){
   const boss = n % 5 === 0, w = Math.floor((n - 1) / 10), r = mb(n * 2654435761 >>> 0), ramp = 1 - Math.exp(-n / 45), mod = n >= 6 && !boss ? 1 + Math.floor(r() * 5) : 0, lap = (n - 1) % 10;
   const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.1, 1.24, 1.42][diff] * (1 + .22 * late);
-  return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : 10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3,
-    spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm, gap: Math.max(.38, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm,
+  return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : Math.round((10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3) * .88),
+    spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm * .82, gap: Math.max(.38, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm * 1.2,
     brute: n >= 3 ? Math.min(.45, (.08 + .28 * ramp) * (mod === 3 ? 1.6 : 1) + diff * .02) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
-    rows: n >= 2, rowGap: Math.max(4.2, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (16 + 38 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.35 : 1) * (tenth ? 1.5 : 1.15) };
+    rows: n >= 2, rowGap: Math.max(4.2, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.25, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (16 + 38 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.35 : 1) * (tenth ? 1.5 : 1.15) * .85 };
 }
 let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
 let aim = { x: 0, y: 0 }, ang = 0, beams = [], tier = 1, pickups = [], en = 1, overheat = false, firing = true, fireK = 1;

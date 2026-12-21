@@ -46,13 +46,13 @@ export default function App() {
   const win = useWindowDimensions();
   const fade = useRef(new Animated.Value(1)).current;
   const pulse = useRef(new Animated.Value(0)).current;
-  const logoS = useRef(new Animated.Value(1)).current;
+  const logoS = useRef(new Animated.Value(0.526)).current;
   const txtA = useRef(new Animated.Value(0)).current;
   const t0 = useRef(Date.now()).current;
   useEffect(() => {
     // logo yerel acilis ekranindaki yerinde (tam orta) baslar, yerinde buyur; yazilar altindan belirir
     Animated.parallel([
-      Animated.timing(logoS, { toValue: 1.9, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(logoS, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
       Animated.timing(txtA, { toValue: 1, duration: 600, delay: 250, useNativeDriver: true }),
     ]).start();
     Animated.loop(Animated.sequence([
@@ -97,14 +97,14 @@ export default function App() {
 
   const intro = !gone && (
     <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
-      <View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 - 50, alignItems: 'center' }}>
-        <Animated.Image source={require('./assets/splash-icon.png')} style={{ width: 100, height: 100, transform: [{ scale: logoS }] }} resizeMode="contain" />
+      <View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 - 95, alignItems: 'center' }}>
+        <Animated.Image source={require('./assets/splash-icon.png')} style={{ width: 190, height: 190, transform: [{ scale: logoS }] }} resizeMode="contain" />
       </View>
-      <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 + 100, alignItems: 'center', opacity: txtA }}>
+      <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 + 110, alignItems: 'center', opacity: txtA }}>
         <Text style={s.title}>PRİZMA</Text>
         <Text style={s.sub}>Işını yönlendir, kristalleri kır!</Text>
         <View style={s.bar}><Animated.View style={[s.barIn, { width: (ready ? 100 : Math.round(prog * 90)) + '%', opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }]} /></View>
-        <Text style={s.stat}>{err ? '' : (ready ? ((stat || 'sayfa yükleniyor…') + ' · RN ' + win.width + 'x' + win.height + ' · WV ' + lay) : 'dosyalar hazırlanıyor ' + Math.round(prog * 100) + '%')}</Text>
+        <Text style={s.stat}>{(err || !diag) ? '' : (ready ? ((stat || 'sayfa yükleniyor…') + ' · RN ' + win.width + 'x' + win.height + ' · WV ' + lay) : 'dosyalar hazırlanıyor ' + Math.round(prog * 100) + '%')}</Text>
         {(err || diag) ? <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text> : null}
       </Animated.View>
     </Animated.View>
