@@ -46,8 +46,15 @@ export default function App() {
   const win = useWindowDimensions();
   const fade = useRef(new Animated.Value(1)).current;
   const pulse = useRef(new Animated.Value(0)).current;
+  const logoS = useRef(new Animated.Value(1)).current;
+  const txtA = useRef(new Animated.Value(0)).current;
   const t0 = useRef(Date.now()).current;
   useEffect(() => {
+    // logo yerel acilis ekranindaki yerinde (tam orta) baslar, yerinde buyur; yazilar altindan belirir
+    Animated.parallel([
+      Animated.timing(logoS, { toValue: 1.9, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(txtA, { toValue: 1, duration: 600, delay: 250, useNativeDriver: true }),
+    ]).start();
     Animated.loop(Animated.sequence([
       Animated.timing(pulse, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
       Animated.timing(pulse, { toValue: 0, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
@@ -90,12 +97,16 @@ export default function App() {
 
   const intro = !gone && (
     <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
-      <Image source={require('./assets/splash-icon.png')} style={s.logo} resizeMode="contain" />
-      <Text style={s.title}>PRİZMA</Text>
-      <Text style={s.sub}>Işını yönlendir, kristalleri kır!</Text>
-      <View style={s.bar}><Animated.View style={[s.barIn, { width: (ready ? 100 : Math.round(prog * 90)) + '%', opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }]} /></View>
-      <Text style={s.stat}>{err ? '' : (ready ? ((stat || 'sayfa yükleniyor…') + ' · RN ' + win.width + 'x' + win.height + ' · WV ' + lay) : 'dosyalar hazırlanıyor ' + Math.round(prog * 100) + '%')}</Text>
-      {(err || diag) ? <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text> : null}
+      <View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 - 50, alignItems: 'center' }}>
+        <Animated.Image source={require('./assets/splash-icon.png')} style={{ width: 100, height: 100, transform: [{ scale: logoS }] }} resizeMode="contain" />
+      </View>
+      <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 + 100, alignItems: 'center', opacity: txtA }}>
+        <Text style={s.title}>PRİZMA</Text>
+        <Text style={s.sub}>Işını yönlendir, kristalleri kır!</Text>
+        <View style={s.bar}><Animated.View style={[s.barIn, { width: (ready ? 100 : Math.round(prog * 90)) + '%', opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }]} /></View>
+        <Text style={s.stat}>{err ? '' : (ready ? ((stat || 'sayfa yükleniyor…') + ' · RN ' + win.width + 'x' + win.height + ' · WV ' + lay) : 'dosyalar hazırlanıyor ' + Math.round(prog * 100) + '%')}</Text>
+        {(err || diag) ? <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text> : null}
+      </Animated.View>
     </Animated.View>
   );
   return (
@@ -134,4 +145,4 @@ export default function App() {
   );
 }
 const LOADED_JS = `(function(){var go=function(){try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'st',fr:window.__fr||0,w:innerWidth,h:innerHeight,errs:window.__errs||[]}))}catch(e){}};go();setInterval(go,400);})();true;`;
-const s = StyleSheet.create({ intro: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, logo: { width: 220, height: 220 }, title: { color: '#fff', fontSize: 44, fontWeight: '900', letterSpacing: 4, marginTop: 8 }, sub: { color: '#ffd24a', fontSize: 16, fontWeight: '700', marginTop: 8 }, bar: { width: 200, height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,.15)', marginTop: 36, overflow: 'hidden' }, barIn: { height: 8, borderRadius: 4, backgroundColor: '#ffd24a' }, stat: { color: 'rgba(255,255,255,.55)', fontSize: 11, marginTop: 14, textAlign: 'center', paddingHorizontal: 20 }, err: { color: '#ff9a9a', textAlign: 'center', paddingHorizontal: 28, marginTop: 24, fontSize: 12 }, root: { flex: 1, backgroundColor: '#0b0830' }, c: { flex: 1, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, w: { flex: 1, alignSelf: 'stretch', backgroundColor: '#0b0830' }, t: { color: '#fff', textAlign: 'center', padding: 24 } });
+const s = StyleSheet.create({ intro: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0b0830' }, logo: { width: 220, height: 220 }, title: { color: '#fff', fontSize: 44, fontWeight: '900', letterSpacing: 4, marginTop: 8 }, sub: { color: '#ffd24a', fontSize: 16, fontWeight: '700', marginTop: 8 }, bar: { width: 200, height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,.15)', marginTop: 36, overflow: 'hidden' }, barIn: { height: 8, borderRadius: 4, backgroundColor: '#ffd24a' }, stat: { color: 'rgba(255,255,255,.55)', fontSize: 11, marginTop: 14, textAlign: 'center', paddingHorizontal: 20 }, err: { color: '#ff9a9a', textAlign: 'center', paddingHorizontal: 28, marginTop: 24, fontSize: 12 }, root: { flex: 1, backgroundColor: '#0b0830' }, c: { flex: 1, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, w: { flex: 1, alignSelf: 'stretch', backgroundColor: '#0b0830' }, t: { color: '#fff', textAlign: 'center', padding: 24 } });
