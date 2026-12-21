@@ -41,6 +41,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [gone, setGone] = useState(false);
   const [diag, setDiag] = useState('');
+  const [stat, setStat] = useState('');
   const fade = useRef(new Animated.Value(1)).current;
   const pulse = useRef(new Animated.Value(0)).current;
   const t0 = useRef(Date.now()).current;
@@ -51,6 +52,7 @@ export default function App() {
     ])).start();
   }, []);
   useEffect(() => { const id = setTimeout(() => setDiag(d => d || 'Oyun sayfası 10 sn içinde yüklenmedi'), 10000); return () => clearTimeout(id); }, []);
+  useEffect(() => { const id = setTimeout(() => setLoaded(true), 12000); return () => clearTimeout(id); }, []);
   // Oyun yuklendikten sonra en az 1.8 sn marka ekrani, sonra yumusak gecis
   useEffect(() => {
     if (!loaded) return;
@@ -78,7 +80,7 @@ export default function App() {
   const reply = (id, ok) => web.current && web.current.injectJavaScript(`window.__prizmaAd&&window.__prizmaAd(${id},${ok ? 'true' : 'false'});true;`);
   const onMessage = e => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.t === 'loaded') { setDiag(m.errs && m.errs.length ? 'JS: ' + m.errs.join(' | ') : ''); setLoaded(true); }
+    if (m.t === 'st') { setStat('sayfa ' + m.w + 'x' + m.h + ' · kare ' + m.fr + (m.errs && m.errs.length ? ' · HATA: ' + m.errs.join(' | ') : '')); if (m.fr > 3) setLoaded(true); }
     else if (m.t === 'err') setDiag('JS: ' + m.msg);
     else if (m.t === 'rewarded') showRewarded(ok => reply(m.id, ok));
     else if (m.t === 'interstitial') showInterstitial();
@@ -90,6 +92,7 @@ export default function App() {
       <Text style={s.title}>PRİZMA</Text>
       <Text style={s.sub}>Işını yönlendir, kristalleri kır!</Text>
       <View style={s.bar}><Animated.View style={[s.barIn, { width: (ready ? 100 : Math.round(prog * 90)) + '%', opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }]} /></View>
+      <Text style={s.stat}>{err ? '' : (ready ? (stat || 'sayfa yükleniyor…') : 'dosyalar hazırlanıyor ' + Math.round(prog * 100) + '%')}</Text>
       {(err || diag) ? <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text> : null}
     </Animated.View>
   );
@@ -127,5 +130,5 @@ export default function App() {
     </View>
   );
 }
-const LOADED_JS = `(function(){var go=function(){try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'loaded',errs:window.__errs||[]}))}catch(e){}};setTimeout(go,600);})();true;`;
-const s = StyleSheet.create({ intro: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, logo: { width: 220, height: 220 }, title: { color: '#fff', fontSize: 44, fontWeight: '900', letterSpacing: 4, marginTop: 8 }, sub: { color: '#ffd24a', fontSize: 16, fontWeight: '700', marginTop: 8 }, bar: { width: 200, height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,.15)', marginTop: 36, overflow: 'hidden' }, barIn: { height: 8, borderRadius: 4, backgroundColor: '#ffd24a' }, err: { color: '#ff9a9a', textAlign: 'center', paddingHorizontal: 28, marginTop: 24, fontSize: 12 }, c: { flex: 1, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, w: { flex: 1, alignSelf: 'stretch', backgroundColor: '#0b0830' }, t: { color: '#fff', textAlign: 'center', padding: 24 } });
+const LOADED_JS = `(function(){var go=function(){try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'st',fr:window.__fr||0,w:innerWidth,h:innerHeight,errs:window.__errs||[]}))}catch(e){}};go();setInterval(go,400);})();true;`;
+const s = StyleSheet.create({ intro: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, logo: { width: 220, height: 220 }, title: { color: '#fff', fontSize: 44, fontWeight: '900', letterSpacing: 4, marginTop: 8 }, sub: { color: '#ffd24a', fontSize: 16, fontWeight: '700', marginTop: 8 }, bar: { width: 200, height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,.15)', marginTop: 36, overflow: 'hidden' }, barIn: { height: 8, borderRadius: 4, backgroundColor: '#ffd24a' }, stat: { color: 'rgba(255,255,255,.55)', fontSize: 11, marginTop: 14, textAlign: 'center', paddingHorizontal: 20 }, err: { color: '#ff9a9a', textAlign: 'center', paddingHorizontal: 28, marginTop: 24, fontSize: 12 }, c: { flex: 1, backgroundColor: '#0b0830', alignItems: 'center', justifyContent: 'center' }, w: { flex: 1, alignSelf: 'stretch', backgroundColor: '#0b0830' }, t: { color: '#fff', textAlign: 'center', padding: 24 } });

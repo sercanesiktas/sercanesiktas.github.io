@@ -941,7 +941,8 @@ addEventListener('keydown', e => { if (e.code === 'Escape') setPause(!paused); }
 let avgMs = 16, lowQ = false;
 function loop(now){
   if (cv.width < 2 || W !== innerWidth || H !== innerHeight) resize();
-  if (!(W > 0 && H > 0 && cv.width >= 2)) { last = now; requestAnimationFrame(loop); return; } // WebView henuz boyutlanmadi: bekle
+  if (!(W > 0 && H > 0 && cv.width >= 2)) { last = now; requestAnimationFrame(loop); return; }
+  window.__fr = (window.__fr || 0) + 1; // WebView henuz boyutlanmadi: bekle
   const raw = now - last; avgMs = avgMs * .96 + Math.min(raw, 100) * .04; if (!lowQ && t > 3 && avgMs > 30) lowQ = true;
   let dt = Math.min(.033, raw / 1000) * (state === 'dying' ? slow : 1); last = now;
   if (freeze > 0){ freeze -= dt; dt *= .08; }
