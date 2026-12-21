@@ -31,7 +31,7 @@
     },
     "android": {
       "package": "app.hayalai.prizma",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "permissions": [
