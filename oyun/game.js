@@ -1132,8 +1132,8 @@ setInterval(() => { if (state !== 'play') { ['triple','shield'].forEach(k => { c
 /* ---------- profil ---------- */
 function openProf(){
   const n = getName() || 'Oyuncu', a = getAv(), st = (() => { try { return JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) { return {}; } })();
-  const box = (v, l) => `<div class="pf-st"><b>${v}</b><span>${l}</span></div>`;
-  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><button class="primary" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(Math.min(NLV, LP.u), 'Bölüm')}${box(totalStars(), 'Toplam Yıldız')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor')}${box(COINS.toLocaleString('tr-TR'), 'Para')}${box((st.n || 0) + ' gün', 'Günlük Seri')}</div>`;
+  const box = (v, l, ic) => `<div class="pf-st"><img src="${ic}" alt=""><div class="pf-t"><b>${v}</b><span>${l}</span></div></div>`;
+  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString('tr-TR'), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div>`;
   $('pf-edit').addEventListener('click', () => { ui(); askName(false); });
   showLayer('prof');
 }
