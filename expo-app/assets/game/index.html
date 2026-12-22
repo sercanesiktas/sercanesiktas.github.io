@@ -964,49 +964,30 @@ body:has(.layer.on) .pw{display:none!important}
 <script src="game.js"></script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <style id="polish">
-/* ===== SON DUZENLEME: sade, ince cerceve, kucuk rakam, kompakt alt menu ===== */
-:root{--ri:46px !important}
-/* ust cipler: kalp + para + trophy/kalkan */
+/* ===== DUZENLEME v2: ikonlar orijinal boyut, yazilar bir tik kucuk, ust ust binme yok ===== */
 .hrt,.pcard .hrt,.coinchip,.chip,.chip.bs,.chip.sh,#lvl{
-  background:linear-gradient(rgba(34,30,120,.82),rgba(18,14,78,.88)) padding-box !important;
-  border:2px solid rgba(255,206,70,.92) !important;
+  background:linear-gradient(rgba(34,30,120,.85),rgba(18,14,78,.9)) padding-box !important;
+  border:2.5px solid rgba(255,206,70,.95) !important;
   box-shadow:0 2px 0 rgba(8,6,40,.55),0 4px 10px rgba(0,0,0,.25) !important;
-  border-radius:18px !important}
-.hrt,.coinchip:not(.st){height:36px !important;top:calc(var(--safe-t) + 10px) !important;padding:0 6px 0 5px !important;gap:5px !important}
-.hrt img,.coinchip img{width:26px !important;height:26px !important;margin:0 !important}
-.hrt b,.coinchip b{font-size:18px !important;min-width:14px !important;padding-top:1px !important;letter-spacing:.01em}
-.hrt i,.coinchip i{width:21px !important;height:21px !important;font-size:16px !important;border-width:1.5px !important}
-.chip,.chip.bs,.chip.sh{height:34px !important}
-.chip.bs .v b,.chip .v b{font-size:18px !important}
-.chip.bs .ic-trophy{width:20px !important;height:20px !important}
-.chip.bs,.chip.sh{width:98px !important}
-.coinchip.st,.prow .hrt,.prow .coinchip.st{height:36px !important}
-/* yan butonlar (Bolumler, Magaza, Ses...) */
-.rbn{width:56px !important}
-.rbn>img,.rbn>svg{width:46px !important;height:46px !important}
-.rbn>img.plain{width:42px !important;height:42px !important}
-.rbn .lb{margin-top:-5px !important;min-width:48px !important;padding:3px 7px 2px !important;border-radius:10px !important;
-  background:rgba(22,16,92,.88) !important;border:1.5px solid rgba(203,184,255,.75) !important;box-shadow:none !important;font-size:11px !important;letter-spacing:.01em}
+  border-radius:19px !important}
+.hrt,.coinchip:not(.st){height:40px !important;top:calc(var(--safe-t) + 10px) !important;padding:0 7px 0 5px !important;gap:6px !important}
+.hrt img,.coinchip img{width:31px !important;height:31px !important;margin:0 !important}
+.hrt b,.coinchip b{font-size:21px !important;min-width:16px !important;padding-top:1px !important}
+.hrt i,.coinchip i{width:24px !important;height:24px !important;font-size:18px !important;border-width:2px !important}
+.chip,.chip.bs,.chip.sh{height:38px !important}
+.chip.bs .v b,.chip .v b{font-size:21px !important}
+.chip.bs .ic-trophy{width:24px !important;height:24px !important}
+.chip.bs,.chip.sh{width:104px !important}
+.coinchip.st,.prow .hrt,.prow .coinchip.st{height:40px !important}
+/* yan butonlar: ikon orijinal boyut, etiket ikonun ALTINDA (ust uste binmez) */
+.rail{gap:clamp(14px,2.8vh,26px) !important}
+.rbn .lb{margin-top:5px !important;font-size:12px !important;padding:4px 6px 2px !important;border:1.5px solid rgba(203,184,255,.8) !important;box-shadow:0 2px 0 #14125a !important;border-radius:11px !important}
 /* baslik */
-#menu .wm{font-size:clamp(40px,6.6vh,52px) !important;letter-spacing:.1em !important}
-/* ALT MENU: kompakt, duz, alt kenara kadar dolu */
-.tabbar{height:calc(64px + env(safe-area-inset-bottom)) !important;padding-bottom:env(safe-area-inset-bottom) !important;align-items:center !important;
-  background:linear-gradient(rgba(22,14,78,.97),rgba(12,8,50,.99)) !important;border-top:1.5px solid rgba(255,206,70,.6) !important;box-shadow:0 -6px 18px rgba(0,0,0,.4) !important}
-#menu .tabbar .tb,.tabbar .tb{height:52px !important;margin:0 4px !important;padding:3px 0 2px !important;gap:2px !important;border:0 !important;border-radius:14px !important;
-  background:none !important;box-shadow:none !important;justify-content:center !important;flex:1 1 0 !important}
-#menu .tabbar .tb+.tb,.tabbar .tb+.tb{border-left:0 !important}
-.tb img,.tb .ni,.tb .ni img{width:30px !important;height:30px !important}
-.tb b,#menu .tabbar .tb b{margin:0 !important;padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important;
-  font:400 11px/1.1 Baloo,Rubik,sans-serif !important;color:#cfc8ff !important;text-shadow:none !important;height:auto !important;max-width:none !important}
-#menu .tabbar .tb.home,.tabbar .tb.home{margin:0 4px !important;height:52px !important;border:0 !important;border-radius:14px !important;
-  background:linear-gradient(rgba(255,206,70,.22),rgba(255,206,70,.08)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,206,70,.6) !important}
-.tb.home img{width:32px !important;height:32px !important}
-.tb.home b,#menu .tabbar .tb.home b{color:#ffd24a !important;font-size:10.5px !important;white-space:nowrap}
-#menu .tabbar .tb.home,.tabbar .tb.home{margin:0 1px !important}
-.tb b{white-space:nowrap}
-.tb .dot{top:0 !important;right:calc(50% - 22px) !important;width:12px !important;height:12px !important;border-width:2px !important}
-#menu .mark img{transform:translateX(8.1%) !important}
-#splash>img{transform:translateX(8.1%)}
+#menu .wm{font-size:clamp(40px,6.8vh,54px) !important;letter-spacing:.1em !important}
+/* ALT MENU: orijinal gorunum, sadece yazilar bir tik kucuk */
+.tb b,#menu .tabbar .tb b{font-size:11.5px !important;padding:4px 6px 2px !important;border-width:1.5px !important;white-space:nowrap}
+.tb.home b,#menu .tabbar .tb.home b{font-size:11.5px !important}
+.tb{gap:3px !important}
 </style>
 </body>
 </html>
