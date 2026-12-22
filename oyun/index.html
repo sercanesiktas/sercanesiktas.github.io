@@ -869,7 +869,7 @@ body:has(.layer.on) .pw{display:none!important}
   <small id="quest" class="quest" hidden></small>
 </section>
 
-<div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
+<div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
 <button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
@@ -1041,6 +1041,12 @@ body:has(.layer.on) .pw{display:none!important}
 .rk,.rv2{font-family:var(--hf,Baloo,Rubik),sans-serif !important;font-size:17px !important;font-weight:400 !important;letter-spacing:0 !important}
 .rv2{min-width:88px !important;padding:5px 10px 7px !important;line-height:1.1 !important}
 .rk{padding-bottom:3px !important}
+
+.avgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.avp{aspect-ratio:1;border-radius:14px;border:3px solid rgba(255,255,255,.25);display:grid;place-items:center;padding:0}
+.avp img{width:68%;height:68%;object-fit:contain;pointer-events:none}
+.avp.on{border-color:#ffd45e;box-shadow:0 0 0 2px #6e3b00,0 0 14px rgba(255,210,74,.8);transform:scale(1.08)}
+.av{padding:0 !important}.av img{width:66%;height:66%;object-fit:contain}
 </style>
 </body>
 </html>

@@ -846,14 +846,20 @@ function wkShowPending(){
 }
 $('wk-ok').addEventListener('click', () => { ui(); if (wkPending){ earnCoins(wkPending.reward); sfx('gem', .6); wkPending = null; localStorage.removeItem('prz2-wkp'); } $('wkbox').classList.remove('on'); if (typeof renderCoins === 'function') renderCoins(); openRank(rankKind); });
 let rankKind = 'wk';
+const AVS = ['ui-star.webp', 'ui-heart.webp', 'ui-shield.webp', 'ic-beam.webp', 'ic-trophy.webp', 'ic-gift.webp', 'ic-flag.webp', 'ic-inf.webp', 'ui-coin.svg', 'pw-beam.webp'];
+const getAv = () => { const a = parseInt(localStorage.getItem('prz2-av'), 10); return a >= 0 && a < AVS.length ? a : 0; };
+const avBg = i => `linear-gradient(hsl(${(i * 47 + 200) % 360},70%,62%),hsl(${(i * 47 + 200) % 360},65%,40%))`;
+let pickAv = 0;
+function renderAvPick(){ $('av-grid').innerHTML = AVS.map((a, i) => `<button type="button" class="avp${i === pickAv ? ' on' : ''}" data-i="${i}" style="background:${avBg(i)}"><img src="${a}" alt=""></button>`).join(''); }
+$('av-grid').addEventListener('click', e => { const b = e.target.closest('.avp'); if (!b) return; ui(); pickAv = +b.dataset.i; renderAvPick(); });
 const getName = () => localStorage.getItem('prz2-name') || '';
 const cleanName = s => (s || '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü_ .-]/g, '').trim().slice(0, 14);
 function askName(first){
-  const box = $('nmbox'), inp = $('nm-in'); inp.value = getName(); $('nm-t').textContent = first ? 'Sıralamada nasıl görünmek istersin?' : 'Takma adını değiştir';
+  const box = $('nmbox'), inp = $('nm-in'); inp.value = getName(); pickAv = getAv(); renderAvPick(); $('nm-t').textContent = first ? 'Profilini seç' : 'Profilini düzenle';
   box.classList.add('on'); setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 120);
 }
 function saveName(){
-  const n = cleanName($('nm-in').value) || 'Oyuncu'; localStorage.setItem('prz2-name', n); $('nmbox').classList.remove('on'); openRank(rankKind);
+  const n = cleanName($('nm-in').value) || 'Oyuncu'; localStorage.setItem('prz2-name', n); localStorage.setItem('prz2-av', pickAv); $('nmbox').classList.remove('on'); openRank(rankKind);
 }
 $('nm-ok').addEventListener('click', () => { ui(); saveName(); });
 $('nm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
@@ -865,7 +871,7 @@ function openRank(kind){
   const fmt = v => v.toLocaleString('tr-TR');
   const myRank = list.findIndex(p => p.me) + 1;
   const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Sonsuz modda bu hafta yaptığın en yüksek skor sayılır. ${mine > 0 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
-  $('rlist').innerHTML = info + list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</div><div class="av" style="background:${p.me ? 'linear-gradient(#6cefff,#2189d8)' : `hsl(${p.c},60%,48%)`}">${p.n[0]}</div><div class="rn">${p.n.replace(/</g, '&lt;')}${p.me ? '<small>Sen</small>' : ''}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
+  $('rlist').innerHTML = info + list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</div><div class="av" style="background:${avBg(p.me ? getAv() : p.c % AVS.length)}"><img src="${AVS[p.me ? getAv() : p.c % AVS.length]}" alt=""></div><div class="rn">${p.n.replace(/</g, '&lt;')}${p.me ? '<small>Sen</small>' : ''}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
   document.querySelectorAll('#rank .tab').forEach(t => t.classList.toggle('on', t.dataset.k === rankKind)); showLayer('rank');
   if (!getName() && !$('nmbox').classList.contains('on')) askName(true); else if (wkPending) wkShowPending();
   const me = $('rlist').querySelector('.me'); $('rlist').scrollTop = 0; if (me && !wk) $('rlist').scrollTop = Math.max(0, me.offsetTop - 260);
