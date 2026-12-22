@@ -440,8 +440,8 @@ function step(dt){
   beams = beamOffs().map(o => trace(ang + o));
   if (state === 'play'){
     const want = (down || DEMO) && !overheat;
-    if (want && en > 0){ en = Math.max(0, en - dt * .3); firing = true; } else { firing = false; en = Math.min(1, en + dt * (overheat ? .3 : .5)); }
-    if (en <= 0){ overheat = true; firing = false; } if (overheat && en >= .35) overheat = false;
+    if (want && en > 0){ en = Math.max(0, en - dt * .11); firing = true; } else { firing = false; en = Math.min(1, en + dt * (overheat ? .5 : .7)); }
+    if (en <= 0){ overheat = true; firing = false; } if (overheat && en >= .22) overheat = false;
   } else { firing = true; en = Math.min(1, en + dt); overheat = false; }
   fireK += ((firing ? 1 : 0) - fireK) * Math.min(1, dt * 18);
 
@@ -796,7 +796,7 @@ function draw(){
 }
 
 /* ---------- giriş ---------- */
-function setAim(e){ aim = { x: e.clientX, y: e.clientY }; moved = true; }
+function setAim(e){ const off = e.pointerType === 'mouse' ? 0 : 70; aim = { x: e.clientX, y: Math.max(0, e.clientY - off) }; moved = true; }   // dokunmatikte hedef parmağın üstünde (parmak görüşü kapatmasın)
 let down = false;
 addEventListener('pointerdown', e => { if (e.target.closest('button')) return; unlock(); down = true; if (state === 'play') setAim(e); });
 addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointerType === 'mouse')) setAim(e); });
