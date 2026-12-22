@@ -943,7 +943,7 @@ function openBuy(k){
   $('buy-ad').style.display = adLeft(k) ? '' : 'none';
   const ok = COINS >= PRICE[k];
   $('buy-coin').classList.toggle('no', !ok); $('buy-lab').innerHTML = ok ? '<b id="buy-p">' + PRICE[k] + '</b> ile Satın Al' : '<b id="buy-p">' + PRICE[k] + '</b> · Para Yetmiyor';
-  $('buy-bal').textContent = 'Paran: ' + COINS; $('buybox').classList.add('on');
+  $('buy-bal').textContent = COINS; $('buybox').classList.add('on');
 }
 $('buy-x').addEventListener('click', () => { ui(); $('buybox').classList.remove('on'); });
 $('buy-ad').addEventListener('click', () => { const k = BUYK; ui(); $('buybox').classList.remove('on'); watchAd(() => { adUse(k); GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); }); });

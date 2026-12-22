@@ -870,7 +870,7 @@ body:has(.layer.on) .pw{display:none!important}
     <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
   </nav>
 <div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
-<div id="buybox" class="nmbox"><div class="nmcard buycard"><div class="buyic"><img id="buy-ic" src="" alt=""></div><h3 id="buy-t">Üçlü Işın</h3><p id="buy-d" class="buyd">Bölüm başında kullan</p><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Reklam İzle, Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div id="buy-bal" class="buybal"></div><button class="ghost" id="buy-x">Vazgeç</button></div></div>
+<div id="buybox" class="nmbox"><div class="nmcard buycard"><div class="buyic"><img id="buy-ic" src="" alt=""></div><h3 id="buy-t">Üçlü Işın</h3><p id="buy-d" class="buyd">Bölüm başında kullan</p><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Reklam İzle, Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
@@ -1404,6 +1404,11 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 .buycard h3{font-size:24px !important}
 .buyd{font-size:14px !important;margin:0 0 16px !important}
 .buybal{margin:0 0 12px !important}
+
+.buybal{display:flex;justify-content:center;margin:2px 0 14px !important;opacity:1 !important}
+.balpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:140px;height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(#1b2a6b,#0e1a4a);border:3px solid #f4b73a;box-shadow:0 3px 0 #8a5a00,inset 0 2px 0 rgba(255,255,255,.15)}
+.balpill img{width:24px;height:24px}
+.balpill b{font-size:20px;line-height:1;color:#fff;padding-top:3px;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 </style>
 </body>
 </html>
