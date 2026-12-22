@@ -153,7 +153,7 @@ function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); const
 function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
   unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
-  if (mode === 'level'){ addText(W / 2, TY - 190 * S, LV.boss ? 'Patron Savaşı' : 'Bölüm ' + curLv, '#ffffff', 36); if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
+  if (mode === 'level'){ if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
     revTok = false; ARM.triple = !!(PRE.sel.triple && GIFT.t.triple > 0); ARM.shield = !!(PRE.sel.shield && GIFT.t.shield > 0); armUI(); revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
   $('menu').classList.remove('on'); $('over').classList.remove('on');
   $('hud').style.opacity = 1; $('scorebox').style.opacity = 0; $('snd').classList.add('on');
@@ -319,7 +319,7 @@ function levelDirector(dt){
   if (state !== 'play') return;
   const pot = e => e.type === 'split' ? 7 : e.type === 'brute' && e.sz === 2 ? 3 : 1, alive = enemies.filter(e => e.type !== 'boss').reduce((n, e) => n + pot(e), 0);
   if (LV.boss){
-    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); buzz([60, 40, 90]); shake = Math.max(shake, .5); }
+    if (!enemies.some(e => e.type === 'boss') && !LV.bossDone && t > 1.2){ LV.bossDone = true; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron geliyor!', '#ff6b8a', 38); sfx('boss', .8); buzz([60, 40, 90]); shake = Math.max(shake, .5); }
     if (spawnT <= 0){ spawnT = 1.5 + Math.random(); if (alive < 6) spawn(Math.random() < .25 ? 'brute' : 'drone'); }
     return;
   }
@@ -338,7 +338,7 @@ function director(dt){
     const w = 1 + Math.floor(t / 26);
     if (w !== waveNo){ waveNo = w; addText(W / 2, TY - 130 * S, 'Dalga ' + waveNo, '#ffffff', 38); sfx('ui', .6, .8); }
     bossT -= dt;
-    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron!', '#ff6b8a', 40); sfx('boss', .8); buzz([60, 40, 90]); shake = Math.max(shake, .5); }
+    if (bossT <= 0){ bossT = 40; spawn('boss', W / 2); addText(W / 2, TY - 130 * S, 'Patron geliyor!', '#ff6b8a', 38); sfx('boss', .8); buzz([60, 40, 90]); shake = Math.max(shake, .5); }
   }
   if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
     waveT = Math.max(4, 6.5 - t * .03);
@@ -397,7 +397,7 @@ function drawPickups(){
 }
 
 function kill(e){
-  const T = TYPES[e.type]; if (G2[e.type] !== undefined) { shat.push({ x: e.x, y: e.y, r: e.r, row: G2[e.type] * 256, a: 0 }); fxAdd(e.x, e.y, 0, e.r * 4.2, .28, true); if (e.type === 'boss'){ fxAdd(e.x, e.y, 2, e.r * 6.5, .75, false); fxAdd(e.x, e.y, 1, e.r * 8, .5, true); } else if (e.type !== 'drone'){ fxAdd(e.x, e.y, 2, e.r * 3.6, .5, false); } if (e.type === 'gold'){ fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); } } kills++; if (e.type !== 'boss') dropPickup(e.x, e.y);
+  const T = TYPES[e.type]; shatterFx(e); if (e.type === 'gold') fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); kills++; if (e.type !== 'boss') dropPickup(e.x, e.y);
   combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play') checkQuests();
   const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
   burst(e.x, e.y, T.c, 16 + e.max * 3); if (state !== 'menu') addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
@@ -594,7 +594,7 @@ const GEMS = new Image(); let gemsOK = false; GEMS.onload = () => { gemsOK = tru
 const GEMS2 = new Image(); let gems2OK = false; GEMS2.onload = () => { gems2OK = true; }; GEMS2.src = 'gems3.webp'; const G2 = { split: 0, brute: 1, drone: 2, gold: 3, boss: 4 }, shat = [];
 const GROW = { drone: 0, brute: 1, split: 2, gold: 3, boss: 4 }, GF = 16, GS = 192;
 function drawGemSprite(e){
-  if (gems2OK && G2[e.type] !== undefined){ const d = e.r * 2.45, sq = 1 + e.hit * .1, row = G2[e.type] * 256, col = e.max > 1 && e.hp <= e.max * .55 ? 256 : 0; ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(Math.sin(t * 1.3 + e.ph) * .07); ctx.scale(sq, 1 / sq); ctx.drawImage(GEMS2, col, row, 256, 256, -d / 2, -d / 2, d, d);
+  if (gems2OK && G2[e.type] !== undefined){ const d = e.r * 2.45, sq = 1 + e.hit * .1, row = G2[e.type] * 256, col = e.max > 1 && e.hp <= e.max * .55 ? 256 : 0; ctx.save(); ctx.translate(e.x + d * .043, e.y + d * .039); ctx.rotate(Math.sin(t * 1.3 + e.ph) * .07); ctx.scale(sq, 1 / sq); ctx.drawImage(GEMS2, col, row, 256, 256, -d / 2, -d / 2, d, d);
     if (e.hit > .02){ ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(.55, e.hit * .5); ctx.drawImage(GEMS2, col, row, 256, 256, -d / 2, -d / 2, d, d); } ctx.restore(); return; }
   const row = GROW[e.type], f = Math.floor(((t * .9 + e.ph) % 1 + 1) % 1 * GF) % GF, d = e.r * 2.8, hit = e.hit > .05;
   const sq = 1 + e.hit * .1, w = d * sq, h = d / sq, x = e.x - w / 2, y = e.y - h * .54;
@@ -650,7 +650,20 @@ const SPK = Array.from({ length: 16 }, (_, i) => ({ x: Math.random(), y: Math.ra
 function drawSparkles(){ if (!fxOK) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const n = lowQ ? 6 : SPK.length;
   for (let i = 0; i < n; i++){ const p = SPK[i]; p.y -= p.v * .016; if (p.y < -.05){ p.y = 1.05; p.x = Math.random(); } const tw = .5 + .5 * Math.sin(t * 2.2 + p.ph), d = p.sz * S * (.6 + .5 * tw);
     ctx.globalAlpha = .12 + .5 * tw * tw; ctx.drawImage(FXI, p.c * 256, 0, 256, 256, p.x * W - d / 2, p.y * H - d / 2, d, d); } ctx.restore(); }
-function drawShat(){ if (!gems2OK) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = shat.length - 1; i >= 0; i--){ const h = shat[i]; h.a += .016 / .38; if (h.a >= 1){ shat.splice(i, 1); continue; } const d = h.r * (2.6 + 2.2 * h.a); ctx.globalAlpha = 1 - h.a * h.a; ctx.drawImage(GEMS2, 512, h.row, 256, 256, h.x - d / 2, h.y - d / 2, d, d); } ctx.restore(); }
+function shatterFx(e){
+  const T = TYPES[e.type], boss = e.type === 'boss', n = boss ? 22 : e.type === 'drone' ? 10 : 13, sp = boss ? 1.5 : 1;
+  shat.push({ f: 1, x: e.x, y: e.y, r: e.r * (boss ? 1.9 : 1.25), h: T.h, a: 0, life: boss ? .5 : .3 });
+  rings.push({ x: e.x, y: e.y, t: 0, c: T.c });
+  for (let i = 0; i < n; i++){ const a = TAU * i / n + rnd(-.3, .3), v = rnd(.6, 1) * e.r * 6 * sp;
+    shat.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - e.r * 1.4, sz: e.r * rnd(.3, .52) * (boss ? 1.2 : 1), rot: rnd(0, 6.28), vr: rnd(-10, 10), h: T.h, s: 92, g: e.r * 9, a: 0, life: rnd(.42, .7) }); }
+}
+function drawShat(){ ctx.save(); for (let i = shat.length - 1; i >= 0; i--){ const h = shat[i]; h.a += .016 / h.life; if (h.a >= 1){ shat.splice(i, 1); continue; }
+  if (h.f){ const rr2 = h.r * (.5 + 1.2 * Math.sqrt(h.a)), gr = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, rr2); gr.addColorStop(0, `rgba(255,255,255,${.9 * (1 - h.a)})`); gr.addColorStop(.35, `hsla(${h.h},95%,70%,${.55 * (1 - h.a)})`); gr.addColorStop(1, `hsla(${h.h},95%,60%,0)`); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(h.x, h.y, rr2, 0, TAU); ctx.fill(); continue; }
+  h.vy += h.g * .016; h.x += h.vx * .016; h.y += h.vy * .016; h.vx *= .985; h.rot += h.vr * .016;
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = Math.min(1, (1 - h.a) * 1.4); ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(h.rot);
+  ctx.beginPath(); ctx.moveTo(h.sz, 0); ctx.lineTo(-h.sz * .6, h.sz * .75); ctx.lineTo(-h.sz * .45, -h.sz * .8); ctx.closePath();
+  ctx.fillStyle = `hsl(${h.h},${h.s}%,54%)`; ctx.fill(); ctx.lineWidth = Math.max(1, h.sz * .16); ctx.strokeStyle = `hsl(${h.h},95%,86%)`; ctx.stroke(); ctx.restore(); }
+  ctx.restore(); }
 function drawEnemies(){
   for (const e of enemies){
     const T = TYPES[e.type]; ctx.save(); drawGem(e);
@@ -665,7 +678,7 @@ function drawEnemies(){
     }
     if (e.max > 1){
       const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz*1.12}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const ny = e.y + sz * .06, tx = String(Math.ceil(e.hp)); ctx.lineJoin = 'round'; ctx.lineWidth = sz * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a'; ctx.strokeText(tx, e.x, ny + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, e.x, ny + 2.4 * S); ctx.strokeText(tx, e.x, ny); ctx.fillStyle = '#fff'; ctx.fillText(tx, e.x, ny);
+      const ny = e.y + sz * .035, tx = String(Math.ceil(e.hp)); ctx.lineJoin = 'round'; ctx.lineWidth = sz * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a'; ctx.strokeText(tx, e.x, ny + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, e.x, ny + 2.4 * S); ctx.strokeText(tx, e.x, ny); ctx.fillStyle = '#fff'; ctx.fillText(tx, e.x, ny);
     }
     ctx.restore();
   }
@@ -1036,7 +1049,7 @@ function loop(now){
 reset(); state = 'menu';
 if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
-window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = {  startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
 syncNoAds();
 $('msnd').addEventListener('click', () => $('snd').click());
