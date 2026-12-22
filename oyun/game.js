@@ -815,14 +815,28 @@ function rivals(kind){
   return out;
 }
 let rankKind = 'lv';
+const getName = () => localStorage.getItem('prz2-name') || '';
+const cleanName = s => (s || '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü_ .-]/g, '').trim().slice(0, 14);
+function askName(first){
+  const box = $('nmbox'), inp = $('nm-in'); inp.value = getName(); $('nm-t').textContent = first ? 'Sıralamada nasıl görünmek istersin?' : 'Takma adını değiştir';
+  box.classList.add('on'); setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 120);
+}
+function saveName(){
+  const n = cleanName($('nm-in').value) || 'Oyuncu'; localStorage.setItem('prz2-name', n); $('nmbox').classList.remove('on'); openRank(rankKind);
+}
+$('nm-ok').addEventListener('click', () => { ui(); saveName(); });
+$('nm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
+$('nm-skip').addEventListener('click', () => { ui(); if (!getName()) localStorage.setItem('prz2-name', 'Oyuncu'); $('nmbox').classList.remove('on'); openRank(rankKind); });
 function openRank(kind){
   rankKind = kind || rankKind; const mine = rankKind === 'lv' ? Math.min(NLV, LP.u) : best;
-  const list = rivals(rankKind); list.push({ n: 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
+  const list = rivals(rankKind); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
   const fmt = v => rankKind === 'lv' ? 'Bölüm ' + v : v.toLocaleString('tr-TR');
-  $('rlist').innerHTML = list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</div><div class="av" style="background:${p.me ? 'linear-gradient(#6cefff,#2189d8)' : `hsl(${p.c},60%,48%)`}">${p.n[0]}</div><div class="rn">${p.n}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
+  $('rlist').innerHTML = list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</div><div class="av" style="background:${p.me ? 'linear-gradient(#6cefff,#2189d8)' : `hsl(${p.c},60%,48%)`}">${p.n[0]}</div><div class="rn">${p.n.replace(/</g, '&lt;')}${p.me ? '<small>Sen</small>' : ''}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
   document.querySelectorAll('#rank .tab').forEach(t => t.classList.toggle('on', t.dataset.k === rankKind)); showLayer('rank');
+  if (!getName() && !$('nmbox').classList.contains('on')) askName(true);
   const me = $('rlist').querySelector('.me'); $('rlist').scrollTop = 0; if (me) $('rlist').scrollTop = Math.max(0, me.offsetTop - 260);
 }
+$('rlist').addEventListener('click', e => { if (e.target.closest('.row.me')) { ui(); askName(false); } });
 $('ranklink').addEventListener('click', () => { ui(); openRank('lv'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));

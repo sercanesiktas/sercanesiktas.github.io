@@ -869,6 +869,7 @@ body:has(.layer.on) .pw{display:none!important}
   <small id="quest" class="quest" hidden></small>
 </section>
 
+<div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
 <button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
 <button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
@@ -1000,6 +1001,25 @@ body:has(.layer.on) .pw{display:none!important}
 .node .ns s:nth-child(1){transform:rotate(-14deg) translateY(1px)}
 .node .ns s:nth-child(2){transform:translateY(-2px) scale(1.18)}
 .node .ns s:nth-child(3){transform:rotate(14deg) translateY(1px)}
+
+/* --- Siralama sayfasi --- */
+.row{height:60px !important;gap:10px !important;padding:0 10px 0 8px !important}
+.rk{width:32px !important;font-size:19px !important}
+.av{width:40px !important;height:40px !important;font-size:19px !important;border-width:2.5px !important}
+.rn{font-size:17px !important;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.05}
+.rn small{font:700 10.5px/1 Rubik,sans-serif;color:#0b3d00;letter-spacing:.04em;margin-top:2px;text-shadow:none}
+.rv2{width:auto !important;min-width:96px !important;padding:5px 9px 7px !important;font-size:13.5px !important;line-height:1.1 !important;text-align:center;border-width:2px !important}
+.row.me .rv2{border-color:#6e3b00}
+.row.me{cursor:pointer}
+.rnote{opacity:.65;font-size:12px !important}
+.nmbox{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,4,30,.7);padding:24px}
+.nmbox.on{display:flex}
+.nmcard{width:100%;max-width:340px;border-radius:24px;padding:24px 20px 18px;background:linear-gradient(#3b3fb8,#1d1f70);border:3px solid rgba(255,206,70,.95);box-shadow:0 0 0 2px #6e3b00,0 10px 0 2px #6e3b00,0 18px 40px rgba(0,0,0,.5);text-align:center;display:flex;flex-direction:column;gap:12px}
+.nmcard h3{font:400 21px/1.2 var(--hf,Baloo,Rubik),sans-serif;color:#fff;margin:0 0 4px;text-shadow:0 2px 0 #14125a}
+.nmcard input{height:52px;border-radius:16px;border:3px solid #ffd45e;background:#fff;color:#2a1a80;font:700 20px Rubik,sans-serif;text-align:center;outline:0;padding:0 14px;-webkit-user-select:text;user-select:text}
+.nmcard .primary,.nmcard .ghost{width:100%}
+#rank{display:flex !important;flex-direction:column}
+#rank .mscroll{min-height:0}
 </style>
 </body>
 </html>
