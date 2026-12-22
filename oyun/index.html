@@ -1294,6 +1294,17 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #pre .pt{justify-content:center !important;padding:16px 12px !important;gap:12px !important}
 #pre .pt h2 .lvn{box-sizing:border-box;width:64px !important;min-width:64px !important;padding:2px 0 0 !important;font-size:22px}
 @media (max-width:380px){#pre .pt{gap:8px !important;padding:14px 8px !important}#pre .pt h2 .lvn{width:54px !important;min-width:54px !important;font-size:19px}}
+
+/* rozet sola yasli, baslik ortada sabit */
+#pre .pt{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;column-gap:0 !important;padding:16px 8px 16px 6px !important;justify-content:normal !important}
+#pre .pt h2{grid-column:2;grid-row:1;justify-self:center}
+#pre .pt .pdiff{grid-column:1;grid-row:1;justify-self:start !important;margin:0 !important}
+@media (max-width:380px){#pre .pt{padding:14px 6px 14px 4px !important}}
+
+#pre .pt h2{font-size:24px !important;gap:6px !important}
+#pre .pt h2 .lvn{width:58px !important;min-width:58px !important;height:34px;font-size:20px}
+#pre .pt .pdiff{width:76px !important;min-width:76px !important}
+@media (max-width:380px){#pre .pt h2{font-size:21px !important}#pre .pt h2 .lvn{width:50px !important;min-width:50px !important;height:30px;font-size:17px}#pre .pt .pdiff{width:68px !important;min-width:68px !important}}
 </style>
 </body>
 </html>
