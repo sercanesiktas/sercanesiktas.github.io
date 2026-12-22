@@ -1220,6 +1220,23 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 
 #pre .pt .ptag{transform:rotate(11deg) !important;margin-left:4px !important}
 #pre .pt .pdiff{transform:rotate(-4deg)}
+
+/* zorluk rozeti: dolu renk, capraz; hedef sadece patronda */
+#pre .pt .ptag{display:none !important}
+#pre.boss .pt .ptag{display:block !important}
+#pre .pt .ptag b{font-size:17px !important}
+#pre .pt .pdiff{transform:rotate(-9deg) !important;margin:4px 6px 0 0 !important;padding:4px 12px 6px !important;border-radius:11px !important;font-size:15px !important;color:#fff !important;
+  border:2.5px solid #fff !important;box-shadow:0 0 0 2px var(--dc,#7a1428),0 3px 0 2px var(--dc,#7a1428),inset 0 2px 0 rgba(255,255,255,.45) !important;text-shadow:0 1.5px 0 var(--dc,#7a1428),0 0 3px var(--dc,#7a1428) !important;background:linear-gradient(var(--dt,#ff8a9b),var(--db,#e02a48)) !important}
+#pre .pt .pdiff span{color:#fff !important}
+#pre .pt .pdiff.d0{--dc:#1b6a1e;--dt:#9af75a;--db:#2fb43a}
+#pre .pt .pdiff.d1{--dc:#13508a;--dt:#7fd6ff;--db:#2a86e0}
+#pre .pt .pdiff.d2{--dc:#8a4a05;--dt:#ffcf5a;--db:#f08a10}
+#pre .pt .pdiff.d3,#pre .pt .pdiff.d4{--dc:#7a1428;--dt:#ff8a9b;--db:#e02a48}
+#pre .pt .pdiff .ic-warn{display:none !important}
+
+#pre .pt .pdiff.d0,#pre .pt .pdiff.d1,#pre .pt .pdiff.d2,#pre .pt .pdiff.d3,#pre .pt .pdiff.d4{background:linear-gradient(var(--dt),var(--db)) !important;border-color:#fff !important}
+#pre .pt .pdiff{transform:rotate(-12deg) !important}
+#pre .pt .ptag{transform:rotate(12deg) !important}
 </style>
 </body>
 </html>

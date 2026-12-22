@@ -926,7 +926,7 @@ function renderSlots(){
 function openPre(n, from){
   state = 'menu'; preN = clamp(n, 1, NLV); if (from) preFrom = from; const L = lvCfg(preN); PRE.sel = {};
   $('p-t').textContent = 'Bölüm ' + preN; $('p-d').className = 'pdiff d' + L.diff; $('p-d').querySelector('span').textContent = DIFFN[L.diff];
-  $('p-g').textContent = L.boss ? 'Patron' : L.goal; $('p-g').style.fontSize = L.boss ? '20px' : '';
+  $('p-g').textContent = L.boss ? 'Patron' : L.goal; $('p-g').style.fontSize = ''; $('pre').classList.toggle('boss', !!L.boss);
   $('p-note').textContent = L.diff >= 2 ? 'Zor bir bölüm. Güçlendirici kullanmanı öneririz!' : L.tag ? 'Bu bölümde: ' + L.tag : '';
   renderSlots(); showLayer('pre');
 }
