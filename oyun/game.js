@@ -262,7 +262,7 @@ function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
   { const rw = Math.floor(kills * .5) + 10 * (LV.stars || 1); earnCoins(rw); showReward('wcoin', rw); }
   state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
-  $('w-t').textContent = 'Bölüm ' + curLv; $('wk').textContent = kills; $('wc').textContent = maxCombo;
+  $('w-t').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>'; $('wk').textContent = kills; $('wc').textContent = maxCombo;
   $('next').textContent = curLv >= NLV ? 'Harita' : 'Sonraki Bölüm';
   const st = $('w-stars'); [...st.children].forEach(i => i.classList.remove('on')); $('win').classList.add('on');
   setTimeout(() => [...st.children].forEach((i, k) => i.classList.toggle('on', k < LV.stars)), 350);
@@ -272,7 +272,7 @@ function showOver(){
   state = 'over'; document.body.classList.remove('playing');
   if (mode === 'level'){
     lifeLose(); renderHearts();
-    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').textContent = 'Bölüm ' + curLv + ' Başarısız';
+    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>Başarısız';
     { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); { const rw = Math.floor(kills * .25); earnCoins(rw); showReward('ocoin', rw); } $('qline').textContent = 'Kalan can: ' + LIFE.n + '/' + LIFE_MAX;
     $('again').textContent = LIFE.n > 0 ? 'Tekrar Dene' : 'Can Al'; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; return;
   }
