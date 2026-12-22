@@ -871,6 +871,7 @@ body:has(.layer.on) .pw{display:none!important}
   </nav>
 <div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
 <div id="buybox" class="nmbox"><div class="pcard gc buygc buycard"><div class="pt hdw"><h2 id="buy-t">Üçlü Işın</h2></div><div class="gb"><div class="pbody rvp bpn"><div class="buyic"><img id="buy-ic" src="" alt=""></div><p id="buy-d" class="buyd">Bölüm başında kullan</p></div><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div></div>
+<div id="cdbox" class="nmbox"><div class="nmcard"><h3>Oyuncu Kodunu Gir</h3><input id="cd-in" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button class="primary" id="cd-ok">Geri Yükle</button><button class="ghost" id="cd-no">Vazgeç</button></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
@@ -1750,6 +1751,19 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #buybox .gb .primary{padding:0 64px !important}
 #buybox .gb .buyad>.bi::before{left:11px !important}
 #buybox .gb .buyad>.bi::before{top:9px !important;left:11.5px !important}
+
+/* 5 haneli bolum numaralari */
+.node.big5{font-size:14px !important;letter-spacing:-.3px}
+#pre .pt h2 .lvn.l5,.pt.hdw h2 .lvn.l5{font-size:min(4.8vw,20px) !important}
+
+/* bulut kodu */
+.pf-cloud{margin-top:16px;padding:14px;border-radius:20px;background:linear-gradient(#142066,#0a1240);border:3px solid #ffbf24;box-shadow:0 4px 0 #6e3b00;text-align:center}
+.pf-cloud .pcl{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.pf-cloud .pcl span{font:800 13px Baloo,Rubik,sans-serif;color:#ffd978}
+.pf-cloud .pcl b{font:400 30px "Paytone One",Baloo,sans-serif;letter-spacing:3px;color:#fff;text-shadow:0 3px 0 #0a0f3d}
+.pf-cloud p{margin:0 0 10px;font:700 12.5px Baloo,Rubik,sans-serif;color:#aeb9ee;line-height:1.35}
+#cd-in{text-align:center;text-transform:uppercase;letter-spacing:3px;font-size:22px}
+#cdbox{z-index:60}
 </style>
 </body>
 </html>

@@ -3,7 +3,7 @@ Hello,
 Thank you for the review. Here is the information requested for Prizma (app.hayalai.prizma).
 
 1. Screen recording
-Attached: a screen recording captured on a physical iPhone running the latest iOS. It starts with launching the app from the Home Screen and shows the typical flow: loading screen, home screen, starting a level, playing it (hold the screen to aim the light beam), pause menu, level complete / level failed screens, the shop and the profile page. The app has no account registration, login or account deletion, no user-generated content and no paid content (see below).
+Attached: a screen recording captured on a physical iPhone running the latest iOS. It starts with launching the app from the Home Screen and shows the typical flow: loading screen, home screen, starting a level, playing it (hold the screen to aim the light beam), pause menu, level complete / level failed screens, the shop and the profile page. The app has no account registration, login or account deletion, no free-form user-generated content (only a short nickname) and no paid content (see below).
 
 2. Purpose and target audience
 Prizma is an offline, single-player arcade game. The player controls a light beam that is refracted by a prism and shatters falling crystals before they reach the base. It offers 1000+ short levels with stars, boss levels, an endless mode, daily gifts and a weekly score table. It is a casual game for general audiences aged 4+ (no violence, no gambling, no chat). The language is Turkish.
@@ -13,7 +13,8 @@ No login or sample files are needed. Open the app, tap "Bölüm 1" (Level 1), an
 
 4. External services
 - Google AdMob (Google Mobile Ads SDK) for ads. Rewarded ads are optional (e.g. extra life, double coins). The App Tracking Transparency prompt is shown before personalized ads; the user can decline and still see non-personalized ads.
-- No other third-party services. No authentication service, no analytics SDK, no AI services, no backend server. Game progress, coins, name and avatar are stored only on the device.
+- Google Firebase Realtime Database (REST, no SDK) for the global leaderboard and an optional progress backup. It stores only the nickname chosen by the player, an avatar number, scores, level progress, coins and a random 8-character player code. No account, e-mail or personal data is collected.
+- No other third-party services. No authentication service, no analytics SDK, no AI services.
 
 5. Regional differences
 The app functions identically in all regions. There are no region-specific features or content.
@@ -24,6 +25,6 @@ The app is not in a regulated industry and does not include protected third-part
 7. In-App Purchases
 There are no In-App Purchases in this version. In-game coins are earned only by playing or by watching optional rewarded ads and have no real-money value.
 
-Note on leaderboards: the "Sıralama" (ranking) screen shows the player's best score together with sample entries generated on the device. No other users' data is collected or shown.
+Note on leaderboards: the "Sıralama" (ranking) screen shows the weekly and all-time scores of real players (nickname, avatar and score only). Players choose their own nickname from a limited character set (letters, digits, spaces, _ . -); there is no chat or free-form user content. If the server cannot be reached, the screen shows clearly labeled sample entries.
 
 Best regards

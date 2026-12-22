@@ -75,7 +75,7 @@ let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') 
 let inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
 let bossT = 34, waveNo = 1, freeze = 0, impacts = [];
 /* ---------- bölümler ---------- */
-const NLV = 10000, NW = NLV / 10;
+const NLV = 50000, NW = NLV / 10;
 const mb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const WA = ['Kristal', 'Neon', 'Prizma', 'Işık', 'Yıldız', 'Safir', 'Zümrüt', 'Yakut', 'Opal', 'Kuvars', 'Aurora', 'Nova', 'Kozmik', 'Buz', 'Ateş'], WB = ['Ovası', 'Mağarası', 'Vadisi', 'Kalesi', 'Köprüsü', 'Tapınağı', 'Çölü', 'Denizi', 'Ormanı', 'Zirvesi', 'Kalbi', 'Geçidi'];
 const worldName = w => w === 0 ? 'Kristal Ovası' : w === 1 ? 'Neon Mağara' : w === 2 ? 'Prizma Kalbi' : WA[w % WA.length] + ' ' + WB[(w * 7 + Math.floor(w / 15)) % WB.length] + (w >= 180 ? ' ' + (Math.floor(w / 180) + 1) : '');
@@ -256,13 +256,13 @@ function winLevel(){
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
   addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz([40, 50, 80]);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
-  LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic();
+  LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
 }
 function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
   { const rw = Math.floor(kills * .5) + 10 * (LV.stars || 1); earnCoins(rw); showReward('wcoin', rw); }
   state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
-  $('w-t').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>'; $('wk').textContent = kills; $('wc').textContent = maxCombo;
+  $('w-t').innerHTML = 'Bölüm<span class="lvn' + (curLv > 9999 ? ' l5' : '') + '">' + curLv + '</span>'; $('wk').textContent = kills; $('wc').textContent = maxCombo;
   $('next').textContent = curLv >= NLV ? 'Harita' : 'Sonraki Bölüm';
   const st = $('w-stars'); [...st.children].forEach(i => i.classList.remove('on')); $('win').classList.add('on');
   setTimeout(() => [...st.children].forEach((i, k) => i.classList.toggle('on', k < LV.stars)), 350);
@@ -272,7 +272,7 @@ function showOver(){
   state = 'over'; document.body.classList.remove('playing');
   if (mode === 'level'){
     lifeLose(); renderHearts();
-    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>'; $('o-d').style.display = '';
+    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').innerHTML = 'Bölüm<span class="lvn' + (curLv > 9999 ? ' l5' : '') + '">' + curLv + '</span>'; $('o-d').style.display = '';
     { const bs = enemies.find(e => e.type === 'boss'), pc = LV.boss ? (bs ? 1 - bs.hp / bs.max : 0) : Math.min(1, kills / LV.goal), pct = Math.round(pc * 100);
       $('op-l').textContent = LV.boss ? 'Patron Canı' : 'Kristal Hedefi'; $('op-v').textContent = LV.boss ? '%' + pct : kills + ' / ' + LV.goal;
       $('op-f').style.width = '0'; setTimeout(() => { $('op-f').style.width = Math.max(4, pct) + '%'; }, 60);
@@ -283,7 +283,7 @@ function showOver(){
   { const rw = Math.min(100, Math.floor(score / 120)); earnCoins(rw); showReward('ocoin', rw); }
   $('over').classList.remove('lv'); $('over').querySelector('h2').textContent = 'Skor'; $('o-d').style.display = 'none'; $('again').textContent = 'Tekrar';
   qSave(); checkQuests(); $('qline').textContent = questText();
-  const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); } wkRecord(score);
+  const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); } wkRecord(score); cloudPush();
   $('fscore').textContent = score; $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
   const rc = $('rec'); rc.classList.toggle('near', !rec); rc.textContent = rec ? 'YENİ REKOR' : prev > 0 && score > 0 ? `REKORA ${prev - score} PUAN KALDI` : '';
   rc.classList.toggle('on', rec || !!rc.textContent); plays++; localStorage.setItem('prz2-plays', plays);
@@ -851,6 +851,44 @@ function rivals(kind){
   return out;
 }
 
+/* ---------- bulut: gerçek sıralama + yedek (Firebase Realtime Database REST) ---------- */
+const CLOUD_DEFAULT = 'https://prizma-f2dae-default-rtdb.europe-west1.firebasedatabase.app';
+const CLOUD = (localStorage.getItem('prz2-cloud') || CLOUD_DEFAULT).replace(/\/+$/, '');
+const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function myCode(){ let c = localStorage.getItem('prz2-code'); if (!c || !/^[A-Z2-9]{8}$/.test(c)){ c = ''; for (let i = 0; i < 8; i++) c += CODE_CH[Math.floor(Math.random() * CODE_CH.length)]; localStorage.setItem('prz2-code', c); } return c; }
+const fmtCode = c => c.slice(0, 4) + '-' + c.slice(4);
+function cloudReq(path, method, body){
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 7000);
+  return fetch(CLOUD + path, { method: method || 'GET', body: body == null ? undefined : JSON.stringify(body), signal: ac ? ac.signal : undefined })
+    .then(r => { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).catch(e => { clearTimeout(to); throw e; });
+}
+const starsStr = () => { let s = ''; const u = Math.min(NLV, LP.u); for (let i = 1; i < u; i++) s += (LP.s[i] || 0); return s; };
+let cloudT = 0;
+function cloudPush(){          // oyun sonlarında: ilerleme yedeği + sıralama skorları (3 sn'de bir)
+  if (!CLOUD || !getName()) return; clearTimeout(cloudT);
+  cloudT = setTimeout(() => {
+    const code = myCode(), n = getName(), a = getAv(), w = weekId();
+    cloudReq('/saves/' + code + '.json', 'PUT', { n, a, u: LP.u, st: starsStr(), c: COINS, b: best, w: WK.w, ws: WK.s, t: Date.now() }).catch(() => {});
+    if (WK.s > 0 && WK.w === w) cloudReq('/lb/w' + w + '/' + code + '.json', 'PUT', { n, a, s: Math.round(WK.s) }).catch(() => {});
+    if (best > 0) cloudReq('/lb/en/' + code + '.json', 'PUT', { n, a, s: Math.round(best) }).catch(() => {});
+  }, 3000);
+}
+function cloudBoard(kind){
+  const id = kind === 'wk' ? 'w' + weekId() : 'en';
+  return cloudReq('/lb/' + id + '.json?orderBy=%22s%22&limitToLast=100').then(o => Object.keys(o || {}).map(k => ({ id: k, n: String(o[k].n || 'Oyuncu').slice(0, 14), v: +o[k].s || 0, c: +o[k].a || 0 })).sort((a, b) => b.v - a.v));
+}
+function cloudRestore(codeRaw){
+  const code = (codeRaw || '').toUpperCase().replace(/[^A-Z2-9]/g, ''); if (code.length !== 8) return Promise.reject(new Error('kod'));
+  return cloudReq('/saves/' + code + '.json').then(d => {
+    if (!d || typeof d.u !== 'number') throw new Error('yok');
+    const s = {}; String(d.st || '').split('').forEach((ch, i) => { if (+ch > 0) s[i + 1] = +ch; });
+    localStorage.setItem('prz2-lv', JSON.stringify({ u: Math.max(1, Math.min(NLV, d.u)), s })); localStorage.setItem('prz2-coins', Math.max(0, d.c | 0));
+    localStorage.setItem('prz2-best', Math.max(0, d.b | 0)); if (d.n) localStorage.setItem('prz2-name', cleanName(d.n) || 'Oyuncu'); if (d.a >= 0) localStorage.setItem('prz2-av', d.a | 0);
+    localStorage.setItem('prz2-wk', JSON.stringify({ w: d.w | 0, s: Math.max(0, d.ws | 0) })); localStorage.setItem('prz2-code', code);
+  });
+}
+let LIVE = null;
+
 /* ---------- haftalik sıralama + ödül ---------- */
 const WK_MS = 6048e5, weekId = () => Math.floor((Date.now() + 3 * 36e5 - 4 * 864e5) / WK_MS);   // Pazartesi 00:00 (TR) başlar
 const weekLeft = () => { const ms = (weekId() + 1) * WK_MS - (Date.now() + 3 * 36e5 - 4 * 864e5); const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5); return d > 0 ? d + ' gün ' + h + ' sa' : h + ' sa ' + Math.floor(ms % 36e5 / 6e4) + ' dk'; };
@@ -871,6 +909,11 @@ function wkRecord(sc){ if (WK.w !== weekId()) wkRoll(); if (sc > WK.s){ WK.s = s
 let wkPending = null;
 function wkRoll(){   // hafta değiştiyse geçen haftanın sonucunu hesapla, ödülü beklemeye al
   const cur = weekId(); if (WK.w >= cur) return;
+  if (WK.s > 0 && CLOUD){
+    const old = WK; WK = { w: cur, s: 0 }; wkSave();
+    cloudReq('/lb/w' + old.w + '.json?orderBy=%22s%22&limitToLast=100').then(o => { const rank = 1 + Object.keys(o || {}).filter(k => k !== myCode() && (+o[k].s || 0) > old.s).length; wkPending = { rank, reward: wkReward(rank, old.s), s: old.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }).catch(() => {});
+    return;
+  }
   if (WK.s > 0){ const list = wkRivals(WK.w); const rank = 1 + list.filter(p => p.v > WK.s).length; wkPending = { rank, reward: wkReward(rank, WK.s), s: WK.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }
   WK = { w: cur, s: 0 }; wkSave();
 }
@@ -895,20 +938,22 @@ function askName(first){
   box.classList.add('on'); setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 120);
 }
 function saveName(){
-  const n = cleanName($('nm-in').value) || 'Oyuncu'; localStorage.setItem('prz2-name', n); localStorage.setItem('prz2-av', pickAv); $('nmbox').classList.remove('on'); if ($('prof').classList.contains('on')) openProf(); else openRank(rankKind);
+  const n = cleanName($('nm-in').value) || 'Oyuncu'; localStorage.setItem('prz2-name', n); localStorage.setItem('prz2-av', pickAv); $('nmbox').classList.remove('on'); cloudPush(); if ($('prof').classList.contains('on')) openProf(); else openRank(rankKind);
 }
 $('nm-ok').addEventListener('click', () => { ui(); saveName(); });
 $('nm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
 $('nm-skip').addEventListener('click', () => { ui(); if (!getName()) localStorage.setItem('prz2-name', 'Oyuncu'); $('nmbox').classList.remove('on'); if ($('prof').classList.contains('on')) openProf(); else openRank(rankKind); });
-function openRank(kind){
+function openRank(kind, fetched){
   rankKind = kind || rankKind; if (rankKind === 'lv') rankKind = 'wk'; wkRoll();
+  if (CLOUD && !fetched){ const k = rankKind; LIVE = null; cloudBoard(k).then(l => { LIVE = { kind: k, list: l }; }).catch(() => { LIVE = { kind: k, list: null }; }).then(() => { if ($('rank').classList.contains('on') && rankKind === k) openRank(k, true); }); }
+  const live = CLOUD && LIVE && LIVE.kind === rankKind && LIVE.list, loading = CLOUD && !fetched;
   const wk = rankKind === 'wk', mine = wk ? WK.s : best;
-  const list = wk ? wkRivals(weekId()) : rivals('en'); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
+  const list = loading ? [] : live ? LIVE.list.filter(p => p.id !== myCode()).map(p => Object.assign({}, p)) : (wk ? wkRivals(weekId()) : rivals('en')); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
   const fmt = v => v.toLocaleString('tr-TR');
   const myRank = list.findIndex(p => p.me) + 1, need = list[49] ? list[49].v : 0; list.forEach((p, i) => p.rk = i + 1); const meRow = list.find(p => p.me); const top = list.slice(0, 50);  list.length = 0; top.forEach(p => list.push(p));
   const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Sonsuz modda bu hafta yaptığın en yüksek skor sayılır. ${mine > 0 ? (myRank <= 50 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'İlk 50\'ye girmek için <b>' + fmt(need + 10) + '</b> puan gerek. Sıran: ' + myRank + '.') : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
 const rowH = p => `<div class="row${p.me ? ' me' : ''}"><div class="rk${p.rk < 4 ? ' m m' + p.rk : ''}">${p.rk}</div><div class="av" style="background:${avBg(p.me ? getAv() : p.c % AVS.length)}"><img src="${AVS[p.me ? getAv() : p.c % AVS.length]}" alt=""></div><div class="rn">${p.n.replace(/</g, '&lt;')}</div><div class="rv2">${fmt(p.v)}</div></div>`;
-  $('rlist').innerHTML = info + list.slice(0, 50).map(rowH).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>'; $('rme').innerHTML = myRank > 10 ? rowH(meRow) : '';
+  $('rlist').innerHTML = info + list.slice(0, 50).map(rowH).join('') + '<div class="rnote">' + (loading ? 'Sıralama yükleniyor…' : live ? 'Gerçek oyuncular · her hafta yenilenir' : CLOUD ? 'Bağlantı yok · örnek oyuncular gösteriliyor' : 'Örnek oyuncular · her hafta yenilenir') + '</div>'; $('rme').innerHTML = myRank > 10 ? rowH(meRow) : '';
   $('rprof').innerHTML = `<img src="${AVS[getAv()]}" alt="">`; $('rprof').style.background = avBg(getAv());
   document.querySelectorAll('#rank .tab').forEach(t => t.classList.toggle('on', t.dataset.k === rankKind)); showLayer('rank');
   if (!getName() && !$('nmbox').classList.contains('on')) askName(true); else if (wkPending) wkShowPending();
@@ -920,6 +965,8 @@ $('rlist').addEventListener('click', e => { if (e.target.closest('.row.me')) { u
 $('ranklink').addEventListener('click', () => { ui(); openRank('wk'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
+$('cd-no').addEventListener('click', () => { ui(); $('cdbox').classList.remove('on'); });
+$('cd-ok').addEventListener('click', () => { ui(); const b = $('cd-ok'); b.disabled = true; cloudRestore($('cd-in').value).then(() => { say('İlerleme geri yüklendi'); setTimeout(() => location.reload(), 700); }).catch(e => { b.disabled = false; say(e && e.message === 'kod' ? 'Kod 8 karakter olmalı' : 'Bu kodla kayıt bulunamadı'); }); });
 /* ---------- günlük hediye ---------- */
 const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"pw-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ui-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
@@ -961,7 +1008,7 @@ function renderSlots(){
 }
 function openPre(n, from){
   state = 'menu'; preN = clamp(n, 1, NLV); if (from) preFrom = from; const L = lvCfg(preN); PRE.sel = {};
-  $('p-t').innerHTML = 'Bölüm<span class="lvn">' + preN + '</span>'; $('p-d').className = 'pdiff d' + L.diff; $('p-d').querySelector('span').textContent = DIFFN[L.diff];
+  $('p-t').innerHTML = 'Bölüm<span class="lvn' + (preN > 9999 ? ' l5' : '') + '">' + preN + '</span>'; $('p-d').className = 'pdiff d' + L.diff; $('p-d').querySelector('span').textContent = DIFFN[L.diff];
   $('p-g').textContent = L.boss ? 'Patron' : L.goal; $('p-g').style.fontSize = ''; $('pre').classList.toggle('boss', !!L.boss);
   $('p-note').textContent = L.diff >= 2 ? 'Zor bir bölüm. Güçlendirici kullanmanı öneririz!' : L.tag ? 'Bu bölümde: ' + L.tag : '';
   renderSlots(); showLayer('pre');
@@ -1004,7 +1051,7 @@ function openMap(from){
     html += `<div class="chap"><span><b>${c + 1}.</b> ${worldName(c)}</span></div><div class="grid">`;
     for (let i = 1; i <= 10; i++){
       const n = c * 10 + i, s = LP.s[n] || 0, lock = n > LP.u, cur = n === u && !s;
-      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
+      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}${n > 9999 ? ' big5' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
     }
     html += '</div>';
   }
@@ -1138,8 +1185,9 @@ setInterval(() => { if (state !== 'play') { ['triple','shield'].forEach(k => { c
 function openProf(){
   const n = getName() || 'Oyuncu', a = getAv(), st = (() => { try { return JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) { return {}; } })();
   const box = (v, l, ic) => `<div class="pf-st"><img src="${ic}" alt=""><div class="pf-t"><b>${v}</b><span>${l}</span></div></div>`;
-  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString('tr-TR'), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div>`;
+  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString('tr-TR'), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div>${CLOUD ? `<div class="pf-cloud"><div class="pcl"><span>Oyuncu Kodun</span><b>${fmtCode(myCode())}</b></div><p>Telefon değiştirirsen bu kodla ilerlemeni ve sıralamanı geri getirirsin.</p><button class="pf-ed" id="pf-code">Kodla Geri Yükle</button></div>` : ''}`;
   $('pf-edit').addEventListener('click', () => { ui(); askName(false); });
+  if ($('pf-code')) $('pf-code').addEventListener('click', () => { ui(); $('cd-in').value = ''; $('cdbox').classList.add('on'); setTimeout(() => { try { $('cd-in').focus(); } catch (e) {} }, 120); });
   showLayer('prof');
 }
 $('proflink').addEventListener('click', () => { ui(); openProf(); });

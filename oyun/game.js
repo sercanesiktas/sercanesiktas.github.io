@@ -852,7 +852,7 @@ function rivals(kind){
 }
 
 /* ---------- bulut: gerçek sıralama + yedek (Firebase Realtime Database REST) ---------- */
-const CLOUD_DEFAULT = '';          // örn. 'https://prizma-xxxxx-default-rtdb.europe-west1.firebasedatabase.app'
+const CLOUD_DEFAULT = 'https://prizma-f2dae-default-rtdb.europe-west1.firebasedatabase.app';
 const CLOUD = (localStorage.getItem('prz2-cloud') || CLOUD_DEFAULT).replace(/\/+$/, '');
 const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function myCode(){ let c = localStorage.getItem('prz2-code'); if (!c || !/^[A-Z2-9]{8}$/.test(c)){ c = ''; for (let i = 0; i < 8; i++) c += CODE_CH[Math.floor(Math.random() * CODE_CH.length)]; localStorage.setItem('prz2-code', c); } return c; }
