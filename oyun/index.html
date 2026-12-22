@@ -866,9 +866,10 @@ body:has(.layer.on) .pw{display:none!important}
     <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
     <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
     <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
-    <button class="tb" id="endless"><img src="tl-inf.webp" alt=""><b>Sonsuz</b></button>
+    <button class="tb" id="shoplink"><img src="tl-shop.webp" alt=""><b>Mağaza</b></button>
     <button class="tb" id="giftlink"><span class="ni"><img src="tl-gift.webp" alt=""><i class="dot"></i></span><b>Hediye</b></button>
   </nav>
+<div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
@@ -1074,6 +1075,8 @@ body.playing #gtab{display:none !important}
 body:has(#menu:not(.on)) #gtab .tb.home{height:78px !important;background:linear-gradient(#5a42d8,#2c1c8a) !important;border-color:#ffd24a !important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25) !important;border-radius:16px !important}
 body:has(#menu:not(.on)) #gtab .tb.home img{width:40px !important;height:40px !important}
 body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;background:linear-gradient(#8a55ff,#4a28b8) !important;border-color:#fff3a6 !important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35) !important;border-radius:18px !important}
+
+.mode2{background:linear-gradient(#8a7bff,#4a3ad0) !important;border-color:#fff3a6 !important}
 </style>
 </body>
 </html>

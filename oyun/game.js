@@ -963,20 +963,23 @@ function openMap(from){
   box.innerHTML = html; $('mst').textContent = `${totalStars()}/${NLV * 3}`; showLayer('map'); box.scrollTop = 0;
   const cur = box.querySelector('.cur'); if (cur && cur.offsetTop > 420) box.scrollTop = cur.offsetTop - 260;
 }
-function tabCur(){ const m = { maplink: 'map', ranklink: 'rank', giftlink: 'gift', homelink: 'menu' }; for (const k in m) $(k).classList.toggle('cur', $(m[k]).classList.contains('on')); }
+function tabCur(){ const m = { maplink: 'map', ranklink: 'rank', giftlink: 'gift', homelink: 'menu', shoplink: 'shop' }; for (const k in m) $(k).classList.toggle('cur', $(m[k]).classList.contains('on')); }
 new MutationObserver(tabCur).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 function showLayer(id){ coinGo();  for (const l of ['map', 'rank', 'gift', 'pre', 'shop']) $(l).classList.toggle('on', l === id); $('menu').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); }
 function toMenu(){ coinGo(); $('pre').classList.remove('on'); $('map').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on'); $('shop').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); $('menu').classList.add('on'); mode = 'endless'; LV = null; lvlUI(); document.body.classList.remove('playing'); state = 'menu'; reset(); state = 'menu'; refreshMenu(); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; $('snd').classList.remove('on'); setMusic(); }
 $('mscroll').addEventListener('click', e => { const m = e.target.closest('.mmore'); if (m){ ui(); openMap(+m.dataset.w); return; } const b = e.target.closest('.node'); if (b && !b.classList.contains('lock')){ ui(); openPre(+b.dataset.n, 'map'); } });
 $('mback').addEventListener('click', () => { ui(); toMenu(); });
 $('maplink').addEventListener('click', () => { ui(); openMap(); });
-$('endless').addEventListener('click', () => { ui(); startEndless(); });
+$('shoplink').addEventListener('click', () => { ui(); openShop(); });
+$('mode-lv').addEventListener('click', () => { ui(); $('modebox').classList.remove('on'); openPre(Math.min(NLV, LP.u), 'menu'); });
+$('mode-en').addEventListener('click', () => { ui(); $('modebox').classList.remove('on'); startEndless(); });
+$('mode-x').addEventListener('click', () => { ui(); $('modebox').classList.remove('on'); });
 $('tomap').addEventListener('click', () => { ui(); $('over').classList.remove('on'); state = 'menu'; openMap(); });
 $('wmap').addEventListener('click', () => { ui(); $('win').classList.remove('on'); state = 'menu'; openMap(); });
 $('wagain').addEventListener('click', () => { ui(); openPre(curLv, 'map'); });
 let adTick = 0; function maybeInterstitial(){ if (noAds()) return; const c = window.PRIZMA_ADS_CFG; if (c && window.PrizmaAds && window.PrizmaAds.interstitial && ++adTick % c.interstitialEvery === 0) window.PrizmaAds.interstitial(); }
 $('next').addEventListener('click', () => { ui(); maybeInterstitial(); if (curLv >= NLV){ $('win').classList.remove('on'); state = 'menu'; openMap(); } else openPre(curLv + 1, 'map'); });
-$('play').addEventListener('click', () => { ui(); openPre(Math.min(NLV, LP.u), 'menu'); });
+$('play').addEventListener('click', () => { ui(); $('mode-lv').textContent = 'Bölüm ' + Math.min(NLV, LP.u); $('modebox').classList.add('on'); });
 $('again').addEventListener('click', () => { maybeInterstitial(); if (mode === 'level') openPre(curLv, 'map'); else start(); });
 $('rv-yes').addEventListener('click', acceptRevive); $('rv-no').addEventListener('click', declineRevive);
 let overAt = 0; const _so = showOver; showOver = function(){ _so(); overAt = performance.now(); };
