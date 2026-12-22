@@ -1732,6 +1732,19 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 
 #buybox .buygc.buycard{padding:0 18px 16px !important}
 #buybox .buygc .gb{padding:0 !important}
+
+/* satin alma butonlari: profesyonel, buyuk, ikon rozetli */
+#buybox .gb .primary{height:64px !important;border-radius:22px !important;font-size:23px !important;display:flex !important;align-items:center;justify-content:center;padding:0 16px 0 64px !important;gap:0 !important}
+#buybox .gb .primary>span:not(.bi){width:auto !important;font:400 23px "Paytone One",Baloo,sans-serif !important;line-height:1 !important;padding-top:3px !important;letter-spacing:.2px;white-space:nowrap}
+#buybox .gb .primary b,#buybox .gb .primary #buy-p{font:400 26px "Paytone One",Baloo,sans-serif !important;padding:0 !important}
+#buybox .gb .buyad>.bi{position:absolute !important;left:14px !important;top:50% !important;transform:translateY(-50%) !important;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.22);box-shadow:inset 0 2px 0 rgba(255,255,255,.25);font-size:0 !important;display:block}
+#buybox .gb .buyad>.bi::before{content:"";position:absolute;left:15px;top:11px;border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+#buybox .gb .buycoin>img{position:absolute !important;left:12px !important;top:50% !important;transform:translateY(-50%) !important;width:42px !important;height:42px !important}
+#buybox .gb .primary{margin-bottom:12px !important}
+#buybox .gb .primary.gone{display:none !important}
+#buybox .gb .buyad:not(.gone){display:flex !important}
+#buybox .gb .buyad>.bi{background:rgba(0,40,0,.3) !important}
+#buybox .gb .ghost{font:400 20px "Paytone One",Baloo,sans-serif !important;height:52px !important;padding-top:3px !important}
 </style>
 </body>
 </html>
