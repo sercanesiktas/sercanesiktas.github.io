@@ -92,9 +92,9 @@ function lvCfg(n){
   const boss = n % 5 === 0, w = Math.floor((n - 1) / 10), r = mb(n * 2654435761 >>> 0), ramp = 1 - Math.exp(-n / 45), mod = n >= 6 && !boss ? 1 + Math.floor(r() * 5) : 0, lap = (n - 1) % 10;
   const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.1, 1.24, 1.42][diff] * (1 + .22 * late);
   return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : Math.round((10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3) * .88),
-    spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm * .82, gap: Math.max(.38, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm * 1.2,
-    brute: n >= 3 ? Math.min(.45, (.08 + .28 * ramp) * (mod === 3 ? 1.6 : 1) + diff * .02) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
-    rows: n >= 2, rowGap: Math.max(4.2, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.25, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (16 + 38 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.35 : 1) * (tenth ? 1.5 : 1.15) * .85 };
+    spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm * .76, gap: Math.max(.42, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm * 1.32,
+    brute: n >= 3 ? Math.min(.4, (.07 + .24 * ramp) * (mod === 3 ? 1.5 : 1) + diff * .015) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
+    rows: n >= 2, rowGap: Math.max(4.6, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.38, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (14 + 34 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.3 : 1) * (tenth ? 1.5 : 1.15) * .85 };
 }
 let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
 let aim = { x: 0, y: 0 }, ang = 0, beams = [], tier = 1, pickups = [], en = 1, overheat = false, firing = true, fireK = 1;
@@ -677,8 +677,12 @@ function drawEnemies(){
       ctx.fillStyle = g; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
     }
     if (e.max > 1){
-      const sz = e.type === 'boss' ? e.r * .8 : e.r * .95; ctx.font = `800 ${sz*1.12}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const ny = e.y + sz * .035, tx = String(Math.ceil(e.hp)); ctx.lineJoin = 'round'; ctx.lineWidth = sz * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a'; ctx.strokeText(tx, e.x, ny + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, e.x, ny + 2.4 * S); ctx.strokeText(tx, e.x, ny); ctx.fillStyle = '#fff'; ctx.fillText(tx, e.x, ny);
+      const tx = String(Math.ceil(e.hp)), dd = e.r * 2.45; let f = e.type === 'boss' ? e.r * .74 : e.r * 1.02;
+      ctx.font = `800 ${f}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      let m = ctx.measureText(tx); const wmax = dd * (e.type === 'boss' ? .46 : .42); if (m.width > wmax){ f *= wmax / m.width; ctx.font = `800 ${f}px Baloo, Rubik, system-ui`; m = ctx.measureText(tx); }
+      const tx0 = e.x - ((m.actualBoundingBoxRight || m.width / 2) - (m.actualBoundingBoxLeft || m.width / 2)) / 2, ty0 = e.y + ((m.actualBoundingBoxAscent || f * .36) - (m.actualBoundingBoxDescent || 0)) / 2;
+      ctx.lineJoin = 'round'; ctx.lineWidth = f * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a';
+      ctx.strokeText(tx, tx0, ty0 + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, tx0, ty0 + 2.4 * S); ctx.strokeText(tx, tx0, ty0); ctx.fillStyle = '#fff'; ctx.fillText(tx, tx0, ty0);
     }
     ctx.restore();
   }
