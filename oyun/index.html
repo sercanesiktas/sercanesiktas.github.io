@@ -1066,6 +1066,14 @@ body.playing #gtab{display:none !important}
 #rme .row{position:relative !important;bottom:auto !important;top:auto !important;margin:0 !important}
 #rme:empty{display:none}
 .row.me{position:relative !important;top:auto !important;bottom:auto !important}
+
+/* alt cubuk: secili sekme one cikar, ana sayfa diger sayfalarda normal hizada */
+#map.on,#rank.on,#shop.on{padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important}
+#rme{padding:0 18px !important}
+#rme .row{margin:0 !important;border-radius:18px 18px 0 0 !important;border-bottom-width:0 !important;box-shadow:0 -4px 12px rgba(0,0,30,.35) !important}
+body:has(#menu:not(.on)) #gtab .tb.home{height:78px !important;background:linear-gradient(#5a42d8,#2c1c8a) !important;border-color:#ffd24a !important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25) !important;border-radius:16px !important}
+body:has(#menu:not(.on)) #gtab .tb.home img{width:40px !important;height:40px !important}
+body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;background:linear-gradient(#8a55ff,#4a28b8) !important;border-color:#fff3a6 !important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35) !important;border-radius:18px !important}
 </style>
 </body>
 </html>
