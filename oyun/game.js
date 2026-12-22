@@ -921,7 +921,7 @@ const SLOTS = [['triple', 'Üçlü Işın', 'pw-beam.webp'], ['shield', 'Kalkan'
 const PRICE = { triple: 30, shield: 30, revive: 40 };
 function renderSlots(){
   $('p-slots').innerHTML = SLOTS.map(([k, nm, ic]) => { const c = GIFT.t[k] || 0;
-    return `<button class="slot${PRE.sel[k] ? ' sel' : ''}" data-k="${k}"><div class="tile"><img src="${ic}" alt="">${c > 0 ? `<span class="bdg">${c}</span>` : '<span class="bdg pl"><img src="ic-plus.webp" alt=""></span>'}</div><div class="nm">${nm}</div>${c > 0 ? '' : adLeft(k) ? '<div class="pr free">Ücretsiz ▶</div>' : `<div class="pr"><img src="ui-coin.svg" alt="">${PRICE[k]}</div>`}</button>`; }).join('');
+    return `<button class="slot${PRE.sel[k] ? ' sel' : ''}" data-k="${k}"><div class="tile"><img src="${ic}" alt="">${c > 0 ? `<span class="bdg">${c}</span>` : '<span class="bdg pl"><img src="ic-plus.webp" alt=""></span>'}</div><div class="nm">${nm}</div>${c > 0 ? '' : adLeft(k) ? '<div class="pr free"><span>Ücretsiz</span></div>' : `<div class="pr"><img src="ui-coin.svg" alt="">${PRICE[k]}</div>`}</button>`; }).join('');
 }
 function openPre(n, from){
   state = 'menu'; preN = clamp(n, 1, NLV); if (from) preFrom = from; const L = lvCfg(preN); PRE.sel = {};
