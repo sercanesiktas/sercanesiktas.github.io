@@ -8,16 +8,11 @@
     "icon": "./assets/icon.png",
     "scheme": "prizma",
     "backgroundColor": "#0b0830",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0b0830"
-    },
     "ios": {
       "bundleIdentifier": "app.hayalai.prizma",
       "appleTeamId": "64DALS68Z9",
       "supportsTablet": false,
-      "buildNumber": "17",
+      "buildNumber": "18",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -31,7 +26,7 @@
     },
     "android": {
       "package": "app.hayalai.prizma",
-      "versionCode": 17,
+      "versionCode": 18,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -51,6 +46,15 @@
       }
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#0b0830"
+        }
+      ],
       "expo-asset",
       "./eklentiler/yerel-imza",
       [
