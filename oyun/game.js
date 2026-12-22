@@ -386,7 +386,7 @@ function updatePickups(dt){          // düşen güçlendirici: hızla iner, yer
 const PKG = { heart: ['#ff7a8e', '#e11d48', '#7a0a26'], bolt: ['#9af0ff', '#1ab6ee', '#0a5a9a'], tri: ['#ffe58a', '#ffb300', '#a86200'] };
 const PKI = new Image(); let pkiOK = false; PKI.onload = () => { pkiOK = true; }; PKI.src = 'pick.webp'; const PKX = { bolt: 0, heart: 1, tri: 2 };
 function drawPickups(){
-  for (const p of pickups){ const [c] = PKT[p.ty], [c1, c2, c3] = PKG[p.ty], r = 25 * S * (1 + Math.sin(t * 5 + p.ph) * .05), fade = 1;
+  for (const p of pickups){ const [c] = PKT[p.ty], [c1, c2, c3] = PKG[p.ty], r = 14 * S * (1 + Math.sin(t * 5 + p.ph) * .05), fade = 1;
     ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = Math.min(1, fade + .3);
     ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(0, 0, r * .5, 0, 0, r * 2.6); g.addColorStop(0, c + "33"); g.addColorStop(1, c + "00"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.1, 0, TAU); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
     if (pkiOK){ ctx.shadowColor = 'rgba(0,0,40,.5)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S; const d = r * 3.1; ctx.drawImage(PKI, PKX[p.ty] * 192, 0, 192, 192, -d / 2, -d / 2, d, d); ctx.restore(); continue; }
