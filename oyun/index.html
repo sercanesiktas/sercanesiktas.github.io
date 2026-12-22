@@ -1428,6 +1428,23 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #splash img{width:min(76vw,310px) !important;filter:drop-shadow(0 0 28px rgba(120,160,255,.45)) !important}
 #menu .mark{width:min(62vw,236px) !important;margin:0 auto 8px !important}
 #menu .mark img{filter:drop-shadow(0 8px 16px rgba(10,10,80,.6)) !important}
+
+/* logo animasyonu: gokkusagi isigi + yuzme + parlama */
+@keyframes rgl{0%{filter:drop-shadow(0 0 16px #ff3d6a) drop-shadow(0 0 34px rgba(255,61,106,.45))}17%{filter:drop-shadow(0 0 16px #ff9a2e) drop-shadow(0 0 34px rgba(255,154,46,.45))}34%{filter:drop-shadow(0 0 16px #ffe23a) drop-shadow(0 0 34px rgba(255,226,58,.4))}50%{filter:drop-shadow(0 0 16px #3fe05a) drop-shadow(0 0 34px rgba(63,224,90,.4))}67%{filter:drop-shadow(0 0 16px #35c8ff) drop-shadow(0 0 34px rgba(53,200,255,.45))}84%{filter:drop-shadow(0 0 16px #8a63ff) drop-shadow(0 0 34px rgba(138,99,255,.45))}100%{filter:drop-shadow(0 0 16px #ff3d6a) drop-shadow(0 0 34px rgba(255,61,106,.45))}}
+@keyframes lgf{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.025)}}
+@keyframes lgs{to{transform:rotate(360deg)}}
+@keyframes lgp{0%,100%{opacity:.35}50%{opacity:.7}}
+#splash img,#menu .mark img{animation:lgf 3.2s ease-in-out infinite,rgl 6s linear infinite !important}
+#menu .mark{position:relative;width:min(52vw,200px) !important;margin:2px auto 10px !important}
+#menu .mark::before{content:"";position:absolute;left:6%;top:6%;width:88%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ff3d6a,#ff9a2e,#ffe23a,#3fe05a,#35c8ff,#8a63ff,#ff3d6a);filter:blur(22px);animation:lgs 7s linear infinite,lgp 3.2s ease-in-out infinite;z-index:0}
+#menu .mark img{position:relative !important;z-index:1}
+#splash img{width:min(72vw,290px) !important}
+
+#menu .mark img{position:relative !important;left:0 !important;top:0 !important;margin:0 !important;width:100% !important;height:auto !important;display:block !important;z-index:1}
+#menu .mark::before{left:8% !important;top:8% !important;width:84% !important;height:84% !important;aspect-ratio:auto !important}
+
+#menu .mark::before{left:-7% !important;top:-7% !important;width:114% !important;height:114% !important;filter:blur(16px) !important}
+@keyframes lgp{0%,100%{opacity:.5}50%{opacity:.95}}
 </style>
 </body>
 </html>
