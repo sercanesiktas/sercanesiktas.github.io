@@ -908,8 +908,10 @@ body:has(.layer.on) .pw{display:none!important}
 <section id="pre" class="layer">
   <div class="pcard">
     <div class="pt"><h2 id="p-t">Bölüm 1</h2><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
-    <div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div>
-    <div class="ptag"><small>Hedef</small><b id="p-g">55</b></div>
+    <div class="pdr">
+      <div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div>
+  <div class="ptag"><small>Hedef</small><b id="p-g">55</b></div>
+    </div>
     <div class="pbody">
       <div class="ph">Güçlendirici Seç:</div>
       <div class="slots" id="p-slots"></div>
@@ -1135,6 +1137,21 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #pre .prow{margin:8px 0 !important}
 #pre #p-go{height:50px !important}
 }
+
+/* hedef etiketi: capraz, kartin icinde */
+#pre .pdr{position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;margin:4px 0 10px}
+#pre .pdr .pdiff{margin:0 !important}
+#pre .pdr .ptag{position:absolute !important;left:2px !important;right:auto !important;top:50% !important;margin:0 !important;width:84px !important;display:block !important;
+  transform:translateY(-50%) rotate(-7deg) !important;padding:6px 0 8px !important;border-radius:14px !important;text-align:center;
+  background:linear-gradient(#2f58b8,#16296a) !important;border:3px solid #ffc933 !important;box-shadow:0 0 0 2px #6e3b00,0 4px 0 2px #6e3b00,inset 0 2px 0 rgba(255,255,255,.25) !important}
+#pre .pdr .ptag small{display:block !important;font-size:11px !important;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ff;line-height:1}
+#pre .pdr .ptag b{display:block !important;font-size:21px !important;line-height:1.1 !important;margin-top:3px;padding:0 !important;color:#ffd23a;white-space:nowrap}
+@media (max-width:359px){#pre .pdr .pdiff .ic-warn{display:none}}
+
+#pre .pdr .pdiff .ic-warn{display:none !important}
+#pre .pdr .ptag{width:92px !important;left:0 !important;transform:translateY(-50%) rotate(-6deg) !important}
+#pre .pdr .ptag b{font-size:18px !important}
+#pre .pdr .pdiff{padding-left:0 !important;font-size:30px !important}
 </style>
 </body>
 </html>
