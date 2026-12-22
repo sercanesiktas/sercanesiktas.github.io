@@ -909,8 +909,8 @@ body:has(.layer.on) .pw{display:none!important}
   <div class="pcard">
     <div class="pt"><h2 id="p-t">Bölüm 1</h2><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
     <div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div>
+    <div class="ptag"><small>Hedef</small><b id="p-g">55</b></div>
     <div class="pbody">
-      <div class="ptag"><small>Hedef</small><b id="p-g">55</b></div>
       <div class="ph">Güçlendirici Seç:</div>
       <div class="slots" id="p-slots"></div>
       <div class="pnote" id="p-note"></div>
@@ -1060,7 +1060,7 @@ body:has(.layer.on) .pw{display:none!important}
 
 /* global alt bar */
 #gtab{position:fixed !important;z-index:40;display:none !important}
-body:has(#menu.on,#map.on,#rank.on,#gift.on,#shop.on,#pre.on,#prof.on) #gtab{display:flex !important}
+body:has(#menu.on,#map.on,#rank.on,#gift.on,#shop.on,#prof.on) #gtab{display:flex !important}
 body.playing #gtab{display:none !important}
 #map.on,#rank.on,#shop.on{padding-bottom:calc(102px + env(safe-area-inset-bottom));box-sizing:border-box}
 #gtab .tb.cur{background:linear-gradient(#8a55ff,#4a28b8) !important;border-color:#fff3a6 !important}
@@ -1098,6 +1098,43 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 .pf-st b{font:400 24px var(--hf,Baloo,Rubik),sans-serif;color:#ffd24a;text-shadow:0 2px 0 rgba(0,0,40,.6)}
 .pf-st span{font:700 12px Rubik,sans-serif;color:#cfc8ff}
 .shc.gf{border-color:#ffd45e}
+
+/* --- bolum baslangic karti: temiz duzen --- */
+#pre .pcard{display:flex;flex-direction:column;align-items:stretch;padding-left:18px !important;padding-right:18px !important}
+#pre .pt{position:relative;display:flex;justify-content:center;align-items:center;min-height:56px}
+#pre .pt h2{margin:0 !important;padding:6px 0 0 !important;font-size:34px !important;text-align:center;flex:none !important}
+#pre .pclose{position:absolute !important;right:-6px !important;top:-14px !important;width:42px !important;height:42px !important}
+#pre .pdiff{margin:6px 0 8px !important;font-size:28px !important;gap:12px !important;padding-top:2px}
+#pre .pdiff .ic-warn{width:28px !important;height:28px !important;margin-top:-3px}
+#pre .ptag{position:static !important;transform:none !important;width:auto !important;align-self:center;display:flex !important;align-items:baseline;gap:8px;padding:5px 18px 7px !important;margin:0 0 14px;border-width:3px !important;border-radius:999px !important;box-shadow:0 3px 0 #6e3b00 !important}
+#pre .ptag small{display:inline !important;font-size:13px !important;letter-spacing:.04em}
+#pre .ptag b{display:inline !important;font-size:22px !important;padding:0 !important;line-height:1 !important}
+#pre .pbody{padding:14px 10px 12px !important}
+#pre .ph{font-size:22px !important;margin:0 0 12px !important;text-align:center}
+#pre .slots{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px !important;padding:0 !important;justify-items:center}
+#pre .slot{width:100% !important;max-width:96px}
+#pre .slot .tile{width:76px !important;height:76px !important;margin:0 auto !important}
+#pre .slot .nm{margin-top:10px !important;font-size:12.5px !important}
+#pre .slot .pr{margin-top:3px !important}
+#pre .pnote{font-size:13px !important;margin-top:10px !important}
+#pre .prow{display:flex !important;gap:10px;justify-content:center;margin:14px 0 14px !important}
+#pre .prow>*{flex:1 1 0 !important;min-width:0;width:auto !important;margin:0 !important;justify-content:center}
+#pre .pcard .hrt{margin:0 !important;position:static !important}
+#pre #p-go{width:100% !important;margin:0 !important}
+
+@media (max-height:720px){
+#pre{padding:12px !important}
+#pre .pt{min-height:44px}#pre .pt h2{font-size:28px !important}
+#pre .pdiff{margin:2px 0 4px !important;font-size:24px !important}
+#pre .ptag{margin-bottom:8px !important;padding:3px 16px 5px !important}
+#pre .pbody{padding:10px 8px 8px !important}
+#pre .ph{font-size:19px !important;margin-bottom:8px !important}
+#pre .slot .tile{width:66px !important;height:66px !important}
+#pre .slot .nm{margin-top:7px !important}
+#pre .pnote{margin-top:6px !important;font-size:12px !important}
+#pre .prow{margin:8px 0 !important}
+#pre #p-go{height:50px !important}
+}
 </style>
 </body>
 </html>
