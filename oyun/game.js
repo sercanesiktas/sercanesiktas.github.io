@@ -869,9 +869,9 @@ function openRank(kind){
   const wk = rankKind === 'wk', mine = wk ? WK.s : best;
   const list = wk ? wkRivals(weekId()) : rivals('en'); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
   const fmt = v => v.toLocaleString('tr-TR');
-  const myRank = list.findIndex(p => p.me) + 1, need = list[49] ? list[49].v : 0; list.forEach((p, i) => p.rk = i + 1); const meRow = list.find(p => p.me); const top = list.slice(0, 50); if (myRank > 50) top.push(meRow); list.length = 0; top.forEach(p => list.push(p));
+  const myRank = list.findIndex(p => p.me) + 1, need = list[49] ? list[49].v : 0; list.forEach((p, i) => p.rk = i + 1); const meRow = list.find(p => p.me); const top = list.slice(0, 50); if (myRank > 50) top.push(meRow); if (myRank <= 10 && meRow) meRow.top10 = true; list.length = 0; top.forEach(p => list.push(p));
   const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Sonsuz modda bu hafta yaptığın en yüksek skor sayılır. ${mine > 0 ? (myRank <= 50 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'İlk 50\'ye girmek için <b>' + fmt(need + 10) + '</b> puan gerek. Sıran: ' + myRank + '.') : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
-  $('rlist').innerHTML = info + list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${p.rk < 4 ? ' m m' + p.rk : ''}">${p.rk}</div><div class="av" style="background:${avBg(p.me ? getAv() : p.c % AVS.length)}"><img src="${AVS[p.me ? getAv() : p.c % AVS.length]}" alt=""></div><div class="rn">${p.n.replace(/</g, '&lt;')}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
+  $('rlist').innerHTML = info + list.map((p, i) => `<div class="row${p.me ? ' me' : ''}${p.top10 ? ' t10' : ''}"><div class="rk${p.rk < 4 ? ' m m' + p.rk : ''}">${p.rk}</div><div class="av" style="background:${avBg(p.me ? getAv() : p.c % AVS.length)}"><img src="${AVS[p.me ? getAv() : p.c % AVS.length]}" alt=""></div><div class="rn">${p.n.replace(/</g, '&lt;')}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
   $('rprof').innerHTML = `<img src="${AVS[getAv()]}" alt="">`; $('rprof').style.background = avBg(getAv());
   document.querySelectorAll('#rank .tab').forEach(t => t.classList.toggle('on', t.dataset.k === rankKind)); showLayer('rank');
   if (!getName() && !$('nmbox').classList.contains('on')) askName(true); else if (wkPending) wkShowPending();
@@ -961,6 +961,8 @@ function openMap(from){
   box.innerHTML = html; $('mst').textContent = `${totalStars()}/${NLV * 3}`; showLayer('map'); box.scrollTop = 0;
   const cur = box.querySelector('.cur'); if (cur && cur.offsetTop > 420) box.scrollTop = cur.offsetTop - 260;
 }
+function tabCur(){ const m = { maplink: 'map', ranklink: 'rank', giftlink: 'gift', homelink: 'menu' }; for (const k in m) $(k).classList.toggle('cur', $(m[k]).classList.contains('on')); }
+new MutationObserver(tabCur).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 function showLayer(id){ coinGo();  for (const l of ['map', 'rank', 'gift', 'pre', 'shop']) $(l).classList.toggle('on', l === id); $('menu').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); }
 function toMenu(){ coinGo(); $('pre').classList.remove('on'); $('map').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on'); $('shop').classList.remove('on'); $('win').classList.remove('on'); $('over').classList.remove('on'); $('menu').classList.add('on'); mode = 'endless'; LV = null; lvlUI(); document.body.classList.remove('playing'); state = 'menu'; reset(); state = 'menu'; refreshMenu(); $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; $('snd').classList.remove('on'); setMusic(); }
 $('mscroll').addEventListener('click', e => { const m = e.target.closest('.mmore'); if (m){ ui(); openMap(+m.dataset.w); return; } const b = e.target.closest('.node'); if (b && !b.classList.contains('lock')){ ui(); openPre(+b.dataset.n, 'map'); } });
@@ -1020,7 +1022,7 @@ window.__p = { startLevel, get LP(){ return LP; }, get mode(){ return mode; }, g
 $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
 syncNoAds();
 $('msnd').addEventListener('click', () => $('snd').click());
-$('homelink').addEventListener('click', ui);
+$('homelink').addEventListener('click', () => { ui(); if (!$('menu').classList.contains('on')) toMenu(); });
 $('rquest').addEventListener('click', () => { ui(); say(questText()); });
 setSnd();
 

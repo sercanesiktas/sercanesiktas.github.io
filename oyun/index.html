@@ -669,9 +669,9 @@ body:has(#menu.on) #snd{display:none!important}
 #menu .hrt{left:12px!important}
 #noadsbtn{margin:0!important;display:flex!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:70px!important;font:inherit!important}
 #cont,#quest{display:none!important}
-#menu .tabbar .tb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;min-width:0!important;margin:0!important;height:100%!important;font-size:14px!important}
-#menu .tabbar .tb+.tb{border-left:2px solid rgba(255,255,255,.1)!important}
-#menu .tabbar .tb.home{background:linear-gradient(#7c3ed6,#3b1a86)!important;border:4px solid #ffd24a!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;margin-top:-18px!important;height:calc(100% + 18px)!important;box-shadow:0 -4px 14px rgba(255,210,74,.25)!important}
+.tabbar .tb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;min-width:0!important;margin:0!important;height:100%!important;font-size:14px!important}
+.tabbar .tb+.tb{border-left:2px solid rgba(255,255,255,.1)!important}
+.tabbar .tb.home{background:linear-gradient(#7c3ed6,#3b1a86)!important;border:4px solid #ffd24a!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;margin-top:-18px!important;height:calc(100% + 18px)!important;box-shadow:0 -4px 14px rgba(255,210,74,.25)!important}
 #menu .wm{font-size:60px!important;letter-spacing:.1em!important}
 /* v95 kucuk ekran uyumu */
 :root{--ri:clamp(44px,7.3vh,62px)}
@@ -796,9 +796,9 @@ body:has(#menu.on) #snd{display:none!important}
 .coinchip i{cursor:pointer}
 /* v121 alt cubuk: cerceveli butonlar */
 .tabbar{height:calc(100px + env(safe-area-inset-bottom))!important;padding:0 6px calc(10px + env(safe-area-inset-bottom))!important;gap:6px!important;align-items:flex-end!important;background:linear-gradient(#3a1a80,#1c0c52)!important}
-#menu .tabbar .tb{flex:1 1 0!important;height:78px!important;margin:0!important;border:3px solid #ffd24a!important;border-radius:16px!important;background:linear-gradient(#5a42d8,#2c1c8a)!important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25)!important;padding:4px 0 5px!important;justify-content:center!important;gap:1px!important}
-#menu .tabbar .tb+.tb{border-left:3px solid #ffd24a!important}
-#menu .tabbar .tb.home{height:94px!important;margin-top:0!important;background:linear-gradient(#8a55ff,#4a28b8)!important;border-color:#fff3a6!important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35)!important;border-radius:18px!important}
+.tabbar .tb{flex:1 1 0!important;height:78px!important;margin:0!important;border:3px solid #ffd24a!important;border-radius:16px!important;background:linear-gradient(#5a42d8,#2c1c8a)!important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25)!important;padding:4px 0 5px!important;justify-content:center!important;gap:1px!important}
+.tabbar .tb+.tb{border-left:3px solid #ffd24a!important}
+.tabbar .tb.home{height:94px!important;margin-top:0!important;background:linear-gradient(#8a55ff,#4a28b8)!important;border-color:#fff3a6!important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35)!important;border-radius:18px!important}
 .tb b{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:11.5px!important;max-width:none!important;line-height:1.2!important}
 .tb img,.tb .ni,.tb .ni img{width:44px!important;height:44px!important}
 .tb.home img{width:54px!important;height:54px!important}
@@ -858,17 +858,17 @@ body:has(.layer.on) .pw{display:none!important}
     <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
     <button class="rbn" id="msnd" aria-label="Ses"><img src="tl-snd.webp" alt=""><span class="lb">Ses</span></button>
   </div>
-  <nav class="tabbar">
+  <small id="cont" hidden></small>
+  <small id="quest" class="quest" hidden></small>
+</section>
+
+  <nav class="tabbar" id="gtab">
     <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
     <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
     <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
     <button class="tb" id="endless"><img src="tl-inf.webp" alt=""><b>Sonsuz</b></button>
     <button class="tb" id="giftlink"><span class="ni"><img src="tl-gift.webp" alt=""><i class="dot"></i></span><b>Hediye</b></button>
   </nav>
-  <small id="cont" hidden></small>
-  <small id="quest" class="quest" hidden></small>
-</section>
-
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
@@ -987,8 +987,8 @@ body:has(.layer.on) .pw{display:none!important}
 /* baslik */
 #menu .wm{font-size:clamp(40px,6.8vh,54px) !important;letter-spacing:.1em !important}
 /* ALT MENU: orijinal gorunum, sadece yazilar bir tik kucuk */
-.tb b,#menu .tabbar .tb b{font-size:11.5px !important;padding:4px 6px 2px !important;border-width:1.5px !important;white-space:nowrap}
-.tb.home b,#menu .tabbar .tb.home b{font-size:11.5px !important}
+.tb b,.tabbar .tb b{font-size:11.5px !important;padding:4px 6px 2px !important;border-width:1.5px !important;white-space:nowrap}
+.tb.home b,.tabbar .tb.home b{font-size:11.5px !important}
 .tb{gap:3px !important}
 
 /* --- Bolumler sayfasi --- */
@@ -1050,6 +1050,16 @@ body:has(.layer.on) .pw{display:none!important}
 
 .rprof{width:46px;height:46px;border-radius:50%;border:3px solid #ffd45e;box-shadow:0 3px 0 #6e3b00;display:grid;place-items:center;padding:0;margin-left:auto;position:relative;z-index:2}
 .rprof img{width:62%;height:62%;object-fit:contain;pointer-events:none}
+
+/* global alt bar */
+#gtab{position:fixed !important;z-index:40;display:none !important}
+body:has(#menu.on,#map.on,#rank.on,#gift.on,#shop.on,#pre.on) #gtab{display:flex !important}
+body.playing #gtab{display:none !important}
+#map.on,#rank.on,#shop.on{padding-bottom:calc(102px + env(safe-area-inset-bottom));box-sizing:border-box}
+#gtab .tb.cur{background:linear-gradient(#8a55ff,#4a28b8) !important;border-color:#fff3a6 !important}
+
+.row.me.t10{position:relative !important;bottom:auto !important;top:auto !important}
+.row.me:not(.t10){bottom:4px !important}
 </style>
 </body>
 </html>
