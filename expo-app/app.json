@@ -3,7 +3,7 @@
     "owner": "sercanesiktas",
     "name": "Prizma",
     "slug": "prizma",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "prizma",
