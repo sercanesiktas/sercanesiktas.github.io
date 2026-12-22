@@ -1254,6 +1254,20 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #pre .pt{padding:16px 0 16px !important;align-items:center !important}
 #pre .pt h2{padding:0 !important;margin:0 !important;line-height:1.1 !important;align-self:center}
 #pre .pt .pdiff{margin:0 0 0 12px !important;align-self:center}
+
+/* baslik: diger sayfalardaki baslik stili */
+#pre .pt h2{font-size:clamp(26px,8.2vw,32px) !important;line-height:1.1 !important;padding:2px 0 0 !important;margin:0 !important;white-space:nowrap}
+
+#pre .pt{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important}
+@media (max-width:380px){#pre .pt h2{font-size:25px !important}#pre .pt .pdiff{font-size:13px !important;padding:3px 8px 5px !important;margin-left:8px !important}}
+
+/* Bolum + altin sayi rozeti */
+#pre .pt h2{display:flex !important;align-items:center;gap:8px}
+#pre .pt h2 .lvn{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:2px 10px 0;box-sizing:border-box;border-radius:999px;
+  font:400 24px/1 var(--hf,Baloo,Rubik),sans-serif;color:#5a2a00;text-shadow:0 1.5px 0 rgba(255,255,255,.55) !important;
+  background:linear-gradient(#fff6b0,#ffc933 55%,#f08a10);border:3px solid #fff3a6;box-shadow:0 0 0 2px #6e3b00,0 3px 0 2px #6e3b00,inset 0 -3px 0 rgba(160,80,0,.35)}
+
+@media (max-width:380px){#pre .pt h2{font-size:22px !important;gap:6px}#pre .pt h2 .lvn{min-width:34px;height:34px;font-size:20px;padding:2px 8px 0}#pre .pt .pdiff{font-size:12.5px !important;margin-left:4px !important;padding:3px 7px 5px !important}}
 </style>
 </body>
 </html>
