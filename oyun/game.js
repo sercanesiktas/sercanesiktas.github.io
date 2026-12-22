@@ -91,10 +91,10 @@ const MODS = [null, 'Hızlı Dalga', 'Kristal Yağmuru', 'Zırhlı Kristaller', 
 function lvCfg(n){
   const boss = n % 5 === 0, w = Math.floor((n - 1) / 10), r = mb(n * 2654435761 >>> 0), ramp = 1 - Math.exp(-n / 45), mod = n >= 6 && !boss ? 1 + Math.floor(r() * 5) : 0, lap = (n - 1) % 10;
   const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.1, 1.24, 1.42][diff] * (1 + .22 * late);
-  return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : Math.round((10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3) * .88),
-    spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm * .76, gap: Math.max(.42, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm * 1.32,
+  return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : Math.round((10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3) * .96),
+    spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm * .86, gap: Math.max(.42, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm * 1.18,
     brute: n >= 3 ? Math.min(.4, (.07 + .24 * ramp) * (mod === 3 ? 1.5 : 1) + diff * .015) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
-    rows: n >= 2, rowGap: Math.max(4.6, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.38, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (14 + 34 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.3 : 1) * (tenth ? 1.5 : 1.15) * .85 };
+    rows: n >= 2, rowGap: Math.max(4.6, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.22, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (14 + 34 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.3 : 1) * (tenth ? 1.5 : 1.15) * .85 };
 }
 let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
 let aim = { x: 0, y: 0 }, ang = 0, beams = [], tier = 1, pickups = [], en = 1, overheat = false, firing = true, fireK = 1;
@@ -463,17 +463,22 @@ function step(dt){
 
   const base = mode === 'level' && state !== 'menu' ? (LV.spd * (.7 + .3 * Math.min(1, t / 12))) * S : (50 + Math.min(t, 90) * .85) * S;
   let hitAny = 0;
+  const beamHit = new Map();           // her ışın yalnızca yoluna ilk çıkan kristale vurur ve orada biter
+  if (firing) for (const b of beams){
+    let best = null;
+    for (const e of enemies){ if (e.hp <= 0) continue;
+      for (let i = 0; i < b.length - 1; i++){
+        const [d, cx, cy] = segDist(e.x, e.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]);
+        if (d < e.r + 5 * S){ const k = i * 1e5 + Math.hypot(cx - b[i][0], cy - b[i][1]); if (!best || k < best.k) best = { e, k, i, cx, cy }; break; }
+      }
+    }
+    if (best){ beamHit.set(best.e, (beamHit.get(best.e) || 0) + 1); impacts.push([best.cx, best.cy]); b.length = best.i + 1; b.push([best.cx, best.cy]); if (Math.random() < dt * 30) sparks.push({ x: best.cx + rnd(-4, 4), y: best.cy, vx: rnd(-80, 80) * S, vy: rnd(-120, 20) * S, life: .3 }); }
+  }
   for (const e of enemies){
     const T = TYPES[e.type];
     e.y += base * spdOf(e) * dt; e.x += (Math.sin(t * 1.6 + e.ph) * 16 * S + e.vx) * dt; e.vx *= .96;
     e.x = clamp(e.x, LW + e.r, RW - e.r); e.hit = Math.max(0, e.hit - dt * 6);
-    let dmg = 0;
-    if (firing) for (const b of beams){
-      for (let i = 0; i < b.length - 1; i++){
-        const [d, cx, cy] = segDist(e.x, e.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]);
-        if (d < e.r + 5 * S){ dmg++; impacts.push([cx, cy]); if (Math.random() < dt * 30) sparks.push({ x: cx + rnd(-4, 4), y: cy, vx: rnd(-80, 80) * S, vy: rnd(-120, 20) * S, life: .3 }); break; }
-      }
-    }
+    const dmg = beamHit.get(e) || 0;
     if (dmg && e.hit < .1 && performance.now() - lastHitSnd > 110){ lastHitSnd = performance.now(); sfx('hit', .22, .9 + Math.random() * .3); }
     if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 1.6 : 2.4) * dt; e.hit = 1; hitAny++; if ((e.fxT = (e.fxT || 0) - dt) <= 0){ e.fxT = .12; fxAdd(e.x, e.y + e.r * .1, 1, e.r * 1.7, .18, true); } }
   }
