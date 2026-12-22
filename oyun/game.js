@@ -1192,4 +1192,5 @@ function openProf(){
 }
 $('proflink').addEventListener('click', () => { ui(); openProf(); });
 $('pback').addEventListener('click', () => { ui(); toMenu(); });
+setTimeout(cloudPush, 2500);   // açılışta mevcut skor/ilerleme sunucuya
 })();
