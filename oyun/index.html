@@ -846,7 +846,7 @@ body:has(.layer.on) .pw{display:none!important}
 <section id="menu" class="layer on">
   <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
   <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></button>
-  <div class="mark"><img src="logo-free.webp" alt="PRİZMA" width="750" height="748"></div>
+  <div class="mark"><img class="lm" src="logo-free.webp" alt="" width="750" height="537"><img class="lt" src="logo-text.webp" alt="PRİZMA" width="878" height="276"></div>
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
@@ -1448,6 +1448,10 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 
 #menu .mark::before{display:none !important}
 #menu .mark{width:min(66vw,250px) !important;margin:0 auto 4px !important}
+
+#menu .mark{width:min(74vw,290px) !important;display:flex !important;flex-direction:column;align-items:center;margin:0 auto 8px !important}
+#menu .mark img.lm{width:100% !important}
+#menu .mark img.lt{width:92% !important;margin-top:-4px !important;animation:lgf 3.2s ease-in-out .3s infinite,rgl 6s linear infinite !important}
 </style>
 </body>
 </html>
