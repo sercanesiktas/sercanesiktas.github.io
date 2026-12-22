@@ -97,16 +97,12 @@ export default function App() {
 
   const intro = !gone && (
     <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
-      <View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 - 95, alignItems: 'center' }}>
-        <Animated.Image source={require('./assets/splash-icon.png')} style={{ width: 190, height: 190, transform: [{ scale: logoS }] }} resizeMode="contain" />
-      </View>
-      <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: win.height / 2 + 110, alignItems: 'center', opacity: txtA }}>
-        <Text style={s.title}>PRİZMA</Text>
-        <Text style={s.sub}>Işını yönlendir, kristalleri kır!</Text>
-        <View style={s.bar}><Animated.View style={[s.barIn, { width: (ready ? 100 : Math.round(prog * 90)) + '%', opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }]} /></View>
-        <Text style={s.stat}>{(err || !diag) ? '' : (ready ? ((stat || 'sayfa yükleniyor…') + ' · RN ' + win.width + 'x' + win.height + ' · WV ' + lay) : 'dosyalar hazırlanıyor ' + Math.round(prog * 100) + '%')}</Text>
-        {(err || diag) ? <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text> : null}
-      </Animated.View>
+      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} />
+      {(err || diag) ? (
+        <View style={{ position: 'absolute', left: 16, right: 16, bottom: 60, alignItems: 'center' }}>
+          <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text>
+        </View>
+      ) : null}
     </Animated.View>
   );
   return (

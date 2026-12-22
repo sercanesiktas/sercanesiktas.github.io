@@ -976,7 +976,7 @@ let BUYK = null;
 function openBuy(k){
   BUYK = k; const s = SLOTS.find(x => x[0] === k);
   $('buy-ic').src = s[2]; $('buy-t').textContent = s[1]; $('buy-d').textContent = BDESC[k] || '';
-  $('buy-ad').style.display = adLeft(k) ? '' : 'none';
+  $('buy-ad').style.display = adLeft(k) ? '' : 'none'; $('buy-ad').classList.toggle('gone', !adLeft(k));
   const ok = COINS >= PRICE[k];
   $('buy-coin').classList.toggle('no', !ok); $('buy-lab').innerHTML = ok ? '<b id="buy-p">' + PRICE[k] + '</b> ile Satın Al' : '<b id="buy-p">' + PRICE[k] + '</b> · Para Yetmiyor';
   $('buy-bal').textContent = COINS; $('buybox').classList.add('on');
