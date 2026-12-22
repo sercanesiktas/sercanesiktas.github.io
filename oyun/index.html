@@ -833,7 +833,7 @@ body:has(.layer.on) .pw{display:none!important}
 <body>
 <canvas id="cv"></canvas>
 
-<div id="splash"><img src="logo-mark.webp" alt="" width="540" height="225"><div class="sl wm">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
+<div id="splash"><img src="logo-full.webp" alt="PRİZMA" width="867" height="613"><div class="sl wm">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
 <header id="hud">
   <div class="chip sh" aria-label="Kalkan"><i class="ic ic-shield"></i><span class="v" id="pips"><i></i><i></i><i></i></span></div>
   <div class="chip bs" aria-label="Rekor"><i class="ic ic-trophy"></i><span class="v"><b id="best">0</b></span></div>
@@ -846,7 +846,7 @@ body:has(.layer.on) .pw{display:none!important}
 <section id="menu" class="layer on">
   <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
   <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></button>
-  <div class="mark"><img src="logo-mark.webp" alt="" width="540" height="225"></div>
+  <div class="mark"><img src="logo-full.webp" alt="PRİZMA" width="867" height="613"></div>
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
@@ -1418,6 +1418,12 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 
 .buycard .primary>.bi{width:auto !important;left:20px !important;text-align:left;font-size:16px !important}
 #buybox{background:rgba(3,5,22,.96) !important}
+
+/* yeni logo: prizma + yazi tek gorsel */
+#splash .sl.wm,#menu h1.wm{display:none !important}
+#splash img{width:min(84vw,340px) !important}
+#menu .mark{width:min(78vw,300px) !important;margin:0 auto 6px !important}
+#menu .mark .rays{display:none !important}
 </style>
 </body>
 </html>

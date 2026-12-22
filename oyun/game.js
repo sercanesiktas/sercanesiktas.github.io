@@ -677,9 +677,9 @@ function drawEnemies(){
       ctx.fillStyle = g; rr(e.x - w / 2, y0, Math.max(h, w * clamp(e.hp / e.max, 0, 1)), h, h / 2); ctx.fill();
     }
     if (e.max > 1){
-      const tx = String(Math.ceil(e.hp)), dd = e.r * 2.45; let f = e.type === 'boss' ? e.r * .74 : e.r * 1.02;
+      const tx = String(Math.ceil(e.hp)), dd = e.r * 2.45; let f = e.type === 'boss' ? e.r * .56 : e.r * .74;
       ctx.font = `800 ${f}px Baloo, Rubik, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      let m = ctx.measureText(tx); const wmax = dd * (e.type === 'boss' ? .46 : .42); if (m.width > wmax){ f *= wmax / m.width; ctx.font = `800 ${f}px Baloo, Rubik, system-ui`; m = ctx.measureText(tx); }
+      let m = ctx.measureText(tx); const wmax = dd * (e.type === 'boss' ? .36 : .32); if (m.width > wmax){ f *= wmax / m.width; ctx.font = `800 ${f}px Baloo, Rubik, system-ui`; m = ctx.measureText(tx); }
       const tx0 = e.x - ((m.actualBoundingBoxRight || m.width / 2) - (m.actualBoundingBoxLeft || m.width / 2)) / 2, ty0 = e.y + ((m.actualBoundingBoxAscent || f * .36) - (m.actualBoundingBoxDescent || 0)) / 2;
       ctx.lineJoin = 'round'; ctx.lineWidth = f * .26; ctx.strokeStyle = ({ drone: '#6a1030', brute: '#6a2a08', split: '#32146a', gold: '#6a4400', boss: '#5a0a18' })[e.type] || '#2a0a3a';
       ctx.strokeText(tx, tx0, ty0 + 2.4 * S); ctx.fillStyle = ctx.strokeStyle; ctx.fillText(tx, tx0, ty0 + 2.4 * S); ctx.strokeText(tx, tx0, ty0); ctx.fillStyle = '#fff'; ctx.fillText(tx, tx0, ty0);
