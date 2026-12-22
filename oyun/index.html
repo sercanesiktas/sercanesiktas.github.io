@@ -870,7 +870,7 @@ body:has(.layer.on) .pw{display:none!important}
     <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
   </nav>
 <div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
-<div id="buybox" class="nmbox"><div class="nmcard buycard"><div class="buyic"><img id="buy-ic" src="" alt=""></div><h3 id="buy-t">Üçlü Işın</h3><p id="buy-d" class="buyd">Bölüm başında kullan</p><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div>
+<div id="buybox" class="nmbox"><div class="pcard gc buygc buycard"><div class="pt hdw"><h2 id="buy-t">Üçlü Işın</h2></div><div class="gb"><div class="pbody rvp bpn"><div class="buyic"><img id="buy-ic" src="" alt=""></div><p id="buy-d" class="buyd">Bölüm başında kullan</p></div><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
@@ -1717,6 +1717,21 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #buybox .balpill{display:flex;margin:4px auto 14px !important}
 #buybox .buycard .buyd{margin:0 0 18px !important}
 #buybox .buycard{padding-bottom:20px !important}
+
+/* satin alma penceresi: diger kartlarla ayni dil */
+#buybox{background:rgba(3,5,24,.74) !important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:14px}
+#buybox.on{display:flex !important}
+#buybox .buygc{width:calc(100vw - 28px);max-width:380px;padding-bottom:16px;overflow:visible}
+#buybox .buygc .pt.hdw h2{font-size:30px !important}
+#buybox .bpn{padding:14px 12px 14px !important;margin:14px 0 14px !important;display:flex;flex-direction:column;align-items:center;gap:8px}
+#buybox .bpn .buyic{margin:0 !important;width:84px;height:84px;border-radius:22px;position:static}
+#buybox .bpn .buyd{margin:0 !important;font:800 17px Baloo,Rubik,sans-serif !important;color:#6a3f12 !important;opacity:1 !important;text-align:center}
+#buybox .gb .primary{width:100%;height:58px !important;margin:0 0 10px !important}
+#buybox .balpill{margin:2px auto 12px !important}
+#buybox .gb .ghost{width:100%;height:48px;margin:0}
+
+#buybox .buygc.buycard{padding:0 18px 16px !important}
+#buybox .buygc .gb{padding:0 !important}
 </style>
 </body>
 </html>
