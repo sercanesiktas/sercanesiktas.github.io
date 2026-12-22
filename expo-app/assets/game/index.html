@@ -669,9 +669,9 @@ body:has(#menu.on) #snd{display:none!important}
 #menu .hrt{left:12px!important}
 #noadsbtn{margin:0!important;display:flex!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:70px!important;font:inherit!important}
 #cont,#quest{display:none!important}
-#menu .tabbar .tb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;min-width:0!important;margin:0!important;height:100%!important;font-size:14px!important}
-#menu .tabbar .tb+.tb{border-left:2px solid rgba(255,255,255,.1)!important}
-#menu .tabbar .tb.home{background:linear-gradient(#7c3ed6,#3b1a86)!important;border:4px solid #ffd24a!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;margin-top:-18px!important;height:calc(100% + 18px)!important;box-shadow:0 -4px 14px rgba(255,210,74,.25)!important}
+.tabbar .tb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;min-width:0!important;margin:0!important;height:100%!important;font-size:14px!important}
+.tabbar .tb+.tb{border-left:2px solid rgba(255,255,255,.1)!important}
+.tabbar .tb.home{background:linear-gradient(#7c3ed6,#3b1a86)!important;border:4px solid #ffd24a!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;margin-top:-18px!important;height:calc(100% + 18px)!important;box-shadow:0 -4px 14px rgba(255,210,74,.25)!important}
 #menu .wm{font-size:60px!important;letter-spacing:.1em!important}
 /* v95 kucuk ekran uyumu */
 :root{--ri:clamp(44px,7.3vh,62px)}
@@ -796,9 +796,9 @@ body:has(#menu.on) #snd{display:none!important}
 .coinchip i{cursor:pointer}
 /* v121 alt cubuk: cerceveli butonlar */
 .tabbar{height:calc(100px + env(safe-area-inset-bottom))!important;padding:0 6px calc(10px + env(safe-area-inset-bottom))!important;gap:6px!important;align-items:flex-end!important;background:linear-gradient(#3a1a80,#1c0c52)!important}
-#menu .tabbar .tb{flex:1 1 0!important;height:78px!important;margin:0!important;border:3px solid #ffd24a!important;border-radius:16px!important;background:linear-gradient(#5a42d8,#2c1c8a)!important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25)!important;padding:4px 0 5px!important;justify-content:center!important;gap:1px!important}
-#menu .tabbar .tb+.tb{border-left:3px solid #ffd24a!important}
-#menu .tabbar .tb.home{height:94px!important;margin-top:0!important;background:linear-gradient(#8a55ff,#4a28b8)!important;border-color:#fff3a6!important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35)!important;border-radius:18px!important}
+.tabbar .tb{flex:1 1 0!important;height:78px!important;margin:0!important;border:3px solid #ffd24a!important;border-radius:16px!important;background:linear-gradient(#5a42d8,#2c1c8a)!important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25)!important;padding:4px 0 5px!important;justify-content:center!important;gap:1px!important}
+.tabbar .tb+.tb{border-left:3px solid #ffd24a!important}
+.tabbar .tb.home{height:94px!important;margin-top:0!important;background:linear-gradient(#8a55ff,#4a28b8)!important;border-color:#fff3a6!important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35)!important;border-radius:18px!important}
 .tb b{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:11.5px!important;max-width:none!important;line-height:1.2!important}
 .tb img,.tb .ni,.tb .ni img{width:44px!important;height:44px!important}
 .tb.home img{width:54px!important;height:54px!important}
@@ -833,7 +833,7 @@ body:has(.layer.on) .pw{display:none!important}
 <body>
 <canvas id="cv"></canvas>
 
-<div id="splash"><img src="logo-mark.webp" alt="" width="540" height="225"><div class="sl wm">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
+<div id="splash"><img src="logo-full.webp" alt="PRİZMA" width="902" height="902"><div class="sl wm">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
 <header id="hud">
   <div class="chip sh" aria-label="Kalkan"><i class="ic ic-shield"></i><span class="v" id="pips"><i></i><i></i><i></i></span></div>
   <div class="chip bs" aria-label="Rekor"><i class="ic ic-trophy"></i><span class="v"><b id="best">0</b></span></div>
@@ -846,7 +846,7 @@ body:has(.layer.on) .pw{display:none!important}
 <section id="menu" class="layer on">
   <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
   <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></button>
-  <div class="mark"><img src="logo-mark.webp" alt="" width="540" height="225"></div>
+  <div class="mark"><img class="lm" src="logo-free.webp" alt="" width="750" height="537"><img class="lt" src="logo-text.webp" alt="PRİZMA" width="878" height="276"></div>
   <h1 class="wm">PRİZMA</h1>
   <p>Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
@@ -858,56 +858,65 @@ body:has(.layer.on) .pw{display:none!important}
     <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
     <button class="rbn" id="msnd" aria-label="Ses"><img src="tl-snd.webp" alt=""><span class="lb">Ses</span></button>
   </div>
-  <nav class="tabbar">
-    <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
-    <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
-    <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
-    <button class="tb" id="endless"><img src="tl-inf.webp" alt=""><b>Sonsuz</b></button>
-    <button class="tb" id="giftlink"><span class="ni"><img src="tl-gift.webp" alt=""><i class="dot"></i></span><b>Hediye</b></button>
-  </nav>
   <small id="cont" hidden></small>
   <small id="quest" class="quest" hidden></small>
 </section>
 
+  <nav class="tabbar" id="gtab">
+    <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
+    <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
+    <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
+    <button class="tb" id="shoplink"><span class="ni"><img src="tl-shop.webp" alt=""><i class="dot"></i></span><b>Mağaza</b></button>
+    <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
+  </nav>
+<div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
+<div id="buybox" class="nmbox"><div class="nmcard buycard"><div class="buyic"><img id="buy-ic" src="" alt=""></div><h3 id="buy-t">Üçlü Işın</h3><p id="buy-d" class="buyd">Bölüm başında kullan</p><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div>
+<div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
+<div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
 <button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
 <button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
 <section id="pausel" class="layer">
-  <div class="rv ec"><h2>Duraklatıldı</h2><button class="primary" id="pz-go">Devam Et</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div>
+  <div class="pcard gc gcs"><div class="pt hdw"><h2>Duraklatıldı</h2></div>
+    <div class="gb"><button class="primary" id="pz-go">Devam Et</button><button class="ghost g2" id="pz-restart">Baştan Başla</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div></div>
 </section>
 <section id="revive" class="layer">
-  <div class="rv ec">
-    <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
-    <h2>Devam Et?</h2>
-    <p>1 kalkanla kaldığın yerden sürdür.</p>
-    <button class="primary" id="rv-yes">Devam Et</button>
-    <button class="ghost" id="rv-no">Hayır, Bitir</button>
-  </div>
+  <div class="pcard gc gcs"><div class="pt hdw"><h2>Devam Et?</h2></div>
+    <div class="gb">
+      <div class="pbody rvp">
+        <div class="ph">Son Şans!</div>
+        <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
+        <div class="rvs"><img src="ui-shield.webp" alt=""><span>1 kalkanla sürdür</span></div>
+      </div>
+      <button class="primary" id="rv-yes">Devam Et</button>
+      <button class="ghost" id="rv-no">Hayır, Bitir</button>
+    </div></div>
 </section>
 
 <section id="over" class="layer">
-  <div class="card ec">
-    <h2>Skor</h2>
+  <div class="pcard gc">
+    <div class="pt hdw"><div class="pdiff d3" id="o-d"><span>Başarısız</span></div><h2>Skor</h2></div>
+    <div class="gb">
     <div id="fscore">0</div>
+    <div id="oprog"><div class="op-t"><span id="op-l">İlerleme</span><b id="op-v">0 / 0</b></div><div class="op-bar"><i id="op-f"></i></div><div class="op-s" id="op-s"></div></div>
     <div id="rec">YENİ REKOR</div>
     <div class="wcoin" id="ocoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
     <button class="dbl" id="odbl">Reklam İzle · ×2</button>
     <div class="stats">
-      <div class="stat"><span class="k">Kristal</span><b id="fk">0</b></div>
-      <div class="stat"><span class="k">En İyi Kombo</span><b id="fc">0</b></div>
+      <div class="stat"><span class="k">Kristal</span><i class="si gem"></i><b id="fk">0</b></div>
+      <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="fc">0</b></div>
     </div>
     <button class="primary" id="again">Tekrar</button>
-    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-home.webp" alt=""><span>Harita</span></button></div>
+    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="omenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
     <div id="qline" class="qline"></div>
+    </div>
   </div>
 </section>
 
 <section id="pre" class="layer">
   <div class="pcard">
-    <div class="pt"><h2 id="p-t">Bölüm 1</h2><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
-    <div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div>
+    <div class="pt"><h2 id="p-t">Bölüm 1</h2><div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div><div class="ptag"><small>Hedef</small><b id="p-g">55</b></div><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
     <div class="pbody">
-      <div class="ptag"><small>Hedef</small><b id="p-g">55</b></div>
       <div class="ph">Güçlendirici Seç:</div>
       <div class="slots" id="p-slots"></div>
       <div class="pnote" id="p-note"></div>
@@ -927,9 +936,15 @@ body:has(.layer.on) .pw{display:none!important}
 </section>
 
 <section id="rank" class="layer">
-  <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><span style="width:46px"></span></div>
-  <div class="tabs"><button class="tab on" data-k="lv">Bölüm</button><button class="tab" data-k="en">Sonsuz</button></div>
+  <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><button class="rprof" id="rprof" aria-label="Profil"></button></div>
+  <div class="tabs"><button class="tab on" data-k="wk">Haftalık</button><button class="tab" data-k="en">Sonsuz</button></div>
   <div class="mscroll" id="rlist"></div>
+  <div id="rme"></div>
+</section>
+
+<section id="prof" class="layer">
+  <div class="mtop"><button class="ibtn2" id="pback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Profil</h2><span style="width:46px"></span></div>
+  <div class="mscroll" id="proflist"></div>
 </section>
 
 <section id="gift" class="layer">
@@ -940,18 +955,20 @@ body:has(.layer.on) .pw{display:none!important}
 </section>
 
 <section id="win" class="layer">
-  <div class="card ec">
-    <h2 id="w-t">Bölüm 1</h2>
+  <div class="pcard gc">
+    <div class="pt hdw"><div class="pdiff d0" id="w-d"><span>Başarılı</span></div><h2 id="w-t">Bölüm 1</h2></div>
+    <div class="gb">
     <div class="w-big">Tamamlandı!</div>
     <div class="wcoin" id="wcoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
     <button class="dbl" id="wdbl">Reklam İzle · ×2</button>
     <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
     <div class="stats">
-      <div class="stat"><span class="k">Kristal</span><b id="wk">0</b></div>
-      <div class="stat"><span class="k">En İyi Kombo</span><b id="wc">0</b></div>
+      <div class="stat"><span class="k">Kristal</span><i class="si gem"></i><b id="wk">0</b></div>
+      <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="wc">0</b></div>
     </div>
     <button class="primary" id="next">Sonraki Bölüm</button>
-    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-home.webp" alt=""><span>Harita</span></button></div>
+    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="wmenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
+    </div>
   </div>
 </section>
 
@@ -985,9 +1002,712 @@ body:has(.layer.on) .pw{display:none!important}
 /* baslik */
 #menu .wm{font-size:clamp(40px,6.8vh,54px) !important;letter-spacing:.1em !important}
 /* ALT MENU: orijinal gorunum, sadece yazilar bir tik kucuk */
-.tb b,#menu .tabbar .tb b{font-size:11.5px !important;padding:4px 6px 2px !important;border-width:1.5px !important;white-space:nowrap}
-.tb.home b,#menu .tabbar .tb.home b{font-size:11.5px !important}
+.tb b,.tabbar .tb b{font-size:11.5px !important;padding:4px 6px 2px !important;border-width:1.5px !important;white-space:nowrap}
+.tb.home b,.tabbar .tb.home b{font-size:11.5px !important}
 .tb{gap:3px !important}
+
+/* --- Bolumler sayfasi --- */
+.mtop{position:relative}
+.mtop h2,#map .mtop h2{position:absolute !important;left:56px !important;right:56px !important;top:auto !important;flex:none !important;text-align:center !important;pointer-events:none;
+  bottom:14px;padding:0 !important;line-height:1.1 !important;font-size:28px !important}
+.mtop>*:not(h2){position:relative;z-index:1}
+.node{padding:1px 0 0 !important;line-height:1 !important}
+.node .ns{bottom:-27px !important;gap:3px !important;align-items:flex-end}
+.node .ns s{width:17px !important;height:17px !important}
+.node .ns s:nth-child(1){transform:rotate(-14deg) translateY(1px)}
+.node .ns s:nth-child(2){transform:translateY(-2px) scale(1.18)}
+.node .ns s:nth-child(3){transform:rotate(14deg) translateY(1px)}
+
+/* --- Siralama sayfasi --- */
+.row{height:60px !important;gap:10px !important;padding:0 10px 0 8px !important}
+.rk{width:32px !important;font-size:19px !important}
+.av{width:40px !important;height:40px !important;font-size:19px !important;border-width:2.5px !important}
+.rn{font-size:17px !important;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.05}
+.rn small{font:700 10.5px/1 Rubik,sans-serif;color:#0b3d00;letter-spacing:.04em;margin-top:2px;text-shadow:none}
+.rv2{width:auto !important;min-width:96px !important;padding:5px 9px 7px !important;font-size:13.5px !important;line-height:1.1 !important;text-align:center;border-width:2px !important}
+.row.me .rv2{border-color:#6e3b00}
+.row.me{cursor:pointer}
+.rnote{opacity:.65;font-size:12px !important}
+.nmbox{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,4,30,.7);padding:24px}
+.nmbox.on{display:flex}
+.nmcard{width:100%;max-width:340px;border-radius:24px;padding:24px 20px 18px;background:linear-gradient(#3b3fb8,#1d1f70);border:3px solid rgba(255,206,70,.95);box-shadow:0 0 0 2px #6e3b00,0 10px 0 2px #6e3b00,0 18px 40px rgba(0,0,0,.5);text-align:center;display:flex;flex-direction:column;gap:12px}
+.nmcard h3{font:400 21px/1.2 var(--hf,Baloo,Rubik),sans-serif;color:#fff;margin:0 0 4px;text-shadow:0 2px 0 #14125a}
+.nmcard input{height:52px;border-radius:16px;border:3px solid #ffd45e;background:#fff;color:#2a1a80;font:700 20px Rubik,sans-serif;text-align:center;outline:0;padding:0 14px;-webkit-user-select:text;user-select:text}
+.nmcard .primary,.nmcard .ghost{width:100%}
+#rank{display:flex !important;flex-direction:column}
+#rank .mscroll{min-height:0}
+
+.wkinfo{margin:0 0 12px;padding:12px 12px 10px;border-radius:18px;background:linear-gradient(rgba(255,206,70,.16),rgba(255,206,70,.07));border:2px solid rgba(255,206,70,.55)}
+.wkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wkh b{font:400 17px Baloo,Rubik,sans-serif;color:#ffd24a;text-shadow:0 2px 0 rgba(0,0,40,.5)}
+.wkh span{font:700 11.5px Rubik,sans-serif;color:#d9d4ff}
+.wkt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wkt div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;background:rgba(10,8,60,.55)}
+.wkt i{font:800 11px Rubik,sans-serif;font-style:normal;color:#cfc8ff}
+.wkt em{font:400 14px Baloo,Rubik,sans-serif;font-style:normal;color:#fff;display:flex;align-items:center;gap:2px}
+.wkt em img{width:15px;height:15px}
+.wkinfo p{margin:8px 0 0;font:600 12px/1.35 Rubik,sans-serif;color:#d9d4ff;text-align:center}
+.wkinfo p b{color:#ffd24a}
+.wkp{margin:0;font:600 14px Rubik,sans-serif;color:#d9d4ff}
+.wkbig{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.wkbig img{width:46px;height:46px}.wkbig b{font:400 44px Baloo,Rubik,sans-serif;color:#ffd24a;text-shadow:0 3px 0 #6e3b00}
+
+/* sayilar isimle ayni punto/yazi tipi */
+.rk,.rv2{font-family:var(--hf,Baloo,Rubik),sans-serif !important;font-size:17px !important;font-weight:400 !important;letter-spacing:0 !important}
+.rv2{min-width:88px !important;padding:5px 10px 7px !important;line-height:1.1 !important}
+.rk{padding-bottom:3px !important}
+
+.avgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.avp{aspect-ratio:1;border-radius:14px;border:3px solid rgba(255,255,255,.25);display:grid;place-items:center;padding:0}
+.avp img{width:68%;height:68%;object-fit:contain;pointer-events:none}
+.avp.on{border-color:#ffd45e;box-shadow:0 0 0 2px #6e3b00,0 0 14px rgba(255,210,74,.8);transform:scale(1.08)}
+.av{padding:0 !important}.av img{width:66%;height:66%;object-fit:contain}
+
+.rprof{width:46px;height:46px;border-radius:50%;border:3px solid #ffd45e;box-shadow:0 3px 0 #6e3b00;display:grid;place-items:center;padding:0;margin-left:auto;position:relative;z-index:2}
+.rprof img{width:62%;height:62%;object-fit:contain;pointer-events:none}
+
+/* global alt bar */
+#gtab{position:fixed !important;z-index:40;display:none !important}
+body:has(#menu.on,#map.on,#rank.on,#gift.on,#shop.on,#prof.on) #gtab{display:flex !important}
+body.playing #gtab{display:none !important}
+#map.on,#rank.on,#shop.on{padding-bottom:calc(102px + env(safe-area-inset-bottom));box-sizing:border-box}
+#gtab .tb.cur{background:linear-gradient(#8a55ff,#4a28b8) !important;border-color:#fff3a6 !important}
+
+.row.me.t10{position:relative !important;bottom:auto !important;top:auto !important}
+.row.me:not(.t10){bottom:4px !important}
+
+#rme{flex:none;padding:0 18px 8px}
+#rme .row{position:relative !important;bottom:auto !important;top:auto !important;margin:0 !important}
+#rme:empty{display:none}
+.row.me{position:relative !important;top:auto !important;bottom:auto !important}
+
+/* alt cubuk: secili sekme one cikar, ana sayfa diger sayfalarda normal hizada */
+#map.on,#rank.on,#shop.on{padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important}
+#rme{padding:0 18px !important}
+#rme .row{margin:0 !important;border-radius:18px 18px 0 0 !important;border-bottom-width:0 !important;box-shadow:0 -4px 12px rgba(0,0,30,.35) !important}
+body:has(#menu:not(.on)) #gtab .tb.home{height:78px !important;background:linear-gradient(#5a42d8,#2c1c8a) !important;border-color:#ffd24a !important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25) !important;border-radius:16px !important}
+body:has(#menu:not(.on)) #gtab .tb.home img{width:40px !important;height:40px !important}
+body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;background:linear-gradient(#8a55ff,#4a28b8) !important;border-color:#fff3a6 !important;box-shadow:0 4px 0 #14125a,0 0 14px rgba(255,210,74,.5),inset 0 2px 0 rgba(255,255,255,.35) !important;border-radius:18px !important}
+
+.mode2{background:linear-gradient(#8a7bff,#4a3ad0) !important;border-color:#fff3a6 !important}
+
+/* profil + hediye (magazada) */
+#prof{display:flex !important;flex-direction:column;background:linear-gradient(rgba(4,6,36,.5),rgba(4,6,36,.7)),url(bg-rank.webp) center/cover !important}
+#prof .mscroll{min-height:0}
+#prof.on,#gift.on{}
+#prof.on{padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important;box-sizing:border-box}
+.pf-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px}
+.pf-av{width:104px;height:104px;border-radius:30px;border:4px solid #ffd45e;box-shadow:0 0 0 2px #6e3b00,0 6px 0 2px #6e3b00;display:grid;place-items:center}
+.pf-av img{width:64%;height:64%;object-fit:contain}
+.pf-nm{font:400 28px var(--hf,Baloo,Rubik),sans-serif;color:#fff;text-shadow:0 3px 0 #14125a}
+.pf-hero .primary{min-width:200px;height:48px;padding:0 24px}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pf-st{padding:12px 10px 10px;border-radius:18px;background:linear-gradient(#2a2e96,#1a1e72);border:3px solid rgba(255,255,255,.1);box-shadow:0 4px 0 rgba(0,0,40,.4);text-align:center;display:flex;flex-direction:column;gap:4px}
+.pf-st b{font:400 24px var(--hf,Baloo,Rubik),sans-serif;color:#ffd24a;text-shadow:0 2px 0 rgba(0,0,40,.6)}
+.pf-st span{font:700 12px Rubik,sans-serif;color:#cfc8ff}
+.shc.gf{border-color:#ffd45e}
+
+/* --- bolum baslangic karti: temiz duzen --- */
+#pre .pcard{display:flex;flex-direction:column;align-items:stretch;padding-left:18px !important;padding-right:18px !important}
+#pre .pt{position:relative;display:flex;justify-content:center;align-items:center;min-height:56px}
+#pre .pt h2{margin:0 !important;padding:6px 0 0 !important;font-size:34px !important;text-align:center;flex:none !important}
+#pre .pclose{position:absolute !important;right:-6px !important;top:-14px !important;width:42px !important;height:42px !important}
+#pre .pdiff{margin:6px 0 8px !important;font-size:28px !important;gap:12px !important;padding-top:2px}
+#pre .pdiff .ic-warn{width:28px !important;height:28px !important;margin-top:-3px}
+#pre .ptag{position:static !important;transform:none !important;width:auto !important;align-self:center;display:flex !important;align-items:baseline;gap:8px;padding:5px 18px 7px !important;margin:0 0 14px;border-width:3px !important;border-radius:999px !important;box-shadow:0 3px 0 #6e3b00 !important}
+#pre .ptag small{display:inline !important;font-size:13px !important;letter-spacing:.04em}
+#pre .ptag b{display:inline !important;font-size:22px !important;padding:0 !important;line-height:1 !important}
+#pre .pbody{padding:14px 10px 12px !important}
+#pre .ph{font-size:22px !important;margin:0 0 12px !important;text-align:center}
+#pre .slots{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px !important;padding:0 !important;justify-items:center}
+#pre .slot{width:100% !important;max-width:96px}
+#pre .slot .tile{width:76px !important;height:76px !important;margin:0 auto !important}
+#pre .slot .nm{margin-top:10px !important;font-size:12.5px !important}
+#pre .slot .pr{margin-top:3px !important}
+#pre .pnote{font-size:13px !important;margin-top:10px !important}
+#pre .prow{display:flex !important;gap:10px;justify-content:center;margin:14px 0 14px !important}
+#pre .prow>*{flex:1 1 0 !important;min-width:0;width:auto !important;margin:0 !important;justify-content:center}
+#pre .pcard .hrt{margin:0 !important;position:static !important}
+#pre #p-go{width:100% !important;margin:0 !important}
+
+@media (max-height:720px){
+#pre{padding:12px !important}
+#pre .pt{min-height:44px}#pre .pt h2{font-size:28px !important}
+#pre .pdiff{margin:2px 0 4px !important;font-size:24px !important}
+#pre .ptag{margin-bottom:8px !important;padding:3px 16px 5px !important}
+#pre .pbody{padding:10px 8px 8px !important}
+#pre .ph{font-size:19px !important;margin-bottom:8px !important}
+#pre .slot .tile{width:66px !important;height:66px !important}
+#pre .slot .nm{margin-top:7px !important}
+#pre .pnote{margin-top:6px !important;font-size:12px !important}
+#pre .prow{margin:8px 0 !important}
+#pre #p-go{height:50px !important}
+}
+
+/* hedef etiketi: capraz, kartin icinde */
+#pre .pdr{position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;margin:4px 0 10px}
+#pre .pdr .pdiff{margin:0 !important}
+#pre .pdr .ptag{position:absolute !important;left:2px !important;right:auto !important;top:50% !important;margin:0 !important;width:84px !important;display:block !important;
+  transform:translateY(-50%) rotate(-7deg) !important;padding:6px 0 8px !important;border-radius:14px !important;text-align:center;
+  background:linear-gradient(#2f58b8,#16296a) !important;border:3px solid #ffc933 !important;box-shadow:0 0 0 2px #6e3b00,0 4px 0 2px #6e3b00,inset 0 2px 0 rgba(255,255,255,.25) !important}
+#pre .pdr .ptag small{display:block !important;font-size:11px !important;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ff;line-height:1}
+#pre .pdr .ptag b{display:block !important;font-size:21px !important;line-height:1.1 !important;margin-top:3px;padding:0 !important;color:#ffd23a;white-space:nowrap}
+@media (max-width:359px){#pre .pdr .pdiff .ic-warn{display:none}}
+
+#pre .pdr .pdiff .ic-warn{display:none !important}
+#pre .pdr .ptag{width:92px !important;left:0 !important;transform:translateY(-50%) rotate(-6deg) !important}
+#pre .pdr .ptag b{font-size:18px !important}
+#pre .pdr .pdiff{padding-left:0 !important;font-size:30px !important}
+
+/* ucretsiz reklam cercevesi + zorluk kutusu */
+#pre .slot .pr{margin-top:6px !important;padding:3px 8px 4px !important;border-radius:999px;background:linear-gradient(#fff,#e9f8e4);border:2px solid #2fae4e;box-shadow:0 2px 0 #1b7a34;display:inline-flex;align-items:center;gap:4px}
+#pre .slot .pr.free{color:#177a32 !important;font-size:11.5px !important;line-height:1.1}
+#pre .slot .pr.free svg,#pre .slot .pr.free img{width:12px;height:12px}
+#pre .pdr .pdiff{padding:5px 20px 8px !important;border-radius:14px;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04));border:3px solid rgba(255,255,255,.35);box-shadow:0 3px 0 rgba(0,0,40,.45),inset 0 2px 0 rgba(255,255,255,.15);font-size:26px !important}
+#pre .pdr .pdiff.d0{border-color:#8cf04a;background:linear-gradient(rgba(140,240,74,.25),rgba(140,240,74,.08))}
+#pre .pdr .pdiff.d1{border-color:#5fd4ff;background:linear-gradient(rgba(95,212,255,.25),rgba(95,212,255,.08))}
+#pre .pdr .pdiff.d2{border-color:#ffb02e;background:linear-gradient(rgba(255,176,46,.28),rgba(255,176,46,.08))}
+#pre .pdr .pdiff.d3,#pre .pdr .pdiff.d4{border-color:#ff5d73;background:linear-gradient(rgba(255,93,115,.3),rgba(255,93,115,.08))}
+
+/* reklam hapi v2 + hedef etiketi sag */
+#pre .slot .pr.free{box-sizing:border-box;height:26px;min-width:84px;margin:8px auto 0 !important;padding:3px 10px 0 !important;border-radius:999px;
+  background:linear-gradient(#6ff06a,#23a63e) !important;border:2px solid #0f7a2a !important;box-shadow:0 2px 0 #0b5a1e,inset 0 2px 0 rgba(255,255,255,.4) !important;
+  display:flex !important;align-items:center;justify-content:center;gap:5px;font:400 12.5px/1 Baloo,Rubik,sans-serif !important;color:#fff !important;text-shadow:0 1.5px 0 #0b5a1e}
+#pre .slot .pr.free::after{content:'';width:0;height:0;border-left:7px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-top:-2px;filter:drop-shadow(0 1px 0 #0b5a1e)}
+#pre .pdr .ptag{left:auto !important;right:0 !important;transform:translateY(-50%) rotate(6deg) !important}
+
+/* baslik yaninda kucuk hedef rozeti, zorluk kutusu yok */
+#pre .pdiff{display:none !important}
+#pre .pt{gap:10px;padding-right:0}
+#pre .pt .ptag{position:static !important;transform:rotate(-4deg) !important;width:auto !important;margin:6px 0 0 !important;padding:3px 10px 5px !important;display:block !important;border-radius:11px !important;
+  background:linear-gradient(#2f58b8,#16296a) !important;border:2.5px solid #ffc933 !important;box-shadow:0 2px 0 #6e3b00 !important;text-align:center}
+#pre .pt .ptag small{display:block !important;font-size:9.5px !important;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ff;line-height:1}
+#pre .pt .ptag b{display:block !important;font-size:16px !important;line-height:1.1 !important;margin-top:2px;padding:0 !important;color:#ffd23a;white-space:nowrap}
+#pre .pt{min-height:64px}
+#pre .pbody{margin-top:14px !important;padding:20px 10px 18px !important}
+#pre .ph{font-size:24px !important;margin-bottom:18px !important}
+#pre .slot .tile{width:80px !important;height:80px !important}
+#pre .slots{gap:10px !important}
+#pre .pnote{margin-top:14px !important}
+@media (max-height:720px){#pre .pbody{margin-top:6px !important;padding:12px 8px 10px !important}#pre .ph{margin-bottom:10px !important;font-size:20px !important}#pre .slot .tile{width:66px !important;height:66px !important}#pre .pnote{margin-top:8px !important}}
+
+/* zorluk: baslik yaninda, eski gorunum */
+#pre .pt .ptag{display:none !important}
+#pre .pt .pdiff{display:flex !important;margin:6px 0 0 !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important;font-size:22px !important;gap:5px !important;line-height:1}
+#pre .pt .pdiff .ic-warn{display:block !important;width:22px !important;height:22px !important;margin:-2px 0 0 !important}
+#pre .pt .pdiff.d0 .ic,#pre .pt .pdiff.d1 .ic{display:none !important}
+#pre .pt{gap:12px}
+#pre .pt h2{font-size:32px !important}
+
+#pre .pt .pdiff{white-space:nowrap;font-size:20px !important;gap:4px !important}
+#pre .pt .pdiff span{white-space:nowrap}
+#pre .pt .pdiff .ic-warn{width:20px !important;height:20px !important}
+#pre .pt .pdiff .ic-warn:last-child{display:none !important}
+#pre .pt{gap:10px}
+
+/* baslik satiri: [zorluk kutusu] Bolum N [hedef rozeti] */
+#pre .pt{display:flex !important;align-items:center;justify-content:center;gap:8px !important;min-height:76px !important;padding-top:20px !important}
+#pre .pt h2{font-size:28px !important;padding:4px 0 0 !important;order:2}
+#pre .pt .pdiff{order:1;display:flex !important;align-items:center;justify-content:center;gap:3px !important;margin:4px 0 0 !important;padding:4px 10px 6px !important;font-size:17px !important;border-radius:12px !important;
+  background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04)) !important;border:3px solid rgba(255,255,255,.35) !important;box-shadow:0 3px 0 rgba(0,0,40,.45) !important}
+#pre .pt .pdiff.d0{border-color:#8cf04a !important;background:linear-gradient(rgba(140,240,74,.25),rgba(140,240,74,.08)) !important}
+#pre .pt .pdiff.d1{border-color:#5fd4ff !important;background:linear-gradient(rgba(95,212,255,.25),rgba(95,212,255,.08)) !important}
+#pre .pt .pdiff.d2{border-color:#ffb02e !important;background:linear-gradient(rgba(255,176,46,.28),rgba(255,176,46,.08)) !important}
+#pre .pt .pdiff.d3,#pre .pt .pdiff.d4{border-color:#ff5d73 !important;background:linear-gradient(rgba(255,93,115,.3),rgba(255,93,115,.08)) !important}
+#pre .pt .pdiff .ic-warn{width:18px !important;height:18px !important;margin:-2px 0 0 !important}
+#pre .pt .ptag{order:3;display:block !important;position:static !important;transform:rotate(5deg) !important;width:auto !important;min-width:70px;margin:2px 0 0 !important;padding:4px 10px 6px !important;border-radius:13px !important;
+  background:linear-gradient(#2f58b8,#16296a) !important;border:3px solid #ffc933 !important;box-shadow:0 0 0 2px #6e3b00,0 3px 0 2px #6e3b00,inset 0 2px 0 rgba(255,255,255,.25) !important;text-align:center}
+#pre .pt .ptag small{display:block !important;font-size:10px !important;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ff;line-height:1}
+#pre .pt .ptag b{display:block !important;font-size:18px !important;line-height:1.1 !important;margin-top:2px;padding:0 !important;color:#ffd23a;white-space:nowrap}
+
+#pre .pt{gap:6px !important;padding:28px 0 6px !important;min-height:0 !important}
+#pre .pt h2{font-size:23px !important}
+#pre .pt .pdiff{font-size:14.5px !important;padding:3px 8px 5px !important;border-width:2.5px !important;gap:2px !important}
+#pre .pt .pdiff .ic-warn{width:15px !important;height:15px !important}
+#pre .pt .ptag{min-width:0 !important;padding:3px 8px 5px !important;border-width:2.5px !important;border-radius:11px !important}
+#pre .pt .ptag small{font-size:8.5px !important}
+#pre .pt .ptag b{font-size:15px !important}
+
+#pre .pt .ptag{transform:rotate(11deg) !important;margin-left:4px !important}
+#pre .pt .pdiff{transform:rotate(-4deg)}
+
+/* zorluk rozeti: dolu renk, capraz; hedef sadece patronda */
+#pre .pt .ptag{display:none !important}
+#pre.boss .pt .ptag{display:block !important}
+#pre .pt .ptag b{font-size:17px !important}
+#pre .pt .pdiff{transform:rotate(-9deg) !important;margin:4px 6px 0 0 !important;padding:4px 12px 6px !important;border-radius:11px !important;font-size:15px !important;color:#fff !important;
+  border:2.5px solid #fff !important;box-shadow:0 0 0 2px var(--dc,#7a1428),0 3px 0 2px var(--dc,#7a1428),inset 0 2px 0 rgba(255,255,255,.45) !important;text-shadow:0 1.5px 0 var(--dc,#7a1428),0 0 3px var(--dc,#7a1428) !important;background:linear-gradient(var(--dt,#ff8a9b),var(--db,#e02a48)) !important}
+#pre .pt .pdiff span{color:#fff !important}
+#pre .pt .pdiff.d0{--dc:#1b6a1e;--dt:#9af75a;--db:#2fb43a}
+#pre .pt .pdiff.d1{--dc:#13508a;--dt:#7fd6ff;--db:#2a86e0}
+#pre .pt .pdiff.d2{--dc:#8a4a05;--dt:#ffcf5a;--db:#f08a10}
+#pre .pt .pdiff.d3,#pre .pt .pdiff.d4{--dc:#7a1428;--dt:#ff8a9b;--db:#e02a48}
+#pre .pt .pdiff .ic-warn{display:none !important}
+
+#pre .pt .pdiff.d0,#pre .pt .pdiff.d1,#pre .pt .pdiff.d2,#pre .pt .pdiff.d3,#pre .pt .pdiff.d4{background:linear-gradient(var(--dt),var(--db)) !important;border-color:#fff !important}
+#pre .pt .pdiff{transform:rotate(-12deg) !important}
+#pre .pt .ptag{transform:rotate(12deg) !important}
+
+/* baslik sabit ortada, rozetler iki yanda */
+#pre .pt{display:grid !important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:6px !important}
+#pre .pt h2{grid-column:2;grid-row:1;justify-self:center}
+#pre .pt .pdiff{grid-column:1;grid-row:1;justify-self:end;margin:4px 0 0 0 !important}
+#pre .pt .ptag{grid-column:3;grid-row:1;justify-self:start;margin:2px 0 0 2px !important}
+
+/* hedef rozeti kaldirildi; zorluk rozeti sola yasli */
+#pre .pt .ptag,#pre.boss .pt .ptag{display:none !important}
+#pre .pt .pdiff{justify-self:start !important;margin:4px 0 0 6px !important}
+
+#pre .pt h2{font-size:27px !important}
+#pre .pt .pdiff{margin:4px 0 0 12px !important}
+
+#pre .pt{padding:16px 0 16px !important;align-items:center !important}
+#pre .pt h2{padding:0 !important;margin:0 !important;line-height:1.1 !important;align-self:center}
+#pre .pt .pdiff{margin:0 0 0 12px !important;align-self:center}
+
+/* baslik: diger sayfalardaki baslik stili */
+#pre .pt h2{font-size:clamp(26px,8.2vw,32px) !important;line-height:1.1 !important;padding:2px 0 0 !important;margin:0 !important;white-space:nowrap}
+
+#pre .pt{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important}
+@media (max-width:380px){#pre .pt h2{font-size:25px !important}#pre .pt .pdiff{font-size:13px !important;padding:3px 8px 5px !important;margin-left:8px !important}}
+
+/* Bolum + altin sayi rozeti */
+#pre .pt h2{display:flex !important;align-items:center;gap:8px}
+#pre .pt h2 .lvn{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:2px 10px 0;box-sizing:border-box;border-radius:999px;
+  font:400 24px/1 var(--hf,Baloo,Rubik),sans-serif;color:#5a2a00;text-shadow:0 1.5px 0 rgba(255,255,255,.55) !important;
+  background:linear-gradient(#fff6b0,#ffc933 55%,#f08a10);border:3px solid #fff3a6;box-shadow:0 0 0 2px #6e3b00,0 3px 0 2px #6e3b00,inset 0 -3px 0 rgba(160,80,0,.35)}
+
+@media (max-width:380px){#pre .pt h2{font-size:22px !important;gap:6px}#pre .pt h2 .lvn{min-width:34px;height:34px;font-size:20px;padding:2px 8px 0}#pre .pt .pdiff{font-size:12.5px !important;margin-left:4px !important;padding:3px 7px 5px !important}}
+
+/* tum "Bolum N" basliklari ayni: Bolum + altin sayi rozeti */
+#win h2,#over h2,#w-t{gap:9px}
+#win h2 .lvn,#over h2 .lvn,#w-t .lvn{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:.08em .35em 0;box-sizing:border-box;border-radius:999px;font:400 .92em/1 var(--hf,Baloo,Rubik),sans-serif;
+  color:#5a2a00;-webkit-text-fill-color:#5a2a00;text-shadow:0 1.5px 0 rgba(255,255,255,.55) !important;letter-spacing:0;
+  background:linear-gradient(#fff6b0,#ffc933 55%,#f08a10);border:2.5px solid #fff3a6;box-shadow:0 0 0 2px #6e3b00,0 2px 0 2px #6e3b00,inset 0 -3px 0 rgba(160,80,0,.35)}
+
+/* zorluk rozeti tek tip: sabit olcu, cakisma yok */
+#pre .pt .pdiff{box-sizing:border-box;width:88px !important;min-width:88px;padding:4px 0 6px !important;text-align:center;white-space:nowrap;margin-left:10px !important;justify-content:center;font-size:14px !important}
+@media (max-width:380px){#pre .pt .pdiff{width:72px !important;min-width:72px;font-size:12px !important;margin-left:4px !important}}
+
+#pre .pt h2{font-size:26px !important;gap:7px}
+#pre .pt h2 .lvn{min-width:36px;height:36px;font-size:22px;padding:2px 9px 0}
+#pre .pt .pdiff{width:80px !important;min-width:80px;font-size:13.5px !important;margin-left:6px !important}
+@media (max-width:380px){#pre .pt h2{font-size:22px !important}#pre .pt h2 .lvn{min-width:32px;height:32px;font-size:19px;padding:2px 7px 0}#pre .pt .pdiff{width:70px !important;min-width:70px;font-size:12px !important;margin-left:2px !important}}
+
+/* sabit konum: rozet solda, "Bolum" kelimesi hep ayni yerde; sayi rozeti sagina buyur */
+#pre .pt{display:flex !important;justify-content:flex-start !important;align-items:center;padding:16px 14px 16px 12px !important;gap:12px !important}
+#pre .pt .pdiff{flex:none;margin:0 !important}
+#pre .pt h2{flex:none;margin:0 !important;justify-self:auto}
+@media (max-width:380px){#pre .pt{padding:14px 10px 14px 8px !important;gap:8px !important}}
+
+/* hepsi ayni: sabit genislikli sayi rozeti, satir ortali */
+#pre .pt{justify-content:center !important;padding:16px 12px !important;gap:12px !important}
+#pre .pt h2 .lvn{box-sizing:border-box;width:64px !important;min-width:64px !important;padding:2px 0 0 !important;font-size:22px}
+@media (max-width:380px){#pre .pt{gap:8px !important;padding:14px 8px !important}#pre .pt h2 .lvn{width:54px !important;min-width:54px !important;font-size:19px}}
+
+/* rozet sola yasli, baslik ortada sabit */
+#pre .pt{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;column-gap:0 !important;padding:16px 8px 16px 6px !important;justify-content:normal !important}
+#pre .pt h2{grid-column:2;grid-row:1;justify-self:center}
+#pre .pt .pdiff{grid-column:1;grid-row:1;justify-self:start !important;margin:0 !important}
+@media (max-width:380px){#pre .pt{padding:14px 6px 14px 4px !important}}
+
+#pre .pt h2{font-size:24px !important;gap:6px !important}
+#pre .pt h2 .lvn{width:58px !important;min-width:58px !important;height:34px;font-size:20px}
+#pre .pt .pdiff{width:76px !important;min-width:76px !important}
+@media (max-width:380px){#pre .pt h2{font-size:21px !important}#pre .pt h2 .lvn{width:50px !important;min-width:50px !important;height:30px;font-size:17px}#pre .pt .pdiff{width:68px !important;min-width:68px !important}}
+
+/* baslik buyuk, hepsinde ayni */
+#pre .pt h2{font-size:30px !important;gap:6px !important}
+#pre .pt h2 .lvn{width:54px !important;min-width:54px !important;height:36px;font-size:20px}
+#pre .pt .pdiff{width:68px !important;min-width:68px !important;font-size:12.5px !important}
+@media (max-width:380px){#pre .pt h2{font-size:26px !important}#pre .pt h2 .lvn{width:46px !important;min-width:46px !important;height:32px;font-size:17px}#pre .pt .pdiff{width:62px !important;min-width:62px !important;font-size:11.5px !important}}
+
+/* "Bolum" kelimesi tam ortada, sayi rozeti sagina asili */
+#pre .pt h2{position:relative;display:block !important}
+#pre .pt h2 .lvn{position:absolute;left:100%;top:50%;margin-left:8px;transform:translateY(-46%)}
+
+/* cerceveler buyuk */
+#pre .pt h2 .lvn{width:68px !important;min-width:68px !important;height:44px !important;font-size:26px !important;border-width:3px !important}
+#pre .pt .pdiff{width:90px !important;min-width:90px !important;font-size:15px !important;padding:6px 0 8px !important;border-radius:13px !important}
+@media (max-width:380px){#pre .pt h2 .lvn{width:56px !important;min-width:56px !important;height:38px !important;font-size:21px !important}#pre .pt .pdiff{width:74px !important;min-width:74px !important;font-size:12.5px !important;padding:5px 0 7px !important}}
+
+#pre .pt h2 .lvn{font-size:22px !important;padding:3px 0 0 !important}
+@media (max-width:380px){#pre .pt h2 .lvn{font-size:18px !important}}
+
+/* 360 dahil tum ekranlarda ayni boyut */
+@media (max-width:380px){
+#pre .pt h2{font-size:30px !important}
+#pre .pt h2 .lvn{width:68px !important;min-width:68px !important;height:44px !important;font-size:22px !important}
+#pre .pt .pdiff{width:90px !important;min-width:90px !important;font-size:15px !important;padding:6px 0 8px !important}
+#pre .pt{padding:16px 8px 16px 6px !important}
+}
+
+@media (max-width:380px){#pre .pt .pdiff{margin-left:-6px !important}}
+@media (max-width:340px){#pre .pt h2{font-size:25px !important}#pre .pt h2 .lvn{width:56px !important;min-width:56px !important;height:38px !important;font-size:18px !important}#pre .pt .pdiff{width:72px !important;min-width:72px !important;font-size:12px !important}}
+
+/* kapat dugmesi sayi cercevesine degmesin */
+#pre .pclose{top:-24px !important;right:-12px !important}
+#pre .pt h2 .lvn{margin-left:5px !important}
+@media (max-width:380px){#pre .pt h2{margin-left:-6px !important}}
+
+/* baslik ogeleri ekran genisligiyle orantili: her telefonda birebir ayni gorunum */
+#pre .pt h2{font-size:min(7.7vw,34px) !important;margin-left:0 !important}
+#pre .pt h2 .lvn{width:min(17.4vw,76px) !important;min-width:0 !important;height:min(11.3vw,50px) !important;font-size:min(5.64vw,25px) !important;margin-left:min(1.3vw,6px) !important;border-width:min(.77vw,3px) !important}
+#pre .pt .pdiff{width:min(23.1vw,100px) !important;min-width:0 !important;font-size:min(3.85vw,17px) !important;padding:min(1.5vw,6px) 0 min(2vw,8px) !important;margin-left:min(-.5vw,0px) !important;border-radius:min(3.3vw,14px) !important}
+#pre .pt{padding:min(4.1vw,18px) 2vw min(4.1vw,18px) 1.5vw !important}
+#pre .pclose{top:-24px !important;right:-12px !important}
+
+/* ayni hiza: rozet, kelime, sayi cercevesi ayni yatay eksende; sayi bir tik buyuk ve ortali */
+#pre .pt{align-items:center !important}
+#pre .pt h2{line-height:1 !important;padding:0 !important;display:block !important}
+#pre .pt h2 .lvn{top:50% !important;transform:translateY(-50%) !important;width:min(19.5vw,80px) !important;height:min(11.8vw,52px) !important;font-size:min(6.5vw,28px) !important;padding:0 !important;line-height:1 !important;display:flex !important;align-items:center;justify-content:center;padding-top:.12em !important}
+#pre .pt .pdiff{align-self:center !important;margin-top:0 !important;margin-bottom:0 !important}
+
+#pre .pnote{min-height:2.5em !important;display:flex;align-items:center;justify-content:center}
+
+/* bosluk azaltma: Bolum yazisi ve zorluk rozeti buyuk */
+#pre .pt h2{font-size:min(8.7vw,38px) !important}
+#pre .pt h2 .lvn{width:min(18.6vw,78px) !important;height:min(11.5vw,50px) !important;font-size:min(6.3vw,27px) !important;margin-left:min(1.1vw,5px) !important}
+#pre .pt .pdiff{width:min(26.5vw,112px) !important;font-size:min(4.2vw,18px) !important;padding:min(1.8vw,7px) 0 min(2.3vw,9px) !important}
+
+#pre .pt h2{font-size:min(8.4vw,37px) !important}
+#pre .pt .pdiff{width:min(24.6vw,106px) !important;font-size:min(4vw,17px) !important}
+#pre .pt h2 .lvn{width:min(18.2vw,78px) !important}
+
+/* guclendirici yazilari acik */
+#pre .slots{gap:14px !important}
+#pre .slot .nm{letter-spacing:.6px !important;word-spacing:3px !important;font-size:12px !important;white-space:nowrap}
+#pre .slot{max-width:none !important}
+
+#pre .slot .nm{letter-spacing:.3px !important;word-spacing:2px !important;font-size:11.5px !important}
+
+/* satin alma penceresi */
+.buycard{text-align:center;padding:0 22px 18px !important;overflow:visible}
+.buyic{width:92px;height:92px;margin:-46px auto 6px;border-radius:24px;background:linear-gradient(#5db4ff,#1f5fd6);border:4px solid #c9e6ff;box-shadow:0 6px 0 #14398a,0 10px 18px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.buyic img{width:72%;height:72%;object-fit:contain}
+.buycard h3{margin:8px 0 2px !important}
+.buyd{margin:0 0 14px;font-size:14px;opacity:.8}
+.buycard .primary{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 10px;padding:12px 14px;position:relative}
+.buycard .primary em{font-style:normal;font-size:11px;letter-spacing:.5px;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 9px}
+.buycard .primary img{width:24px;height:24px}
+.buycard .buycoin{background:linear-gradient(#ffd45e,#f29a12);border-color:#fff1b8;color:#4a2a00;box-shadow:0 4px 0 #a45a00}
+.buycard .buycoin em{background:rgba(255,255,255,.45);color:#4a2a00}
+.buycard .buycoin.no{filter:grayscale(.7);opacity:.75}
+.buybal{font-size:13px;opacity:.85;margin:2px 0 10px}
+.buycard .ghost{width:100%}
+
+#buybox{background:rgba(4,6,26,.82) !important}
+.buycard .buycoin,.buycard .buycoin span,.buycard .buycoin em{color:#fff !important;-webkit-text-stroke:0 !important;text-shadow:0 2px 0 #8a4a00,0 0 6px rgba(120,60,0,.5) !important;-webkit-text-fill-color:#fff !important}
+.buycard .buycoin #buy-p{font-size:22px}
+.buycard .buycoin em{background:rgba(120,60,0,.35) !important;text-shadow:none !important}
+.buycard .buycoin.no,.buycard .buycoin.no span,.buycard .buycoin.no em{color:#eee !important;-webkit-text-fill-color:#eee !important;text-shadow:0 1px 0 #555 !important}
+.buycard .buyad span,.buycard .buyad em{-webkit-text-stroke:0 !important}
+
+/* satin alma butonlari: ayni boy, ayni punto, tam ortali */
+.buycard .primary{height:56px !important;padding:0 14px !important;gap:10px !important;font-size:18px !important;line-height:1 !important;justify-content:center !important;text-align:center}
+.buycard .primary span,.buycard .primary b{font-size:18px !important;line-height:1 !important;padding-top:3px;display:inline-block}
+.buycard .primary .bi{font-size:16px !important;padding-top:1px}
+.buycard .primary img{width:26px !important;height:26px !important;flex:none}
+.buycard .ghost{height:50px;font-size:17px !important;display:flex;align-items:center;justify-content:center;padding:3px 0 0 !important}
+.buycard .buycoin #buy-p{font-size:20px !important}
+.buycard h3{font-size:24px !important}
+.buyd{font-size:14px !important;margin:0 0 16px !important}
+.buybal{margin:0 0 12px !important}
+
+.buybal{display:flex;justify-content:center;margin:2px 0 14px !important;opacity:1 !important}
+.balpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:140px;height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(#1b2a6b,#0e1a4a);border:3px solid #f4b73a;box-shadow:0 3px 0 #8a5a00,inset 0 2px 0 rgba(255,255,255,.15)}
+.balpill img{width:24px;height:24px}
+.balpill b{font-size:20px;line-height:1;color:#fff;padding-top:3px;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+
+/* butonlarda yazi tam ortada, ikon solda sabit */
+.buycard .primary{position:relative}
+.buycard .primary>img,.buycard .primary>.bi{position:absolute;left:18px;top:50%;transform:translateY(-50%);margin:0 !important}
+.buycard .primary>.bi{padding:0 !important}
+.buycard .primary>span{width:100%;text-align:center;padding-left:0;padding-right:0}
+
+.buycard .primary>.bi{width:auto !important;left:20px !important;text-align:left;font-size:16px !important}
+#buybox{background:rgba(3,5,22,.96) !important}
+
+/* yeni logo: prizma + yazi tek gorsel */
+#splash .sl.wm,#menu h1.wm{display:none !important}
+#splash img{width:min(84vw,340px) !important}
+#menu .mark{width:min(78vw,300px) !important;margin:0 auto 6px !important}
+#menu .mark .rays{display:none !important}
+
+#splash img{width:min(76vw,310px) !important;filter:drop-shadow(0 0 28px rgba(120,160,255,.45)) !important}
+#menu .mark{width:min(62vw,236px) !important;margin:0 auto 8px !important}
+#menu .mark img{filter:drop-shadow(0 8px 16px rgba(10,10,80,.6)) !important}
+
+/* logo animasyonu: gokkusagi isigi + yuzme + parlama */
+@keyframes rgl{0%{filter:drop-shadow(0 0 16px #ff3d6a) drop-shadow(0 0 34px rgba(255,61,106,.45))}17%{filter:drop-shadow(0 0 16px #ff9a2e) drop-shadow(0 0 34px rgba(255,154,46,.45))}34%{filter:drop-shadow(0 0 16px #ffe23a) drop-shadow(0 0 34px rgba(255,226,58,.4))}50%{filter:drop-shadow(0 0 16px #3fe05a) drop-shadow(0 0 34px rgba(63,224,90,.4))}67%{filter:drop-shadow(0 0 16px #35c8ff) drop-shadow(0 0 34px rgba(53,200,255,.45))}84%{filter:drop-shadow(0 0 16px #8a63ff) drop-shadow(0 0 34px rgba(138,99,255,.45))}100%{filter:drop-shadow(0 0 16px #ff3d6a) drop-shadow(0 0 34px rgba(255,61,106,.45))}}
+@keyframes lgf{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.025)}}
+@keyframes lgs{to{transform:rotate(360deg)}}
+@keyframes lgp{0%,100%{opacity:.35}50%{opacity:.7}}
+#splash img,#menu .mark img{animation:lgf 3.2s ease-in-out infinite,rgl 6s linear infinite !important}
+#menu .mark{position:relative;width:min(52vw,200px) !important;margin:2px auto 10px !important}
+#menu .mark::before{content:"";position:absolute;left:6%;top:6%;width:88%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ff3d6a,#ff9a2e,#ffe23a,#3fe05a,#35c8ff,#8a63ff,#ff3d6a);filter:blur(22px);animation:lgs 7s linear infinite,lgp 3.2s ease-in-out infinite;z-index:0}
+#menu .mark img{position:relative !important;z-index:1}
+#splash img{width:min(72vw,290px) !important}
+
+#menu .mark img{position:relative !important;left:0 !important;top:0 !important;margin:0 !important;width:100% !important;height:auto !important;display:block !important;z-index:1}
+#menu .mark::before{left:8% !important;top:8% !important;width:84% !important;height:84% !important;aspect-ratio:auto !important}
+
+#menu .mark::before{left:-7% !important;top:-7% !important;width:114% !important;height:114% !important;filter:blur(16px) !important}
+@keyframes lgp{0%,100%{opacity:.5}50%{opacity:.95}}
+
+#menu .mark::before{display:none !important}
+#menu .mark{width:min(66vw,250px) !important;margin:0 auto 4px !important}
+
+#menu .mark{width:min(74vw,290px) !important;display:flex !important;flex-direction:column;align-items:center;margin:0 auto 8px !important}
+#menu .mark img.lm{width:100% !important}
+#menu .mark img.lt{width:92% !important;margin-top:-4px !important;animation:lgf 3.2s ease-in-out .3s infinite,rgl 6s linear infinite !important}
+
+/* baslik klonu: kazanma/kaybetme/duraklat/devam */
+.pt.hdw{position:relative;display:flex;justify-content:center;align-items:center;min-height:56px}
+.pt.hdw h2{margin:0 !important;padding:6px 0 0 !important;font-size:34px !important;text-align:center;flex:none !important}
+@media (max-height:720px){.pt.hdw{min-height:44px}.pt.hdw h2{font-size:28px !important}}
+.pt.hdw{gap:10px;padding-right:0}
+.pt.hdw{min-height:64px}
+.pt.hdw .pdiff{display:flex !important;margin:6px 0 0 !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important;font-size:22px !important;gap:5px !important;line-height:1}
+.pt.hdw .pdiff .ic-warn{display:block !important;width:22px !important;height:22px !important;margin:-2px 0 0 !important}
+.pt.hdw .pdiff.d0 .ic,.pt.hdw .pdiff.d1 .ic{display:none !important}
+.pt.hdw{gap:12px}
+.pt.hdw h2{font-size:32px !important}
+.pt.hdw .pdiff{white-space:nowrap;font-size:20px !important;gap:4px !important}
+.pt.hdw .pdiff span{white-space:nowrap}
+.pt.hdw .pdiff .ic-warn{width:20px !important;height:20px !important}
+.pt.hdw .pdiff .ic-warn:last-child{display:none !important}
+.pt.hdw{gap:10px}
+.pt.hdw{display:flex !important;align-items:center;justify-content:center;gap:8px !important;min-height:76px !important;padding-top:20px !important}
+.pt.hdw h2{font-size:28px !important;padding:4px 0 0 !important;order:2}
+.pt.hdw .pdiff{order:1;display:flex !important;align-items:center;justify-content:center;gap:3px !important;margin:4px 0 0 !important;padding:4px 10px 6px !important;font-size:17px !important;border-radius:12px !important;
+  background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04)) !important;border:3px solid rgba(255,255,255,.35) !important;box-shadow:0 3px 0 rgba(0,0,40,.45) !important}
+.pt.hdw .pdiff.d0{border-color:#8cf04a !important;background:linear-gradient(rgba(140,240,74,.25),rgba(140,240,74,.08)) !important}
+.pt.hdw .pdiff.d1{border-color:#5fd4ff !important;background:linear-gradient(rgba(95,212,255,.25),rgba(95,212,255,.08)) !important}
+.pt.hdw .pdiff.d2{border-color:#ffb02e !important;background:linear-gradient(rgba(255,176,46,.28),rgba(255,176,46,.08)) !important}
+.pt.hdw .pdiff.d3,.pt.hdw .pdiff.d4{border-color:#ff5d73 !important;background:linear-gradient(rgba(255,93,115,.3),rgba(255,93,115,.08)) !important}
+.pt.hdw .pdiff .ic-warn{width:18px !important;height:18px !important;margin:-2px 0 0 !important}
+.pt.hdw{gap:6px !important;padding:28px 0 6px !important;min-height:0 !important}
+.pt.hdw h2{font-size:23px !important}
+.pt.hdw .pdiff{font-size:14.5px !important;padding:3px 8px 5px !important;border-width:2.5px !important;gap:2px !important}
+.pt.hdw .pdiff .ic-warn{width:15px !important;height:15px !important}
+.pt.hdw .pdiff{transform:rotate(-4deg)}
+.pt.hdw .pdiff{transform:rotate(-9deg) !important;margin:4px 6px 0 0 !important;padding:4px 12px 6px !important;border-radius:11px !important;font-size:15px !important;color:#fff !important;
+  border:2.5px solid #fff !important;box-shadow:0 0 0 2px var(--dc,#7a1428),0 3px 0 2px var(--dc,#7a1428),inset 0 2px 0 rgba(255,255,255,.45) !important;text-shadow:0 1.5px 0 var(--dc,#7a1428),0 0 3px var(--dc,#7a1428) !important;background:linear-gradient(var(--dt,#ff8a9b),var(--db,#e02a48)) !important}
+.pt.hdw .pdiff span{color:#fff !important}
+.pt.hdw .pdiff.d0{--dc:#1b6a1e;--dt:#9af75a;--db:#2fb43a}
+.pt.hdw .pdiff.d1{--dc:#13508a;--dt:#7fd6ff;--db:#2a86e0}
+.pt.hdw .pdiff.d2{--dc:#8a4a05;--dt:#ffcf5a;--db:#f08a10}
+.pt.hdw .pdiff.d3,.pt.hdw .pdiff.d4{--dc:#7a1428;--dt:#ff8a9b;--db:#e02a48}
+.pt.hdw .pdiff .ic-warn{display:none !important}
+.pt.hdw .pdiff.d0,.pt.hdw .pdiff.d1,.pt.hdw .pdiff.d2,.pt.hdw .pdiff.d3,.pt.hdw .pdiff.d4{background:linear-gradient(var(--dt),var(--db)) !important;border-color:#fff !important}
+.pt.hdw .pdiff{transform:rotate(-12deg) !important}
+.pt.hdw{display:grid !important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:6px !important}
+.pt.hdw h2{grid-column:2;grid-row:1;justify-self:center}
+.pt.hdw .pdiff{grid-column:1;grid-row:1;justify-self:end;margin:4px 0 0 0 !important}
+.pt.hdw .pdiff{justify-self:start !important;margin:4px 0 0 6px !important}
+.pt.hdw h2{font-size:27px !important}
+.pt.hdw .pdiff{margin:4px 0 0 12px !important}
+.pt.hdw{padding:16px 0 16px !important;align-items:center !important}
+.pt.hdw h2{padding:0 !important;margin:0 !important;line-height:1.1 !important;align-self:center}
+.pt.hdw .pdiff{margin:0 0 0 12px !important;align-self:center}
+.pt.hdw h2{font-size:clamp(26px,8.2vw,32px) !important;line-height:1.1 !important;padding:2px 0 0 !important;margin:0 !important;white-space:nowrap}
+.pt.hdw{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important}
+@media (max-width:380px){.pt.hdw h2{font-size:25px !important}.pt.hdw .pdiff{font-size:13px !important;padding:3px 8px 5px !important;margin-left:8px !important}}
+.pt.hdw h2{display:flex !important;align-items:center;gap:8px}
+.pt.hdw h2 .lvn{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:2px 10px 0;box-sizing:border-box;border-radius:999px;
+  font:400 24px/1 var(--hf,Baloo,Rubik),sans-serif;color:#5a2a00;text-shadow:0 1.5px 0 rgba(255,255,255,.55) !important;
+  background:linear-gradient(#fff6b0,#ffc933 55%,#f08a10);border:3px solid #fff3a6;box-shadow:0 0 0 2px #6e3b00,0 3px 0 2px #6e3b00,inset 0 -3px 0 rgba(160,80,0,.35)}
+@media (max-width:380px){.pt.hdw h2{font-size:22px !important;gap:6px}.pt.hdw h2 .lvn{min-width:34px;height:34px;font-size:20px;padding:2px 8px 0}.pt.hdw .pdiff{font-size:12.5px !important;margin-left:4px !important;padding:3px 7px 5px !important}}
+.pt.hdw .pdiff{box-sizing:border-box;width:88px !important;min-width:88px;padding:4px 0 6px !important;text-align:center;white-space:nowrap;margin-left:10px !important;justify-content:center;font-size:14px !important}
+@media (max-width:380px){.pt.hdw .pdiff{width:72px !important;min-width:72px;font-size:12px !important;margin-left:4px !important}}
+.pt.hdw h2{font-size:26px !important;gap:7px}
+.pt.hdw h2 .lvn{min-width:36px;height:36px;font-size:22px;padding:2px 9px 0}
+.pt.hdw .pdiff{width:80px !important;min-width:80px;font-size:13.5px !important;margin-left:6px !important}
+@media (max-width:380px){.pt.hdw h2{font-size:22px !important}.pt.hdw h2 .lvn{min-width:32px;height:32px;font-size:19px;padding:2px 7px 0}.pt.hdw .pdiff{width:70px !important;min-width:70px;font-size:12px !important;margin-left:2px !important}}
+.pt.hdw{display:flex !important;justify-content:flex-start !important;align-items:center;padding:16px 14px 16px 12px !important;gap:12px !important}
+.pt.hdw .pdiff{flex:none;margin:0 !important}
+.pt.hdw h2{flex:none;margin:0 !important;justify-self:auto}
+@media (max-width:380px){.pt.hdw{padding:14px 10px 14px 8px !important;gap:8px !important}}
+.pt.hdw{justify-content:center !important;padding:16px 12px !important;gap:12px !important}
+.pt.hdw h2 .lvn{box-sizing:border-box;width:64px !important;min-width:64px !important;padding:2px 0 0 !important;font-size:22px}
+@media (max-width:380px){.pt.hdw{gap:8px !important;padding:14px 8px !important}.pt.hdw h2 .lvn{width:54px !important;min-width:54px !important;font-size:19px}}
+.pt.hdw{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;column-gap:0 !important;padding:16px 8px 16px 6px !important;justify-content:normal !important}
+.pt.hdw h2{grid-column:2;grid-row:1;justify-self:center}
+.pt.hdw .pdiff{grid-column:1;grid-row:1;justify-self:start !important;margin:0 !important}
+@media (max-width:380px){.pt.hdw{padding:14px 6px 14px 4px !important}}
+.pt.hdw h2{font-size:24px !important;gap:6px !important}
+.pt.hdw h2 .lvn{width:58px !important;min-width:58px !important;height:34px;font-size:20px}
+.pt.hdw .pdiff{width:76px !important;min-width:76px !important}
+@media (max-width:380px){.pt.hdw h2{font-size:21px !important}.pt.hdw h2 .lvn{width:50px !important;min-width:50px !important;height:30px;font-size:17px}.pt.hdw .pdiff{width:68px !important;min-width:68px !important}}
+.pt.hdw h2{font-size:30px !important;gap:6px !important}
+.pt.hdw h2 .lvn{width:54px !important;min-width:54px !important;height:36px;font-size:20px}
+.pt.hdw .pdiff{width:68px !important;min-width:68px !important;font-size:12.5px !important}
+@media (max-width:380px){.pt.hdw h2{font-size:26px !important}.pt.hdw h2 .lvn{width:46px !important;min-width:46px !important;height:32px;font-size:17px}.pt.hdw .pdiff{width:62px !important;min-width:62px !important;font-size:11.5px !important}}
+.pt.hdw h2{position:relative;display:block !important}
+.pt.hdw h2 .lvn{position:absolute;left:100%;top:50%;margin-left:8px;transform:translateY(-46%)}
+.pt.hdw h2 .lvn{width:68px !important;min-width:68px !important;height:44px !important;font-size:26px !important;border-width:3px !important}
+.pt.hdw .pdiff{width:90px !important;min-width:90px !important;font-size:15px !important;padding:6px 0 8px !important;border-radius:13px !important}
+@media (max-width:380px){.pt.hdw h2 .lvn{width:56px !important;min-width:56px !important;height:38px !important;font-size:21px !important}.pt.hdw .pdiff{width:74px !important;min-width:74px !important;font-size:12.5px !important;padding:5px 0 7px !important}}
+.pt.hdw h2 .lvn{font-size:22px !important;padding:3px 0 0 !important}
+@media (max-width:380px){.pt.hdw h2 .lvn{font-size:18px !important}}
+@media (max-width:380px){.pt.hdw h2{font-size:30px !important}.pt.hdw h2 .lvn{width:68px !important;min-width:68px !important;height:44px !important;font-size:22px !important}.pt.hdw .pdiff{width:90px !important;min-width:90px !important;font-size:15px !important;padding:6px 0 8px !important}.pt.hdw{padding:16px 8px 16px 6px !important}}
+@media (max-width:380px){.pt.hdw .pdiff{margin-left:-6px !important}}
+@media (max-width:340px){.pt.hdw h2{font-size:25px !important}.pt.hdw h2 .lvn{width:56px !important;min-width:56px !important;height:38px !important;font-size:18px !important}.pt.hdw .pdiff{width:72px !important;min-width:72px !important;font-size:12px !important}}
+.pt.hdw h2 .lvn{margin-left:5px !important}
+@media (max-width:380px){.pt.hdw h2{margin-left:-6px !important}}
+.pt.hdw h2{font-size:min(7.7vw,34px) !important;margin-left:0 !important}
+.pt.hdw h2 .lvn{width:min(17.4vw,76px) !important;min-width:0 !important;height:min(11.3vw,50px) !important;font-size:min(5.64vw,25px) !important;margin-left:min(1.3vw,6px) !important;border-width:min(.77vw,3px) !important}
+.pt.hdw .pdiff{width:min(23.1vw,100px) !important;min-width:0 !important;font-size:min(3.85vw,17px) !important;padding:min(1.5vw,6px) 0 min(2vw,8px) !important;margin-left:min(-.5vw,0px) !important;border-radius:min(3.3vw,14px) !important}
+.pt.hdw{padding:min(4.1vw,18px) 2vw min(4.1vw,18px) 1.5vw !important}
+.pt.hdw{align-items:center !important}
+.pt.hdw h2{line-height:1 !important;padding:0 !important;display:block !important}
+.pt.hdw h2 .lvn{top:50% !important;transform:translateY(-50%) !important;width:min(19.5vw,80px) !important;height:min(11.8vw,52px) !important;font-size:min(6.5vw,28px) !important;padding:0 !important;line-height:1 !important;display:flex !important;align-items:center;justify-content:center;padding-top:.12em !important}
+.pt.hdw .pdiff{align-self:center !important;margin-top:0 !important;margin-bottom:0 !important}
+.pt.hdw h2{font-size:min(8.7vw,38px) !important}
+.pt.hdw h2 .lvn{width:min(18.6vw,78px) !important;height:min(11.5vw,50px) !important;font-size:min(6.3vw,27px) !important;margin-left:min(1.1vw,5px) !important}
+.pt.hdw .pdiff{width:min(26.5vw,112px) !important;font-size:min(4.2vw,18px) !important;padding:min(1.8vw,7px) 0 min(2.3vw,9px) !important}
+.pt.hdw h2{font-size:min(8.4vw,37px) !important}
+.pt.hdw .pdiff{width:min(24.6vw,106px) !important;font-size:min(4vw,17px) !important}
+.pt.hdw h2 .lvn{width:min(18.2vw,78px) !important}
+
+/* .ec -> .gc */
+.gc h2{font-family:Baloo,Rubik,sans-serif!important}
+.gc .stats{display:flex;gap:10px;justify-content:center;margin:12px 6px 0!important}
+.gc .stat{flex:1;min-width:0;padding:9px 4px 6px!important;border-radius:16px!important;background:linear-gradient(rgba(6,10,52,.85),rgba(18,26,92,.7))!important;border:2px solid rgba(255,206,90,.6)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.4)!important;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gc .stat .k{color:#ffd978!important;font:800 11.5px Baloo,Rubik,sans-serif!important;letter-spacing:.04em!important;text-transform:none}
+.gc .stat b{color:#fff!important;font:900 30px/1 Baloo,Rubik,sans-serif!important;text-shadow:0 2px 0 #0a0f4a!important;padding-top:3px}
+.gc .primary{width:calc(100% - 12px)!important;margin:16px 6px 0!important}
+.gc .ghost,.gc .primary+.ghost{font-size:21px!important;letter-spacing:.01em!important;height:52px!important;line-height:1!important;display:flex;align-items:center;justify-content:center;text-transform:none!important;padding:2px 0 0!important}
+.gc .primary{font-size:26px!important;height:62px!important;display:flex;align-items:center;justify-content:center;padding:2px 0 0!important}
+.gc .stat .k{font-size:13.5px!important}
+.gc .stat b{font-size:32px!important}
+.gc .stat b{padding-top:5px!important}
+.gc .primary{padding:4px 0 0!important}
+.gc .primary,.gc .ghost{width:100%!important;margin-left:0!important;margin-right:0!important}
+.gc .stats{margin:12px 0 0!important}
+.gc .stat{padding:12px 4px 10px!important;gap:4px!important;min-height:92px;justify-content:center}
+.gc .stat .k{font-size:17px!important;letter-spacing:0!important}
+.gc .stat b{font-size:40px!important;padding-top:4px!important}
+.gc .stat .k{font-size:18px!important;letter-spacing:.02em!important}
+.gc .stat b{padding-top:8px!important}
+.gc .stat{gap:0!important;min-height:0!important;padding:14px 4px 12px!important}
+.gc .stat .k{margin-bottom:6px}
+.gc .stat b{padding-top:0!important;margin-top:0}
+
+/* oyun sonu / duraklat / devam: baslangic karti ile ayni cerceve */
+.gc{transform:none !important;max-width:380px;width:calc(100vw - 28px) !important}
+#win,#over,#pausel,#revive{display:flex;align-items:center;justify-content:center;padding:14px}
+#win .pcard,#over .pcard,#pausel .pcard,#revive .pcard{transform:translateY(14px) scale(.96) !important;transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+#win.on .pcard,#over.on .pcard,#pausel.on .pcard,#revive.on .pcard{transform:none !important}
+.gc .pt.hdw h2{white-space:nowrap}
+.gc .gb{padding:18px 6px 4px;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.gcs .gb{padding:20px 6px 6px}
+.gc .primary{width:100% !important;margin:0 0 12px !important;min-width:0 !important;height:58px !important;font-size:24px !important;display:flex;align-items:center;justify-content:center;padding:3px 0 0 !important}
+.gc .ghost{width:100% !important;margin:0 0 10px !important;height:50px !important;font-size:19px !important;display:flex;align-items:center;justify-content:center;padding:3px 0 0 !important;border-radius:18px !important;background:linear-gradient(#2a3f8e,#1a2a68) !important;border:3px solid #7f95ea !important;box-shadow:0 4px 0 #0c1a50 !important;color:#fff !important;text-shadow:0 2px 0 #0c1a50}
+.gc .ghost.g2{background:linear-gradient(#ffd45e,#f29a12) !important;border-color:#fff1b8 !important;color:#4a2a00 !important;text-shadow:none;box-shadow:0 4px 0 #a45500 !important}
+#revive .gb p{color:#d6e0ff;font:600 15px/1.35 Rubik,sans-serif;margin:8px 8px 18px}
+#revive .rvring{margin:0 auto 8px !important;width:104px;height:104px}
+#revive #rv-yes::before{content:"";width:0;height:0;border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-right:10px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+#revive #rv-no{background:transparent !important;border:3px solid rgba(255,176,187,.6) !important;box-shadow:none !important;color:#ffb0bb !important;height:46px !important;font-size:18px !important;text-shadow:none}
+#win .gb .w-big{font-size:36px;margin:0 0 6px}
+#over .gb #fscore{margin-top:0}
+
+/* eski baslik pill stillerini sifirla */
+#win .gc .pt.hdw h2,#over .gc .pt.hdw h2,#pausel .gc .pt.hdw h2,#revive .gc .pt.hdw h2{background:none !important;box-shadow:none !important;border:0 !important;position:relative !important;left:auto !important;top:auto !important;transform:none !important;min-width:0 !important;width:auto !important;height:auto !important;display:block !important;margin:0 !important;padding:6px 0 0 !important;border-radius:0 !important;-webkit-text-fill-color:#fff !important;-webkit-text-stroke:0 !important;background-clip:border-box !important;font-size:34px !important;line-height:1.1 !important}
+#pausel .gc .pt.hdw h2,#revive .gc .pt.hdw h2{font-size:32px !important}
+.gc .pt.hdw{min-height:64px !important;padding:18px 8px 14px 6px !important}
+#pausel .pt.hdw,#revive .pt.hdw{display:flex !important;grid-template-columns:none !important}
+#revive #rv-yes{align-items:center}#revive #rv-yes::before{align-self:center;flex:none}
+.gc .stats{margin:14px 0 14px !important}
+.gc .stars{margin:6px 0 4px !important}
+
+#pausel .pt.hdw,#revive .pt.hdw{justify-content:center !important;text-align:center}
+#revive #rv-yes::before{content:none !important}
+
+/* sayilar tam ortada */
+#revive .rv-n{position:absolute !important;inset:0 !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 !important;margin:0 !important;letter-spacing:0 !important;text-indent:0 !important;line-height:1 !important;font-size:46px !important;text-align:center !important}
+.gc .stat{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:2px !important;height:88px !important;padding:0 4px !important}
+.gc .stat .k{line-height:1 !important;margin:0 !important;padding:4px 0 0 !important;font-size:14px !important}
+.gc .stat b{line-height:1 !important;margin:0 !important;padding:2px 0 0 !important;font-size:34px !important}
+
+#revive .rv-n{width:100% !important;height:100% !important;left:0 !important;top:0 !important}
+
+#revive .gb p{margin:16px 8px 18px !important}
+
+/* sonuc kutulari: ikonlu, buyuk rakam */
+.gc .stats{gap:12px !important;margin:14px 0 14px !important}
+.gc .stat{display:grid !important;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center !important;align-content:center !important;align-items:center !important;column-gap:9px !important;row-gap:4px !important;height:98px !important;padding:0 6px !important;border-radius:20px !important;background:linear-gradient(#142066,#0a1240) !important;border:3px solid #ffbf24 !important;box-shadow:0 4px 0 #6e3b00,inset 0 3px 0 rgba(255,255,255,.12) !important}
+.gc .stat .k{grid-column:1 / 3;text-align:center;font-size:14px !important;line-height:1 !important;padding:0 !important;margin:0 !important;color:#ffd978 !important}
+.gc .stat .si{grid-row:2;grid-column:1;display:block;width:38px;height:38px;background-repeat:no-repeat;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.gc .stat .si.gem{background-image:url(gems3.webp);background-size:114px auto;background-position:0 0}
+.gc .stat .si.cmb{background-image:url(ic-beam.webp);background-size:contain;background-position:center}
+.gc .stat b{grid-row:2;grid-column:2;font-size:42px !important;line-height:1 !important;padding:3px 0 0 !important;margin:0 !important;min-width:30px;text-align:left}
+#revive .rvring{width:124px !important;height:124px !important;margin:0 auto 12px !important}
+#revive .rv-n{font-size:58px !important}
+
+/* sonuc karti kisalt */
+.gc .qline:empty{display:none !important}
+#over .gb{padding:10px 6px 0 !important}
+#win .gb{padding:10px 6px 0 !important}
+#over #fscore{margin:0 !important;line-height:1 !important;padding:4px 0 !important}
+.gc .wcoin{margin:6px auto 8px !important}
+.gc .dbl{margin:0 auto 10px !important}
+.gc .stats{margin:10px 0 12px !important}
+.gc .stat{height:88px !important}
+.gc .rbs{margin:12px 0 0 !important}
+.gc .primary{margin-bottom:6px !important}
+#win .stars{margin:2px 0 0 !important}
+.gc{padding-bottom:16px !important}
+
+#over #fscore{font-size:68px !important}
+/* devam et: bolum karti gibi krem panel */
+#revive .rvp{padding:12px 10px 14px !important;margin-bottom:16px}
+#revive .rvp .ph{font-size:21px;margin-bottom:10px}
+#revive .rvp .rvring{margin:0 auto 10px !important}
+#revive .rvs{display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px Baloo,Rubik,sans-serif;color:#6a3f12}
+#revive .rvs img{width:26px;height:26px;object-fit:contain}
+#revive .gb>p{display:none}
+
+#revive .rvp .ph{font-size:24px;white-space:nowrap}
+#revive .rvs span{white-space:nowrap}
+
+/* oyun sonu arka plani: oyun sahnesi bulanik, tum katmanlarda ayni */
+#win,#over,#pausel,#revive{background:rgba(3,5,24,.72) !important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#over{align-items:center !important;padding:14px !important}
+#over .gc{pointer-events:auto}
+.gc .rbs{justify-content:center;gap:18px}
+
+/* basarisiz ekrani: ilerleme paneli */
+#oprog{display:none;margin:6px 4px 12px;padding:12px 14px 12px;border-radius:18px;background:linear-gradient(#0f1a52,#0a1240);border:3px solid #3b4ea8;box-shadow:inset 0 3px 0 rgba(255,255,255,.08)}
+#over.lv #oprog{display:block}#over.lv #fscore{display:none !important}
+#oprog .op-t{display:flex;justify-content:space-between;align-items:baseline;font:800 15px Baloo,Rubik,sans-serif;color:#ffd978;margin-bottom:8px}
+#oprog .op-t b{font:400 26px "Paytone One",Baloo,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#oprog .op-bar{height:20px;border-radius:12px;background:#050a2c;border:2px solid #232f78;overflow:hidden;box-shadow:inset 0 3px 4px rgba(0,0,0,.5)}
+#oprog .op-bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(#ffe27a,#ff9d1c);box-shadow:inset 0 3px 0 rgba(255,255,255,.45);transition:width .9s cubic-bezier(.2,.8,.2,1) .25s}
+#oprog .op-s{margin-top:9px;text-align:center;font:700 14px Baloo,Rubik,sans-serif;color:#aeb9ee}
+#over.lv .qline{display:inline-flex;margin:0 auto}
+#over.lv .qline{margin:10px auto 0 !important;padding:5px 14px;border-radius:12px;background:rgba(255,255,255,.07);font-size:13px}
+
+/* profil */
+#prof .mscroll{padding:6px 16px 0 !important}
+.pf-hero{position:relative;margin:10px 0 0;padding:64px 14px 16px;border-radius:26px;background:linear-gradient(#1b2a82,#0e1750);border:4px solid #ffbf24;box-shadow:0 6px 0 #6e3b00,inset 0 3px 0 rgba(255,255,255,.14);gap:6px;margin-top:62px}
+.pf-av{position:absolute;top:-58px;left:50%;transform:translateX(-50%);width:112px;height:112px;border-radius:50%;border:5px solid #ffbf24;box-shadow:0 0 0 3px #6e3b00,0 8px 18px rgba(0,0,0,.5),0 0 28px rgba(255,200,60,.35)}
+.pf-av img{width:62%;height:62%}
+.pf-nm{font:400 30px "Paytone One",Baloo,sans-serif !important;text-shadow:0 3px 0 #0a0f3d !important;margin-top:2px}
+.pf-lv{display:inline-block;padding:4px 16px 3px;border-radius:14px;background:linear-gradient(#ffe27a,#ff9d1c);color:#5a2e00;font:400 17px "Paytone One",Baloo,sans-serif;border:2px solid #8a4a00;box-shadow:0 3px 0 #6e3b00}
+.pf-ed{margin-top:8px;height:40px;padding:0 22px;border-radius:20px;border:3px solid #7a8cff;background:linear-gradient(#4a5cf0,#2b36b8);color:#fff;font:400 16px "Paytone One",Baloo,sans-serif;box-shadow:0 4px 0 #161c6e}
+.pf-ed:active{transform:translateY(2px)}
+.pf-grid{gap:12px !important;margin-top:18px !important}
+.pf-st{flex-direction:row !important;align-items:center;gap:10px !important;padding:12px 12px !important;border-radius:20px !important;background:linear-gradient(#142066,#0a1240) !important;border:3px solid #ffbf24 !important;box-shadow:0 4px 0 #6e3b00,inset 0 3px 0 rgba(255,255,255,.1) !important;text-align:left !important}
+.pf-st>img{width:38px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.pf-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pf-st b{font-size:22px !important;line-height:1.1;white-space:nowrap}
+.pf-st span{font-size:12px !important;white-space:nowrap}
+/* ana sayfa yazi */
+#menu .mark .lt{display:none !important}
+#menu .mark::after{content:"PRİZMA";display:block;margin-top:-6px;font:400 min(19vw,78px)/1.35 "Paytone One",Baloo,sans-serif;letter-spacing:2px;text-align:center;background:linear-gradient(#ffffff 15%,#cfe0ff 55%,#9fb4ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #1a1670) drop-shadow(0 0 2px #1a1670) drop-shadow(0 0 2px #1a1670) drop-shadow(0 6px 10px rgba(0,0,0,.55));padding:0 6px 6px;border-bottom:5px solid transparent;border-image:linear-gradient(90deg,#ff5d7a,#ffb84d,#fff06b,#6cf08a,#5ad0ff,#a07bff) 1}
+#menu p{margin-top:18px !important;padding:8px 18px;border-radius:16px;background:rgba(8,10,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#e6ecff !important;text-shadow:0 1px 2px rgba(0,0,0,.6);font-size:16px !important}
 </style>
 </body>
 </html>

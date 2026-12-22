@@ -1,5 +1,5 @@
 // OTOMATIK URETILIR: npm run sync
-export const GAME_VERSION = "mxyeb72p";
+export const GAME_VERSION = "mxyp1bs5";
 export const GAME_FILES = [
   ["ads.js", require('./assets/game/ads.gjs')],
   ["apple-touch-icon.png", require('./assets/game/apple-touch-icon.png')],
@@ -58,7 +58,10 @@ export const GAME_FILES = [
   ["icon-512.png", require('./assets/game/icon-512.png')],
   ["icon-maskable.png", require('./assets/game/icon-maskable.png')],
   ["index.html", require('./assets/game/index.html')],
+  ["logo-free.webp", require('./assets/game/logo-free.webp')],
+  ["logo-full.webp", require('./assets/game/logo-full.webp')],
   ["logo-mark.webp", require('./assets/game/logo-mark.webp')],
+  ["logo-text.webp", require('./assets/game/logo-text.webp')],
   ["orb.webp", require('./assets/game/orb.webp')],
   ["pad.webp", require('./assets/game/pad.webp')],
   ["pick.webp", require('./assets/game/pick.webp')],
@@ -66,6 +69,7 @@ export const GAME_FILES = [
   ["prism.webp", require('./assets/game/prism.webp')],
   ["pw-beam.webp", require('./assets/game/pw-beam.webp')],
   ["rb-home.webp", require('./assets/game/rb-home.webp')],
+  ["rb-map.webp", require('./assets/game/rb-map.webp')],
   ["rb-replay.webp", require('./assets/game/rb-replay.webp')],
   ["rb-share.webp", require('./assets/game/rb-share.webp')],
   ["sfx/big_kill.mp3", require('./assets/game/sfx/big_kill.mp3')],
@@ -89,9 +93,11 @@ export const GAME_FILES = [
   ["tl-inf.webp", require('./assets/game/tl-inf.webp')],
   ["tl-lock.webp", require('./assets/game/tl-lock.webp')],
   ["tl-plus.webp", require('./assets/game/tl-plus.webp')],
+  ["tl-prof.webp", require('./assets/game/tl-prof.webp')],
   ["tl-shield.webp", require('./assets/game/tl-shield.webp')],
   ["tl-shieldcrack.webp", require('./assets/game/tl-shieldcrack.webp')],
   ["tl-shieldoff.webp", require('./assets/game/tl-shieldoff.webp')],
+  ["tl-shop.webp", require('./assets/game/tl-shop.webp')],
   ["tl-snd.webp", require('./assets/game/tl-snd.webp')],
   ["tl-sndoff.webp", require('./assets/game/tl-sndoff.webp')],
   ["tl-trophy.webp", require('./assets/game/tl-trophy.webp')],
