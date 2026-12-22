@@ -933,10 +933,23 @@ function openPre(n, from){
 $('p-slots').addEventListener('click', e => {
   const b = e.target.closest('.slot'); if (!b) return; const k = b.dataset.k; ui();
   if ((GIFT.t[k] || 0) > 0){ PRE.sel[k] = !PRE.sel[k]; renderSlots(); }
-  else if (adLeft(k)) watchAd(() => { adUse(k); GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); });
-  else if (COINS >= PRICE[k]){ setCoins(COINS - PRICE[k]); GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); say('-' + PRICE[k] + ' para'); }
-  else { say('Yetersiz para'); openShop(); }
+  else openBuy(k);
 });
+const BDESC = { triple: 'Bölüm başında 3 ışınla başla', shield: 'Bölüm başında kalkanla başla', revive: 'Düşersen kaldığın yerden devam et' };
+let BUYK = null;
+function openBuy(k){
+  BUYK = k; const s = SLOTS.find(x => x[0] === k);
+  $('buy-ic').src = s[2]; $('buy-t').textContent = s[1]; $('buy-d').textContent = BDESC[k] || '';
+  $('buy-ad').style.display = adLeft(k) ? '' : 'none';
+  $('buy-p').textContent = PRICE[k]; const ok = COINS >= PRICE[k];
+  $('buy-coin').classList.toggle('no', !ok); $('buy-cl').textContent = ok ? 'Satın Al' : 'Yetersiz';
+  $('buy-bal').textContent = 'Paran: ' + COINS; $('buybox').classList.add('on');
+}
+$('buy-x').addEventListener('click', () => { ui(); $('buybox').classList.remove('on'); });
+$('buy-ad').addEventListener('click', () => { const k = BUYK; ui(); $('buybox').classList.remove('on'); watchAd(() => { adUse(k); GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); }); });
+$('buy-coin').addEventListener('click', () => { const k = BUYK; ui();
+  if (COINS >= PRICE[k]){ $('buybox').classList.remove('on'); setCoins(COINS - PRICE[k]); GIFT.t[k] = (GIFT.t[k] || 0) + 1; PRE.sel[k] = true; giftSave(); renderSlots(); say('-' + PRICE[k] + ' para'); }
+  else { $('buybox').classList.remove('on'); say('Yetersiz para'); openShop(); } });
 $('p-go').addEventListener('click', () => { ui(); lifeTick(); if (LIFE.n <= 0){ openNoLife(); return; } startLevel(preN); });
 $('pclose').addEventListener('click', () => { ui(); if (preFrom === 'menu') toMenu(); else openMap(); });
 function refreshMenu(){ giftDot();

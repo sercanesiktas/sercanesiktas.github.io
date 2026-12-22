@@ -870,6 +870,7 @@ body:has(.layer.on) .pw{display:none!important}
     <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
   </nav>
 <div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
+<div id="buybox" class="nmbox"><div class="nmcard buycard"><div class="buyic"><img id="buy-ic" src="" alt=""></div><h3 id="buy-t">Üçlü Işın</h3><p id="buy-d" class="buyd">Bölüm başında kullan</p><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Reklam İzle</span><em>ÜCRETSİZ</em></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-p">30</span><em id="buy-cl">Satın Al</em></button><div id="buy-bal" class="buybal"></div><button class="ghost" id="buy-x">Vazgeç</button></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
@@ -1370,6 +1371,28 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #pre .slot{max-width:none !important}
 
 #pre .slot .nm{letter-spacing:.3px !important;word-spacing:2px !important;font-size:11.5px !important}
+
+/* satin alma penceresi */
+.buycard{text-align:center;padding:0 22px 18px !important;overflow:visible}
+.buyic{width:92px;height:92px;margin:-46px auto 6px;border-radius:24px;background:linear-gradient(#5db4ff,#1f5fd6);border:4px solid #c9e6ff;box-shadow:0 6px 0 #14398a,0 10px 18px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.buyic img{width:72%;height:72%;object-fit:contain}
+.buycard h3{margin:8px 0 2px !important}
+.buyd{margin:0 0 14px;font-size:14px;opacity:.8}
+.buycard .primary{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 10px;padding:12px 14px;position:relative}
+.buycard .primary em{font-style:normal;font-size:11px;letter-spacing:.5px;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 9px}
+.buycard .primary img{width:24px;height:24px}
+.buycard .buycoin{background:linear-gradient(#ffd45e,#f29a12);border-color:#fff1b8;color:#4a2a00;box-shadow:0 4px 0 #a45a00}
+.buycard .buycoin em{background:rgba(255,255,255,.45);color:#4a2a00}
+.buycard .buycoin.no{filter:grayscale(.7);opacity:.75}
+.buybal{font-size:13px;opacity:.85;margin:2px 0 10px}
+.buycard .ghost{width:100%}
+
+#buybox{background:rgba(4,6,26,.82) !important}
+.buycard .buycoin,.buycard .buycoin span,.buycard .buycoin em{color:#fff !important;-webkit-text-stroke:0 !important;text-shadow:0 2px 0 #8a4a00,0 0 6px rgba(120,60,0,.5) !important;-webkit-text-fill-color:#fff !important}
+.buycard .buycoin #buy-p{font-size:22px}
+.buycard .buycoin em{background:rgba(120,60,0,.35) !important;text-shadow:none !important}
+.buycard .buycoin.no,.buycard .buycoin.no span,.buycard .buycoin.no em{color:#eee !important;-webkit-text-fill-color:#eee !important;text-shadow:0 1px 0 #555 !important}
+.buycard .buyad span,.buycard .buyad em{-webkit-text-stroke:0 !important}
 </style>
 </body>
 </html>
