@@ -870,6 +870,7 @@ body:has(.layer.on) .pw{display:none!important}
 </section>
 
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
+<div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
 <button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
 <button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
@@ -929,7 +930,7 @@ body:has(.layer.on) .pw{display:none!important}
 
 <section id="rank" class="layer">
   <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><span style="width:46px"></span></div>
-  <div class="tabs"><button class="tab on" data-k="lv">Bölüm</button><button class="tab" data-k="en">Sonsuz</button></div>
+  <div class="tabs"><button class="tab on" data-k="wk">Haftalık</button><button class="tab" data-k="en">Sonsuz</button></div>
   <div class="mscroll" id="rlist"></div>
 </section>
 
@@ -1020,6 +1021,21 @@ body:has(.layer.on) .pw{display:none!important}
 .nmcard .primary,.nmcard .ghost{width:100%}
 #rank{display:flex !important;flex-direction:column}
 #rank .mscroll{min-height:0}
+
+.wkinfo{margin:0 0 12px;padding:12px 12px 10px;border-radius:18px;background:linear-gradient(rgba(255,206,70,.16),rgba(255,206,70,.07));border:2px solid rgba(255,206,70,.55)}
+.wkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wkh b{font:400 17px Baloo,Rubik,sans-serif;color:#ffd24a;text-shadow:0 2px 0 rgba(0,0,40,.5)}
+.wkh span{font:700 11.5px Rubik,sans-serif;color:#d9d4ff}
+.wkt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wkt div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;background:rgba(10,8,60,.55)}
+.wkt i{font:800 11px Rubik,sans-serif;font-style:normal;color:#cfc8ff}
+.wkt em{font:400 14px Baloo,Rubik,sans-serif;font-style:normal;color:#fff;display:flex;align-items:center;gap:2px}
+.wkt em img{width:15px;height:15px}
+.wkinfo p{margin:8px 0 0;font:600 12px/1.35 Rubik,sans-serif;color:#d9d4ff;text-align:center}
+.wkinfo p b{color:#ffd24a}
+.wkp{margin:0;font:600 14px Rubik,sans-serif;color:#d9d4ff}
+.wkbig{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.wkbig img{width:46px;height:46px}.wkbig b{font:400 44px Baloo,Rubik,sans-serif;color:#ffd24a;text-shadow:0 3px 0 #6e3b00}
 </style>
 </body>
 </html>

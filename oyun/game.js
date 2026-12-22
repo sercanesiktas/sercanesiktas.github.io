@@ -279,7 +279,7 @@ function showOver(){
   { const rw = Math.min(100, Math.floor(score / 120)); earnCoins(rw); showReward('ocoin', rw); }
   $('over').classList.remove('lv'); $('over').querySelector('h2').textContent = 'Skor'; $('again').textContent = 'Tekrar';
   qSave(); checkQuests(); $('qline').textContent = questText();
-  const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); }
+  const prev = best, rec = score > best && score > 0; if (score > best){ best = score; localStorage.setItem('prz2-best', best); } wkRecord(score);
   $('fscore').textContent = score; $('fk').textContent = kills; $('fc').textContent = maxCombo; $('best').textContent = best;
   const rc = $('rec'); rc.classList.toggle('near', !rec); rc.textContent = rec ? 'YENİ REKOR' : prev > 0 && score > 0 ? `REKORA ${prev - score} PUAN KALDI` : '';
   rc.classList.toggle('on', rec || !!rc.textContent); plays++; localStorage.setItem('prz2-plays', plays);
@@ -814,7 +814,38 @@ function rivals(kind){
   }
   return out;
 }
-let rankKind = 'lv';
+
+/* ---------- haftalik sıralama + ödül ---------- */
+const WK_MS = 6048e5, weekId = () => Math.floor((Date.now() + 3 * 36e5 - 4 * 864e5) / WK_MS);   // Pazartesi 00:00 (TR) başlar
+const weekLeft = () => { const ms = (weekId() + 1) * WK_MS - (Date.now() + 3 * 36e5 - 4 * 864e5); const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5); return d > 0 ? d + ' gün ' + h + ' sa' : h + ' sa ' + Math.floor(ms % 36e5 / 6e4) + ' dk'; };
+const WK_TIERS = [[1, 500, '1.'], [3, 300, '2-3.'], [10, 150, '4-10.'], [30, 80, '11-30.'], [100, 40, '31-100.']];
+const wkReward = (rank, s) => s <= 0 ? 0 : (WK_TIERS.find(t => rank <= t[0]) || [0, 20])[1];
+function wkRivals(w){
+  const r = mb(w * 7919 + 3), out = [];
+  for (let i = 0; i < 100; i++){
+    const q = Math.pow(1 - i / 100, 2.2), v = Math.round((260 + 9000 * q) * (.85 + r() * .3) / 10) * 10;
+    const nm = RN[Math.floor(r() * RN.length)], nm2 = r() < .5 ? RH[Math.floor(r() * RH.length)] : String(Math.floor(r() * 99) + 1);
+    out.push({ n: nm + (r() < .5 ? '_' : '') + nm2, v, c: Math.floor(r() * 360) });
+  }
+  return out;
+}
+let WK = { w: weekId(), s: 0 }; try { const x = JSON.parse(localStorage.getItem('prz2-wk')); if (x && typeof x.w === 'number') WK = x; } catch (e) {}
+const wkSave = () => localStorage.setItem('prz2-wk', JSON.stringify(WK));
+function wkRecord(sc){ if (WK.w !== weekId()) wkRoll(); if (sc > WK.s){ WK.s = sc; wkSave(); } }
+let wkPending = null;
+function wkRoll(){   // hafta değiştiyse geçen haftanın sonucunu hesapla, ödülü beklemeye al
+  const cur = weekId(); if (WK.w >= cur) return;
+  if (WK.s > 0){ const list = wkRivals(WK.w); const rank = 1 + list.filter(p => p.v > WK.s).length; wkPending = { rank, reward: wkReward(rank, WK.s), s: WK.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }
+  WK = { w: cur, s: 0 }; wkSave();
+}
+try { wkPending = JSON.parse(localStorage.getItem('prz2-wkp')); } catch (e) {}
+wkRoll();
+function wkShowPending(){
+  if (!wkPending || !wkPending.reward) { if (wkPending){ wkPending = null; localStorage.removeItem('prz2-wkp'); } return; }
+  $('wk-t').textContent = 'Geçen hafta ' + wkPending.rank + '. oldun!'; $('wk-r').textContent = '+' + wkPending.reward; $('wkbox').classList.add('on');
+}
+$('wk-ok').addEventListener('click', () => { ui(); if (wkPending){ earnCoins(wkPending.reward); sfx('gem', .6); wkPending = null; localStorage.removeItem('prz2-wkp'); } $('wkbox').classList.remove('on'); if (typeof renderCoins === 'function') renderCoins(); openRank(rankKind); });
+let rankKind = 'wk';
 const getName = () => localStorage.getItem('prz2-name') || '';
 const cleanName = s => (s || '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü_ .-]/g, '').trim().slice(0, 14);
 function askName(first){
@@ -828,16 +859,19 @@ $('nm-ok').addEventListener('click', () => { ui(); saveName(); });
 $('nm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
 $('nm-skip').addEventListener('click', () => { ui(); if (!getName()) localStorage.setItem('prz2-name', 'Oyuncu'); $('nmbox').classList.remove('on'); openRank(rankKind); });
 function openRank(kind){
-  rankKind = kind || rankKind; const mine = rankKind === 'lv' ? Math.min(NLV, LP.u) : best;
-  const list = rivals(rankKind); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
-  const fmt = v => rankKind === 'lv' ? 'Bölüm ' + v : v.toLocaleString('tr-TR');
-  $('rlist').innerHTML = list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</div><div class="av" style="background:${p.me ? 'linear-gradient(#6cefff,#2189d8)' : `hsl(${p.c},60%,48%)`}">${p.n[0]}</div><div class="rn">${p.n.replace(/</g, '&lt;')}${p.me ? '<small>Sen</small>' : ''}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
+  rankKind = kind || rankKind; if (rankKind === 'lv') rankKind = 'wk'; wkRoll();
+  const wk = rankKind === 'wk', mine = wk ? WK.s : best;
+  const list = wk ? wkRivals(weekId()) : rivals('en'); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
+  const fmt = v => v.toLocaleString('tr-TR');
+  const myRank = list.findIndex(p => p.me) + 1;
+  const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Sonsuz modda bu hafta yaptığın en yüksek skor sayılır. ${mine > 0 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
+  $('rlist').innerHTML = info + list.map((p, i) => `<div class="row${p.me ? ' me' : ''}"><div class="rk${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</div><div class="av" style="background:${p.me ? 'linear-gradient(#6cefff,#2189d8)' : `hsl(${p.c},60%,48%)`}">${p.n[0]}</div><div class="rn">${p.n.replace(/</g, '&lt;')}${p.me ? '<small>Sen</small>' : ''}</div><div class="rv2">${fmt(p.v)}</div></div>`).join('') + '<div class="rnote">Çevrimdışı rakipler · her hafta yenilenir</div>';
   document.querySelectorAll('#rank .tab').forEach(t => t.classList.toggle('on', t.dataset.k === rankKind)); showLayer('rank');
-  if (!getName() && !$('nmbox').classList.contains('on')) askName(true);
-  const me = $('rlist').querySelector('.me'); $('rlist').scrollTop = 0; if (me) $('rlist').scrollTop = Math.max(0, me.offsetTop - 260);
+  if (!getName() && !$('nmbox').classList.contains('on')) askName(true); else if (wkPending) wkShowPending();
+  const me = $('rlist').querySelector('.me'); $('rlist').scrollTop = 0; if (me && !wk) $('rlist').scrollTop = Math.max(0, me.offsetTop - 260);
 }
 $('rlist').addEventListener('click', e => { if (e.target.closest('.row.me')) { ui(); askName(false); } });
-$('ranklink').addEventListener('click', () => { ui(); openRank('lv'); });
+$('ranklink').addEventListener('click', () => { ui(); openRank('wk'); });
 $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
 /* ---------- günlük hediye ---------- */
