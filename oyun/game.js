@@ -374,19 +374,19 @@ function dropPickup(x, y){
   if (state !== 'play') return; const r = Math.random(), ph = core < 3 ? .03 : 0, pb = en < .6 ? .07 : .03, pt = .02;
   const ty = r < ph ? 'heart' : r < ph + pb ? 'bolt' : r < ph + pb + pt ? 'tri' : null; if (ty) pickups.push({ x, y, ty, ph: Math.random() * 6, life: 0 });
 }
-function updatePickups(dt){
+function updatePickups(dt){          // düşen güçlendirici: hızla iner, yere değince otomatik aktif olur
   for (const p of pickups.slice()){
-    p.life += dt; p.y += 64 * S * dt; p.x += Math.sin(t * 2 + p.ph) * 14 * S * dt;
-    let got = false; if (firing) for (const b of beams){ for (let i = 0; i < b.length - 1; i++){ const [d] = segDist(p.x, p.y, b[i][0], b[i][1], b[i + 1][0], b[i + 1][1]); if (d < 34 * S){ got = true; break; } } if (got) break; }
-    if (got){ pickups.splice(pickups.indexOf(p), 1); burst(p.x, p.y, PKT[p.ty][0], 14, 1); sfx('revive', .5, 1.3); buzz([15, 30, 25]); addText(p.x, p.y - 20 * S, PKT[p.ty][1], PKT[p.ty][0], 24);
-      if (p.ty === 'heart'){ core = Math.min(3, core + 1); hud(); } else if (p.ty === 'bolt'){ en = Math.min(1, en + .6); overheat = false; } else power = 9; continue; }
-    if (p.y > BY - 20 * S) pickups.splice(pickups.indexOf(p), 1);
+    p.life += dt; p.vy = Math.min(900 * S, (p.vy || 160 * S) + 1500 * S * dt); p.y += p.vy * dt; p.x += Math.sin(t * 2 + p.ph) * 6 * S * dt;
+    if (p.y >= BY - 24 * S){
+      pickups.splice(pickups.indexOf(p), 1); p.y = BY - 24 * S; burst(p.x, p.y, PKT[p.ty][0], 16, 1.1); rings.push({ x: p.x, y: p.y, t: 0, c: PKT[p.ty][0] }); sfx('revive', .5, 1.3); buzz([15, 30, 25]); addText(p.x, p.y - 30 * S, PKT[p.ty][1], PKT[p.ty][0], 26);
+      if (p.ty === 'heart'){ core = Math.min(3, core + 1); hud(); } else if (p.ty === 'bolt'){ en = Math.min(1, en + .6); overheat = false; } else power = 9;
+    }
   }
 }
 const PKG = { heart: ['#ff7a8e', '#e11d48', '#7a0a26'], bolt: ['#9af0ff', '#1ab6ee', '#0a5a9a'], tri: ['#ffe58a', '#ffb300', '#a86200'] };
 const PKI = new Image(); let pkiOK = false; PKI.onload = () => { pkiOK = true; }; PKI.src = 'pick.webp'; const PKX = { bolt: 0, heart: 1, tri: 2 };
 function drawPickups(){
-  for (const p of pickups){ const [c] = PKT[p.ty], [c1, c2, c3] = PKG[p.ty], r = 25 * S * (1 + Math.sin(t * 5 + p.ph) * .05), fade = clamp((BY - 30 * S - p.y) / (60 * S), .35, 1);
+  for (const p of pickups){ const [c] = PKT[p.ty], [c1, c2, c3] = PKG[p.ty], r = 25 * S * (1 + Math.sin(t * 5 + p.ph) * .05), fade = 1;
     ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = Math.min(1, fade + .3);
     ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(0, 0, r * .5, 0, 0, r * 2.6); g.addColorStop(0, c + "33"); g.addColorStop(1, c + "00"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.1, 0, TAU); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
     if (pkiOK){ ctx.shadowColor = 'rgba(0,0,40,.5)'; ctx.shadowBlur = 8 * S; ctx.shadowOffsetY = 3 * S; const d = r * 3.1; ctx.drawImage(PKI, PKX[p.ty] * 192, 0, 192, 192, -d / 2, -d / 2, d, d); ctx.restore(); continue; }
