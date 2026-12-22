@@ -883,8 +883,11 @@ body:has(.layer.on) .pw{display:none!important}
 <section id="revive" class="layer">
   <div class="pcard gc gcs"><div class="pt hdw"><h2>Devam Et?</h2></div>
     <div class="gb">
-      <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
-      <p>1 kalkanla kaldığın yerden sürdür.</p>
+      <div class="pbody rvp">
+        <div class="ph">Son Şans!</div>
+        <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
+        <div class="rvs"><img src="ui-shield.webp" alt=""><span>1 kalkanla sürdür</span></div>
+      </div>
       <button class="primary" id="rv-yes">Devam Et</button>
       <button class="ghost" id="rv-no">Hayır, Bitir</button>
     </div></div>
@@ -1641,6 +1644,32 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 .gc .stat b{grid-row:2;grid-column:2;font-size:42px !important;line-height:1 !important;padding:3px 0 0 !important;margin:0 !important;min-width:30px;text-align:left}
 #revive .rvring{width:124px !important;height:124px !important;margin:0 auto 12px !important}
 #revive .rv-n{font-size:58px !important}
+
+/* sonuc karti kisalt */
+.gc .qline:empty{display:none !important}
+#over .gb{padding:10px 6px 0 !important}
+#win .gb{padding:10px 6px 0 !important}
+#over #fscore{margin:0 !important;line-height:1 !important;padding:4px 0 !important}
+.gc .wcoin{margin:6px auto 8px !important}
+.gc .dbl{margin:0 auto 10px !important}
+.gc .stats{margin:10px 0 12px !important}
+.gc .stat{height:88px !important}
+.gc .rbs{margin:12px 0 0 !important}
+.gc .primary{margin-bottom:6px !important}
+#win .stars{margin:2px 0 0 !important}
+.gc{padding-bottom:16px !important}
+
+#over #fscore{font-size:68px !important}
+/* devam et: bolum karti gibi krem panel */
+#revive .rvp{padding:12px 10px 14px !important;margin-bottom:16px}
+#revive .rvp .ph{font-size:21px;margin-bottom:10px}
+#revive .rvp .rvring{margin:0 auto 10px !important}
+#revive .rvs{display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px Baloo,Rubik,sans-serif;color:#6a3f12}
+#revive .rvs img{width:26px;height:26px;object-fit:contain}
+#revive .gb>p{display:none}
+
+#revive .rvp .ph{font-size:24px;white-space:nowrap}
+#revive .rvs span{white-space:nowrap}
 </style>
 </body>
 </html>
