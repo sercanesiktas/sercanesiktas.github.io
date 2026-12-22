@@ -906,7 +906,7 @@ body:has(.layer.on) .pw{display:none!important}
       <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="fc">0</b></div>
     </div>
     <button class="primary" id="again">Tekrar</button>
-    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-home.webp" alt=""><span>Harita</span></button></div>
+    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="omenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
     <div id="qline" class="qline"></div>
     </div>
   </div>
@@ -966,7 +966,7 @@ body:has(.layer.on) .pw{display:none!important}
       <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="wc">0</b></div>
     </div>
     <button class="primary" id="next">Sonraki Bölüm</button>
-    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-home.webp" alt=""><span>Harita</span></button></div>
+    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="wmenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
     </div>
   </div>
 </section>
@@ -1670,6 +1670,12 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 
 #revive .rvp .ph{font-size:24px;white-space:nowrap}
 #revive .rvs span{white-space:nowrap}
+
+/* oyun sonu arka plani: oyun sahnesi bulanik, tum katmanlarda ayni */
+#win,#over,#pausel,#revive{background:rgba(3,5,24,.72) !important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#over{align-items:center !important;padding:14px !important}
+#over .gc{pointer-events:auto}
+.gc .rbs{justify-content:center;gap:18px}
 </style>
 </body>
 </html>

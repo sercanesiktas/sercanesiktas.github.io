@@ -1006,6 +1006,8 @@ $('mode-en').addEventListener('click', () => { ui(); $('modebox').classList.remo
 $('mode-x').addEventListener('click', () => { ui(); $('modebox').classList.remove('on'); });
 $('tomap').addEventListener('click', () => { ui(); $('over').classList.remove('on'); state = 'menu'; openMap(); });
 $('wmap').addEventListener('click', () => { ui(); $('win').classList.remove('on'); state = 'menu'; openMap(); });
+$('wmenu').addEventListener('click', () => { ui(); toMenu(); });
+$('omenu').addEventListener('click', () => { ui(); toMenu(); });
 $('wagain').addEventListener('click', () => { ui(); openPre(curLv, 'map'); });
 let adTick = 0; function maybeInterstitial(){ if (noAds()) return; const c = window.PRIZMA_ADS_CFG; if (c && window.PrizmaAds && window.PrizmaAds.interstitial && ++adTick % c.interstitialEvery === 0) window.PrizmaAds.interstitial(); }
 $('next').addEventListener('click', () => { ui(); maybeInterstitial(); if (curLv >= NLV){ $('win').classList.remove('on'); state = 'menu'; openMap(); } else openPre(curLv + 1, 'map'); });
