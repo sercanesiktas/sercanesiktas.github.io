@@ -932,6 +932,7 @@ body:has(.layer.on) .pw{display:none!important}
   <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><button class="rprof" id="rprof" aria-label="Profil"></button></div>
   <div class="tabs"><button class="tab on" data-k="wk">Haftalık</button><button class="tab" data-k="en">Sonsuz</button></div>
   <div class="mscroll" id="rlist"></div>
+  <div id="rme"></div>
 </section>
 
 <section id="gift" class="layer">
@@ -1060,6 +1061,11 @@ body.playing #gtab{display:none !important}
 
 .row.me.t10{position:relative !important;bottom:auto !important;top:auto !important}
 .row.me:not(.t10){bottom:4px !important}
+
+#rme{flex:none;padding:0 18px 8px}
+#rme .row{position:relative !important;bottom:auto !important;top:auto !important;margin:0 !important}
+#rme:empty{display:none}
+.row.me{position:relative !important;top:auto !important;bottom:auto !important}
 </style>
 </body>
 </html>
