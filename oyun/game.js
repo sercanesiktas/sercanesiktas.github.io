@@ -312,6 +312,7 @@ function segDist(px, py, x1, y1, x2, y2){
 }
 
 /* ---------- oyun mantığı ---------- */
+const spdOf = e => e.type === 'boss' ? TYPES.boss.spd : clamp(Math.pow(26 / (TYPES[e.type].r * (e.sz === 2 ? .78 : 1)), .95), .6, 1.5) * (e.type === 'gold' ? .8 : 1);   // küçük hızlı, büyük yavaş
 function spawn(type, x, sz){
   const T = TYPES[type], r = T.r * S * 1.28 * (sz === 2 ? .78 : 1);
   const hp = type === 'boss' ? (mode === 'level' ? Math.round(LV.bossHp) : 22 + waveNo * 9) : sz === 2 ? 2 : T.hp;
@@ -443,8 +444,13 @@ function step(dt){
     const wide = DEMO && Math.sin(t * .55) > .35; aim = wide ? { x: BX + Math.sin(t * 1.3) * W * .9, y: TY - 260 * S } : tgt ? { x: tgt.x + Math.sin(t * 3) * 40 * S, y: tgt.y } : { x: BX + Math.sin(t) * 120 * S, y: 0 };
     moved = true;
   }
-  const ta = clamp(Math.atan2(aim.x - PX, Math.max(PY - aim.y, 60 * S)), -1.3, 1.3);
-  ang += (ta - ang) * Math.min(1, dt * 16);
+  let ta = clamp(Math.atan2(aim.x - PX, Math.max(PY - aim.y, 60 * S)), -1.3, 1.3);
+  if (state === 'play' && down){            // nişan yardımı: ışına yakın kristale yumuşakça kilitlenir
+    let bd = 52 * S, ba = null;
+    for (const e of enemies){ const dy = PY - e.y; if (dy < 80 * S || e.y < 30 * S) continue; const ae = Math.atan2(e.x - PX, dy), dist = Math.abs(ae - ta) * dy; if (dist < bd + e.r * .5){ bd = dist; ba = ae; } }
+    if (ba !== null) ta += (ba - ta) * .55;
+  }
+  ang += (ta - ang) * Math.min(1, dt * 28);
   beams = beamOffs().map(o => trace(ang + o));
   if (state === 'play'){
     const want = (down || DEMO) && !overheat;
@@ -459,7 +465,7 @@ function step(dt){
   let hitAny = 0;
   for (const e of enemies){
     const T = TYPES[e.type];
-    e.y += base * T.spd * dt; e.x += (Math.sin(t * 1.6 + e.ph) * 16 * S + e.vx) * dt; e.vx *= .96;
+    e.y += base * spdOf(e) * dt; e.x += (Math.sin(t * 1.6 + e.ph) * 16 * S + e.vx) * dt; e.vx *= .96;
     e.x = clamp(e.x, LW + e.r, RW - e.r); e.hit = Math.max(0, e.hit - dt * 6);
     let dmg = 0;
     if (firing) for (const b of beams){
