@@ -1,0 +1,46 @@
+PRIZMA - GERCEK SIRALAMA + YEDEK (Firebase Realtime Database, ucretsiz plan)
+
+Oyun bu veritabanina sunlari yazar: takma ad, avatar, haftalik skor, sonsuz mod rekoru
+ve ilerleme yedegi (bolum, yildiz, para). Telefon degisince "Oyuncu Kodu" ile geri yuklenir.
+
+KURULUM (5 dakika)
+1) https://console.firebase.google.com -> "Proje ekle" -> ad: Prizma
+   Google Analytics'i KAPAT (gerekmiyor) -> Proje olustur.
+2) Sol menu: Build > Realtime Database > "Veritabani olustur"
+   Konum: europe-west1 (Belcika) -> "Kilitli modda baslat" -> Etkinlestir.
+3) "Kurallar" sekmesi -> icindekini silip asagidakini yapistir -> "Yayinla":
+
+{
+  "rules": {
+    "saves": {
+      "$code": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.hasChildren(['u'])"
+      }
+    },
+    "lb": {
+      "$board": {
+        ".read": true,
+        ".indexOn": ["s"],
+        "$code": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['n','s']) && newData.child('n').isString() && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 10000000"
+        }
+      }
+    }
+  }
+}
+
+4) "Veri" sekmesinin ustundeki adresi kopyala. Su sekilde bir sey:
+   https://prizma-xxxxx-default-rtdb.europe-west1.firebasedatabase.app
+   Bu adresi bana gonder (sifre/anahtar degil, sadece bu adres).
+
+NOTLAR
+- "saves" listelenemez; sadece kodu bilen kendi kaydini okur (kod 8 karakter, tahmin edilemez).
+- Skorlar istemciden geldigi icin teorik olarak hile yapilabilir (hyper-casual icin kabul edilebilir).
+  Sinir: skor en fazla 10.000.000.
+- Gizlilik: takma ad + skor + ilerleme Google/Firebase sunucusunda tutulur. Gizlilik sayfasina ve
+  App Store "App Privacy" / Play "Data safety" bolumune eklenmeli (Kullanici icerigi: takma ad;
+  Kimlikler: oyuncu kodu; Oyun verisi: skor/ilerleme). Reklam icin AdMob zaten beyanli.
+- Apple'a verdigimiz cevap metnindeki "no backend server / sample leaderboard" kismi guncellenecek.
