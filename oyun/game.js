@@ -75,7 +75,7 @@ let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') 
 let inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
 let bossT = 34, waveNo = 1, freeze = 0, impacts = [];
 /* ---------- bölümler ---------- */
-const NLV = 10000, NW = NLV / 10;
+const NLV = 50000, NW = NLV / 10;
 const mb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const WA = ['Kristal', 'Neon', 'Prizma', 'Işık', 'Yıldız', 'Safir', 'Zümrüt', 'Yakut', 'Opal', 'Kuvars', 'Aurora', 'Nova', 'Kozmik', 'Buz', 'Ateş'], WB = ['Ovası', 'Mağarası', 'Vadisi', 'Kalesi', 'Köprüsü', 'Tapınağı', 'Çölü', 'Denizi', 'Ormanı', 'Zirvesi', 'Kalbi', 'Geçidi'];
 const worldName = w => w === 0 ? 'Kristal Ovası' : w === 1 ? 'Neon Mağara' : w === 2 ? 'Prizma Kalbi' : WA[w % WA.length] + ' ' + WB[(w * 7 + Math.floor(w / 15)) % WB.length] + (w >= 180 ? ' ' + (Math.floor(w / 180) + 1) : '');
@@ -262,7 +262,7 @@ function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
   { const rw = Math.floor(kills * .5) + 10 * (LV.stars || 1); earnCoins(rw); showReward('wcoin', rw); }
   state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
-  $('w-t').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>'; $('wk').textContent = kills; $('wc').textContent = maxCombo;
+  $('w-t').innerHTML = 'Bölüm<span class="lvn' + (curLv > 9999 ? ' l5' : '') + '">' + curLv + '</span>'; $('wk').textContent = kills; $('wc').textContent = maxCombo;
   $('next').textContent = curLv >= NLV ? 'Harita' : 'Sonraki Bölüm';
   const st = $('w-stars'); [...st.children].forEach(i => i.classList.remove('on')); $('win').classList.add('on');
   setTimeout(() => [...st.children].forEach((i, k) => i.classList.toggle('on', k < LV.stars)), 350);
@@ -272,7 +272,7 @@ function showOver(){
   state = 'over'; document.body.classList.remove('playing');
   if (mode === 'level'){
     lifeLose(); renderHearts();
-    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>'; $('o-d').style.display = '';
+    plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').innerHTML = 'Bölüm<span class="lvn' + (curLv > 9999 ? ' l5' : '') + '">' + curLv + '</span>'; $('o-d').style.display = '';
     { const bs = enemies.find(e => e.type === 'boss'), pc = LV.boss ? (bs ? 1 - bs.hp / bs.max : 0) : Math.min(1, kills / LV.goal), pct = Math.round(pc * 100);
       $('op-l').textContent = LV.boss ? 'Patron Canı' : 'Kristal Hedefi'; $('op-v').textContent = LV.boss ? '%' + pct : kills + ' / ' + LV.goal;
       $('op-f').style.width = '0'; setTimeout(() => { $('op-f').style.width = Math.max(4, pct) + '%'; }, 60);
@@ -961,7 +961,7 @@ function renderSlots(){
 }
 function openPre(n, from){
   state = 'menu'; preN = clamp(n, 1, NLV); if (from) preFrom = from; const L = lvCfg(preN); PRE.sel = {};
-  $('p-t').innerHTML = 'Bölüm<span class="lvn">' + preN + '</span>'; $('p-d').className = 'pdiff d' + L.diff; $('p-d').querySelector('span').textContent = DIFFN[L.diff];
+  $('p-t').innerHTML = 'Bölüm<span class="lvn' + (preN > 9999 ? ' l5' : '') + '">' + preN + '</span>'; $('p-d').className = 'pdiff d' + L.diff; $('p-d').querySelector('span').textContent = DIFFN[L.diff];
   $('p-g').textContent = L.boss ? 'Patron' : L.goal; $('p-g').style.fontSize = ''; $('pre').classList.toggle('boss', !!L.boss);
   $('p-note').textContent = L.diff >= 2 ? 'Zor bir bölüm. Güçlendirici kullanmanı öneririz!' : L.tag ? 'Bu bölümde: ' + L.tag : '';
   renderSlots(); showLayer('pre');
@@ -1004,7 +1004,7 @@ function openMap(from){
     html += `<div class="chap"><span><b>${c + 1}.</b> ${worldName(c)}</span></div><div class="grid">`;
     for (let i = 1; i <= 10; i++){
       const n = c * 10 + i, s = LP.s[n] || 0, lock = n > LP.u, cur = n === u && !s;
-      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
+      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}${n > 9999 ? ' big5' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
     }
     html += '</div>';
   }
