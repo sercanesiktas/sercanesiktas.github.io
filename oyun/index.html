@@ -1237,6 +1237,12 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #pre .pt .pdiff.d0,#pre .pt .pdiff.d1,#pre .pt .pdiff.d2,#pre .pt .pdiff.d3,#pre .pt .pdiff.d4{background:linear-gradient(var(--dt),var(--db)) !important;border-color:#fff !important}
 #pre .pt .pdiff{transform:rotate(-12deg) !important}
 #pre .pt .ptag{transform:rotate(12deg) !important}
+
+/* baslik sabit ortada, rozetler iki yanda */
+#pre .pt{display:grid !important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:6px !important}
+#pre .pt h2{grid-column:2;grid-row:1;justify-self:center}
+#pre .pt .pdiff{grid-column:1;grid-row:1;justify-self:end;margin:4px 0 0 0 !important}
+#pre .pt .ptag{grid-column:3;grid-row:1;justify-self:start;margin:2px 0 0 2px !important}
 </style>
 </body>
 </html>
