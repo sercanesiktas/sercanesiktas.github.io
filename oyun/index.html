@@ -907,8 +907,7 @@ body:has(.layer.on) .pw{display:none!important}
 
 <section id="pre" class="layer">
   <div class="pcard">
-    <div class="pt"><h2 id="p-t">Bölüm 1</h2><div class="ptag"><small>Hedef</small><b id="p-g">55</b></div><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
-    <div class="pdiff" hidden id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div>
+    <div class="pt"><h2 id="p-t">Bölüm 1</h2><div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div><div class="ptag"><small>Hedef</small><b id="p-g">55</b></div><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
     <div class="pbody">
       <div class="ph">Güçlendirici Seç:</div>
       <div class="slots" id="p-slots"></div>
@@ -1181,6 +1180,20 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #pre .slots{gap:10px !important}
 #pre .pnote{margin-top:14px !important}
 @media (max-height:720px){#pre .pbody{margin-top:6px !important;padding:12px 8px 10px !important}#pre .ph{margin-bottom:10px !important;font-size:20px !important}#pre .slot .tile{width:66px !important;height:66px !important}#pre .pnote{margin-top:8px !important}}
+
+/* zorluk: baslik yaninda, eski gorunum */
+#pre .pt .ptag{display:none !important}
+#pre .pt .pdiff{display:flex !important;margin:6px 0 0 !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important;font-size:22px !important;gap:5px !important;line-height:1}
+#pre .pt .pdiff .ic-warn{display:block !important;width:22px !important;height:22px !important;margin:-2px 0 0 !important}
+#pre .pt .pdiff.d0 .ic,#pre .pt .pdiff.d1 .ic{display:none !important}
+#pre .pt{gap:12px}
+#pre .pt h2{font-size:32px !important}
+
+#pre .pt .pdiff{white-space:nowrap;font-size:20px !important;gap:4px !important}
+#pre .pt .pdiff span{white-space:nowrap}
+#pre .pt .pdiff .ic-warn{width:20px !important;height:20px !important}
+#pre .pt .pdiff .ic-warn:last-child{display:none !important}
+#pre .pt{gap:10px}
 </style>
 </body>
 </html>
