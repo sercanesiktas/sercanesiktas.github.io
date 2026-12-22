@@ -273,6 +273,10 @@ function showOver(){
   if (mode === 'level'){
     lifeLose(); renderHearts();
     plays++; localStorage.setItem('prz2-plays', plays); $('over').classList.add('on', 'lv'); $('over').querySelector('h2').innerHTML = 'Bölüm<span class="lvn">' + curLv + '</span>'; $('o-d').style.display = '';
+    { const bs = enemies.find(e => e.type === 'boss'), pc = LV.boss ? (bs ? 1 - bs.hp / bs.max : 0) : Math.min(1, kills / LV.goal), pct = Math.round(pc * 100);
+      $('op-l').textContent = LV.boss ? 'Patron Canı' : 'Kristal Hedefi'; $('op-v').textContent = LV.boss ? '%' + pct : kills + ' / ' + LV.goal;
+      $('op-f').style.width = '0'; setTimeout(() => { $('op-f').style.width = Math.max(4, pct) + '%'; }, 60);
+      $('op-s').textContent = pct >= 75 ? 'Çok yaklaştın, bir deneme daha!' : pct >= 40 ? 'İyi gidiyorsun, tekrar dene.' : 'Işını hedefe odakla, kombo yap.'; }
     { const bs = enemies.find(e => e.type === 'boss'); $('fscore').textContent = LV.boss ? (bs ? Math.round((1 - bs.hp / bs.max) * 100) : 0) + '%' : kills + '/' + LV.goal; } $('fk').textContent = kills; $('fc').textContent = maxCombo; $('rec').classList.remove('on'); { const rw = Math.floor(kills * .25); earnCoins(rw); showReward('ocoin', rw); } $('qline').textContent = 'Kalan can: ' + LIFE.n + '/' + LIFE_MAX;
     $('again').textContent = LIFE.n > 0 ? 'Tekrar Dene' : 'Can Al'; $('hud').style.opacity = 0; $('scorebox').style.opacity = 0; return;
   }
@@ -419,6 +423,10 @@ function kill(e){
     power = 9; addText(W / 2, TY - 90 * S, 'Üçlü Işın!', '#ffd45e', 34);
     if (!sfx('level_up', .8)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .07)); burst(e.x, e.y, '#ffd45e', 30, 1.4);
   }
+  if (state === 'play' && e.type !== 'boss'){      // zincirleme patlama: yakındaki kristaller hasar alır
+    const R = (86 + Math.min(combo, 12) * 5) * S; rings.push({ x: e.x, y: e.y, t: 0, c: T.c });
+    for (const o of enemies) if (o !== e && o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < R){ o.hp -= o.type === 'boss' ? .5 : 1; o.hit = 1; }
+  }
   hud();
   if (state === 'play' && mode === 'level' && (LV.boss ? e.type === 'boss' : kills >= LV.goal)) winLevel();
 }
@@ -440,7 +448,7 @@ function step(dt){
   beams = beamOffs().map(o => trace(ang + o));
   if (state === 'play'){
     const want = (down || DEMO) && !overheat;
-    if (want && en > 0){ en = Math.max(0, en - dt * .11); firing = true; } else { firing = false; en = Math.min(1, en + dt * (overheat ? .5 : .7)); }
+    if (want && en > 0){ en = Math.max(0, en - dt * .085); firing = true; } else { firing = false; en = Math.min(1, en + dt * (overheat ? .5 : .7)); }
     if (en <= 0){ overheat = true; firing = false; } if (overheat && en >= .22) overheat = false;
   } else { firing = true; en = Math.min(1, en + dt); overheat = false; }
   fireK += ((firing ? 1 : 0) - fireK) * Math.min(1, dt * 18);
@@ -461,7 +469,7 @@ function step(dt){
       }
     }
     if (dmg && e.hit < .1 && performance.now() - lastHitSnd > 110){ lastHitSnd = performance.now(); sfx('hit', .22, .9 + Math.random() * .3); }
-    if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 1.5 : 1.8) * dt; e.hit = 1; hitAny++; if ((e.fxT = (e.fxT || 0) - dt) <= 0){ e.fxT = .12; fxAdd(e.x, e.y + e.r * .1, 1, e.r * 1.7, .18, true); } }
+    if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 1.6 : 2.4) * dt; e.hit = 1; hitAny++; if ((e.fxT = (e.fxT || 0) - dt) <= 0){ e.fxT = .12; fxAdd(e.x, e.y + e.r * .1, 1, e.r * 1.7, .18, true); } }
   }
   for (const e of enemies.slice()) if (e.hp <= 0){ enemies.splice(enemies.indexOf(e), 1); kill(e); }
   updatePickups(dt);

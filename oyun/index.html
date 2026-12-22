@@ -898,6 +898,7 @@ body:has(.layer.on) .pw{display:none!important}
     <div class="pt hdw"><div class="pdiff d3" id="o-d"><span>Başarısız</span></div><h2>Skor</h2></div>
     <div class="gb">
     <div id="fscore">0</div>
+    <div id="oprog"><div class="op-t"><span id="op-l">İlerleme</span><b id="op-v">0 / 0</b></div><div class="op-bar"><i id="op-f"></i></div><div class="op-s" id="op-s"></div></div>
     <div id="rec">YENİ REKOR</div>
     <div class="wcoin" id="ocoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
     <button class="dbl" id="odbl">Reklam İzle · ×2</button>
@@ -1676,6 +1677,17 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #over{align-items:center !important;padding:14px !important}
 #over .gc{pointer-events:auto}
 .gc .rbs{justify-content:center;gap:18px}
+
+/* basarisiz ekrani: ilerleme paneli */
+#oprog{display:none;margin:6px 4px 12px;padding:12px 14px 12px;border-radius:18px;background:linear-gradient(#0f1a52,#0a1240);border:3px solid #3b4ea8;box-shadow:inset 0 3px 0 rgba(255,255,255,.08)}
+#over.lv #oprog{display:block}#over.lv #fscore{display:none !important}
+#oprog .op-t{display:flex;justify-content:space-between;align-items:baseline;font:800 15px Baloo,Rubik,sans-serif;color:#ffd978;margin-bottom:8px}
+#oprog .op-t b{font:400 26px "Paytone One",Baloo,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#oprog .op-bar{height:20px;border-radius:12px;background:#050a2c;border:2px solid #232f78;overflow:hidden;box-shadow:inset 0 3px 4px rgba(0,0,0,.5)}
+#oprog .op-bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(#ffe27a,#ff9d1c);box-shadow:inset 0 3px 0 rgba(255,255,255,.45);transition:width .9s cubic-bezier(.2,.8,.2,1) .25s}
+#oprog .op-s{margin-top:9px;text-align:center;font:700 14px Baloo,Rubik,sans-serif;color:#aeb9ee}
+#over.lv .qline{display:inline-flex;margin:0 auto}
+#over.lv .qline{margin:10px auto 0 !important;padding:5px 14px;border-radius:12px;background:rgba(255,255,255,.07);font-size:13px}
 </style>
 </body>
 </html>
