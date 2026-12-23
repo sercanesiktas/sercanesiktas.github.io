@@ -1023,24 +1023,27 @@ let LG = { last: '', n: 0 }; try { LG = Object.assign(LG, JSON.parse(localStorag
 const lgReady = () => LG.last !== dayKey();
 const lgIdx = () => { const y = new Date(); y.setDate(y.getDate() - 1); return LG.last === dayKey(y) ? LG.n % 7 : 0; };
 function openLogin(){
-  const idx = lgIdx(), streak = idx + 1;
-  $('lg-grid').innerHTML = LG_R.map((c, i) => `<div class="lgd${i < idx ? ' got' : i === idx ? ' now' : ''}${i === 6 ? ' big' : ''}"><em>${i + 1}. gün</em><img src="${i === 6 ? 'pw-beam.webp' : 'ui-coin.svg'}" alt=""><b>${c}</b>${i < idx ? '<s>✓</s>' : ''}</div>`).join('');
-  $('lg-d').textContent = idx === 0 ? 'Her gün gir, ödülün büyüsün!' : streak + '. gün üst üste. Seriyi bozma!';
-  $('lgbox').classList.add('on');
+  const ready = lgReady(), idx = ready ? lgIdx() : Math.max(0, (LG.n - 1) % 7), streak = idx + 1, tk = i => ready ? i < idx : i <= idx;
+  $('lg-grid').innerHTML = LG_R.map((c, i) => `<div class="lgd${tk(i) ? ' got' : i === idx ? ' now' : ''}${!ready && i === idx + 1 ? ' nxt' : ''}${i === 6 ? ' big' : ''}"><em>${i + 1}. gün</em><img src="${i === 6 ? 'pw-beam.webp' : 'ui-coin.svg'}" alt=""><b>${c}</b>${tk(i) ? '<s>✓</s>' : ''}</div>`).join('');
+  $('lg-d').textContent = ready ? (idx === 0 ? 'Her gün gir, ödülün büyüsün!' : streak + '. gün üst üste. Seriyi bozma!') : 'Bugünkü ödülünü aldın. Yarın ' + LG_R[(idx + 1) % 7] + ' Para' + ((idx + 1) % 7 === 6 ? ' + Üçlü Işın + Kalkan' : '') + ' seni bekliyor!';
+  $('lg-ok').textContent = ready ? 'Ödülü Al' : 'Tamam'; $('lgbox').classList.add('on'); lgDot();
 }
+function lgDot(){ const b = $('rlogin'); if (b) b.classList.toggle('ready', lgReady()); const l = $('rl-l'); if (l) l.textContent = lgReady() ? 'Seri' : (LG.n % 7 || 7) + '. gün'; }
+$('rlogin').addEventListener('click', () => { ui(); openLogin(); });
+$('rgift').addEventListener('click', () => { ui(); openGift(); });
 $('lg-ok').addEventListener('click', () => {
-  if (!lgReady()) return; ui(); const idx = lgIdx(), c = LG_R[idx];
+  if (!lgReady()){ ui(); $('lgbox').classList.remove('on'); return; } ui(); const idx = lgIdx(), c = LG_R[idx];
   LG = { last: dayKey(), n: idx + 1 }; localStorage.setItem('prz2-login', JSON.stringify(LG));
   setCoins(COINS + c); if (idx === 6){ GIFT.t.triple++; GIFT.t.shield++; giftSave(); } sfx('gem', .8); say('+' + c + ' Para' + (idx === 6 ? ' + Üçlü Işın + Kalkan' : ''));
-  $('lgbox').classList.remove('on');
+  $('lgbox').classList.remove('on'); lgDot();
 });
 setTimeout(() => { if (lgReady() && state === 'menu' && !document.querySelector('.nmbox.on')) openLogin(); }, 3200);
-dqRoll(); dqDot();
+dqRoll(); dqDot(); lgDot();
 
 /* ---------- günlük hediye ---------- */
 const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"pw-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ui-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
-function giftDot(){ $('shoplink').classList.toggle('ready', giftReady()); }
+function giftDot(){ $('shoplink').classList.toggle('ready', giftReady()); const r = $('rgift'); if (r) r.classList.toggle('ready', giftReady()); }
 function openGift(){
   const claimed = !giftReady(); let html = ''; for (let i = 0; i < 9; i++) html += `<button class="gcard${claimed ? ' dim' : ''}" data-i="${i}">?</button>`;
   $('gcards').innerHTML = html; showLayer('gift');

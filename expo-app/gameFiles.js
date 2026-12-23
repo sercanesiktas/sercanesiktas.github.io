@@ -1,5 +1,5 @@
 // OTOMATIK URETILIR: npm run sync
-export const GAME_VERSION = "mxzu0qpd";
+export const GAME_VERSION = "mxzu987u";
 export const GAME_FILES = [
   ["ads.js", require('./assets/game/ads.gjs')],
   ["apple-touch-icon.png", require('./assets/game/apple-touch-icon.png')],
@@ -83,6 +83,7 @@ export const GAME_FILES = [
   ["sfx/revive.mp3", require('./assets/game/sfx/revive.mp3')],
   ["sfx/ui.mp3", require('./assets/game/sfx/ui.mp3')],
   ["tl-back.webp", require('./assets/game/tl-back.webp')],
+  ["tl-cal.webp", require('./assets/game/tl-cal.webp')],
   ["tl-close.webp", require('./assets/game/tl-close.webp')],
   ["tl-flag.webp", require('./assets/game/tl-flag.webp')],
   ["tl-gear.webp", require('./assets/game/tl-gear.webp')],

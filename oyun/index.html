@@ -1653,7 +1653,9 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 .lgd.big{grid-column:span 2;flex-direction:row;justify-content:center;gap:8px;padding:10px}
 .lgd.big em{position:absolute;top:3px;left:0;right:0}
 .lgd.big img{margin-top:8px}.lgd.big b{margin-top:8px}
-#rquest.ready::after{content:"";position:absolute;top:2px;right:6px;width:16px;height:16px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+#rquest.ready::after,#rgift.ready::after,#rlogin.ready::after{content:"";position:absolute;top:2px;right:6px;width:16px;height:16px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.lgd.nxt{border-color:#ffbf24;box-shadow:0 0 10px rgba(255,191,36,.5)}
+#rstreak{display:none !important}
 </style>
 </head>
 <body>
@@ -1678,11 +1680,13 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
   <button class="primary" id="play">Oyna</button>
   <div class="rail l">
     <button class="rbn" id="rquest" aria-label="Görev"><img src="tl-quest.webp" alt=""><span class="lb" id="rq-l">0/12</span></button>
+    <button class="rbn" id="rlogin" aria-label="Seri"><img src="tl-cal.webp" alt=""><span class="lb" id="rl-l">Seri</span></button>
     <button class="rbn" id="rstreak" aria-label="Mağaza"><img src="ui-coin.svg" alt="" class="plain"><span class="lb" id="rs-l">Mağaza</span></button>
   </div>
   <div class="rail r">
     <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
     <button class="rbn" id="msnd" aria-label="Ses"><img src="tl-snd.webp" alt=""><span class="lb">Ses</span></button>
+    <button class="rbn" id="rgift" aria-label="Hediye"><img src="tl-gift.webp" alt=""><span class="lb">Hediye</span></button>
   </div>
   <small id="cont" hidden></small>
   <small id="quest" class="quest" hidden></small>
