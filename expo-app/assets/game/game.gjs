@@ -768,28 +768,25 @@ function drawEnergy(){
 }
 let shieldFlash = 0;
 function drawShield(){
-  const R = 72 * S * (1 + Math.sin(t * 3) * .015), cy = -6 * S;
-  ctx.save(); ctx.translate(0, cy);
-  // kubbe: kenarda parlak, içte şeffaf
-  const gr = ctx.createRadialGradient(0, 0, R * .25, 0, 0, R); gr.addColorStop(0, 'rgba(110,225,255,0)'); gr.addColorStop(.7, 'rgba(90,205,255,.10)'); gr.addColorStop(.93, 'rgba(130,240,255,.34)'); gr.addColorStop(1, 'rgba(210,252,255,.85)');
+  // altlığı (180*S genişlik) ve çekirdeği tamamen saran oval kubbe
+  const R = 108 * S * (1 + Math.sin(t * 3) * .012), sy = .68, cy = 18 * S;
+  ctx.save(); ctx.translate(0, cy); ctx.scale(1, sy);
+  const gr = ctx.createRadialGradient(0, 0, R * .3, 0, 0, R); gr.addColorStop(0, 'rgba(110,225,255,0)'); gr.addColorStop(.72, 'rgba(90,205,255,.09)'); gr.addColorStop(.94, 'rgba(130,240,255,.30)'); gr.addColorStop(1, 'rgba(210,252,255,.8)');
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill();
   if (shieldFlash > 0){ ctx.fillStyle = 'rgba(200,250,255,' + (shieldFlash * .5) + ')'; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill(); }
-  // petek deseni (kubbenin içinde)
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R - 2 * S, 0, 6.2832); ctx.clip(); ctx.strokeStyle = 'rgba(170,245,255,' + (.10 + .06 * Math.sin(t * 2.4)) + ')'; ctx.lineWidth = 1.4 * S;
-  const hs = 15 * S, hh = hs * Math.sqrt(3);
-  for (let row = -5; row <= 5; row++) for (let col = -5; col <= 5; col++){ const cx = col * hs * 1.5, cyy = row * hh + (col & 1 ? hh / 2 : 0); ctx.beginPath(); for (let k = 0; k < 6; k++){ const a = k * Math.PI / 3; ctx.lineTo(cx + Math.cos(a) * hs, cyy + Math.sin(a) * hs); } ctx.closePath(); ctx.stroke(); }
-  // kayan parlama
-  const sx = ((t * .35) % 1) * R * 3 - R * 1.5; const sg = ctx.createLinearGradient(sx - 30 * S, -R, sx + 30 * S, R); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.16)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillRect(-R, -R, R * 2, R * 2);
+  const hs = 16 * S, hh = hs * Math.sqrt(3);
+  for (let row = -7; row <= 7; row++) for (let col = -8; col <= 8; col++){ const cx = col * hs * 1.5, cyy = row * hh + (col & 1 ? hh / 2 : 0); ctx.beginPath(); for (let k = 0; k < 6; k++){ const a = k * Math.PI / 3; ctx.lineTo(cx + Math.cos(a) * hs, cyy + Math.sin(a) * hs); } ctx.closePath(); ctx.stroke(); }
+  const sx = ((t * .35) % 1) * R * 3 - R * 1.5; const sg = ctx.createLinearGradient(sx - 36 * S, -R, sx + 36 * S, R); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.16)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillRect(-R, -R, R * 2, R * 2);
   ctx.restore();
-  // dış halka: her hak için bir parlak yay (kullanılan yay kaybolur)
+  // dış halka: her hak için bir yay; kullanılan yay sönük
   ctx.lineCap = 'round'; const rot = t * .5, seg = 6.2832 / 3;
   for (let k = 0; k < 3; k++){
     const a0 = rot + k * seg + .12, a1 = rot + (k + 1) * seg - .12, on = k < shieldN;
-    ctx.beginPath(); ctx.arc(0, 0, R + 5 * S, a0, a1); ctx.lineWidth = on ? 6 * S : 2.5 * S; ctx.strokeStyle = on ? 'rgba(190,250,255,.95)' : 'rgba(120,190,215,.25)'; ctx.stroke();
-    if (on){ ctx.beginPath(); ctx.arc(0, 0, R + 5 * S, a0, a1); ctx.lineWidth = 12 * S; ctx.strokeStyle = 'rgba(80,220,255,.22)'; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(0, 0, R + 4 * S, a0, a1); ctx.lineWidth = on ? 7 * S : 3 * S; ctx.strokeStyle = on ? 'rgba(190,250,255,.95)' : 'rgba(120,190,215,.25)'; ctx.stroke();
+    if (on){ ctx.beginPath(); ctx.arc(0, 0, R + 4 * S, a0, a1); ctx.lineWidth = 14 * S; ctx.strokeStyle = 'rgba(80,220,255,.2)'; ctx.stroke(); }
   }
-  // parlak yansıma
-  ctx.globalCompositeOperation = 'source-over'; ctx.beginPath(); ctx.arc(0, 0, R - 8 * S, 3.5, 4.35); ctx.lineWidth = 4 * S; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke();
+  ctx.globalCompositeOperation = 'source-over'; ctx.beginPath(); ctx.arc(0, 0, R - 9 * S, 3.5, 4.4); ctx.lineWidth = 5 * S; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.stroke();
   ctx.restore();
 }
 function drawCore(){
