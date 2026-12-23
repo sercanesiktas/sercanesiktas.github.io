@@ -12,7 +12,7 @@
       "bundleIdentifier": "app.hayalai.prizma",
       "appleTeamId": "64DALS68Z9",
       "supportsTablet": false,
-      "buildNumber": "28",
+      "buildNumber": "29",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -26,7 +26,7 @@
     },
     "android": {
       "package": "app.hayalai.prizma",
-      "versionCode": 28,
+      "versionCode": 29,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -80,7 +80,8 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#7b5cff"
+          "color": "#7b5cff",
+          "enableRemoteNotifications": false
         }
       ]
     ],
