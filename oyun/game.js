@@ -446,7 +446,7 @@ function kill(e){
 function step(dt){
   t += dt;
   if (comboT > 0){ comboT -= dt; if (comboT <= 0 && combo){ if (combo >= 8 && state === 'play'){ addText(W / 2, TY - 100 * S, 'Kombo ' + combo + ' bitti', '#9fb4ff', 30); tone(320, .28, 'triangle', .08, 0, 110); } combo = 0; hud(); } }
-  if (state === 'play'){ bstreakT += dt; if (bstreakT > 4 && bstreak > 0) bstreak = Math.max(0, bstreak - dt); const bn = beamN(); if (bn !== lastBN){ if (bn > lastBN && power <= 0) addText(W / 2, TY - 110 * S, bn + (bn === 2 ? "'li ışın!" : "'lü ışın!"), '#6cefff', 30); lastBN = bn; } }
+  if (state === 'play'){ bstreakT += dt; if (bstreakT > 4 && bstreak > 0) bstreak = Math.max(0, bstreak - dt); const bn = beamN(); if (bn !== lastBN){ if (bn > lastBN && power <= 0) addText(W / 2, TY - 165 * S, bn + (bn === 2 ? "'li ışın!" : "'lü ışın!"), '#6cefff', 30); lastBN = bn; } }
   inv = Math.max(0, inv - dt); power = Math.max(0, power - dt); shake = Math.max(0, shake - dt * 2.5); redFlash = Math.max(0, redFlash - dt * 1.6); shieldFlash = Math.max(0, shieldFlash - dt * 3);
 
   impacts = [];
