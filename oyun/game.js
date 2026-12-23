@@ -23,7 +23,8 @@ function resize(){
 addEventListener('resize', resize); resize();
 
 /* ---------- ses ---------- */
-let ac, soundOn = localStorage.getItem('prz2-snd') !== '0', hum, humG;
+let ac, soundOn = localStorage.getItem('prz2-snd') !== '0', musicOn = localStorage.getItem('prz2-mus') !== '0', vibOn = localStorage.getItem('prz2-vib') !== '0', hum, humG;
+const APP_VER = '3.0.0';
 const buf = {}; let audioLoading = false, musicG = null, musicS = null;
 let _m = null;
 function out(){ if (!_m){ const c = ac.createDynamicsCompressor(); c.threshold.value = -16; c.ratio.value = 5; c.attack.value = .004; c.release.value = .15; const m = ac.createGain(); m.gain.value = .9; m.connect(c); c.connect(ac.destination); _m = m; } return _m; }
@@ -44,10 +45,10 @@ function sfx(n, v = .6, rate = 1){          // gerçek ses efekti; yoksa false d
 }
 function startMusic(){
   if (!ac || !buf.music || musicS) return;
-  musicS = ac.createBufferSource(); musicG = ac.createGain(); musicS.buffer = buf.music; musicS.loop = true; musicG.gain.value = soundOn ? .2 : 0;
+  musicS = ac.createBufferSource(); musicG = ac.createGain(); musicS.buffer = buf.music; musicS.loop = true; musicG.gain.value = musicOn ? .2 : 0;
   musicS.connect(musicG); musicG.connect(out()); musicS.start();
 }
-function setMusic(){ if (musicG && ac) musicG.gain.setTargetAtTime(soundOn ? (state === 'menu' ? .26 : state === 'dying' || state === 'over' || state === 'revive' ? .08 : .2) : 0, ac.currentTime, .15); }
+function setMusic(){ if (musicG && ac) musicG.gain.setTargetAtTime(musicOn ? (state === 'menu' ? .26 : state === 'dying' || state === 'over' || state === 'revive' ? .08 : .2) : 0, ac.currentTime, .15); }
 function tone(f, d, type = 'sine', v = .08, delay = 0, to = 0){
   if (!ac || !soundOn) return;
   const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + delay;
@@ -68,7 +69,12 @@ function startHum(){
   hum.connect(f); f.connect(humG); humG.connect(out()); hum.start();
 }
 function stopHum(){ try { hum && hum.stop(); } catch (e) {} hum = humG = null; }
-const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+let lastHap = 0;
+const buzz = ms => {
+  if (!vibOn) return;
+  if (window.PrizmaHaptic){ const n = performance.now(); if (n - lastHap < 70) return; lastHap = n; const t = Array.isArray(ms) ? ms.reduce((a, b) => a + b, 0) : ms; window.PrizmaHaptic(t <= 25 ? 'l' : t <= 90 ? 'm' : 'h'); return; }
+  try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {}
+};
 
 /* ---------- durum ---------- */
 let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') || 0, combo = 0, comboT = 0, maxCombo = 0, kills = 0;
@@ -152,7 +158,7 @@ let lvlTimer = 0;
 function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); const lv = $('lvl'); lv.classList.remove('gone'); clearTimeout(lvlTimer); if (mode === 'level'){ lv.textContent = 'Bölüm ' + curLv; lvlTimer = setTimeout(() => lv.classList.add('gone'), 10000); } $('score').style.fontSize = ''; }
 function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
-  unlock(); reset(); state = 'play'; dq('plays', 1); updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
+  unlock(); reset(); state = 'play'; dq('plays', 1); stBump('p', 1); updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
   if (mode === 'level'){ if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
     revTok = false; ARM.triple = !!(PRE.sel.triple && GIFT.t.triple > 0); ARM.shield = !!(PRE.sel.shield && GIFT.t.shield > 0); armUI(); revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
   $('menu').classList.remove('on'); $('over').classList.remove('on');
@@ -256,7 +262,7 @@ function winLevel(){
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
   addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz([40, 50, 80]);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
-  dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
+  stBump('w', 1); dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
 }
 function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
@@ -402,8 +408,8 @@ function drawPickups(){
 }
 
 function kill(e){
-  const T = TYPES[e.type]; shatterFx(e); if (e.type === 'gold') fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); kills++; dq('kills', 1); if (e.type !== 'boss') dropPickup(e.x, e.y);
-  combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play'){ checkQuests(); dq('combo', maxCombo); if (mode === 'endless') dq('score', score); }
+  const T = TYPES[e.type]; shatterFx(e); if (e.type === 'gold') fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); kills++; dq('kills', 1); stBump('k', 1); if (e.type !== 'boss') dropPickup(e.x, e.y);
+  combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play'){ checkQuests(); dq('combo', maxCombo); stBump('c', maxCombo, 1); if (mode === 'endless') dq('score', score); }
   const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
   burst(e.x, e.y, T.c, 16 + e.max * 3); if (state !== 'menu') addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
   if (state !== 'menu'){ const nw = performance.now(); if (nw - lastKillSnd > 38){ lastKillSnd = nw; if (!sfx('kill', .5, killRate(combo))) tone(420 + Math.min(combo, 20) * 38, .12, 'triangle', .09); } buzz(6); }
@@ -411,7 +417,7 @@ function kill(e){
   if (e.max >= 4 && state === 'play') shake = Math.max(shake, .35);
   const CW = { 5: 'Kombo 5', 10: 'Kombo 10', 20: 'Kombo 20', 35: 'Efsane Kombo!' }; if (state === 'play' && CW[combo]){ addText(W / 2, TY - 130 * S, CW[combo], '#ffd45e', 32); shake = Math.max(shake, .3); }
   if (e.type === 'boss'){
-    if (state === 'play'){ Q.boss++; qSave(); checkQuests(); dq('boss', 1); }
+    if (state === 'play'){ Q.boss++; qSave(); checkQuests(); dq('boss', 1); stBump('b', 1); achCheck(); }
     freeze = .22; shake = 1; burst(e.x, e.y, '#ffd45e', 50, 1.5); burst(e.x, e.y, '#ffffff', 30, 1.1);
     if (core < 3){ core++; sfx('revive', .8); addText(W / 2, TY - 90 * S, 'Kalkan +1', '#6cefff', 30); } else addText(W / 2, TY - 90 * S, 'Patron Yenildi!', '#ffd45e', 32);
     sfx('big_kill', .8); buzz(60);
@@ -1014,7 +1020,7 @@ $('q-x').addEventListener('click', () => { ui(); $('qbox').classList.remove('on'
 $('qbox').addEventListener('click', e => {
   const b = e.target.closest('.qget'); if (!b) return; ui(); dqRoll();
   if (b.id === 'q-bget'){ if (!DQ.b && DQ.list.every(q => q.c)){ DQ.b = 1; dqSave(); setCoins(COINS + BONUS_COIN); GIFT.t.triple++; giftSave(); sfx('gem', .7); say('Bonus: ' + BONUS_COIN + ' Para + Üçlü Işın'); } }
-  else { const q = DQ.list[+b.dataset.i]; if (q && !q.c && q.p >= q.g){ q.c = 1; dqSave(); setCoins(COINS + dqDef(q.k).r); sfx('gem', .7); } }
+  else { const q = DQ.list[+b.dataset.i]; if (q && !q.c && q.p >= q.g){ q.c = 1; stBump('q', 1); dqSave(); setCoins(COINS + dqDef(q.k).r); sfx('gem', .7); } }
   openDq();
 });
 /* giriş ödülü: 7 günlük seri, kaçırırsan başa döner */
@@ -1026,19 +1032,106 @@ function openLogin(){
   const ready = lgReady(), idx = ready ? lgIdx() : Math.max(0, (LG.n - 1) % 7), streak = idx + 1, tk = i => ready ? i < idx : i <= idx;
   $('lg-grid').innerHTML = LG_R.map((c, i) => `<div class="lgd${tk(i) ? ' got' : i === idx ? ' now' : ''}${!ready && i === idx + 1 ? ' nxt' : ''}${i === 6 ? ' big' : ''}"><em>${i + 1}. gün</em><img src="${i === 6 ? 'pw-beam.webp' : 'ui-coin.svg'}" alt=""><b>${c}</b>${tk(i) ? '<s>✓</s>' : ''}</div>`).join('');
   $('lg-d').textContent = ready ? (idx === 0 ? 'Her gün gir, ödülün büyüsün!' : streak + '. gün üst üste. Seriyi bozma!') : 'Bugünkü ödülünü aldın. Yarın ' + LG_R[(idx + 1) % 7] + ' Para' + ((idx + 1) % 7 === 6 ? ' + Üçlü Işın + Kalkan' : '') + ' seni bekliyor!';
-  $('lg-ok').textContent = ready ? 'Ödülü Al' : 'Tamam'; $('lgbox').classList.add('on'); lgDot();
+  $('lg-ok').textContent = ready ? 'Ödülü Al' : 'Tamam'; $('lg-2x').style.display = ready ? '' : 'none'; $('lgbox').classList.add('on'); lgDot();
 }
 function lgDot(){ const b = $('rlogin'); if (b) b.classList.toggle('ready', lgReady()); const l = $('rl-l'); if (l) l.textContent = lgReady() ? 'Seri' : (LG.n % 7 || 7) + '. gün'; }
 $('rlogin').addEventListener('click', () => { ui(); openLogin(); });
 $('rgift').addEventListener('click', () => { ui(); openGift(); });
-$('lg-ok').addEventListener('click', () => {
-  if (!lgReady()){ ui(); $('lgbox').classList.remove('on'); return; } ui(); const idx = lgIdx(), c = LG_R[idx];
-  LG = { last: dayKey(), n: idx + 1 }; localStorage.setItem('prz2-login', JSON.stringify(LG));
-  setCoins(COINS + c); if (idx === 6){ GIFT.t.triple++; GIFT.t.shield++; giftSave(); } sfx('gem', .8); say('+' + c + ' Para' + (idx === 6 ? ' + Üçlü Işın + Kalkan' : ''));
-  $('lgbox').classList.remove('on'); lgDot();
-});
+function lgClaim(mult){
+  const idx = lgIdx(), c = LG_R[idx] * mult;
+  LG = { last: dayKey(), n: idx + 1 }; localStorage.setItem('prz2-login', JSON.stringify(LG)); stBump('d', idx + 1, 1);
+  setCoins(COINS + c); if (idx === 6){ GIFT.t.triple += mult; GIFT.t.shield += mult; giftSave(); } sfx('gem', .8); say('+' + c + ' Para' + (idx === 6 ? ' + Üçlü Işın + Kalkan' : ''));
+  $('lgbox').classList.remove('on'); lgDot(); achCheck();
+  if (window.PrizmaNotif){ if (NOTIF() === null) setTimeout(() => $('nfbox').classList.add('on'), 900); else if (NOTIF() === '1') notifSync(true, false); }
+}
+$('lg-ok').addEventListener('click', () => { if (!lgReady()){ ui(); $('lgbox').classList.remove('on'); return; } ui(); lgClaim(1); });
+$('lg-2x').addEventListener('click', () => { if (!lgReady()) return; ui(); watchAd(() => lgClaim(2), () => {}); });
 setTimeout(() => { if (lgReady() && state === 'menu' && !document.querySelector('.nmbox.on')) openLogin(); }, 3200);
 dqRoll(); dqDot(); lgDot();
+
+/* ---------- istatistik + başarımlar ---------- */
+let ST = { k: 0, w: 0, b: 0, p: 0, c: 0, q: 0, d: 0 }; try { ST = Object.assign(ST, JSON.parse(localStorage.getItem('prz2-st'))); } catch (e) {}
+let ACH = {}; try { ACH = JSON.parse(localStorage.getItem('prz2-ach')) || {}; } catch (e) {}
+let stT = 0;
+function stSave(){ localStorage.setItem('prz2-st', JSON.stringify(ST)); localStorage.setItem('prz2-ach', JSON.stringify(ACH)); }
+function stBump(k, n, max){ const v = max ? Math.max(ST[k], n) : ST[k] + n; if (v === ST[k]) return; ST[k] = v; if (!stT) stT = setTimeout(() => { stT = 0; stSave(); }, 2500); }
+const ACHS = [
+  { id: 'k1', n: 'İlk Kırıklar', d: '100 kristal kır', g: 100, r: 30, v: () => ST.k },
+  { id: 'k2', n: 'Kristal Avcısı', d: '1.000 kristal kır', g: 1000, r: 80, v: () => ST.k },
+  { id: 'k3', n: 'Kristal Yok Edici', d: '10.000 kristal kır', g: 10000, r: 300, v: () => ST.k },
+  { id: 'l1', n: 'Yolcu', d: '5 bölüm bitir', g: 5, r: 30, v: () => Math.max(0, LP.u - 1) },
+  { id: 'l2', n: 'Kaşif', d: '25 bölüm bitir', g: 25, r: 80, v: () => Math.max(0, LP.u - 1) },
+  { id: 'l3', n: 'Usta', d: '100 bölüm bitir', g: 100, r: 250, v: () => Math.max(0, LP.u - 1) },
+  { id: 'b1', n: 'Patron Avcısı', d: '10 patron yen', g: 10, r: 80, v: () => ST.b },
+  { id: 'c1', n: 'Kombo Ustası', d: 'Tek turda 30 kombo yap', g: 30, r: 80, v: () => ST.c },
+  { id: 's1', n: 'Yıldız Toplayıcı', d: '50 yıldız topla', g: 50, r: 80, v: () => totalStars() },
+  { id: 'e1', n: 'Sonsuz Yolcu', d: 'Sonsuz modda 5.000 puan yap', g: 5000, r: 100, v: () => best },
+  { id: 'd1', n: 'Sadık Oyuncu', d: '7 gün üst üste gir', g: 7, r: 100, v: () => Math.max(ST.d, LG.n) },
+  { id: 'q1', n: 'Görev Adamı', d: '20 günlük görev tamamla', g: 20, r: 100, v: () => ST.q }];
+function achCheck(){
+  let any = false;
+  for (const a of ACHS){ if (!ACH[a.id] && a.v() >= a.g){ ACH[a.id] = 1; any = true; say('Başarım: ' + a.n); } }
+  if (any){ stSave(); achDot(); }
+}
+const achReady = () => ACHS.filter(a => ACH[a.id] === 1).length;
+const achDone = () => ACHS.filter(a => ACH[a.id]).length;
+function achDot(){ const el = $('pf-ach'); if (el) el.classList.toggle('ready', achReady() > 0); const t = $('proflink'); if (t) t.classList.toggle('ready', achReady() > 0); }
+function openAch(){
+  achCheck();
+  $('a-list').innerHTML = ACHS.map(a => { const v = Math.min(a.g, a.v()), ok = v >= a.g, st = ACH[a.id], pc = Math.round(v / a.g * 100);
+    return `<div class="qrow${st === 2 ? ' cl' : ''}"><div class="qt"><b>${a.n}</b><small>${a.d}</small><div class="qbar"><i style="width:${pc}%"></i><span>${v.toLocaleString('tr-TR')}/${a.g.toLocaleString('tr-TR')}</span></div></div>` +
+      (st === 2 ? '<div class="qok">✓</div>' : ok ? `<button class="qget" data-id="${a.id}"><img src="ui-coin.svg" alt="">+${a.r}</button>` : `<div class="qrw"><img src="ui-coin.svg" alt="">${a.r}</div>`) + '</div>'; }).join('');
+  $('a-sum').textContent = achDone() + '/' + ACHS.length + ' başarım';
+  $('abox').classList.add('on'); achDot();
+}
+$('a-x').addEventListener('click', () => { ui(); $('abox').classList.remove('on'); if ($('prof').classList.contains('on')) openProf(); });
+$('abox').addEventListener('click', e => {
+  const b = e.target.closest('.qget'); if (!b) return; ui(); const a = ACHS.find(x => x.id === b.dataset.id);
+  if (a && ACH[a.id] === 1){ ACH[a.id] = 2; stSave(); setCoins(COINS + a.r); sfx('gem', .7); } openAch();
+});
+setInterval(() => { if (state !== 'play') achCheck(); }, 3000);
+
+/* ---------- ayarlar + bildirim ---------- */
+const NOTIF = () => localStorage.getItem('prz2-notif');
+function notifSync(on, ask, cb){
+  if (!window.PrizmaNotif){ cb && cb(false); return; }
+  window.PrizmaNotif.sync(on, !lgReady(), !!ask, g => { cb && cb(g); });
+}
+function notifSet(on){
+  if (!on){ localStorage.setItem('prz2-notif', '0'); notifSync(false, false); sRender(); return; }
+  notifSync(true, true, g => { localStorage.setItem('prz2-notif', g ? '1' : '0'); if (!g) say('Bildirim izni verilmedi. Telefon ayarlarından açabilirsin'); sRender(); });
+}
+function sRender(){
+  const rows = [['mus', 'Müzik', musicOn], ['sfx', 'Efekt sesleri', soundOn], ['vib', 'Titreşim', vibOn]];
+  if (window.PrizmaNotif) rows.push(['ntf', 'Günlük hatırlatma', NOTIF() === '1']);
+  $('s-list').innerHTML = rows.map(([k, t, on]) => `<button class="srow" data-k="${k}"><span>${t}</span><i class="sw${on ? ' on' : ''}"></i></button>`).join('');
+  $('s-ver').textContent = 'Prizma ' + APP_VER;
+}
+function openSet(){ sRender(); $('sbox').classList.add('on'); }
+$('s-x').addEventListener('click', () => { ui(); $('sbox').classList.remove('on'); });
+$('s-list').addEventListener('click', e => {
+  const b = e.target.closest('.srow'); if (!b) return; const k = b.dataset.k;
+  if (k === 'mus'){ musicOn = !musicOn; localStorage.setItem('prz2-mus', musicOn ? 1 : 0); setMusic(); }
+  else if (k === 'sfx'){ soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); }
+  else if (k === 'vib'){ vibOn = !vibOn; localStorage.setItem('prz2-vib', vibOn ? 1 : 0); if (vibOn) buzz(30); }
+  else if (k === 'ntf'){ notifSet(NOTIF() !== '1'); return; }
+  setSnd(); unlock(); sRender(); if (soundOn) sfx('ui', .6);
+});
+$('nf-yes').addEventListener('click', () => { ui(); $('nfbox').classList.remove('on'); notifSet(true); });
+$('nf-no').addEventListener('click', () => { ui(); $('nfbox').classList.remove('on'); localStorage.setItem('prz2-notif', '0'); });
+setTimeout(() => { if (NOTIF() === '1') notifSync(true, false); }, 4000);
+
+/* ---------- ana sayfada haftalık sıra ---------- */
+let rkAt = 0;
+function menuRank(){
+  const el = $('tag'); if (!el) return;
+  const base = 'Işını yönlendir, kristal dalgasını durdur.';
+  if (!CLOUD || !getName() || WK.s <= 0){ el.textContent = base; return; }
+  if (Date.now() - rkAt < 300000 && el.dataset.r){ el.innerHTML = base + '<br><b>' + el.dataset.r + '</b>'; return; }
+  rkAt = Date.now();
+  cloudBoard('wk').then(l => { const me = myCode(), n = 1 + l.filter(p => p.id !== me && p.v > WK.s).length; el.dataset.r = 'Haftalık sıran: ' + n + '.'; if (state === 'menu') el.innerHTML = base + '<br><b>' + el.dataset.r + '</b>'; }).catch(() => { rkAt = 0; });
+}
+setTimeout(menuRank, 3800);
 
 /* ---------- günlük hediye ---------- */
 const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"pw-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ui-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
@@ -1108,7 +1201,7 @@ $('buy-coin').addEventListener('click', () => { const k = BUYK; ui();
   else { $('buybox').classList.remove('on'); say('Yetersiz para'); openShop(); } });
 $('p-go').addEventListener('click', () => { ui(); lifeTick(); if (LIFE.n <= 0){ openNoLife(); return; } startLevel(preN); });
 $('pclose').addEventListener('click', () => { ui(); if (preFrom === 'menu') toMenu(); else openMap(); });
-function refreshMenu(){ giftDot();
+function refreshMenu(){ giftDot(); menuRank();
   const u = Math.min(NLV, LP.u); $('play').textContent = 'Bölüm ' + u;
   { dqDot(); const sn = streakText(); }
   const n = streakText(); $('cont').textContent = totalStars() ? `Bölüm ${u} · ${totalStars()} yıldız` + (n >= 2 ? ` · ${n} günlük seri` : '') : `Bölüm ${u}` + (n >= 2 ? ` · ${n} günlük seri` : '');
@@ -1124,7 +1217,7 @@ function openMap(from){
     html += `<div class="chap"><span><b>${c + 1}.</b> ${worldName(c)}</span></div><div class="grid">`;
     for (let i = 1; i <= 10; i++){
       const n = c * 10 + i, s = LP.s[n] || 0, lock = n > LP.u, cur = n === u && !s;
-      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${n > 999 ? ' big' : ''}${n > 9999 ? ' big5' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
+      html += `<button class="node${n % 5 === 0 ? ' boss' : ''}${lock ? ' lock' : ''}${cur ? ' cur' : ''}${!lock && s > 0 && s < 3 ? ' retry' : ''}${n > 999 ? ' big' : ''}${n > 9999 ? ' big5' : ''}" data-n="${n}">${lock ? '' : n}${lock ? '<img class="lk" src="ic-lock.webp" alt="">' : ''}${s ? `<span class="ns">${[1, 2, 3].map(k => `<s class="${k <= s ? '' : 'o'}"></s>`).join('')}</span>` : ''}</button>`;
     }
     html += '</div>';
   }
@@ -1160,8 +1253,8 @@ $('share').addEventListener('click', async () => {
   const txt = `Prizma'da ${score} puan yaptım! Sen geçebilir misin?`, url = location.href.split('?')[0], b = $('share');
   try { if (navigator.share) await navigator.share({ title: 'Prizma', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); { const tt = $('toast'); tt.textContent = 'Kopyalandı!'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 1600); } } } catch (e) {}
 });
-function setSnd(){ $('snd').classList.toggle('off', !soundOn); $('msnd').classList.toggle('off', !soundOn); }
-$('snd').addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
+function setSnd(){ const off = !soundOn && !musicOn; $('snd').classList.toggle('off', off); $('msnd').classList.toggle('off', off); }
+$('snd').addEventListener('click', () => { const any = soundOn || musicOn; soundOn = musicOn = !any; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); localStorage.setItem('prz2-mus', musicOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();
 $('quest').textContent = questText();
 refreshMenu();
@@ -1198,7 +1291,7 @@ requestAnimationFrame(loop);
 window.__p = {  startLevel, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
 syncNoAds();
-$('msnd').addEventListener('click', () => $('snd').click());
+$('msnd').addEventListener('click', () => { ui(); openSet(); });
 $('homelink').addEventListener('click', () => { ui(); if (!$('menu').classList.contains('on')) toMenu(); });
 
 setSnd();
@@ -1258,8 +1351,9 @@ setInterval(() => { if (state !== 'play') { ['triple','shield'].forEach(k => { c
 function openProf(){
   const n = getName() || 'Oyuncu', a = getAv(), st = (() => { try { return JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) { return {}; } })();
   const box = (v, l, ic) => `<div class="pf-st"><img src="${ic}" alt=""><div class="pf-t"><b>${v}</b><span>${l}</span></div></div>`;
-  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString('tr-TR'), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div>${CLOUD ? `<div class="pf-cloud"><div class="pcl"><span>Oyuncu Kodun</span><b>${fmtCode(myCode())}</b></div><p>Telefon değiştirirsen bu kodla ilerlemeni ve sıralamanı geri getirirsin.</p><button class="pf-ed" id="pf-code">Kodla Geri Yükle</button></div>` : ''}`;
+  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString('tr-TR'), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div><div class="pf-btns"><button class="pf-ed" id="pf-ach">Başarımlar ${achDone()}/${ACHS.length}</button><button class="pf-ed" id="pf-set">Ayarlar</button></div>${CLOUD ? `<div class="pf-cloud"><div class="pcl"><span>Oyuncu Kodun</span><b>${fmtCode(myCode())}</b></div><p>Telefon değiştirirsen bu kodla ilerlemeni ve sıralamanı geri getirirsin.</p><button class="pf-ed" id="pf-code">Kodla Geri Yükle</button></div>` : ''}`;
   $('pf-edit').addEventListener('click', () => { ui(); askName(false); });
+  $('pf-ach').addEventListener('click', () => { ui(); openAch(); }); $('pf-set').addEventListener('click', () => { ui(); openSet(); }); achDot();
   if ($('pf-code')) $('pf-code').addEventListener('click', () => { ui(); $('cd-in').value = ''; $('cdbox').classList.add('on'); setTimeout(() => { try { $('cd-in').focus(); } catch (e) {} }, 120); });
   showLayer('prof');
 }

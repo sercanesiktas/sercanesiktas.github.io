@@ -7,6 +7,8 @@ import { activateKeepAwakeAsync } from 'expo-keep-awake';
 import * as SplashScreen from 'expo-splash-screen';
 import { GAME_FILES, GAME_VERSION } from './gameFiles';
 import { initAds, showRewarded, showInterstitial, adsAvailable } from './src/ads';
+import { syncReminders } from './src/notify';
+import * as Haptics from 'expo-haptics';
 import { bridgeScript } from './src/bridge';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -94,6 +96,8 @@ export default function App() {
     else if (m.t === 'err') setDiag('JS: ' + m.msg);
     else if (m.t === 'rewarded') showRewarded(ok => reply(m.id, ok));
     else if (m.t === 'interstitial') showInterstitial();
+    else if (m.t === 'notif') syncReminders(!!m.on, !!m.claimed, !!m.ask).then(ok => reply(m.id, ok));
+    else if (m.t === 'haptic') { try { m.k === 'h' ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) : m.k === 'm' ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); } catch (x) {} }
   };
 
   const intro = !gone && (

@@ -3,7 +3,7 @@
     "owner": "sercanesiktas",
     "name": "Prizma",
     "slug": "prizma",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "prizma",
@@ -12,7 +12,7 @@
       "bundleIdentifier": "app.hayalai.prizma",
       "appleTeamId": "64DALS68Z9",
       "supportsTablet": false,
-      "buildNumber": "27",
+      "buildNumber": "28",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -26,7 +26,7 @@
     },
     "android": {
       "package": "app.hayalai.prizma",
-      "versionCode": 27,
+      "versionCode": 28,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -74,6 +74,13 @@
           "androidAppId": "ca-app-pub-3850786497771340~9746249536",
           "iosAppId": "ca-app-pub-3850786497771340~5298225299",
           "userTrackingUsageDescription": "Sana daha ilgili reklamlar göstermek için kullanılıyor. İzin vermezsen de reklamlar görünür, yalnızca kişiselleştirilmez."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#7b5cff"
         }
       ]
     ],

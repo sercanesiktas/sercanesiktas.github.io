@@ -1656,6 +1656,31 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #rquest.ready::after,#rgift.ready::after,#rlogin.ready::after{content:"";position:absolute;top:2px;right:6px;width:16px;height:16px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 .lgd.nxt{border-color:#ffbf24;box-shadow:0 0 10px rgba(255,191,36,.5)}
 #rstreak{display:none !important}
+
+/* v3: başarımlar, ayarlar, 2x, retry */
+#abox,#sbox,#nfbox{background:rgba(3,5,24,.74) !important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:14px;z-index:63}
+#abox.on,#sbox.on,#nfbox.on{display:flex !important}
+#abox .qcard,#sbox .qcard{width:calc(100vw - 28px);max-width:380px;padding:0 16px 16px !important;overflow:visible}
+#abox .qcard .gb,#sbox .qcard .gb{padding:0 !important}
+#abox .pt.hdw h2,#sbox .pt.hdw h2{font-size:28px !important}
+#abox .gb .ghost,#sbox .gb .ghost{width:100%;margin:0;height:50px;font:400 20px "Paytone One",Baloo,sans-serif !important;padding-top:3px !important}
+.alist{max-height:min(54vh,440px);overflow-y:auto;padding:0 2px 6px;margin:0 -2px}
+.qt small{font:700 12px Baloo,Rubik,sans-serif;color:#8a5a1c;margin-top:-4px}
+.qrow .qt small{display:block}
+.srow{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:linear-gradient(#fff6dc,#f5deaa);border:3px solid #b9791c;box-shadow:0 3px 0 #6e3b00;color:#5a3208;font:800 17px Baloo,Rubik,sans-serif;cursor:pointer}
+.sw{position:relative;flex:none;width:54px;height:30px;border-radius:15px;background:#b8a27a;border:2px solid #8a6a2a;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.35);transition:transform .15s}
+.sw.on{background:#34b514;border-color:#146004}.sw.on::after{transform:translateX(24px)}
+#nfbox .nmcard .wkp{margin:6px 0 14px;text-align:center;line-height:1.35}
+.pf-btns{display:flex;gap:10px;margin-top:14px}.pf-btns .pf-ed{flex:1;margin:0;position:relative}
+#pf-ach.ready::after{content:"";position:absolute;top:-5px;right:-3px;width:16px;height:16px;border-radius:50%;background:#ff3b30;border:2px solid #fff}
+#proflink.ready .dot{display:block}
+.lg2x{width:100% !important;height:52px !important;margin-top:10px !important;border-color:#7be03a !important;color:#b8ff8a !important;font:400 19px "Paytone One",Baloo,sans-serif !important;padding-top:3px !important}
+.node.retry{box-shadow:0 0 0 3px rgba(255,140,40,.95),0 0 14px rgba(255,140,40,.8) !important;animation:rtry 1.6s ease-in-out infinite}
+@keyframes rtry{50%{box-shadow:0 0 0 3px rgba(255,140,40,.4),0 0 4px rgba(255,140,40,.3)}}
+#menu #tag b{display:block;margin-top:4px;color:#ffd24a;font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.pf-btns .pf-ed{padding:0 8px !important;font-size:15px !important;white-space:nowrap}
+.alist{padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -1676,7 +1701,7 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
   <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></button>
   <div class="mark"><img class="lm" src="logo-free.webp" alt="" width="750" height="537"><img class="lt" src="logo-text.webp" alt="PRİZMA" width="878" height="276"></div>
   <h1 class="wm">PRİZMA</h1>
-  <p>Işını yönlendir, kristal dalgasını durdur.</p>
+  <p id="tag">Işını yönlendir, kristal dalgasını durdur.</p>
   <button class="primary" id="play">Oyna</button>
   <div class="rail l">
     <button class="rbn" id="rquest" aria-label="Görev"><img src="tl-quest.webp" alt=""><span class="lb" id="rq-l">0/12</span></button>
@@ -1697,11 +1722,14 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
     <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
     <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
     <button class="tb" id="shoplink"><span class="ni"><img src="tl-shop.webp" alt=""><i class="dot"></i></span><b>Mağaza</b></button>
-    <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
+    <button class="tb" id="proflink"><span class="ni"><img src="tl-prof.webp" alt=""><i class="dot"></i></span><b>Profil</b></button>
   </nav>
 <div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
+<div id="abox" class="nmbox"><div class="pcard gc buygc qcard"><div class="pt hdw"><h2>Başarımlar</h2></div><div class="gb"><p id="a-sum" class="lgd0"></p><div id="a-list" class="alist"></div><button class="ghost" id="a-x">Kapat</button></div></div></div>
+<div id="sbox" class="nmbox"><div class="pcard gc buygc qcard"><div class="pt hdw"><h2>Ayarlar</h2></div><div class="gb"><div id="s-list"></div><p id="s-ver" class="qold"></p><button class="ghost" id="s-x">Kapat</button></div></div></div>
+<div id="nfbox" class="nmbox"><div class="nmcard"><h3>Günlük ödülünü kaçırma!</h3><p class="wkp">Her akşam küçük bir hatırlatma gönderelim mi? İstediğin zaman Ayarlar'dan kapatabilirsin.</p><button class="primary" id="nf-yes">Evet, hatırlat</button><button class="ghost" id="nf-no">Şimdi değil</button></div></div>
 <div id="qbox" class="nmbox"><div class="pcard gc buygc qcard"><div class="pt hdw"><h2>Günlük Görevler</h2></div><div class="gb"><div id="q-list"></div><div id="q-bonus" class="qbonus"></div><p id="q-old" class="qold"></p><button class="ghost" id="q-x">Kapat</button></div></div></div>
-<div id="lgbox" class="nmbox"><div class="pcard gc buygc qcard"><div class="pt hdw"><h2>Giriş Ödülü</h2></div><div class="gb"><p id="lg-d" class="lgd0"></p><div id="lg-grid" class="lggrid"></div><button class="primary" id="lg-ok">Ödülü Al</button></div></div></div>
+<div id="lgbox" class="nmbox"><div class="pcard gc buygc qcard"><div class="pt hdw"><h2>Giriş Ödülü</h2></div><div class="gb"><p id="lg-d" class="lgd0"></p><div id="lg-grid" class="lggrid"></div><button class="primary" id="lg-ok">Ödülü Al</button><button class="ghost lg2x" id="lg-2x">▶  Reklamla 2 Kat Al</button></div></div></div>
 <div id="buybox" class="nmbox"><div class="pcard gc buygc buycard"><div class="pt hdw"><h2 id="buy-t">Üçlü Işın</h2></div><div class="gb"><div class="pbody rvp bpn"><div class="buyic"><img id="buy-ic" src="" alt=""></div><p id="buy-d" class="buyd">Bölüm başında kullan</p></div><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div></div>
 <div id="cdbox" class="nmbox"><div class="nmcard"><h3>Oyuncu Kodunu Gir</h3><input id="cd-in" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button class="primary" id="cd-ok">Geri Yükle</button><button class="ghost" id="cd-no">Vazgeç</button></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
