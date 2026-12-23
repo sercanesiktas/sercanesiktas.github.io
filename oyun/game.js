@@ -876,7 +876,7 @@ function cloudPush(){          // oyun sonlarında: ilerleme yedeği + sıralama
 }
 function cloudBoard(kind){
   const id = kind === 'wk' ? 'w' + weekId() : kind === 'lv' ? 'lv' : 'en';
-  return cloudReq('/lb/' + id + '.json?orderBy=%22s%22&limitToLast=10000', 20000).then(o => Object.keys(o || {}).map(k => ({ id: k, n: String(o[k].n || 'Oyuncu').slice(0, 14), v: +o[k].s || 0, c: +o[k].a || 0 })).sort((a, b) => b.v - a.v));
+  return cloudReq('/lb/' + id + '.json?orderBy=%22s%22&limitToLast=10000', 'GET', undefined, 20000).then(o => Object.keys(o || {}).map(k => ({ id: k, n: String(o[k].n || 'Oyuncu').slice(0, 14), v: +o[k].s || 0, c: +o[k].a || 0 })).sort((a, b) => b.v - a.v));
 }
 function cloudRestore(codeRaw){
   const code = (codeRaw || '').toUpperCase().replace(/[^A-Z2-9]/g, ''); if (code.length !== 8) return Promise.reject(new Error('kod'));
@@ -912,7 +912,7 @@ function wkRoll(){   // hafta değiştiyse geçen haftanın sonucunu hesapla, ö
   const cur = weekId(); if (WK.w >= cur) return;
   if (WK.s > 0 && CLOUD){
     const old = WK; WK = { w: cur, s: 0 }; wkSave();
-    cloudReq('/lb/w' + old.w + '.json?orderBy=%22s%22&limitToLast=10000', 20000).then(o => { const rank = 1 + Object.keys(o || {}).filter(k => k !== myCode() && (+o[k].s || 0) > old.s).length; wkPending = { rank, reward: wkReward(rank, old.s), s: old.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }).catch(() => {});
+    cloudReq('/lb/w' + old.w + '.json?orderBy=%22s%22&limitToLast=10000', 'GET', undefined, 20000).then(o => { const rank = 1 + Object.keys(o || {}).filter(k => k !== myCode() && (+o[k].s || 0) > old.s).length; wkPending = { rank, reward: wkReward(rank, old.s), s: old.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }).catch(() => {});
     return;
   }
   if (WK.s > 0){ const list = wkRivals(WK.w); const rank = 1 + list.filter(p => p.v > WK.s).length; wkPending = { rank, reward: wkReward(rank, WK.s), s: WK.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }
