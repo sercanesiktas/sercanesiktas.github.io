@@ -1,0 +1,14 @@
+Hello App Review Team,
+
+Thank you for your feedback about the launch crash.
+
+The build you tested (1.0.0, build 2) was an early build. Since then we have rebuilt the app with the current Expo SDK 58 / React Native toolchain, fixed the native launch screen configuration, and tested the new build on physical iPhones running the latest iOS through TestFlight. The app opens normally and runs without crashes in our tests.
+
+We have submitted a new version, 3.0.0 (build 29), which replaces the rejected build. Please review this new build.
+
+Summary of the app: Prizma is a single-player offline arcade game. It works without an account or login. There are no in-app purchases. The app shows ads through Google AdMob, and an optional leaderboard stores only a player-chosen nickname, score and progress (no personal data).
+
+If the app still fails to open on your device, could you please share the crash log or device model and iOS version? We will fix it immediately.
+
+Thank you,
+Sercan Eşiktaş
