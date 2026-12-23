@@ -1701,6 +1701,9 @@ body:has(#menu.on) #gtab .tb.home{border-color:#ffc933 !important;border-radius:
 
 /* bolum ipucu yazisi tabancanin ustune binmesin: ust kisimda, HUD'un altinda */
 #toast{top:calc(var(--safe-t,0px) + 84px) !important;bottom:auto !important;font-size:14px;padding:6px 14px;border-radius:14px;background:rgba(6,8,40,.55);width:max-content;max-width:calc(100% - 48px);left:50% !important;right:auto !important;transform:translateX(-50%)}
+
+/* ipucu yazisi: kutusuz, oyunun diger yazilari gibi konturlu */
+#toast{background:none !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important;border:0 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;font-family:Baloo,Rubik,sans-serif !important;font-weight:800 !important;font-size:17px !important;letter-spacing:.02em;color:#fff !important;-webkit-text-stroke:3px #1a1470;paint-order:stroke fill;text-shadow:0 2px 0 #1a1470,0 0 10px rgba(10,6,70,.7) !important}
 </style>
 <script>setTimeout(function(){var p=document.getElementById("prehide");if(p){p.remove();try{window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({t:"ready"}))}catch(e){}}},4500)</script>
 </head>
