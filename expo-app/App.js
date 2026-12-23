@@ -67,7 +67,7 @@ export default function App() {
   // Oyun yuklendikten sonra en az 1.8 sn marka ekrani, sonra yumusak gecis
   useEffect(() => {
     if (!loaded) return;
-    const wait = 450;   // yerel acilis gorseli kalktiktan sonra yumusak gecis
+    const wait = 1000;   // yerel gorsel kalktiktan sonra yumusak gecis (en erken ~700ms sonra kalkar)
     const id = setTimeout(() => Animated.timing(fade, { toValue: 0, duration: 600, useNativeDriver: true }).start(() => setGone(true)), wait);
     return () => clearTimeout(id);
   }, [loaded]);
@@ -78,7 +78,14 @@ export default function App() {
     prepare(setProg).then(() => setReady(true)).catch(e => setErr(String(e && e.message || e)));
   }, []);
   useEffect(() => { const id = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 7000); return () => clearTimeout(id); }, []);   // yedek: oyun 'hazir' demezse yine de kapat
-  const hideNative = () => SplashScreen.hideAsync().catch(() => {});
+  // Yerel acilis gorselini ancak (1) bizim ayni gorsel ekranda CIZILDIKTEN ve (2) oyun 'hazir' dedikten sonra kaldir.
+  const gate = useRef({ img: 0, ready: false, done: false }).current;
+  const tryHide = () => {
+    if (gate.done || !gate.ready || !gate.img) return;
+    const wait = Math.max(0, gate.img + 700 - Date.now());     // gorselin decode+ilk cizimi icin pay
+    gate.done = true; setTimeout(() => SplashScreen.hideAsync().catch(() => {}), wait);
+  };
+  const hideNative = () => { gate.ready = true; tryHide(); };
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
@@ -92,7 +99,7 @@ export default function App() {
   const reply = (id, ok) => web.current && web.current.injectJavaScript(`window.__prizmaAd&&window.__prizmaAd(${id},${ok ? 'true' : 'false'});true;`);
   const onMessage = e => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.t === 'ready') { setLoaded(true); setTimeout(hideNative, 150); }
+    if (m.t === 'ready') { setLoaded(true); hideNative(); }
     else if (m.t === 'st') { setStat('sayfa ' + m.w + 'x' + m.h + ' · kare ' + m.fr + (m.errs && m.errs.length ? ' · HATA: ' + m.errs.join(' | ') : '')); }
     else if (m.t === 'err') setDiag('JS: ' + m.msg);
     else if (m.t === 'rewarded') showRewarded(ok => reply(m.id, ok));
@@ -103,7 +110,7 @@ export default function App() {
 
   const intro = !gone && (
     <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
-      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} />
+      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} onLoad={() => { gate.img = Date.now(); tryHide(); }} />
       {(err || diag) ? (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: 60, alignItems: 'center' }}>
           <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text>
