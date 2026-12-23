@@ -1400,7 +1400,7 @@ setTimeout(cloudPush, 2500);   // açılışta mevcut skor/ilerleme sunucuya
     const p = document.getElementById('prehide'); if (p) p.remove(); document.body.style.visibility = 'visible';
     try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'ready' })); } catch (e) {}
   })); };
-  const imgs = ['logo-full.webp', 'bg-splash.webp'].map(s => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = s; }));
+  const imgs = ['logo-full.webp', 'bg-splash.webp'].map(s => new Promise(r => { const im = new Image(); im.src = s; (im.decode ? im.decode() : Promise.reject()).then(r, () => { im.onload = im.onerror = r; if (im.complete) r(); }); }));
   const fl = ['900 54px Rubik','700 16px Rubik','500 16px Rubik','800 20px Baloo'].map(f => document.fonts && document.fonts.load ? document.fonts.load(f, 'PRİZMAÇĞŞÖÜ0123 Yükleniyor').catch(() => 0) : 0);
   Promise.all([...fl, document.fonts && document.fonts.ready, ...imgs]).then(go, go); setTimeout(go, 2500);
 })();

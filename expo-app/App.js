@@ -67,7 +67,7 @@ export default function App() {
   // Oyun yuklendikten sonra en az 1.8 sn marka ekrani, sonra yumusak gecis
   useEffect(() => {
     if (!loaded) return;
-    const wait = Math.max(0, 900 - (Date.now() - t0));
+    const wait = 450;   // yerel acilis gorseli kalktiktan sonra yumusak gecis
     const id = setTimeout(() => Animated.timing(fade, { toValue: 0, duration: 600, useNativeDriver: true }).start(() => setGone(true)), wait);
     return () => clearTimeout(id);
   }, [loaded]);
@@ -77,7 +77,7 @@ export default function App() {
     initAds();
     prepare(setProg).then(() => setReady(true)).catch(e => setErr(String(e && e.message || e)));
   }, []);
-  useEffect(() => { const id = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 1500); return () => clearTimeout(id); }, []);   // yedek: gorsel yuklenmezse yine de kapat
+  useEffect(() => { const id = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 7000); return () => clearTimeout(id); }, []);   // yedek: oyun 'hazir' demezse yine de kapat
   const hideNative = () => SplashScreen.hideAsync().catch(() => {});
 
   useEffect(() => {
@@ -92,7 +92,7 @@ export default function App() {
   const reply = (id, ok) => web.current && web.current.injectJavaScript(`window.__prizmaAd&&window.__prizmaAd(${id},${ok ? 'true' : 'false'});true;`);
   const onMessage = e => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.t === 'ready') setLoaded(true);
+    if (m.t === 'ready') { setLoaded(true); setTimeout(hideNative, 150); }
     else if (m.t === 'st') { setStat('sayfa ' + m.w + 'x' + m.h + ' · kare ' + m.fr + (m.errs && m.errs.length ? ' · HATA: ' + m.errs.join(' | ') : '')); }
     else if (m.t === 'err') setDiag('JS: ' + m.msg);
     else if (m.t === 'rewarded') showRewarded(ok => reply(m.id, ok));
@@ -103,7 +103,7 @@ export default function App() {
 
   const intro = !gone && (
     <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
-      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} onLoad={() => setTimeout(hideNative, 300)} />
+      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} />
       {(err || diag) ? (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: 60, alignItems: 'center' }}>
           <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text>
