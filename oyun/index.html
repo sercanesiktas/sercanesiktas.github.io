@@ -1694,6 +1694,10 @@ body:has(#menu.on) #gtab .tb.home{border:3px solid #ffc933 !important;border-bot
 /* açılış ekranı sayfa gizliyken de hemen görünsün (miras + geçiş gecikmesi yüzünden menü çıplak görünüyordu) */
 #splash{visibility:visible;transition:opacity .5s,visibility 0s .5s;background-color:#161a66!important}
 #splash.off{visibility:hidden}
+
+/* ana sayfa sekmesi: her ekranda dort kenari da tam altin cerceve (alt kenar silinmesin) */
+#gtab .tb.home{border:3px solid #ffd24a !important;border-bottom:3px solid #ffd24a !important;border-radius:16px !important}
+body:has(#menu.on) #gtab .tb.home{border-color:#ffc933 !important;border-radius:18px !important}
 </style>
 <script>setTimeout(function(){var p=document.getElementById("prehide");if(p){p.remove();try{window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({t:"ready"}))}catch(e){}}},4500)</script>
 </head>
