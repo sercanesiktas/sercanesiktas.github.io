@@ -78,7 +78,7 @@ const buzz = ms => {
 
 /* ---------- durum ---------- */
 let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') || 0, combo = 0, comboT = 0, maxCombo = 0, kills = 0;
-let shieldN = 0, inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
+let bstreak = 0, bstreakT = 0, lastBN = 1, shieldN = 0, inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
 let bossT = 34, waveNo = 1, freeze = 0, impacts = [];
 /* ---------- bölümler ---------- */
 const NLV = 50000, NW = NLV / 10;
@@ -115,7 +115,7 @@ const TYPES = {
 };
 
 function reset(){
-  winT = 0; revived = false; inv = 0; shieldN = 0; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
+  winT = 0; revived = false; inv = 0; shieldN = 0; bstreak = 0; bstreakT = 0; lastBN = 1; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
   enemies = []; parts = []; rings = []; texts = []; sparks = []; pickups = []; moved = false; en = 1; overheat = false; calcTier();
   aim = { x: BX, y: 0 }; PX = BX; PY = TY; ang = 0;
   hud();
@@ -414,7 +414,7 @@ function drawPickups(){
 
 function kill(e){
   const T = TYPES[e.type]; shatterFx(e); if (e.type === 'gold') fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); kills++; dq('kills', 1); stBump('k', 1); if (e.type !== 'boss') dropPickup(e.x, e.y);
-  combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play'){ checkQuests(); dq('combo', maxCombo); stBump('c', maxCombo, 1); if (mode === 'endless') dq('score', score); }
+  bstreak++; bstreakT = 0; combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play'){ checkQuests(); dq('combo', maxCombo); stBump('c', maxCombo, 1); if (mode === 'endless') dq('score', score); }
   const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
   burst(e.x, e.y, T.c, 16 + e.max * 3); if (state !== 'menu') addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
   if (state !== 'menu'){ const nw = performance.now(); if (nw - lastKillSnd > 38){ lastKillSnd = nw; if (!sfx('kill', .5, killRate(combo))) tone(420 + Math.min(combo, 20) * 38, .12, 'triangle', .09); } buzz(6); }
@@ -446,6 +446,7 @@ function kill(e){
 function step(dt){
   t += dt;
   if (comboT > 0){ comboT -= dt; if (comboT <= 0 && combo){ if (combo >= 8 && state === 'play'){ addText(W / 2, TY - 100 * S, 'Kombo ' + combo + ' bitti', '#9fb4ff', 30); tone(320, .28, 'triangle', .08, 0, 110); } combo = 0; hud(); } }
+  if (state === 'play'){ bstreakT += dt; if (bstreakT > 4 && bstreak > 0) bstreak = Math.max(0, bstreak - dt); const bn = beamN(); if (bn !== lastBN){ if (bn > lastBN && power <= 0) addText(W / 2, TY - 110 * S, bn + (bn === 2 ? "'li ışın!" : "'lü ışın!"), '#6cefff', 30); lastBN = bn; } }
   inv = Math.max(0, inv - dt); power = Math.max(0, power - dt); shake = Math.max(0, shake - dt * 2.5); redFlash = Math.max(0, redFlash - dt * 1.6); shieldFlash = Math.max(0, shieldFlash - dt * 3);
 
   impacts = [];
@@ -501,7 +502,7 @@ function step(dt){
     if (e.type === 'gold'){ addText(e.x, BY - 60 * S, 'Kaçtı', '#ffd45e', 30); continue; }
     if (inv > 0){ burst(e.x, BY - 20 * S, '#ff4060', 10); continue; }
     if (shieldN > 0){ shieldN--; inv = .5; shieldFlash = 1; burst(e.x, BY - 60 * S, '#bff6ff', 26, 1.2); if (!shieldN) burst(BX, BY - 6 * S, '#6cefff', 40, 1.5); rings.push({ x: BX, y: BY, t: 0, c: '#6cefff' }); sfx('hit', .8); buzz(40); addText(BX, TY - 90 * S, shieldN > 0 ? 'Engellendi!' : 'Kalkan bitti', '#9ff3ff', 28); continue; }
-    inv = .9; core = Math.max(0, core - (e.type === 'boss' ? 2 : 1)); shake = 1; redFlash = 1; combo = Math.floor(combo / 2); comboT = Math.min(comboT, .6);
+    bstreak = Math.floor(bstreak / 2); inv = .9; core = Math.max(0, core - (e.type === 'boss' ? 2 : 1)); shake = 1; redFlash = 1; combo = Math.floor(combo / 2); comboT = Math.min(comboT, .6);
     burst(e.x, BY - 20 * S, '#ff4060', 22); if (!sfx('hurt', .8)){ noise(.35, .22); tone(130, .3, 'sawtooth', .12, 0, 60); } buzz(80); hud();
     if (core <= 0 && state === 'play'){ die(); break; }
   }
@@ -582,8 +583,9 @@ function drawBg(){
 
 function polyLen(b){ let L = 0; for (let i = 0; i < b.length - 1; i++) L += Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); return L; }
 function pointAt(b, d){ for (let i = 0; i < b.length - 1; i++){ const l = Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); if (d <= l){ const k = d / l; return [b[i][0] + (b[i + 1][0] - b[i][0]) * k, b[i][1] + (b[i + 1][1] - b[i][1]) * k]; } d -= l; } return b[b.length - 1]; }
-const beamN = () => power > 0 ? 3 : tier, beamOffs = () => [[0], [-.13, .13], [-.26, 0, .26]][beamN() - 1];
-function calcTier(){ const nt = LP.u >= 31 ? 3 : LP.u >= 9 ? 2 : 1; tier = nt; const seen = +localStorage.getItem('prz-tier') || 1; if (nt > seen){ localStorage.setItem('prz-tier', nt); setTimeout(() => { if (state === 'play') addText(W / 2, TY - 150 * S, nt + "'li ışın açıldı!", '#6cefff', 30); }, 900); } }
+const BN_NEED = [null, [6, 16], [4, 14], [3, 10]];   // [2. ışın, 3. ışın] için gereken seri (bölüm kademesine göre)
+const beamN = () => power > 0 ? 3 : bstreak >= BN_NEED[tier][1] ? 3 : bstreak >= BN_NEED[tier][0] ? 2 : 1, beamOffs = () => [[0], [-.13, .13], [-.26, 0, .26]][beamN() - 1];
+function calcTier(){ tier = LP.u >= 31 ? 3 : LP.u >= 9 ? 2 : 1; }
 function beamHue(){ if (Q.theme != null) return Q.theme; if (mode === 'level' && LV){ const n = curLv; return n % 10 === 0 ? 350 : n % 5 === 0 ? 22 : [190, 150, 55][Math.min(2, Math.floor(n / 15) % 3)]; } return score > 400 ? 350 : score > 220 ? 22 : score > 100 ? 55 : score > 40 ? 150 : 190; }
 function drawBeams(){
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -1316,7 +1318,7 @@ function loop(now){
 reset(); state = 'menu';
 if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
-window.__p = {  startLevel, addText: (s, c) => addText(W / 2, BY - 150 * S, s, c, 30), say, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get revTok(){ return revTok; }, set revTok(v){ revTok = v; }, get gift(){ return GIFT; }, get revived(){ return revived; }, get shieldN(){ return shieldN; }, set shieldN(v){ shieldN = v; }, get inv(){ return inv; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = {  startLevel, get bstreak(){ return bstreak; }, set bstreak(v){ bstreak = v; }, get beamN(){ return beamN(); }, addText: (s, c) => addText(W / 2, BY - 150 * S, s, c, 30), say, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get revTok(){ return revTok; }, set revTok(v){ revTok = v; }, get gift(){ return GIFT; }, get revived(){ return revived; }, get shieldN(){ return shieldN; }, set shieldN(v){ shieldN = v; }, get inv(){ return inv; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
 syncNoAds();
 $('msnd').addEventListener('click', () => { ui(); openSet(); });
