@@ -45,3 +45,4 @@ jobs:
           mkdir -p ~/.private_keys
           printf '%s\n' "$P8" > ~/.private_keys/AuthKey_$KID.p8
           xcrun altool --upload-app -f prizma.ipa -t ios --apiKey "$KID" --apiIssuer "$ISS" --output-format normal
+# build 32 yeniden
