@@ -1,0 +1,23 @@
+name: Prizma iOS yukle (hazir ipa'yi App Store Connect'e gonder)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/gallant-euler-ior4qj]
+    paths: ['.github/workflows/prizma-ios-yukle.yml']
+jobs:
+  yukle:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: prizma-ipa
+          run-id: 51382326726
+          github-token: ${{ github.token }}
+      - name: App Store Connect'e yukle
+        env:
+          AID: ${{ secrets.APPLE_ID }}
+          APW: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          ls -la
+          xcrun altool --upload-app -f prizma.ipa -t ios -u "$AID" -p "$APW" --output-format normal
