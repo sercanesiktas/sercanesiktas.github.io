@@ -829,158 +829,6 @@ body:has(.layer.on) .pw{display:none!important}
 #pw-triple img{width:50px!important;height:50px!important}
 #toast{bottom:calc(var(--safe-b) + 168px)!important}
 </style>
-</head>
-<body>
-<canvas id="cv"></canvas>
-
-<div id="splash"><img src="logo-full.webp" alt="PRİZMA" width="902" height="902"><div class="sl wm">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
-<header id="hud">
-  <div class="chip sh" aria-label="Kalkan"><i class="ic ic-shield"></i><span class="v" id="pips"><i></i><i></i><i></i></span></div>
-  <div class="chip bs" aria-label="Rekor"><i class="ic ic-trophy"></i><span class="v"><b id="best">0</b></span></div>
-</header>
-<div id="scorebox"><div id="score">0</div><div id="combo">KOMBO x3</div></div>
-<div id="lvl">Bölüm 1</div>
-<div id="toast"></div>
-<button class="ibtn" id="snd" aria-label="Ses"><i class="ic"></i></button>
-
-<section id="menu" class="layer on">
-  <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
-  <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></button>
-  <div class="mark"><img class="lm" src="logo-free.webp" alt="" width="750" height="537"><img class="lt" src="logo-text.webp" alt="PRİZMA" width="878" height="276"></div>
-  <h1 class="wm">PRİZMA</h1>
-  <p>Işını yönlendir, kristal dalgasını durdur.</p>
-  <button class="primary" id="play">Oyna</button>
-  <div class="rail l">
-    <button class="rbn" id="rquest" aria-label="Görev"><img src="tl-flag.webp" alt=""><span class="lb" id="rq-l">0/12</span></button>
-    <button class="rbn" id="rstreak" aria-label="Mağaza"><img src="ui-coin.svg" alt="" class="plain"><span class="lb" id="rs-l">Mağaza</span></button>
-  </div>
-  <div class="rail r">
-    <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
-    <button class="rbn" id="msnd" aria-label="Ses"><img src="tl-snd.webp" alt=""><span class="lb">Ses</span></button>
-  </div>
-  <small id="cont" hidden></small>
-  <small id="quest" class="quest" hidden></small>
-</section>
-
-  <nav class="tabbar" id="gtab">
-    <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
-    <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
-    <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
-    <button class="tb" id="shoplink"><span class="ni"><img src="tl-shop.webp" alt=""><i class="dot"></i></span><b>Mağaza</b></button>
-    <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
-  </nav>
-<div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
-<div id="buybox" class="nmbox"><div class="pcard gc buygc buycard"><div class="pt hdw"><h2 id="buy-t">Üçlü Işın</h2></div><div class="gb"><div class="pbody rvp bpn"><div class="buyic"><img id="buy-ic" src="" alt=""></div><p id="buy-d" class="buyd">Bölüm başında kullan</p></div><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div></div>
-<div id="cdbox" class="nmbox"><div class="nmcard"><h3>Oyuncu Kodunu Gir</h3><input id="cd-in" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button class="primary" id="cd-ok">Geri Yükle</button><button class="ghost" id="cd-no">Vazgeç</button></div></div>
-<div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
-<div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
-<button id="pausebtn" aria-label="Duraklat"></button>
-<button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
-<button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
-<section id="pausel" class="layer">
-  <div class="pcard gc gcs"><div class="pt hdw"><h2>Duraklatıldı</h2></div>
-    <div class="gb"><button class="primary" id="pz-go">Devam Et</button><button class="ghost g2" id="pz-restart">Baştan Başla</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div></div>
-</section>
-<section id="revive" class="layer">
-  <div class="pcard gc gcs"><div class="pt hdw"><h2>Devam Et?</h2></div>
-    <div class="gb">
-      <div class="pbody rvp">
-        <div class="ph">Son Şans!</div>
-        <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
-        <div class="rvs"><img src="ui-shield.webp" alt=""><span>1 kalkanla sürdür</span></div>
-      </div>
-      <button class="primary" id="rv-yes">Devam Et</button>
-      <button class="ghost" id="rv-no">Hayır, Bitir</button>
-    </div></div>
-</section>
-
-<section id="over" class="layer">
-  <div class="pcard gc">
-    <div class="pt hdw"><div class="pdiff d3" id="o-d"><span>Başarısız</span></div><h2>Skor</h2></div>
-    <div class="gb">
-    <div id="fscore">0</div>
-    <div id="oprog"><div class="op-t"><span id="op-l">İlerleme</span><b id="op-v">0 / 0</b></div><div class="op-bar"><i id="op-f"></i></div><div class="op-s" id="op-s"></div></div>
-    <div id="rec">YENİ REKOR</div>
-    <div class="wcoin" id="ocoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
-    <button class="dbl" id="odbl">Reklam İzle · ×2</button>
-    <div class="stats">
-      <div class="stat"><span class="k">Kristal</span><i class="si gem"></i><b id="fk">0</b></div>
-      <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="fc">0</b></div>
-    </div>
-    <button class="primary" id="again">Tekrar</button>
-    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="omenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
-    <div id="qline" class="qline"></div>
-    </div>
-  </div>
-</section>
-
-<section id="pre" class="layer">
-  <div class="pcard">
-    <div class="pt"><h2 id="p-t">Bölüm 1</h2><div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div><div class="ptag"><small>Hedef</small><b id="p-g">55</b></div><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
-    <div class="pbody">
-      <div class="ph">Güçlendirici Seç:</div>
-      <div class="slots" id="p-slots"></div>
-      <div class="pnote" id="p-note"></div>
-    </div>
-    <div class="prow"><button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button><div class="coinchip st"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></div></div>
-    <button class="primary" id="p-go">Oyna</button>
-  </div>
-</section>
-
-<section id="nolife" class="layer"><div class="nlc ec"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-all">Tüm Canlar</button><button class="ghost" id="nl-end">Sonsuz Modda Oyna</button><button class="ghost" id="nl-no">Kapat</button></div></section>
-
-<section id="ad" class="layer"><div class="adc ec"><small>Ödülün hazırlanıyor</small><div class="adspin"><i></i><div class="adn" id="ad-n">3</div></div><p>Birazdan devam ediyorsun…</p></div></section>
-
-<section id="shop" class="layer">
-  <div class="mtop"><button class="ibtn2" id="sback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Mağaza</h2><div class="coinchip st" id="shopcoin"><img src="ui-coin.svg" alt=""><b class="cn">0</b></div></div>
-  <div class="mscroll" id="shoplist"></div>
-</section>
-
-<section id="rank" class="layer">
-  <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><button class="rprof" id="rprof" aria-label="Profil"></button></div>
-  <div class="tabs"><button class="tab on" data-k="wk">Haftalık</button><button class="tab" data-k="en">Sonsuz</button></div>
-  <div class="mscroll" id="rlist"></div>
-  <div id="rme"></div>
-</section>
-
-<section id="prof" class="layer">
-  <div class="mtop"><button class="ibtn2" id="pback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Profil</h2><span style="width:46px"></span></div>
-  <div class="mscroll" id="proflist"></div>
-</section>
-
-<section id="gift" class="layer">
-  <button class="ibtn2 gx" id="gclose" aria-label="Kapat"><i class="ic ic-close"></i></button>
-  <div class="gt">Günlük Hediye</div>
-  <div class="gcards" id="gcards"></div>
-  <p id="gmsg">Kartını seç ve ödülünü al!</p>
-</section>
-
-<section id="win" class="layer">
-  <div class="pcard gc">
-    <div class="pt hdw"><div class="pdiff d0" id="w-d"><span>Başarılı</span></div><h2 id="w-t">Bölüm 1</h2></div>
-    <div class="gb">
-    <div class="w-big">Tamamlandı!</div>
-    <div class="wcoin" id="wcoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
-    <button class="dbl" id="wdbl">Reklam İzle · ×2</button>
-    <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
-    <div class="stats">
-      <div class="stat"><span class="k">Kristal</span><i class="si gem"></i><b id="wk">0</b></div>
-      <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="wc">0</b></div>
-    </div>
-    <button class="primary" id="next">Sonraki Bölüm</button>
-    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="wmenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
-    </div>
-  </div>
-</section>
-
-<section id="map" class="layer">
-  <div class="mtop"><button class="ibtn2" id="mback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Bölümler</h2><div class="mst" id="mst"></div></div>
-  <div class="mscroll" id="mscroll"></div>
-</section>
-
-<script src="ads.js"></script>
-<script src="game.js"></script>
-<script>if("serviceWorker"in navigator&&location.protocol!=="file:"){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <style id="polish">
 /* ===== DUZENLEME v2: ikonlar orijinal boyut, yazilar bir tik kucuk, ust ust binme yok ===== */
 .hrt,.pcard .hrt,.coinchip,.chip,.chip.bs,.chip.sh,#lvl{
@@ -1765,5 +1613,158 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 #cd-in{text-align:center;text-transform:uppercase;letter-spacing:3px;font-size:22px}
 #cdbox{z-index:60}
 </style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="splash"><img src="logo-full.webp" alt="PRİZMA" width="902" height="902"><div class="sl wm">PRİZMA</div><div class="sbar"><i></i></div><small>Yükleniyor...</small></div>
+<header id="hud">
+  <div class="chip sh" aria-label="Kalkan"><i class="ic ic-shield"></i><span class="v" id="pips"><i></i><i></i><i></i></span></div>
+  <div class="chip bs" aria-label="Rekor"><i class="ic ic-trophy"></i><span class="v"><b id="best">0</b></span></div>
+</header>
+<div id="scorebox"><div id="score">0</div><div id="combo">KOMBO x3</div></div>
+<div id="lvl">Bölüm 1</div>
+<div id="toast"></div>
+<button class="ibtn" id="snd" aria-label="Ses"><i class="ic"></i></button>
+
+<section id="menu" class="layer on">
+  <button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button>
+  <button class="coinchip" id="coinchip" aria-label="Para"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></button>
+  <div class="mark"><img class="lm" src="logo-free.webp" alt="" width="750" height="537"><img class="lt" src="logo-text.webp" alt="PRİZMA" width="878" height="276"></div>
+  <h1 class="wm">PRİZMA</h1>
+  <p>Işını yönlendir, kristal dalgasını durdur.</p>
+  <button class="primary" id="play">Oyna</button>
+  <div class="rail l">
+    <button class="rbn" id="rquest" aria-label="Görev"><img src="tl-flag.webp" alt=""><span class="lb" id="rq-l">0/12</span></button>
+    <button class="rbn" id="rstreak" aria-label="Mağaza"><img src="ui-coin.svg" alt="" class="plain"><span class="lb" id="rs-l">Mağaza</span></button>
+  </div>
+  <div class="rail r">
+    <button class="rbn" id="noadsbtn" aria-label="Reklamları Kaldır"><svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="29" fill="#2a1a90" stroke="#ffd24a" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Baloo,Rubik,sans-serif" font-size="22" fill="#fff" stroke="#14125a" stroke-width="3" paint-order="stroke">ADS</text><circle cx="32" cy="32" r="22" fill="none" stroke="#ff2d4a" stroke-width="5"/><path d="M16 48L48 16" stroke="#ff2d4a" stroke-width="5"/></svg><span class="lb">Reklamsız</span></button>
+    <button class="rbn" id="msnd" aria-label="Ses"><img src="tl-snd.webp" alt=""><span class="lb">Ses</span></button>
+  </div>
+  <small id="cont" hidden></small>
+  <small id="quest" class="quest" hidden></small>
+</section>
+
+  <nav class="tabbar" id="gtab">
+    <button class="tb" id="maplink"><img src="tl-flag.webp" alt=""><b>Bölümler</b></button>
+    <button class="tb" id="ranklink"><img src="tl-trophy.webp" alt=""><b>Sıralama</b></button>
+    <button class="tb home" id="homelink"><img src="ui-home.webp" alt=""><b>Ana Sayfa</b></button>
+    <button class="tb" id="shoplink"><span class="ni"><img src="tl-shop.webp" alt=""><i class="dot"></i></span><b>Mağaza</b></button>
+    <button class="tb" id="proflink"><img src="tl-prof.webp" alt=""><b>Profil</b></button>
+  </nav>
+<div id="modebox" class="nmbox"><div class="nmcard"><h3>Nasıl oynamak istersin?</h3><button class="primary" id="mode-lv">Bölüm</button><button class="primary mode2" id="mode-en">Sonsuz Mod</button><button class="ghost" id="mode-x">Vazgeç</button></div></div>
+<div id="buybox" class="nmbox"><div class="pcard gc buygc buycard"><div class="pt hdw"><h2 id="buy-t">Üçlü Işın</h2></div><div class="gb"><div class="pbody rvp bpn"><div class="buyic"><img id="buy-ic" src="" alt=""></div><p id="buy-d" class="buyd">Bölüm başında kullan</p></div><button class="primary buyad" id="buy-ad"><span class="bi">▶</span><span>Ücretsiz Al</span></button><button class="primary buycoin" id="buy-coin"><img src="ui-coin.svg" alt=""><span id="buy-lab"><b id="buy-p">30</b> ile Satın Al</span></button><div class="buybal"><div class="balpill"><img src="ui-coin.svg" alt=""><b id="buy-bal">0</b></div></div><button class="ghost" id="buy-x">Vazgeç</button></div></div></div>
+<div id="cdbox" class="nmbox"><div class="nmcard"><h3>Oyuncu Kodunu Gir</h3><input id="cd-in" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button class="primary" id="cd-ok">Geri Yükle</button><button class="ghost" id="cd-no">Vazgeç</button></div></div>
+<div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
+<div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
+<button id="pausebtn" aria-label="Duraklat"></button>
+<button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
+<button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
+<section id="pausel" class="layer">
+  <div class="pcard gc gcs"><div class="pt hdw"><h2>Duraklatıldı</h2></div>
+    <div class="gb"><button class="primary" id="pz-go">Devam Et</button><button class="ghost g2" id="pz-restart">Baştan Başla</button><button class="ghost" id="pz-home">Ana Sayfaya Dön</button></div></div>
+</section>
+<section id="revive" class="layer">
+  <div class="pcard gc gcs"><div class="pt hdw"><h2>Devam Et?</h2></div>
+    <div class="gb">
+      <div class="pbody rvp">
+        <div class="ph">Son Şans!</div>
+        <div class="rvring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="rv-n" id="rv-n">4</div></div>
+        <div class="rvs"><img src="ui-shield.webp" alt=""><span>1 kalkanla sürdür</span></div>
+      </div>
+      <button class="primary" id="rv-yes">Devam Et</button>
+      <button class="ghost" id="rv-no">Hayır, Bitir</button>
+    </div></div>
+</section>
+
+<section id="over" class="layer">
+  <div class="pcard gc">
+    <div class="pt hdw"><div class="pdiff d3" id="o-d"><span>Başarısız</span></div><h2>Skor</h2></div>
+    <div class="gb">
+    <div id="fscore">0</div>
+    <div id="oprog"><div class="op-t"><span id="op-l">İlerleme</span><b id="op-v">0 / 0</b></div><div class="op-bar"><i id="op-f"></i></div><div class="op-s" id="op-s"></div></div>
+    <div id="rec">YENİ REKOR</div>
+    <div class="wcoin" id="ocoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
+    <button class="dbl" id="odbl">Reklam İzle · ×2</button>
+    <div class="stats">
+      <div class="stat"><span class="k">Kristal</span><i class="si gem"></i><b id="fk">0</b></div>
+      <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="fc">0</b></div>
+    </div>
+    <button class="primary" id="again">Tekrar</button>
+    <div class="rbs"><button class="rb" id="share"><img src="rb-share.webp" alt=""><span>Paylaş</span></button><button class="rb" id="tomap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="omenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
+    <div id="qline" class="qline"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pre" class="layer">
+  <div class="pcard">
+    <div class="pt"><h2 id="p-t">Bölüm 1</h2><div class="pdiff" id="p-d"><i class="ic ic-warn"></i><span>Zor!</span><i class="ic ic-warn"></i></div><div class="ptag"><small>Hedef</small><b id="p-g">55</b></div><button class="ibtn2 pclose" id="pclose" aria-label="Kapat"><i class="ic ic-close"></i></button></div>
+    <div class="pbody">
+      <div class="ph">Güçlendirici Seç:</div>
+      <div class="slots" id="p-slots"></div>
+      <div class="pnote" id="p-note"></div>
+    </div>
+    <div class="prow"><button class="hrt" aria-label="Can"><img src="ui-heart.webp" alt=""><b>5</b><small>DOLU</small><i>+</i></button><div class="coinchip st"><img src="ui-coin.svg" alt=""><b class="cn">0</b><i>+</i></div></div>
+    <button class="primary" id="p-go">Oyna</button>
+  </div>
+</section>
+
+<section id="nolife" class="layer"><div class="nlc ec"><div class="hrow" id="nl-h"></div><h2 id="nl-t">Canların Bitti</h2><p id="nl-p"></p><button class="primary" id="nl-ad">Reklam İzle · +1 Can</button><button class="ghost" id="nl-all">Tüm Canlar</button><button class="ghost" id="nl-end">Sonsuz Modda Oyna</button><button class="ghost" id="nl-no">Kapat</button></div></section>
+
+<section id="ad" class="layer"><div class="adc ec"><small>Ödülün hazırlanıyor</small><div class="adspin"><i></i><div class="adn" id="ad-n">3</div></div><p>Birazdan devam ediyorsun…</p></div></section>
+
+<section id="shop" class="layer">
+  <div class="mtop"><button class="ibtn2" id="sback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Mağaza</h2><div class="coinchip st" id="shopcoin"><img src="ui-coin.svg" alt=""><b class="cn">0</b></div></div>
+  <div class="mscroll" id="shoplist"></div>
+</section>
+
+<section id="rank" class="layer">
+  <div class="mtop"><button class="ibtn2" id="rback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Sıralama</h2><button class="rprof" id="rprof" aria-label="Profil"></button></div>
+  <div class="tabs"><button class="tab on" data-k="wk">Haftalık</button><button class="tab" data-k="lv">Bölüm</button><button class="tab" data-k="en">Sonsuz</button></div>
+  <div class="mscroll" id="rlist"></div>
+  <div id="rme"></div>
+</section>
+
+<section id="prof" class="layer">
+  <div class="mtop"><button class="ibtn2" id="pback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Profil</h2><span style="width:46px"></span></div>
+  <div class="mscroll" id="proflist"></div>
+</section>
+
+<section id="gift" class="layer">
+  <button class="ibtn2 gx" id="gclose" aria-label="Kapat"><i class="ic ic-close"></i></button>
+  <div class="gt">Günlük Hediye</div>
+  <div class="gcards" id="gcards"></div>
+  <p id="gmsg">Kartını seç ve ödülünü al!</p>
+</section>
+
+<section id="win" class="layer">
+  <div class="pcard gc">
+    <div class="pt hdw"><div class="pdiff d0" id="w-d"><span>Başarılı</span></div><h2 id="w-t">Bölüm 1</h2></div>
+    <div class="gb">
+    <div class="w-big">Tamamlandı!</div>
+    <div class="wcoin" id="wcoin"><img src="ui-coin.svg" alt=""><b>+0</b></div>
+    <button class="dbl" id="wdbl">Reklam İzle · ×2</button>
+    <div class="stars" id="w-stars"><i></i><i></i><i></i></div>
+    <div class="stats">
+      <div class="stat"><span class="k">Kristal</span><i class="si gem"></i><b id="wk">0</b></div>
+      <div class="stat"><span class="k">En İyi Kombo</span><i class="si cmb"></i><b id="wc">0</b></div>
+    </div>
+    <button class="primary" id="next">Sonraki Bölüm</button>
+    <div class="rbs"><button class="rb" id="wagain"><img src="rb-replay.webp" alt=""><span>Tekrar</span></button><button class="rb" id="wmap"><img src="rb-map.webp" alt=""><span>Harita</span></button><button class="rb" id="wmenu"><img src="rb-home.webp" alt=""><span>Ana Menü</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="layer">
+  <div class="mtop"><button class="ibtn2" id="mback" aria-label="Geri"><i class="ic ic-back"></i></button><h2>Bölümler</h2><div class="mst" id="mst"></div></div>
+  <div class="mscroll" id="mscroll"></div>
+</section>
+
+<script src="ads.js"></script>
+<script src="game.js"></script>
+<script>if("serviceWorker"in navigator&&location.protocol!=="file:"){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
+
 </body>
 </html>

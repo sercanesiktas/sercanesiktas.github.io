@@ -75,7 +75,8 @@ export default function App() {
     initAds();
     prepare(setProg).then(() => setReady(true)).catch(e => setErr(String(e && e.message || e)));
   }, []);
-  useEffect(() => { SplashScreen.hideAsync().catch(() => {}); }, []);
+  useEffect(() => { const id = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 1500); return () => clearTimeout(id); }, []);   // yedek: gorsel yuklenmezse yine de kapat
+  const hideNative = () => SplashScreen.hideAsync().catch(() => {});
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
@@ -97,7 +98,7 @@ export default function App() {
 
   const intro = !gone && (
     <Animated.View pointerEvents="none" style={[s.intro, { opacity: fade }]}>
-      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} />
+      <Image source={require('./assets/splash-full.png')} style={{ position: 'absolute', top: 0, left: 0, width: win.width, height: win.height }} resizeMode="cover" fadeDuration={0} onLoad={hideNative} />
       {(err || diag) ? (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: 60, alignItems: 'center' }}>
           <Text style={s.err}>{err ? 'Oyun açılamadı: ' + err : diag}</Text>
