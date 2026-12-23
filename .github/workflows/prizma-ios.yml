@@ -1,0 +1,33 @@
+name: Prizma iOS (yerel derleme, EAS bulut hakki harcamaz)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/gallant-euler-ior4qj]
+    paths: ['.github/workflows/prizma-ios.yml', 'expo-app/app.json']
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    defaults:
+      run:
+        working-directory: expo-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i -g eas-cli
+      - run: npm ci
+      - name: Proje kimligini bagla
+        env:
+          PID: ${{ secrets.EAS_PROJECT_ID }}
+        run: |
+          node -e "const f='app.json',d=require('./'+f);d.expo.extra=d.expo.extra||{};d.expo.extra.eas={projectId:process.env.PID};require('fs').writeFileSync(f,JSON.stringify(d,null,2))"
+      - name: iOS derle (yerel)
+        run: eas build -p ios --profile ios-yayin --local --non-interactive --output "$RUNNER_TEMP/prizma.ipa"
+      - uses: actions/upload-artifact@v4
+        with: { name: prizma-ipa, path: '${{ runner.temp }}/prizma.ipa' }
+      - name: App Store Connect'e gonder
+        continue-on-error: true
+        run: eas submit -p ios --path "$RUNNER_TEMP/prizma.ipa" --non-interactive
