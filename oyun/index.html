@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Işını yönlendir, kristal dalgasını durdur.">
-<style id="pre">html,body{background:#161a66 !important}body{visibility:hidden}</style>
+<style id="prehide">html,body{background:#161a66 !important}body{visibility:hidden}</style>
 <style>
 @font-face{font-family:Rubik;font-weight:500;font-display:block;src:url(fonts/rubik-500.woff2) format('woff2')}
 @font-face{font-family:Rubik;font-weight:700;font-display:block;src:url(fonts/rubik-700.woff2) format('woff2')}
@@ -1685,7 +1685,17 @@ body:has(#menu:not(.on)) #gtab .tb.cur:not(.home){height:90px !important;backgro
 
 /* ana sayfa sekmesi: net altın çerçeve */
 body:has(#menu.on) #gtab .tb.home{border:3px solid #ffc933 !important;border-bottom:3px solid #ffc933 !important;box-shadow:0 4px 0 #14125a,0 0 16px rgba(255,201,51,.65),inset 0 2px 0 rgba(255,255,255,.35) !important}
+
+#rvchip{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:21;display:none;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:16px;background:linear-gradient(#5a2a5e,#2e1244);border:2px solid #ff9ab3;box-shadow:0 3px 0 #1a0826,0 0 12px rgba(255,122,154,.5);font:800 12.5px Baloo,Rubik,sans-serif;color:#ffd0dc;pointer-events:none}
+#rvchip.on{display:flex;animation:rvp 1.6s ease-in-out infinite}
+#rvchip img{width:22px;height:22px}
+@keyframes rvp{50%{box-shadow:0 3px 0 #1a0826,0 0 4px rgba(255,122,154,.3)}}
+
+/* açılış ekranı sayfa gizliyken de hemen görünsün (miras + geçiş gecikmesi yüzünden menü çıplak görünüyordu) */
+#splash{visibility:visible;transition:opacity .5s,visibility 0s .5s;background-color:#161a66!important}
+#splash.off{visibility:hidden}
 </style>
+<script>setTimeout(function(){var p=document.getElementById("prehide");if(p){p.remove();try{window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({t:"ready"}))}catch(e){}}},4500)</script>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -1738,6 +1748,7 @@ body:has(#menu.on) #gtab .tb.home{border:3px solid #ffc933 !important;border-bot
 <div id="cdbox" class="nmbox"><div class="nmcard"><h3>Oyuncu Kodunu Gir</h3><input id="cd-in" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button class="primary" id="cd-ok">Geri Yükle</button><button class="ghost" id="cd-no">Vazgeç</button></div></div>
 <div id="nmbox" class="nmbox"><div class="nmcard"><h3 id="nm-t">Sıralamada nasıl görünmek istersin?</h3><div id="av-grid" class="avgrid"></div><input id="nm-in" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın"><button class="primary" id="nm-ok">Kaydet</button><button class="ghost" id="nm-skip">Şimdi değil</button></div></div>
 <div id="wkbox" class="nmbox"><div class="nmcard"><h3 id="wk-t">Geçen hafta</h3><p class="wkp">Haftalık sıralama ödülün hazır</p><div class="wkbig"><img src="ui-coin.svg" alt=""><b id="wk-r">+0</b></div><button class="primary" id="wk-ok">Ödülü Al</button></div></div>
+<div id="rvchip"><img src="ic-heart.webp" alt=""><span>Devam Hakkı</span></div>
 <button id="pausebtn" aria-label="Duraklat"></button>
 <button id="pw-triple" class="pw" aria-label="Üçlü ışın"><img src="pw-beam.webp" alt=""><span class="pn">0</span></button>
 <button id="pw-shield" class="pw" aria-label="Kalkan"><img src="ui-shield.webp" alt=""><span class="pn">0</span></button>
