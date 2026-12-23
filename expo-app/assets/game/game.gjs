@@ -857,8 +857,8 @@ const CLOUD = (localStorage.getItem('prz2-cloud') || CLOUD_DEFAULT).replace(/\/+
 const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function myCode(){ let c = localStorage.getItem('prz2-code'); if (!c || !/^[A-Z2-9]{8}$/.test(c)){ c = ''; for (let i = 0; i < 8; i++) c += CODE_CH[Math.floor(Math.random() * CODE_CH.length)]; localStorage.setItem('prz2-code', c); } return c; }
 const fmtCode = c => c.slice(0, 4) + '-' + c.slice(4);
-function cloudReq(path, method, body){
-  const ac = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 7000);
+function cloudReq(path, method, body, ms){
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), ms || 7000);
   return fetch(CLOUD + path, { method: method || 'GET', body: body == null ? undefined : JSON.stringify(body), signal: ac ? ac.signal : undefined })
     .then(r => { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).catch(e => { clearTimeout(to); throw e; });
 }
@@ -876,7 +876,7 @@ function cloudPush(){          // oyun sonlarında: ilerleme yedeği + sıralama
 }
 function cloudBoard(kind){
   const id = kind === 'wk' ? 'w' + weekId() : kind === 'lv' ? 'lv' : 'en';
-  return cloudReq('/lb/' + id + '.json?orderBy=%22s%22&limitToLast=100').then(o => Object.keys(o || {}).map(k => ({ id: k, n: String(o[k].n || 'Oyuncu').slice(0, 14), v: +o[k].s || 0, c: +o[k].a || 0 })).sort((a, b) => b.v - a.v));
+  return cloudReq('/lb/' + id + '.json?orderBy=%22s%22&limitToLast=10000', 20000).then(o => Object.keys(o || {}).map(k => ({ id: k, n: String(o[k].n || 'Oyuncu').slice(0, 14), v: +o[k].s || 0, c: +o[k].a || 0 })).sort((a, b) => b.v - a.v));
 }
 function cloudRestore(codeRaw){
   const code = (codeRaw || '').toUpperCase().replace(/[^A-Z2-9]/g, ''); if (code.length !== 8) return Promise.reject(new Error('kod'));
@@ -912,7 +912,7 @@ function wkRoll(){   // hafta değiştiyse geçen haftanın sonucunu hesapla, ö
   const cur = weekId(); if (WK.w >= cur) return;
   if (WK.s > 0 && CLOUD){
     const old = WK; WK = { w: cur, s: 0 }; wkSave();
-    cloudReq('/lb/w' + old.w + '.json?orderBy=%22s%22&limitToLast=100').then(o => { const rank = 1 + Object.keys(o || {}).filter(k => k !== myCode() && (+o[k].s || 0) > old.s).length; wkPending = { rank, reward: wkReward(rank, old.s), s: old.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }).catch(() => {});
+    cloudReq('/lb/w' + old.w + '.json?orderBy=%22s%22&limitToLast=10000', 20000).then(o => { const rank = 1 + Object.keys(o || {}).filter(k => k !== myCode() && (+o[k].s || 0) > old.s).length; wkPending = { rank, reward: wkReward(rank, old.s), s: old.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }).catch(() => {});
     return;
   }
   if (WK.s > 0){ const list = wkRivals(WK.w); const rank = 1 + list.filter(p => p.v > WK.s).length; wkPending = { rank, reward: wkReward(rank, WK.s), s: WK.s }; localStorage.setItem('prz2-wkp', JSON.stringify(wkPending)); }
@@ -951,10 +951,10 @@ function openRank(kind, fetched){
   const wk = rankKind === 'wk', lvk = rankKind === 'lv', mine = wk ? WK.s : lvk ? Math.min(NLV, Math.max(0, LP.u - 1)) : best;
   const list = loading ? [] : live ? LIVE.list.filter(p => p.id !== myCode()).map(p => Object.assign({}, p)) : (wk ? wkRivals(weekId()) : rivals(lvk ? 'lv' : 'en')); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
   const fmt = v => v.toLocaleString('tr-TR') + (lvk ? ' bölüm' : '');
-  const myRank = list.findIndex(p => p.me) + 1, need = list[49] ? list[49].v : 0; list.forEach((p, i) => p.rk = i + 1); const meRow = list.find(p => p.me); const top = list.slice(0, 50);  list.length = 0; top.forEach(p => list.push(p));
-  const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Sonsuz modda bu hafta yaptığın en yüksek skor sayılır. ${mine > 0 ? (myRank <= 50 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'İlk 50\'ye girmek için <b>' + fmt(need + 10) + '</b> puan gerek. Sıran: ' + myRank + '.') : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
+  const myRank = list.findIndex(p => p.me) + 1, need = list[99] ? list[99].v : 0; list.forEach((p, i) => p.rk = i + 1); const meRow = list.find(p => p.me); const top = list.slice(0, 100);  list.length = 0; top.forEach(p => list.push(p));
+  const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Sonsuz modda bu hafta yaptığın en yüksek skor sayılır. ${mine > 0 ? (myRank <= 100 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'İlk 100\'e girmek için <b>' + fmt(need + 10) + '</b> puan gerek. Sıran: ' + myRank + '.') : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
 const rowH = p => `<div class="row${p.me ? ' me' : ''}"><div class="rk${p.rk < 4 ? ' m m' + p.rk : ''}">${p.rk}</div><div class="av" style="background:${avBg(p.me ? getAv() : p.c % AVS.length)}"><img src="${AVS[p.me ? getAv() : p.c % AVS.length]}" alt=""></div><div class="rn">${p.n.replace(/</g, '&lt;')}</div><div class="rv2">${fmt(p.v)}</div></div>`;
-  $('rlist').innerHTML = info + list.slice(0, 50).map(rowH).join('') + '<div class="rnote">' + (loading ? 'Sıralama yükleniyor…' : live ? (lvk ? 'Gerçek oyuncular · bitirilen bölüm sayısı' : 'Gerçek oyuncular · her hafta yenilenir') : CLOUD ? 'Bağlantı yok · örnek oyuncular gösteriliyor' : 'Örnek oyuncular') + '</div>'; $('rme').innerHTML = myRank > 10 ? rowH(meRow) : '';
+  $('rlist').innerHTML = info + list.slice(0, 100).map(rowH).join('') + '<div class="rnote">' + (loading ? 'Sıralama yükleniyor…' : live ? (lvk ? 'Gerçek oyuncular · bitirilen bölüm sayısı' : 'Gerçek oyuncular · her hafta yenilenir') : CLOUD ? 'Bağlantı yok · örnek oyuncular gösteriliyor' : 'Örnek oyuncular') + '</div>'; $('rme').innerHTML = myRank > 10 ? rowH(meRow) : '';
   $('rprof').innerHTML = `<img src="${AVS[getAv()]}" alt="">`; $('rprof').style.background = avBg(getAv());
   document.querySelectorAll('#rank .tab').forEach(t => t.classList.toggle('on', t.dataset.k === rankKind)); showLayer('rank');
   if (!getName() && !$('nmbox').classList.contains('on')) askName(true); else if (wkPending) wkShowPending();
