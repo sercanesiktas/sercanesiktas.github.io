@@ -152,7 +152,7 @@ let lvlTimer = 0;
 function lvlUI(){ document.body.classList.toggle('lvl', mode === 'level'); const lv = $('lvl'); lv.classList.remove('gone'); clearTimeout(lvlTimer); if (mode === 'level'){ lv.textContent = 'Bölüm ' + curLv; lvlTimer = setTimeout(() => lv.classList.add('gone'), 10000); } $('score').style.fontSize = ''; }
 function start(){
   if (mode === 'level' && !LV) LV = lvCfg(curLv);
-  unlock(); reset(); state = 'play'; updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
+  unlock(); reset(); state = 'play'; dq('plays', 1); updateStreak(); lvlUI(); document.body.classList.add('playing'); $('win').classList.remove('on'); $('map').classList.remove('on'); $('pre').classList.remove('on'); $('rank').classList.remove('on'); $('gift').classList.remove('on');
   if (mode === 'level'){ if (LV.tag){ $('toast').textContent = LV.tag; $('toast').style.opacity = 1; setTimeout(() => { if (!seen || LV) $('toast').style.opacity = 0; }, 2200); }
     revTok = false; ARM.triple = !!(PRE.sel.triple && GIFT.t.triple > 0); ARM.shield = !!(PRE.sel.shield && GIFT.t.shield > 0); armUI(); revTok = !!(PRE.sel.revive && GIFT.t.revive > 0); PRE.sel = {}; giftSave(); }
   $('menu').classList.remove('on'); $('over').classList.remove('on');
@@ -256,7 +256,7 @@ function winLevel(){
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
   addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz([40, 50, 80]);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
-  LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
+  dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
 }
 function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
@@ -379,7 +379,7 @@ function updatePickups(dt){          // düşen güçlendirici: hızla iner, yer
     p.life += dt; p.vy = Math.min(900 * S, (p.vy || 160 * S) + 1500 * S * dt); p.y += p.vy * dt; p.x += Math.sin(t * 2 + p.ph) * 6 * S * dt;
     if (p.y >= BY - 24 * S){
       pickups.splice(pickups.indexOf(p), 1); p.y = BY - 24 * S; burst(p.x, p.y, PKT[p.ty][0], 16, 1.1); rings.push({ x: p.x, y: p.y, t: 0, c: PKT[p.ty][0] }); sfx('revive', .5, 1.3); buzz([15, 30, 25]); addText(p.x, p.y - 30 * S, PKT[p.ty][1], PKT[p.ty][0], 26);
-      if (p.ty === 'heart'){ core = Math.min(3, core + 1); hud(); } else if (p.ty === 'bolt'){ en = Math.min(1, en + .6); overheat = false; } else power = 9;
+      dq('pickups', 1); if (p.ty === 'heart'){ core = Math.min(3, core + 1); hud(); } else if (p.ty === 'bolt'){ en = Math.min(1, en + .6); overheat = false; } else power = 9;
     }
   }
 }
@@ -402,8 +402,8 @@ function drawPickups(){
 }
 
 function kill(e){
-  const T = TYPES[e.type]; shatterFx(e); if (e.type === 'gold') fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); kills++; if (e.type !== 'boss') dropPickup(e.x, e.y);
-  combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play') checkQuests();
+  const T = TYPES[e.type]; shatterFx(e); if (e.type === 'gold') fxAdd(e.x - e.r * .6, e.y - e.r * .4, 3, e.r * 2.6, .7, true); kills++; dq('kills', 1); if (e.type !== 'boss') dropPickup(e.x, e.y);
+  combo = comboT > 0 ? combo + 1 : 1; comboT = 1.5; maxCombo = Math.max(maxCombo, combo); if (state === 'play'){ checkQuests(); dq('combo', maxCombo); if (mode === 'endless') dq('score', score); }
   const pts = T.pts * (1 + Math.min(9, Math.floor(combo / 3))); score += pts;
   burst(e.x, e.y, T.c, 16 + e.max * 3); if (state !== 'menu') addText(e.x, e.y - e.r, '+' + pts, T.c, 18 + Math.min(10, combo));
   if (state !== 'menu'){ const nw = performance.now(); if (nw - lastKillSnd > 38){ lastKillSnd = nw; if (!sfx('kill', .5, killRate(combo))) tone(420 + Math.min(combo, 20) * 38, .12, 'triangle', .09); } buzz(6); }
@@ -411,7 +411,7 @@ function kill(e){
   if (e.max >= 4 && state === 'play') shake = Math.max(shake, .35);
   const CW = { 5: 'Kombo 5', 10: 'Kombo 10', 20: 'Kombo 20', 35: 'Efsane Kombo!' }; if (state === 'play' && CW[combo]){ addText(W / 2, TY - 130 * S, CW[combo], '#ffd45e', 32); shake = Math.max(shake, .3); }
   if (e.type === 'boss'){
-    if (state === 'play'){ Q.boss++; qSave(); checkQuests(); }
+    if (state === 'play'){ Q.boss++; qSave(); checkQuests(); dq('boss', 1); }
     freeze = .22; shake = 1; burst(e.x, e.y, '#ffd45e', 50, 1.5); burst(e.x, e.y, '#ffffff', 30, 1.1);
     if (core < 3){ core++; sfx('revive', .8); addText(W / 2, TY - 90 * S, 'Kalkan +1', '#6cefff', 30); } else addText(W / 2, TY - 90 * S, 'Patron Yenildi!', '#ffd45e', 32);
     sfx('big_kill', .8); buzz(60);
@@ -968,6 +968,75 @@ $('rback').addEventListener('click', () => { ui(); toMenu(); });
 document.querySelectorAll('#rank .tab').forEach(t => t.addEventListener('click', () => { ui(); openRank(t.dataset.k); }));
 $('cd-no').addEventListener('click', () => { ui(); $('cdbox').classList.remove('on'); });
 $('cd-ok').addEventListener('click', () => { ui(); const b = $('cd-ok'); b.disabled = true; cloudRestore($('cd-in').value).then(() => { say('İlerleme geri yüklendi'); setTimeout(() => location.reload(), 700); }).catch(e => { b.disabled = false; say(e && e.message === 'kod' ? 'Kod 8 karakter olmalı' : 'Bu kodla kayıt bulunamadı'); }); });
+/* ---------- günlük görevler + giriş ödülü ---------- */
+const DQ_POOL = [
+  { k: 'kills', t: n => n + ' kristal kır', g: [40, 60, 90], r: 30 },
+  { k: 'wins', t: n => n + ' bölüm bitir', g: [1, 2, 3], r: 40 },
+  { k: 'combo', t: n => 'Tek turda ' + n + ' kombo yap', g: [8, 12, 16], r: 35, max: 1 },
+  { k: 'boss', t: n => n + ' patron yen', g: [1, 2], r: 45 },
+  { k: 'score', t: n => 'Sonsuz modda ' + n + ' puan yap', g: [600, 1000, 1500], r: 40, max: 1 },
+  { k: 'stars', t: n => n + ' yıldız topla', g: [3, 5, 6], r: 40 },
+  { k: 'plays', t: n => n + ' tur oyna', g: [3, 5], r: 25 },
+  { k: 'pickups', t: n => n + ' güçlendirici topla', g: [3, 5], r: 30 },
+  { k: 'tri', t: () => 'Bir bölümü 3 yıldızla bitir', g: [1], r: 50 }];
+let DQ = null;
+function dqRoll(){
+  const d = dayKey(); if (DQ && DQ.d === d) return DQ;
+  try { DQ = JSON.parse(localStorage.getItem('prz2-dq')); } catch (e) { DQ = null; }
+  if (DQ && DQ.d === d) return DQ;
+  const r = mb(d.split('-').reduce((a, b) => a * 37 + +b, 7)), pool = DQ_POOL.slice(), list = [];
+  for (let i = 0; i < 3; i++){ const t = pool.splice(Math.floor(r() * pool.length), 1)[0]; list.push({ k: t.k, g: t.g[Math.floor(r() * t.g.length)], p: 0, c: 0 }); }
+  DQ = { d, list, b: 0 }; dqSave(); return DQ;
+}
+const dqSave = () => localStorage.setItem('prz2-dq', JSON.stringify(DQ));
+const dqDef = k => DQ_POOL.find(t => t.k === k);
+function dq(k, n){
+  if (state !== 'play') return; dqRoll(); let hit = false;
+  for (const q of DQ.list){ if (q.k !== k || q.p >= q.g) continue; const was = q.p; q.p = dqDef(k).max ? Math.max(q.p, n) : q.p + n; if (q.p >= q.g){ q.p = q.g; hit = true; } if (q.p !== was) dqSave(); }
+  if (hit){ addText(W / 2, TY - 190 * S, 'Günlük Görev Tamam!', '#6ee07a', 28); sfx('level_up', .6); dqDot(); }
+}
+const dqDone = () => dqRoll().list.filter(q => q.c).length;
+const dqClaimable = () => { dqRoll(); return DQ.list.some(q => !q.c && q.p >= q.g) || (!DQ.b && DQ.list.every(q => q.c)); };
+function dqDot(){ const el = $('rquest'); if (el) el.classList.toggle('ready', dqClaimable()); const l = $('rq-l'); if (l) l.textContent = dqDone() + '/3'; }
+const BONUS_COIN = 75;
+function openDq(){
+  dqRoll(); const all = DQ.list.every(q => q.c);
+  $('q-list').innerHTML = DQ.list.map((q, i) => { const d = dqDef(q.k), ok = q.p >= q.g, pc = Math.round(q.p / q.g * 100);
+    return `<div class="qrow${q.c ? ' cl' : ''}"><div class="qt"><b>${d.t(q.g.toLocaleString('tr-TR'))}</b><div class="qbar"><i style="width:${pc}%"></i><span>${q.p.toLocaleString('tr-TR')}/${q.g.toLocaleString('tr-TR')}</span></div></div>` +
+      (q.c ? '<div class="qok">✓</div>' : ok ? `<button class="qget" data-i="${i}"><img src="ui-coin.svg" alt="">+${d.r}</button>` : `<div class="qrw"><img src="ui-coin.svg" alt="">${d.r}</div>`) + '</div>'; }).join('');
+  $('q-bonus').className = 'qbonus' + (DQ.b ? ' cl' : all ? ' go' : '');
+  $('q-bonus').innerHTML = `<div class="qt"><b>Hepsini bitir, bonus kazan</b><small>${BONUS_COIN} Para + Üçlü Işın</small></div>` + (DQ.b ? '<div class="qok">✓</div>' : all ? '<button class="qget" id="q-bget">Al</button>' : `<div class="qrw">${dqDone()}/3</div>`);
+  const o = QUESTS.find(q => !Q.done[q.id]); $('q-old').textContent = o ? 'Işın rengi görevi: ' + o.text + ' · ' + Math.min(qProg(o), o.goal) + '/' + o.goal : 'Tüm ışın renkleri görevleri tamam';
+  $('qbox').classList.add('on'); dqDot();
+}
+$('rquest').addEventListener('click', () => { ui(); openDq(); });
+$('q-x').addEventListener('click', () => { ui(); $('qbox').classList.remove('on'); });
+$('qbox').addEventListener('click', e => {
+  const b = e.target.closest('.qget'); if (!b) return; ui(); dqRoll();
+  if (b.id === 'q-bget'){ if (!DQ.b && DQ.list.every(q => q.c)){ DQ.b = 1; dqSave(); setCoins(COINS + BONUS_COIN); GIFT.t.triple++; giftSave(); sfx('gem', .7); say('Bonus: ' + BONUS_COIN + ' Para + Üçlü Işın'); } }
+  else { const q = DQ.list[+b.dataset.i]; if (q && !q.c && q.p >= q.g){ q.c = 1; dqSave(); setCoins(COINS + dqDef(q.k).r); sfx('gem', .7); } }
+  openDq();
+});
+/* giriş ödülü: 7 günlük seri, kaçırırsan başa döner */
+const LG_R = [20, 30, 40, 60, 80, 100, 150];
+let LG = { last: '', n: 0 }; try { LG = Object.assign(LG, JSON.parse(localStorage.getItem('prz2-login'))); } catch (e) {}
+const lgReady = () => LG.last !== dayKey();
+const lgIdx = () => { const y = new Date(); y.setDate(y.getDate() - 1); return LG.last === dayKey(y) ? LG.n % 7 : 0; };
+function openLogin(){
+  const idx = lgIdx(), streak = idx + 1;
+  $('lg-grid').innerHTML = LG_R.map((c, i) => `<div class="lgd${i < idx ? ' got' : i === idx ? ' now' : ''}${i === 6 ? ' big' : ''}"><em>${i + 1}. gün</em><img src="${i === 6 ? 'pw-beam.webp' : 'ui-coin.svg'}" alt=""><b>${c}</b>${i < idx ? '<s>✓</s>' : ''}</div>`).join('');
+  $('lg-d').textContent = idx === 0 ? 'Her gün gir, ödülün büyüsün!' : streak + '. gün üst üste. Seriyi bozma!';
+  $('lgbox').classList.add('on');
+}
+$('lg-ok').addEventListener('click', () => {
+  if (!lgReady()) return; ui(); const idx = lgIdx(), c = LG_R[idx];
+  LG = { last: dayKey(), n: idx + 1 }; localStorage.setItem('prz2-login', JSON.stringify(LG));
+  setCoins(COINS + c); if (idx === 6){ GIFT.t.triple++; GIFT.t.shield++; giftSave(); } sfx('gem', .8); say('+' + c + ' Para' + (idx === 6 ? ' + Üçlü Işın + Kalkan' : ''));
+  $('lgbox').classList.remove('on');
+});
+setTimeout(() => { if (lgReady() && state === 'menu' && !document.querySelector('.nmbox.on')) openLogin(); }, 3200);
+dqRoll(); dqDot();
+
 /* ---------- günlük hediye ---------- */
 const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"pw-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ui-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
 const giftReady = () => GIFT.day !== dayKey();
@@ -1038,7 +1107,7 @@ $('p-go').addEventListener('click', () => { ui(); lifeTick(); if (LIFE.n <= 0){ 
 $('pclose').addEventListener('click', () => { ui(); if (preFrom === 'menu') toMenu(); else openMap(); });
 function refreshMenu(){ giftDot();
   const u = Math.min(NLV, LP.u); $('play').textContent = 'Bölüm ' + u;
-  { const m = /(\d+)\/(\d+)\s*$/.exec(questText()); $('rq-l').textContent = m ? m[1] + '/' + m[2] : 'Tamam'; const sn = streakText(); }
+  { dqDot(); const sn = streakText(); }
   const n = streakText(); $('cont').textContent = totalStars() ? `Bölüm ${u} · ${totalStars()} yıldız` + (n >= 2 ? ` · ${n} günlük seri` : '') : `Bölüm ${u}` + (n >= 2 ? ` · ${n} günlük seri` : '');
 }
 const STAR = '<s></s>';
@@ -1128,7 +1197,7 @@ $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklams
 syncNoAds();
 $('msnd').addEventListener('click', () => $('snd').click());
 $('homelink').addEventListener('click', () => { ui(); if (!$('menu').classList.contains('on')) toMenu(); });
-$('rquest').addEventListener('click', () => { ui(); say(questText()); });
+
 setSnd();
 
 /* ---------- mağaza ---------- */
