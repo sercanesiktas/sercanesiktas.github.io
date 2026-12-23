@@ -16,8 +16,17 @@ jobs:
           github-token: ${{ github.token }}
       - name: App Store Connect'e yukle
         env:
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
           AID: ${{ secrets.APPLE_ID }}
           APW: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
           ls -la
-          xcrun altool --upload-app -f prizma.ipa -t ios -u "$AID" -p "$APW" --output-format normal
+          if [ -n "$KID" ]; then
+            mkdir -p ~/.private_keys
+            printf '%s\n' "$P8" > ~/.private_keys/AuthKey_$KID.p8
+            xcrun altool --upload-app -f prizma.ipa -t ios --apiKey "$KID" --apiIssuer "$ISS" --output-format normal
+          else
+            xcrun altool --upload-app -f prizma.ipa -t ios -u "$AID" -p "$APW" --output-format normal
+          fi
