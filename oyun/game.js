@@ -997,7 +997,7 @@ function dq(k, n){
 }
 const dqDone = () => dqRoll().list.filter(q => q.c).length;
 const dqClaimable = () => { dqRoll(); return DQ.list.some(q => !q.c && q.p >= q.g) || (!DQ.b && DQ.list.every(q => q.c)); };
-function dqDot(){ const el = $('rquest'); if (el) el.classList.toggle('ready', dqClaimable()); const l = $('rq-l'); if (l) l.textContent = dqDone() + '/3'; }
+function dqDot(){ const el = $('rquest'); if (el) el.classList.toggle('ready', dqClaimable()); const l = $('rq-l'); if (l) l.textContent = 'Görev ' + dqDone() + '/3'; }
 const BONUS_COIN = 75;
 function openDq(){
   dqRoll(); const all = DQ.list.every(q => q.c);

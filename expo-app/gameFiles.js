@@ -1,5 +1,5 @@
 // OTOMATIK URETILIR: npm run sync
-export const GAME_VERSION = "mxzthqny";
+export const GAME_VERSION = "mxzu0qpd";
 export const GAME_FILES = [
   ["ads.js", require('./assets/game/ads.gjs')],
   ["apple-touch-icon.png", require('./assets/game/apple-touch-icon.png')],
@@ -94,6 +94,7 @@ export const GAME_FILES = [
   ["tl-lock.webp", require('./assets/game/tl-lock.webp')],
   ["tl-plus.webp", require('./assets/game/tl-plus.webp')],
   ["tl-prof.webp", require('./assets/game/tl-prof.webp')],
+  ["tl-quest.webp", require('./assets/game/tl-quest.webp')],
   ["tl-shield.webp", require('./assets/game/tl-shield.webp')],
   ["tl-shieldcrack.webp", require('./assets/game/tl-shieldcrack.webp')],
   ["tl-shieldoff.webp", require('./assets/game/tl-shieldoff.webp')],
