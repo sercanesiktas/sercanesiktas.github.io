@@ -25,6 +25,9 @@ jobs:
         run: |
           node -e "const f='app.json',d=require('./'+f);d.expo.extra=d.expo.extra||{};d.expo.extra.eas={projectId:process.env.PID};require('fs').writeFileSync(f,JSON.stringify(d,null,2))"
       - name: iOS derle (yerel)
+        env:
+          FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: '120'
+          FASTLANE_XCODEBUILD_SETTINGS_RETRIES: '6'
         run: eas build -p ios --profile ios-yayin --local --non-interactive --output "$RUNNER_TEMP/prizma.ipa"
       - uses: actions/upload-artifact@v4
         with: { name: prizma-ipa, path: '${{ runner.temp }}/prizma.ipa' }
