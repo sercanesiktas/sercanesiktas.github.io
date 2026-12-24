@@ -116,7 +116,7 @@ const TYPES = {
 
 function reset(){
   chainQ = []; winT = 0; revived = false; inv = 0; shieldN = 0; bstreak = 0; bstreakT = 0; lastBN = 1; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
-  enemies = []; parts = []; rings = []; texts = []; sparks = []; pickups = []; moved = false; en = 1; overheat = false; calcTier();
+  enemies = []; parts = []; rings = []; texts = []; sparks = []; pickups = []; moved = false; en = 1; overheat = false; calcTier(); if (wevId() === 'shield') shieldN = 3;
   aim = { x: BX, y: 0 }; PX = BX; PY = TY; ang = 0;
   hud();
 }
@@ -267,11 +267,11 @@ function winLevel(){
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
   addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz([40, 50, 80]);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
-  stBump('w', 1); dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); wkRecord(score); LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
+  stBump('w', 1); dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); wkRecord(score); wevWin(); LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
 }
 function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
-  { const rw = Math.floor(kills * .5) + 10 * (LV.stars || 1); earnCoins(rw); showReward('wcoin', rw); }
+  { const rw = (Math.floor(kills * .5) + 10 * (LV.stars || 1)) * (wevId() === 'coin' ? 2 : 1); earnCoins(rw); showReward('wcoin', rw); }
   state = 'won'; wonAt = performance.now(); plays++; localStorage.setItem('prz2-plays', plays); qSave(); checkQuests();
   $('w-t').innerHTML = 'Bölüm<span class="lvn' + (curLv > 9999 ? ' l5' : '') + '">' + curLv + '</span>'; $('wk').textContent = kills; $('wc').textContent = maxCombo;
   $('next').textContent = curLv >= NLV ? 'Harita' : 'Sonraki Bölüm';
@@ -593,9 +593,9 @@ function drawBg(){
 function polyLen(b){ let L = 0; for (let i = 0; i < b.length - 1; i++) L += Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); return L; }
 function pointAt(b, d){ for (let i = 0; i < b.length - 1; i++){ const l = Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); if (d <= l){ const k = d / l; return [b[i][0] + (b[i + 1][0] - b[i][0]) * k, b[i][1] + (b[i + 1][1] - b[i][1]) * k]; } d -= l; } return b[b.length - 1]; }
 const BN_NEED = [null, [6, 16], [4, 14], [3, 10]];   // [2. ışın, 3. ışın] için gereken seri (bölüm kademesine göre)
-const beamN = () => power > 0 ? 3 : bstreak >= BN_NEED[tier][1] ? 3 : bstreak >= BN_NEED[tier][0] ? 2 : 1, beamOffs = () => [[0], [-.13, .13], [-.26, 0, .26]][beamN() - 1];
+const beamN = () => power > 0 || wevId() === 'beam' ? 3 : bstreak >= BN_NEED[tier][1] ? 3 : bstreak >= BN_NEED[tier][0] ? 2 : 1, beamOffs = () => [[0], [-.13, .13], [-.26, 0, .26]][beamN() - 1];
 function calcTier(){ tier = LP.u >= 31 ? 3 : LP.u >= 9 ? 2 : 1; }
-function beamHue(){ if (Q.theme != null) return Q.theme; if (mode === 'level' && LV){ const n = curLv; return n % 10 === 0 ? 350 : n % 5 === 0 ? 22 : [190, 150, 55][Math.min(2, Math.floor(n / 15) % 3)]; } return score > 400 ? 350 : score > 220 ? 22 : score > 100 ? 55 : score > 40 ? 150 : 190; }
+function beamHue(){ { const sh = skinHue(); if (sh != null) return sh; } if (Q.theme != null) return Q.theme; if (mode === 'level' && LV){ const n = curLv; return n % 10 === 0 ? 350 : n % 5 === 0 ? 22 : [190, 150, 55][Math.min(2, Math.floor(n / 15) % 3)]; } return score > 400 ? 350 : score > 220 ? 22 : score > 100 ? 55 : score > 40 ? 150 : 190; }
 function drawBeams(){
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const fl0 = .92 + Math.sin(t * 40) * .05, k = S * (1 + Math.min(.35, combo * .02));
@@ -1164,13 +1164,95 @@ setTimeout(() => { if (NOTIF() === '1') notifSync(true, false); }, 4000);
 let rkAt = 0;
 function menuRank(){
   const el = $('tag'); if (!el) return;
-  const base = 'Işını yönlendir, kristal dalgasını durdur.';
-  if (!CLOUD || !getName() || WK.s <= 0){ el.textContent = base; return; }
+  const base = 'Işını yönlendir, kristal dalgasını durdur.' + wevLine();
+  if (!CLOUD || !getName() || WK.s <= 0){ el.innerHTML = base; return; }
   if (Date.now() - rkAt < 300000 && el.dataset.r){ el.innerHTML = base + '<br><b>' + el.dataset.r + '</b>'; return; }
   rkAt = Date.now();
   cloudBoard('wk').then(l => { const me = myCode(), n = 1 + l.filter(p => p.id !== me && p.v > WK.s).length; el.dataset.r = 'Haftalık sıran: ' + n + '.'; if (state === 'menu') el.innerHTML = base + '<br><b>' + el.dataset.r + '</b>'; }).catch(() => { rkAt = 0; });
 }
 setTimeout(menuRank, 3800);
+
+/* ---------- ışın renkleri (kozmetik, para ile) ---------- */
+const SKINS = [
+  { id: 'def',  n: 'Klasik',      hue: null,   cost: 0 },
+  { id: 'gold', n: 'Altın',       hue: 45,     cost: 400 },
+  { id: 'emer', n: 'Zümrüt',      hue: 140,    cost: 400 },
+  { id: 'pink', n: 'Pembe',       hue: 320,    cost: 600 },
+  { id: 'ice',  n: 'Buz Mavisi',  hue: 205,    cost: 600 },
+  { id: 'rain', n: 'Gökkuşağı',   hue: 'rain', cost: 1500 }
+];
+let SK; try { SK = JSON.parse(localStorage.getItem('prz2-skin')) || {}; } catch (e) { SK = {}; } SK.own = SK.own || {}; SK.sel = SK.sel || 'def';
+const skSave = () => localStorage.setItem('prz2-skin', JSON.stringify(SK));
+const skinHue = () => { const s = SKINS.find(x => x.id === SK.sel); return !s || s.hue == null ? null : s.hue === 'rain' ? (t * 80) % 360 : s.hue; };
+const skinSvg = s => { const c = s.hue == null ? 'hsl(190,90%,62%)' : s.hue === 'rain' ? 'url(#g)' : `hsl(${s.hue},92%,60%)`; return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".35" stop-color="#ffd23a"/><stop offset=".65" stop-color="#3be0a0"/><stop offset="1" stop-color="#4d8dff"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="14" fill="#171a63" stroke="#ffd24a" stroke-width="3"/><rect x="28" y="12" width="8" height="40" rx="4" fill="${c}"/><rect x="28" y="12" width="8" height="40" rx="4" fill="#fff" opacity=".35" transform="scale(.4 1) translate(48 0)"/></svg>`); };
+function skinRows(){
+  return '<div class="shh">Işın Renkleri</div>' + SKINS.map(s => {
+    const own = s.cost === 0 || SK.own[s.id], sel = SK.sel === s.id;
+    const btn = sel ? '<button class="shb dis" data-act="sk_' + s.id + '">Seçili</button>' : own ? '<button class="shb" data-act="sk_' + s.id + '">Seç</button>' : `<button class="shb gold${COINS < s.cost ? ' dis' : ''}" data-act="sk_${s.id}">${COIN}${s.cost}</button>`;
+    return `<div class="shc"><img src="${skinSvg(s)}" alt=""><div class="tx">${s.n}<small>${own ? 'Sahipsin' : 'Işın rengi'}</small></div>${btn}</div>`;
+  }).join('');
+}
+function skinAct(id){
+  const s = SKINS.find(x => x.id === id); if (!s) return;
+  if (!(s.cost === 0 || SK.own[id])){ if (COINS < s.cost){ say('Yeterli paran yok'); return; } setCoins(COINS - s.cost); SK.own[id] = 1; say(s.n + ' ışın açıldı!'); }
+  SK.sel = id; skSave();
+}
+
+/* ---------- haftalık etkinlik ---------- */
+const WEVS = [
+  { id: 'coin',   n: 'Çifte Para Haftası',  d: 'Bölüm ödülleri 2 katı' },
+  { id: 'beam',   n: 'Üçlü Işın Haftası',   d: 'Hep 3 ışınla oyna' },
+  { id: 'shield', n: 'Kalkan Haftası',      d: 'Her bölüme kalkanla başla' }
+];
+const WGOAL = 5, WPRIZE = 150;
+const wevWeek = () => Math.floor((Date.now() / 86400000 + 3) / 7);       // pazartesi başlar
+const wevId = () => WEVS[wevWeek() % WEVS.length].id;
+let WEV; try { WEV = JSON.parse(localStorage.getItem('prz2-wev')) || {}; } catch (e) { WEV = {} } if (WEV.w !== wevWeek()) WEV = { w: wevWeek(), n: 0, c: 0 };
+const wevSave = () => localStorage.setItem('prz2-wev', JSON.stringify(WEV));
+function wevLine(){
+  if (WEV.w !== wevWeek()){ WEV = { w: wevWeek(), n: 0, c: 0 }; wevSave(); }
+  const e = WEVS[wevWeek() % WEVS.length];
+  return '<br><b class="wev">' + e.n + ': ' + e.d + (WEV.c ? ' · Ödül alındı' : ' · ' + Math.min(WEV.n, WGOAL) + '/' + WGOAL + ' bölüm') + '</b>';
+}
+function wevWin(){
+  if (WEV.w !== wevWeek()) WEV = { w: wevWeek(), n: 0, c: 0 };
+  WEV.n++; if (WEV.n >= WGOAL && !WEV.c){ WEV.c = 1; earnCoins(WPRIZE); setTimeout(() => say('Haftalık hedef tamam! +' + WPRIZE + ' para'), 1800); } wevSave();
+}
+
+/* ---------- ilk oyun rehberi ---------- */
+let coachSt = +localStorage.getItem('prz2-coach') || 0, coachT = 0;
+const coachSay = (s, ms) => { const tt = $('toast'); tt.textContent = s; tt.style.opacity = 1; clearTimeout(coachSay.h); coachSay.h = setTimeout(() => { tt.style.opacity = 0; }, ms); };
+setInterval(() => {
+  if (coachSt >= 4 || state !== 'play' || mode !== 'level' || curLv > 2) { if (state !== 'play') coachT = 0; return; }
+  coachT += .3;
+  if (coachSt === 0 && moved && seen){ coachSt = 1; coachT = 0; coachSay('Işını kristallere doğru yönlendir', 4500); }
+  else if (coachSt === 1 && kills >= 1){ coachSt = 2; coachT = 0; coachSay('Harika! Kristaller çekirdeğe ulaşmasın', 3500); }
+  else if (coachSt === 2 && (kills >= 4 || coachT > 9)){ coachSt = 3; coachT = 0; coachSay('Peş peşe vurursan ışın sayısı artar', 3800); }
+  else if (coachSt === 3 && coachT > 5){ coachSt = 4; }
+  else return;
+  localStorage.setItem('prz2-coach', coachSt);
+}, 300);
+
+/* ---------- skor kartı paylaş ---------- */
+async function shareCard(){
+  const lv = mode === 'level' ? curLv : 0, c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#2a1a90'); g.addColorStop(1, '#0d0f3d'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  for (let i = 0; i < 70; i++){ x.fillStyle = `rgba(255,255,255,${Math.random() * .5})`; x.beginPath(); x.arc(Math.random() * 1080, Math.random() * 1350, Math.random() * 3 + 1, 0, 7); x.fill(); }
+  const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'logo-full.webp'; });
+  if (img){ const w = 760, h = w * img.height / img.width; x.drawImage(img, (1080 - w) / 2, 110, w, h); }
+  x.textAlign = 'center'; x.lineJoin = 'round';
+  const tx = (s, y, px, col) => { x.font = `900 ${px}px Baloo, Rubik, sans-serif`; x.lineWidth = px * .2; x.strokeStyle = '#1a1470'; x.strokeText(s, 540, y); x.fillStyle = col; x.fillText(s, 540, y); };
+  tx(lv ? 'Bölüm ' + lv : 'Sonsuz Mod', 760, 90, '#ffd45e'); tx(String(score), 960, 230, '#ffffff'); tx('PUAN', 1040, 56, '#9ff3ff');
+  tx('En iyi kombo: ' + maxCombo, 1130, 58, '#ffffff'); tx('Sen geçebilir misin?', 1260, 62, '#ffd45e');
+  const txt = (lv ? `Prizma Bölüm ${lv}: ` : 'Prizma: ') + `${score} puan yaptım! Sen geçebilir misin?`, url = 'https://apps.apple.com/app/prizma';
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  try {
+    const f = blob && new File([blob], 'prizma.png', { type: 'image/png' });
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: txt });
+    else if (navigator.share) await navigator.share({ title: 'Prizma', text: txt });
+    else { await navigator.clipboard.writeText(txt); say('Kopyalandı!'); }
+  } catch (e) {}
+}
 
 /* ---------- günlük hediye ---------- */
 const GI = { coin50: ['50 Para', '<img src="ui-coin.svg" alt="">'], coin100: ['100 Para', '<img src="ui-coin.svg" alt="">'], life: ['+1 Can', '<img src="ic-heart.webp" alt="">'], triple: ['Üçlü Işın', '<img src=\"pw-beam.webp\" alt=\"\">'], shield: ['Kalkan', '<img src=\"ui-shield.webp\" alt=\"\">'], revive: ['Devam Hakkı', '<img src=\"ic-heart.webp\" alt=\"\">'] };
@@ -1288,10 +1370,7 @@ $('rv-yes').addEventListener('click', acceptRevive); $('rv-no').addEventListener
 let overAt = 0; const _so = showOver; showOver = function(){ _so(); overAt = performance.now(); };
 $('over').addEventListener('click', e => { if (state === 'over' && performance.now() - overAt > 600 && !e.target.closest('#share') && !e.target.closest('.gc')) $('again').click(); });
 addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && state === 'over' && performance.now() - overAt > 400) $('again').click(); else if (e.code === 'Space' && state === 'won' && performance.now() - wonAt > 500) $('next').click(); else if (e.code === 'Space' && state === 'menu' && $('menu').classList.contains('on')) $('play').click(); else if (e.code === 'Space' && state === 'revive') acceptRevive(); });
-$('share').addEventListener('click', async () => {
-  const txt = `Prizma'da ${score} puan yaptım! Sen geçebilir misin?`, url = location.href.split('?')[0], b = $('share');
-  try { if (navigator.share) await navigator.share({ title: 'Prizma', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); { const tt = $('toast'); tt.textContent = 'Kopyalandı!'; tt.style.opacity = 1; setTimeout(() => tt.style.opacity = 0, 1600); } } } catch (e) {}
-});
+$('share').addEventListener('click', () => shareCard());
 function setSnd(){ const off = !soundOn && !musicOn; $('snd').classList.toggle('off', off); $('msnd').classList.toggle('off', off); }
 $('snd').addEventListener('click', () => { const any = soundOn || musicOn; soundOn = musicOn = !any; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); localStorage.setItem('prz2-mus', musicOn ? 1 : 0); setSnd(); unlock(); setMusic(); sfx('ui', .6) || tone(660, .08); });
 setSnd();
@@ -1351,6 +1430,7 @@ function renderShop(){
   html += '<div class="shh">Ücretsiz</div>' + row('ui-coin.svg', '+25 Para', adLeft('coin') ? 'Günde 1 kez' : 'Yarın tekrar gel', '<button class="shb" data-act="adcoin">İzle</button>');
   if (payOK()) html += '<div class="shh">Para Paketleri</div>' + S.packs.map(p => row('ui-coin.svg', p.coins + ' Para', 'Daha fazla güçlendirici', `<button class="shb" data-act="buy:${p.id}:${p.coins}">${p.price}</button>`)).join('');
   if (!noAds() && payOK()) html += '<div class="shh">Özel</div>' + row('ui-noads.svg', 'Reklamları Kaldır', 'Reklamsız oyna', `<button class="shb" data-act="buy:noads:0">${S.noads}</button>`);
+  html += skinRows();
   $('shoplist').innerHTML = html;
 }
 function buy(id, coins){
@@ -1366,6 +1446,7 @@ $('shoplist').addEventListener('click', e => {
   else if (a === 'lifeall'){ if (COINS >= 120 && LIFE.n < LIFE_MAX){ setCoins(COINS - 120); lifeAdd(LIFE_MAX); renderHearts(); } }
   else if (a.startsWith('p_')){ const k = a.slice(2), c = PRICE[k]; if (COINS >= c){ setCoins(COINS - c); GIFT.t[k] = (GIFT.t[k] || 0) + 1; giftSave(); say('Eklendi: ' + SLOTS.find(s => s[0] === k)[1]); } }
   else if (a === 'adcoin'){ if (!adLeft('coin')){ say('Bugünkü hak bitti'); return; } watchAd(() => { adUse('coin'); setCoins(COINS + 25); say('+25 para'); renderShop(); }, () => {}); return; }
+  else if (a.startsWith('sk_')){ skinAct(a.slice(3)); }
   else if (a.startsWith('buy:')){ const [, id, c] = a.split(':'); buy(id, +c); return; }
   renderShop();
 });
