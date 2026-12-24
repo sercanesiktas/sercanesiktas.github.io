@@ -379,7 +379,7 @@ function director(dt){
   }
   if (goldT <= 0){ goldT = 30 + Math.random() * 10; spawn('gold'); sfx('gem', .5); }
 }
-function addText(x, y, s, c = '#fff', size = 22){ const big = size >= 28 && !/^[+\-]?\d/.test(s);
+function addText(x, y, s, c = '#fff', size = 22){ s = tr(s); const big = size >= 28 && !/^[+\-]?\d/.test(s);
   if (big){ if (texts.some(q => q.big && q.life > q.max - .7)) return; for (const q of texts) if (q.big) q.life = Math.min(q.life, .25); } texts.push({ x, y: Math.max(y, 220 * S), s, c, size, big, max: big ? 1.4 : .8, life: big ? 1.4 : .8 }); }
 function burst(x, y, c, n = 14, sp = 1){
   if (parts.length > 380) parts.splice(0, 120);
@@ -995,7 +995,7 @@ function openRank(kind, fetched){
   const live = CLOUD && LIVE && LIVE.kind === rankKind && LIVE.list, loading = CLOUD && !fetched;
   const wk = rankKind === 'wk', lvk = rankKind === 'lv', mine = wk ? WK.s : lvk ? Math.min(NLV, Math.max(0, LP.u - 1)) : best;
   const list = loading ? [] : live ? LIVE.list.filter(p => p.id !== myCode()).map(p => Object.assign({}, p)) : (wk ? wkRivals(weekId()) : rivals(lvk ? 'lv' : 'en')); list.push({ n: getName() || 'Sen', v: mine, me: true }); list.sort((a, b) => b.v - a.v || (a.me ? 1 : -1));
-  const fmt = v => v.toLocaleString('tr-TR');
+  const fmt = v => v.toLocaleString(window.PRZ_LOCALE);
   const myRank = list.findIndex(p => p.me) + 1, need = list[99] ? list[99].v : 0; list.forEach((p, i) => p.rk = i + 1); const meRow = list.find(p => p.me); const top = list.slice(0, 100);  list.length = 0; top.forEach(p => list.push(p));
   const info = wk ? `<div class="wkinfo"><div class="wkh"><b>Haftalık Ödüller</b><span>Yenilenmesine ${weekLeft()}</span></div><div class="wkt">${WK_TIERS.map(t => `<div><i>${t[2]}</i><em><img src="ui-coin.svg" alt="">${t[1]}</em></div>`).join('')}</div><p>Bu hafta bölümlerde ve Sonsuz modda yaptığın en yüksek skor sayılır. ${mine > 0 ? (myRank <= 100 ? 'Şu an <b>' + myRank + '.</b> sıradasın' + (wkReward(myRank, mine) ? ' · ödülün <b>' + wkReward(myRank, mine) + ' Para</b>' : '') + '.' : 'İlk 100\'e girmek için <b>' + fmt(need + 10) + '</b> puan gerek. Sıran: ' + myRank + '.') : 'Henüz skorun yok, Sonsuz modda oyna!'}</p></div>` : '';
 const rowH = p => `<div class="row${p.me ? ' me' : ''}"><div class="rk${p.rk < 4 ? ' m m' + p.rk : ''}">${p.rk}</div><div class="av" style="background:${avBg(p.me ? getAv() : p.c % AVS.length)}"><img src="${AVS[p.me ? getAv() : p.c % AVS.length]}" alt=""></div><div class="rn">${p.n.replace(/</g, '&lt;')}</div><div class="rv2">${fmt(p.v)}</div></div>`;
@@ -1047,7 +1047,7 @@ const BONUS_COIN = 75;
 function openDq(){
   dqRoll(); const all = DQ.list.every(q => q.c);
   $('q-list').innerHTML = DQ.list.map((q, i) => { const d = dqDef(q.k), ok = q.p >= q.g, pc = Math.round(q.p / q.g * 100);
-    return `<div class="qrow${q.c ? ' cl' : ''}"><div class="qt"><b>${d.t(q.g.toLocaleString('tr-TR'))}</b><div class="qbar"><i style="width:${pc}%"></i><span>${q.p.toLocaleString('tr-TR')}/${q.g.toLocaleString('tr-TR')}</span></div></div>` +
+    return `<div class="qrow${q.c ? ' cl' : ''}"><div class="qt"><b>${d.t(q.g.toLocaleString(window.PRZ_LOCALE))}</b><div class="qbar"><i style="width:${pc}%"></i><span>${q.p.toLocaleString(window.PRZ_LOCALE)}/${q.g.toLocaleString(window.PRZ_LOCALE)}</span></div></div>` +
       (q.c ? '<div class="qok">✓</div>' : ok ? `<button class="qget" data-i="${i}"><img src="ui-coin.svg" alt="">+${d.r}</button>` : `<div class="qrw"><img src="ui-coin.svg" alt="">${d.r}</div>`) + '</div>'; }).join('');
   $('q-bonus').className = 'qbonus' + (DQ.b ? ' cl' : all ? ' go' : '');
   $('q-bonus').innerHTML = `<div class="qt"><b>Hepsini bitir, bonus kazan</b><small>${BONUS_COIN} Para + Üçlü Işın</small></div>` + (DQ.b ? '<div class="qok">✓</div>' : all ? '<button class="qget" id="q-bget">Al</button>' : `<div class="qrw">${dqDone()}/3</div>`);
@@ -1118,7 +1118,7 @@ function achDot(){ const el = $('pf-ach'); if (el) el.classList.toggle('ready', 
 function openAch(){
   achCheck();
   $('a-list').innerHTML = ACHS.map(a => { const v = Math.min(a.g, a.v()), ok = v >= a.g, st = ACH[a.id], pc = Math.round(v / a.g * 100);
-    return `<div class="qrow${st === 2 ? ' cl' : ''}"><div class="qt"><b>${a.n}</b><small>${a.d}</small><div class="qbar"><i style="width:${pc}%"></i><span>${v.toLocaleString('tr-TR')}/${a.g.toLocaleString('tr-TR')}</span></div></div>` +
+    return `<div class="qrow${st === 2 ? ' cl' : ''}"><div class="qt"><b>${a.n}</b><small>${a.d}</small><div class="qbar"><i style="width:${pc}%"></i><span>${v.toLocaleString(window.PRZ_LOCALE)}/${a.g.toLocaleString(window.PRZ_LOCALE)}</span></div></div>` +
       (st === 2 ? '<div class="qok">✓</div>' : ok ? `<button class="qget" data-id="${a.id}"><img src="ui-coin.svg" alt="">+${a.r}</button>` : `<div class="qrw"><img src="ui-coin.svg" alt="">${a.r}</div>`) + '</div>'; }).join('');
   $('a-sum').textContent = achDone() + '/' + ACHS.length + ' başarım';
   $('abox').classList.add('on'); achDot();
@@ -1143,7 +1143,7 @@ function notifSet(on){
 function sRender(){
   const rows = [['mus', 'Müzik', musicOn], ['sfx', 'Efekt sesleri', soundOn], ['vib', 'Titreşim', vibOn]];
   if (window.PrizmaNotif) rows.push(['ntf', 'Günlük hatırlatma', NOTIF() === '1']);
-  $('s-list').innerHTML = rows.map(([k, t, on]) => `<button class="srow" data-k="${k}"><span>${t}</span><i class="sw${on ? ' on' : ''}"></i></button>`).join('');
+  $('s-list').innerHTML = rows.map(([k, t, on]) => `<button class="srow" data-k="${k}"><span>${t}</span><i class="sw${on ? ' on' : ''}"></i></button>`).join('') + `<button class="srow" data-k="lng"><span>${window.PRZ_LANG === 'tr' ? 'Dil / Language' : 'Language / Dil'}</span><b style="color:#2a1a90;font:700 16px Rubik,sans-serif">${window.PRZ_LANG === 'tr' ? 'English' : 'Türkçe'}</b></button>`;
   $('s-ver').textContent = 'Prizma ' + APP_VER;
 }
 function openSet(){ sRender(); $('sbox').classList.add('on'); }
@@ -1154,6 +1154,7 @@ $('s-list').addEventListener('click', e => {
   else if (k === 'sfx'){ soundOn = !soundOn; localStorage.setItem('prz2-snd', soundOn ? 1 : 0); }
   else if (k === 'vib'){ vibOn = !vibOn; localStorage.setItem('prz2-vib', vibOn ? 1 : 0); if (vibOn) buzz(30); }
   else if (k === 'ntf'){ notifSet(NOTIF() !== '1'); return; }
+  else if (k === 'lng'){ window.prizmaSetLang(window.PRZ_LANG === 'tr' ? 'en' : 'tr'); return; }
   setSnd(); unlock(); sRender(); if (soundOn) sfx('ui', .6);
 });
 $('nf-yes').addEventListener('click', () => { ui(); $('nfbox').classList.remove('on'); notifSet(true); });
@@ -1212,7 +1213,7 @@ const wevSave = () => localStorage.setItem('prz2-wev', JSON.stringify(WEV));
 function wevLine(){
   if (WEV.w !== wevWeek()){ WEV = { w: wevWeek(), n: 0, c: 0 }; wevSave(); }
   const e = WEVS[wevWeek() % WEVS.length];
-  return '<br><b class="wev">' + e.n + ': ' + e.d + (WEV.c ? ' · Ödül alındı' : ' · ' + Math.min(WEV.n, WGOAL) + '/' + WGOAL + ' bölüm') + '</b>';
+  return '<br><b class="wev">' + tr(e.n) + ': ' + tr(e.d) + (WEV.c ? ' · ' + tr('Ödül alındı') : ' · ' + Math.min(WEV.n, WGOAL) + '/' + WGOAL + ' ' + tr('bölüm')) + '</b>';
 }
 function wevWin(){
   if (WEV.w !== wevWeek()) WEV = { w: wevWeek(), n: 0, c: 0 };
@@ -1238,14 +1239,13 @@ async function shareCard(){
   const lv = mode === 'level' ? curLv : 0, c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#2a1a90'); g.addColorStop(1, '#0d0f3d'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
   for (let i = 0; i < 70; i++){ x.fillStyle = `rgba(255,255,255,${Math.random() * .5})`; x.beginPath(); x.arc(Math.random() * 1080, Math.random() * 1350, Math.random() * 3 + 1, 0, 7); x.fill(); }
-  const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'logo-full.webp'; });
-  if (img){ const w = 760, h = w * img.height / img.width; x.drawImage(img, (1080 - w) / 2, 110, w, h); }
   x.textAlign = 'center'; x.lineJoin = 'round';
-  const tx = (s, y, px, col) => { x.font = `900 ${px}px Baloo, Rubik, sans-serif`; x.lineWidth = px * .2; x.strokeStyle = '#1a1470'; x.strokeText(s, 540, y); x.fillStyle = col; x.fillText(s, 540, y); };
-  tx(lv ? 'Bölüm ' + lv : 'Sonsuz Mod', 760, 90, '#ffd45e'); tx(String(score), 960, 230, '#ffffff'); tx('PUAN', 1040, 56, '#9ff3ff');
+  const tx = (s, y, px, col) => { s = tr(s); x.font = `900 ${px}px Baloo, Rubik, sans-serif`; x.lineWidth = px * .2; x.strokeStyle = '#1a1470'; x.strokeText(s, 540, y); x.fillStyle = col; x.fillText(s, 540, y); };
+  tx('PRİZMA', 300, 190, '#ffffff'); { const bar = x.createLinearGradient(190, 0, 890, 0); ['#ff4d6d', '#ffd23a', '#3be0a0', '#4d8dff', '#9b6dff'].forEach((c, k) => bar.addColorStop(k / 4, c)); x.fillStyle = bar; x.fillRect(190, 350, 700, 14); }
+  tx(lv ? 'Bölüm ' + lv : 'Sonsuz Mod', 640, 96, '#ffd45e'); tx(String(score), 960, 230, '#ffffff'); tx('PUAN', 1040, 56, '#9ff3ff');
   tx('En iyi kombo: ' + maxCombo, 1130, 58, '#ffffff'); tx('Sen geçebilir misin?', 1260, 62, '#ffd45e');
-  const txt = (lv ? `Prizma Bölüm ${lv}: ` : 'Prizma: ') + `${score} puan yaptım! Sen geçebilir misin?`, url = 'https://apps.apple.com/app/prizma';
-  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const txt = tr((lv ? `Prizma Bölüm ${lv}: ` : 'Prizma: ') + `${score} puan yaptım! Sen geçebilir misin?`), url = 'https://apps.apple.com/app/prizma';
+  let blob = null; try { blob = await new Promise(r => c.toBlob(r, 'image/png')); } catch (e) {}
   try {
     const f = blob && new File([blob], 'prizma.png', { type: 'image/png' });
     if (f && navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: txt });
@@ -1471,7 +1471,7 @@ setInterval(() => { if (state !== 'play') { ['triple','shield'].forEach(k => { c
 function openProf(){
   const n = getName() || 'Oyuncu', a = getAv(), st = (() => { try { return JSON.parse(localStorage.getItem('prz2-streak')) || {}; } catch (e) { return {}; } })();
   const box = (v, l, ic) => `<div class="pf-st"><img src="${ic}" alt=""><div class="pf-t"><b>${v}</b><span>${l}</span></div></div>`;
-  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString('tr-TR'), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString('tr-TR'), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString('tr-TR'), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div><div class="pf-btns"><button class="pf-ed" id="pf-ach">Başarımlar ${achDone()}/${ACHS.length}</button><button class="pf-ed" id="pf-set">Ayarlar</button></div>${CLOUD ? `<div class="pf-cloud"><div class="pcl"><span>Oyuncu Kodun</span><b>${fmtCode(myCode())}</b></div><p>Telefon değiştirirsen bu kodla ilerlemeni ve sıralamanı geri getirirsin.</p><button class="pf-ed" id="pf-code">Kodla Geri Yükle</button></div>` : ''}`;
+  $('proflist').innerHTML = `<div class="pf-hero"><div class="pf-av" style="background:${avBg(a)}"><img src="${AVS[a]}" alt=""></div><div class="pf-nm">${n.replace(/</g, '&lt;')}</div><div class="pf-lv">Bölüm ${Math.min(NLV, LP.u)}</div><button class="pf-ed" id="pf-edit">Profili Düzenle</button></div><div class="pf-grid">${box(totalStars(), 'Toplam Yıldız', 'ui-star.webp')}${box(best.toLocaleString(window.PRZ_LOCALE), 'Sonsuz Rekor', 'tl-trophy.webp')}${box(WK.s.toLocaleString(window.PRZ_LOCALE), 'Haftalık Skor', 'ic-trophy.webp')}${box((st.n || 0) + ' gün', 'Günlük Seri', 'ic-beam.webp')}${box(COINS.toLocaleString(window.PRZ_LOCALE), 'Para', 'ui-coin.svg')}${box(Math.max(0, LP.u - 1), 'Biten Bölüm', 'tl-flag.webp')}</div><div class="pf-btns"><button class="pf-ed" id="pf-ach">Başarımlar ${achDone()}/${ACHS.length}</button><button class="pf-ed" id="pf-set">Ayarlar</button></div>${CLOUD ? `<div class="pf-cloud"><div class="pcl"><span>Oyuncu Kodun</span><b>${fmtCode(myCode())}</b></div><p>Telefon değiştirirsen bu kodla ilerlemeni ve sıralamanı geri getirirsin.</p><button class="pf-ed" id="pf-code">Kodla Geri Yükle</button></div>` : ''}`;
   $('pf-edit').addEventListener('click', () => { ui(); askName(false); });
   $('pf-ach').addEventListener('click', () => { ui(); openAch(); }); $('pf-set').addEventListener('click', () => { ui(); openSet(); }); achDot();
   if ($('pf-code')) $('pf-code').addEventListener('click', () => { ui(); $('cd-in').value = ''; $('cdbox').classList.add('on'); setTimeout(() => { try { $('cd-in').focus(); } catch (e) {} }, 120); });

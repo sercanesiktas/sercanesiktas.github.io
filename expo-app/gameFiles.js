@@ -1,5 +1,5 @@
 // OTOMATIK URETILIR: npm run sync
-export const GAME_VERSION = "my15glnn";
+export const GAME_VERSION = "my15w6pv";
 export const GAME_FILES = [
   ["ads.js", require('./assets/game/ads.gjs')],
   ["apple-touch-icon.png", require('./assets/game/apple-touch-icon.png')],
@@ -39,6 +39,7 @@ export const GAME_FILES = [
   ["game.js", require('./assets/game/game.gjs')],
   ["gems.webp", require('./assets/game/gems.webp')],
   ["gems3.webp", require('./assets/game/gems3.webp')],
+  ["i18n.js", require('./assets/game/i18n.gjs')],
   ["ic-back.webp", require('./assets/game/ic-back.webp')],
   ["ic-beam.webp", require('./assets/game/ic-beam.webp')],
   ["ic-close.webp", require('./assets/game/ic-close.webp')],
