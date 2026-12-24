@@ -267,7 +267,7 @@ function winLevel(){
   for (const e of enemies.slice()){ enemies.splice(enemies.indexOf(e), 1); burst(e.x, e.y, TYPES[e.type].c, 14); }
   addText(W / 2, TY - 160 * S, 'Bölüm Tamam!', '#ffd45e', 40); shake = Math.max(shake, .4); buzz([40, 50, 80]);
   if (!sfx('level_up', .9)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .09));
-  stBump('w', 1); dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); wkRecord(score); wevWin(); LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); setMusic(); cloudPush();
+  stBump('w', 1); dq('wins', 1); dq('stars', stars); if (stars === 3) dq('tri', 1); wkRecord(score); wevWin(); if (DCACT) dcWin(); else { LP.s[curLv] = Math.max(LP.s[curLv] || 0, stars); if (curLv >= LP.u) LP.u = Math.min(NLV, curLv + 1); lpSave(); } setMusic(); cloudPush();
 }
 function showWin(){
   { const st = LV.stars || 1; for (let i = 0; i < st; i++) setTimeout(() => { sfx('gem', .7, 1 + i * .25); buzz(i === st - 1 ? [30, 40, 50] : 18); }, 450 + i * 330); }
@@ -1053,7 +1053,7 @@ function openDq(){
   $('q-bonus').className = 'qbonus' + (DQ.b ? ' cl' : all ? ' go' : '');
   $('q-bonus').innerHTML = `<div class="qt"><b>Hepsini bitir, bonus kazan</b><small>${BONUS_COIN} Para + Üçlü Işın</small></div>` + (DQ.b ? '<div class="qok">✓</div>' : all ? '<button class="qget" id="q-bget">Al</button>' : `<div class="qrw">${dqDone()}/3</div>`);
   const o = QUESTS.find(q => !Q.done[q.id]); $('q-old').textContent = o ? 'Işın rengi görevi: ' + o.text + ' · ' + Math.min(qProg(o), o.goal) + '/' + o.goal : 'Tüm ışın renkleri görevleri tamam';
-  $('qbox').classList.add('on'); dqDot();
+  dcRender(); $('qbox').classList.add('on'); dqDot();
 }
 $('rquest').addEventListener('click', () => { ui(); openDq(); });
 $('q-x').addEventListener('click', () => { ui(); $('qbox').classList.remove('on'); });
@@ -1173,6 +1173,28 @@ function menuRank(){
   cloudBoard('wk').then(l => { const me = myCode(), n = 1 + l.filter(p => p.id !== me && p.v > WK.s).length; el.dataset.r = 'Haftalık sıran: ' + n + '.'; if (state === 'menu') el.innerHTML = base + '<br><b>' + el.dataset.r + '</b>'; }).catch(() => { rkAt = 0; });
 }
 setTimeout(menuRank, 3800);
+
+
+/* ---------- günün meydan okuması: her gün herkese aynı bölüm, ilk tamamlayışta ödül + seri ---------- */
+const dcKey = (off = 0) => { const d = new Date(Date.now() - off * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const dcLevel = () => { let h = 7; for (const ch of dcKey()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; let n = 25 + h % 150; if (n % 5 === 0) n++; return n; };
+let DC; try { DC = JSON.parse(localStorage.getItem('prz2-dc')) || {}; } catch (e) { DC = {} }
+const dcSave = () => localStorage.setItem('prz2-dc', JSON.stringify(DC));
+const dcDone = () => DC.d === dcKey();
+const dcReward = () => 80 + Math.min(dcDone() ? DC.s || 0 : (DC.last === dcKey(1) ? DC.s || 0 : 0), 5) * 20;
+let DCACT = false, DCPEND = false;
+function dcWin(){
+  if (dcDone()) return;
+  const rw = dcReward(); DC.s = DC.last === dcKey(1) ? (DC.s || 0) + 1 : 1; DC.d = dcKey(); DC.last = dcKey(); dcSave(); earnCoins(rw);
+  setTimeout(() => say('Günün meydan okuması tamam! +' + rw + ' para'), 1800);
+}
+function dcRender(){
+  const el = $('q-dc'); if (!el) return;
+  const done = dcDone(), s = DC.last === dcKey(1) || done ? DC.s || 0 : 0;
+  el.className = 'qbonus' + (done ? ' cl' : ' go');
+  el.innerHTML = `<div class="qt"><b>Günün Meydan Okuması</b><small>Bölüm ${dcLevel()} · +${dcReward()} Para${s ? ' · ' + s + ' günlük seri' : ''}</small></div>` + (done ? '<div class="qok">✓</div>' : '<button class="qget" id="dc-go">Oyna</button>');
+}
+$('q-dc').addEventListener('click', e => { if (!e.target.closest('#dc-go')) return; e.stopPropagation(); ui(); $('qbox').classList.remove('on'); lifeTick(); if (LIFE.n <= 0){ openNoLife(); return; } DCPEND = true; openPre(dcLevel(), 'menu'); });
 
 /* ---------- ışın renkleri (kozmetik, para ile) ---------- */
 const SKINS = [
@@ -1295,6 +1317,7 @@ function renderSlots(){
     return `<button class="slot${PRE.sel[k] ? ' sel' : ''}" data-k="${k}"><div class="tile"><img src="${ic}" alt="">${c > 0 ? `<span class="bdg">${c}</span>` : '<span class="bdg pl"><img src="ic-plus.webp" alt=""></span>'}</div><div class="nm">${nm}</div>${c > 0 ? '' : adLeft(k) ? '<div class="pr free"><span>Ücretsiz</span></div>' : `<div class="pr"><img src="ui-coin.svg" alt="">${PRICE[k]}</div>`}</button>`; }).join('');
 }
 function openPre(n, from){
+  DCACT = DCPEND; DCPEND = false;
   state = 'menu'; preN = clamp(n, 1, NLV); if (from) preFrom = from; const L = lvCfg(preN); PRE.sel = {};
   $('p-t').innerHTML = 'Bölüm<span class="lvn' + (preN > 9999 ? ' l5' : '') + '">' + preN + '</span>'; $('p-d').className = 'pdiff d' + L.diff; $('p-d').querySelector('span').textContent = DIFFN[L.diff];
   $('p-g').textContent = L.boss ? 'Patron' : L.goal; $('p-g').style.fontSize = ''; $('pre').classList.toggle('boss', !!L.boss);
@@ -1362,11 +1385,11 @@ $('tomap').addEventListener('click', () => { ui(); $('over').classList.remove('o
 $('wmap').addEventListener('click', () => { ui(); $('win').classList.remove('on'); state = 'menu'; openMap(); });
 $('wmenu').addEventListener('click', () => { ui(); toMenu(); });
 $('omenu').addEventListener('click', () => { ui(); toMenu(); });
-$('wagain').addEventListener('click', () => { ui(); openPre(curLv, 'map'); });
+$('wagain').addEventListener('click', () => { ui(); if (DCACT) DCPEND = true; openPre(curLv, DCACT ? 'menu' : 'map'); });
 let adTick = 0; function maybeInterstitial(){ if (noAds()) return; const c = window.PRIZMA_ADS_CFG; if (c && window.PrizmaAds && window.PrizmaAds.interstitial && ++adTick % c.interstitialEvery === 0) window.PrizmaAds.interstitial(); }
-$('next').addEventListener('click', () => { ui(); maybeInterstitial(); if (curLv >= NLV){ $('win').classList.remove('on'); state = 'menu'; openMap(); } else openPre(curLv + 1, 'map'); });
+$('next').addEventListener('click', () => { ui(); maybeInterstitial(); if (DCACT){ DCACT = false; $('win').classList.remove('on'); toMenu(); } else if (curLv >= NLV){ $('win').classList.remove('on'); state = 'menu'; openMap(); } else openPre(curLv + 1, 'map'); });
 $('play').addEventListener('click', () => { ui(); $('mode-lv').textContent = 'Bölüm ' + Math.min(NLV, LP.u); $('modebox').classList.add('on'); });
-$('again').addEventListener('click', () => { maybeInterstitial(); if (mode === 'level') openPre(curLv, 'map'); else start(); });
+$('again').addEventListener('click', () => { maybeInterstitial(); if (mode === 'level'){ if (DCACT) DCPEND = true; openPre(curLv, DCACT ? 'menu' : 'map'); } else start(); });
 $('rv-yes').addEventListener('click', acceptRevive); $('rv-no').addEventListener('click', declineRevive);
 let overAt = 0; const _so = showOver; showOver = function(){ _so(); overAt = performance.now(); };
 $('over').addEventListener('click', e => { if (state === 'over' && performance.now() - overAt > 600 && !e.target.closest('#share') && !e.target.closest('.gc')) $('again').click(); });

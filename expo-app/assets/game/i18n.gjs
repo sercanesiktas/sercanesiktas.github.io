@@ -18,7 +18,7 @@
     'Harita':'Map','Hayır, Bitir':'No, End','Hedef':'Goal','Hediye':'Gift','1 kalkanla sürdür':'Continue with 1 shield',
     'Her akşam küçük bir hatırlatma gönderelim mi? İstediğin zaman Ayarlar\'dan kapatabilirsin.':'Want a small reminder every evening? You can turn it off anytime in Settings.',
     'Işını yönlendir, kristal dalgasını durdur.':'Steer the beam, stop the crystal wave.','KOMBO x3':'COMBO x3','Kapat':'Close','Kartını seç ve ödülünü al!':'Pick a card and claim your reward!',
-    'Kaydet':'Save','PATRON':'BOSS','Para Al':'Get Coins','Can +1':'Life +1','Üçlü!':'Triple!','Kristal Hedefi':'Crystal Goal','▶  Reklamla Devam Et':'▶  Continue with an Ad','★ Aktif':'★ Active','PUAN':'POINTS','Tamam':'OK','Kristal':'Crystals','Mağaza':'Shop','Nasıl oynamak istersin?':'How do you want to play?','Oyna':'Play','Oyuncu Kodunu Gir':'Enter Player Code','PRİZMA':'PRIZMA',
+    'Kaydet':'Save','Günün Meydan Okuması':'Daily Challenge','PATRON':'BOSS','Para Al':'Get Coins','Can +1':'Life +1','Üçlü!':'Triple!','Kristal Hedefi':'Crystal Goal','▶  Reklamla Devam Et':'▶  Continue with an Ad','★ Aktif':'★ Active','PUAN':'POINTS','Tamam':'OK','Kristal':'Crystals','Mağaza':'Shop','Nasıl oynamak istersin?':'How do you want to play?','Oyna':'Play','Oyuncu Kodunu Gir':'Enter Player Code','PRİZMA':'PRIZMA',
     'Paylaş':'Share','Profil':'Profile','Reklam İzle · +1 Can':'Watch Ad · +1 Life','Reklam İzle · ×2':'Watch Ad · ×2','Reklamsız':'No Ads','Seri':'Streak','Ses':'Sound','Skor':'Score',
     'Son Şans!':'Last Chance!','Sonraki Bölüm':'Next Level','Sonsuz':'Endless','Sonsuz Mod':'Endless Mode','Sonsuz Modda Oyna':'Play Endless Mode','Sıralama':'Ranking',
     'Sıralamada nasıl görünmek istersin?':'How do you want to appear in the ranking?','Tamamlandı!':'Completed!','Tekrar':'Retry','Tüm Canlar':'All Lives','Vazgeç':'Cancel',
@@ -79,7 +79,9 @@
   var WB = { 'Ovası':'Plains','Mağarası':'Cave','Vadisi':'Valley','Kalesi':'Castle','Köprüsü':'Bridge','Tapınağı':'Temple','Çölü':'Desert','Denizi':'Sea','Ormanı':'Forest','Zirvesi':'Peak','Kalbi':'Heart','Geçidi':'Pass' };
   X['Kristal Ovası'] = 'Crystal Plains'; X['Neon Mağara'] = 'Neon Cave'; X['Prizma Kalbi'] = 'Prism Heart';
 
-  var R = [   /* kalıplar (tam metin eşleşmesi, parçalar sayıya göre) */
+  var R = [
+    [/^Bölüm (\d+) · \+(\d+) Para( · (\d+) günlük seri)?$/, function(m, a, b, c, d){ return 'Level ' + a + ' · +' + b + ' Coins' + (d ? ' · ' + d + '-day streak' : ''); }],
+    [/^Günün meydan okuması tamam! \+(\d+) para$/, 'Daily challenge complete! +$1 coins'],   /* kalıplar (tam metin eşleşmesi, parçalar sayıya göre) */
     [/^Bölüm (\d+)$/, 'Level $1'], [/^Bölüm (\d+)'e Git$/, 'Go to Level $1'], [/^Bölüm (\d+) · (\d+) yıldız$/, 'Level $1 · $2 stars'], [/^Bölüm (\d+)\s*(.*)$/, 'Level $1 $2'],
     [/^Prizma Bölüm (\d+): (\d+) puan yaptım! Sen geçebilir misin\?$/, 'I scored $2 in Prizma Level $1! Can you beat it?'], [/^Prizma: (\d+) puan yaptım! Sen geçebilir misin\?$/, 'I scored $1 in Prizma! Can you beat it?'],
     [/^Görev (\d+)\/(\d+)$/, 'Quest $1/$2'], [/^Görev: (.*) · (\d+)\/(\d+)$/, 'Quest: $1 · $2/$3'], [/^(\d+)\. gün$/, 'Day $1'], [/^(\d+) gün$/, '$1 days'], [/^· (\d+) günlük seri$/, '· $1-day streak'],
