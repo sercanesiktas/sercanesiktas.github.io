@@ -1708,6 +1708,11 @@ body:not(.playing) #toast{color:#fff !important;font-weight:700;font-size:15px;b
 /* ana sayfa sekmesi: ana sayfada alt kenara kadar uzanan yuksek sekme; diger ekranlarda tum sekmelerle ayni hizada, tam cerceveli */
 #gtab .tb.home{margin-bottom:0 !important;height:78px !important;padding:4px 0 5px !important;border:3px solid #ffd24a !important;border-radius:16px !important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25) !important}
 body:has(#menu.on) #gtab .tb.home{margin-bottom:calc(-10px - env(safe-area-inset-bottom)) !important;height:calc(104px + env(safe-area-inset-bottom)) !important;padding-bottom:calc(5px + 10px + env(safe-area-inset-bottom)) !important;border-color:#ffc933 !important;border-bottom:0 !important;border-radius:22px 22px 0 0 !important;box-shadow:0 -4px 18px rgba(255,201,51,.6),inset 0 2px 0 rgba(255,255,255,.35) !important}
+
+/* ana sayfa (yuksek) sekmesi: simge+yazi altta, diger sekmelerin yazi satirina hizali, biraz buyuk */
+body:has(#menu.on) #gtab .tb.home{justify-content:flex-end !important;padding-top:0 !important;padding-bottom:calc(10px + env(safe-area-inset-bottom) + 9px) !important;gap:3px !important}
+body:has(#menu.on) #gtab .tb.home img{width:60px !important;height:60px !important}
+body:has(#menu.on) #gtab .tb.home b{font-size:12.5px !important}
 </style>
 <script>setTimeout(function(){var p=document.getElementById("prehide");if(p){p.remove();try{window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({t:"ready"}))}catch(e){}}},4500)</script>
 </head>
