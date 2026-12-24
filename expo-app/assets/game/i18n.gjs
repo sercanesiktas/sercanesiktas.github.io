@@ -98,7 +98,7 @@
     [/^(\d+)\/(\d+) başarım$/, '$1/$2 achievements'], [/^▲ Önceki Dünyalar$/, '▲ Previous Worlds'], [/^▼ Sonraki Dünyalar$/, '▼ Next Worlds']
   ];
   var WORDRX = new RegExp('(' + Object.keys(WA).join('|') + ') (' + Object.keys(WB).join('|') + ')', 'g');
-  var LONG = Object.keys(X).filter(function(k){ return k.length >= 14; }).sort(function(a, b){ return b.length - a.length; });
+  var LONG = Object.keys(X).filter(function(k){ return k.length >= 8; }).sort(function(a, b){ return b.length - a.length; });
   var TRCH = /[çğıöşüÇĞİÖŞÜ]/;
 
   function tr(s){

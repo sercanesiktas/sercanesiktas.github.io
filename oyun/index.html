@@ -1724,6 +1724,13 @@ body:has(#menu:not(.on)) #gtab .tb.cur.cur .ni,body:has(#menu.on) #gtab .tb.cur.
 body:has(#menu:not(.on)) #gtab .tb.cur.cur .ni img,body:has(#menu.on) #gtab .tb.cur.cur .ni img{width:100% !important;height:100% !important}
 body:has(#menu:not(.on)) #gtab .tb.cur.cur b,body:has(#menu.on) #gtab .tb.cur.cur b{font-size:11px !important;white-space:nowrap !important}
 #tag .wev{display:inline-block;margin-top:5px;font:700 12.5px/1.25 Rubik,sans-serif;color:#ffd45e}
+/* baslik: "Bolum" ile numara rozeti arasi dar */
+#pre .pt h2 .lvn{margin-left:1px !important}
+#win h2,#over h2,#w-t{gap:2px !important}
+/* devam hakki rozeti: oyun ici yazilarla cakismasin, sol altta ses dugmesinin ustunde */
+#rvchip{top:auto !important;bottom:calc(env(safe-area-inset-bottom,0px) + 92px) !important;left:12px !important;padding:3px 10px 3px 5px !important;font-size:12px !important}
+/* ana sayfa haftalik etkinlik satiri: sakin, kucuk rozet */
+#tag .wev{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font:600 12px/1.2 Rubik,sans-serif;color:#d9d2ff;letter-spacing:.1px}
 </style>
 <script>setTimeout(function(){var p=document.getElementById("prehide");if(p){p.remove();try{window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({t:"ready"}))}catch(e){}}},4500)</script>
 </head>

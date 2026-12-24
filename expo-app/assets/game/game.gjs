@@ -1214,7 +1214,7 @@ const wevSave = () => localStorage.setItem('prz2-wev', JSON.stringify(WEV));
 function wevLine(){
   if (WEV.w !== wevWeek()){ WEV = { w: wevWeek(), n: 0, c: 0 }; wevSave(); }
   const e = WEVS[wevWeek() % WEVS.length];
-  return '<br><b class="wev">' + tr(e.n) + ': ' + tr(e.d) + (WEV.c ? ' · ' + tr('Ödül alındı') : ' · ' + Math.min(WEV.n, WGOAL) + '/' + WGOAL + ' ' + tr('bölüm')) + '</b>';
+  return '<br><b class="wev">' + tr(e.n) + (WEV.c ? ' · ' + tr('Ödül alındı') : ' · ' + Math.min(WEV.n, WGOAL) + '/' + WGOAL) + '</b>';
 }
 function wevWin(){
   if (WEV.w !== wevWeek()) WEV = { w: wevWeek(), n: 0, c: 0 };
