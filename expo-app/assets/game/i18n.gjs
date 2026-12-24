@@ -82,7 +82,7 @@
   var R = [   /* kalıplar (tam metin eşleşmesi, parçalar sayıya göre) */
     [/^Bölüm (\d+)$/, 'Level $1'], [/^Bölüm (\d+)'e Git$/, 'Go to Level $1'], [/^Bölüm (\d+) · (\d+) yıldız$/, 'Level $1 · $2 stars'], [/^Bölüm (\d+)\s*(.*)$/, 'Level $1 $2'],
     [/^Prizma Bölüm (\d+): (\d+) puan yaptım! Sen geçebilir misin\?$/, 'I scored $2 in Prizma Level $1! Can you beat it?'], [/^Prizma: (\d+) puan yaptım! Sen geçebilir misin\?$/, 'I scored $1 in Prizma! Can you beat it?'],
-    [/^Görev (\d+)\/(\d+)$/, 'Quests $1/$2'], [/^Görev: (.*) · (\d+)\/(\d+)$/, 'Quest: $1 · $2/$3'], [/^(\d+)\. gün$/, 'Day $1'], [/^(\d+) gün$/, '$1 days'], [/^· (\d+) günlük seri$/, '· $1-day streak'],
+    [/^Görev (\d+)\/(\d+)$/, 'Quest $1/$2'], [/^Görev: (.*) · (\d+)\/(\d+)$/, 'Quest: $1 · $2/$3'], [/^(\d+)\. gün$/, 'Day $1'], [/^(\d+) gün$/, '$1 days'], [/^· (\d+) günlük seri$/, '· $1-day streak'],
     [/^(.*) · (\d+) günlük seri$/, '$1 · $2-day streak'], [/^(\d+)\. gün üst üste\. Seriyi bozma!$/, 'Day $1 in a row. Keep the streak!'], [/^Bugünkü ödülünü aldın\. Yarın (\d+) Para seni bekliyor!$/, "You claimed today's reward. Tomorrow: $1 Coins!"], [/^Bugünkü ödülünü aldın\. Yarın (\d+)\. gün$/, 'You claimed today\'s reward. Tomorrow: day $1'],
     [/^(\d[\d.]*) kristal kır$/, 'Break $1 crystals'], [/^(\d+) bölüm bitir$/, 'Finish $1 levels'], [/^Tek turda (\d+) kombo yap$/, 'Get a $1 combo in one run'], [/^1 patron yen$/, 'Defeat 1 boss'], [/^(\d+) patron yen$/, 'Defeat $1 bosses'],
     [/^Sonsuz modda (\d[\d.]*) puan yap$/, 'Score $1 in Endless mode'], [/^(\d+) yıldız topla$/, 'Collect $1 stars'], [/^(\d+) tur oyna$/, 'Play $1 rounds'], [/^(\d+) güçlendirici topla$/, 'Collect $1 power-ups'],
