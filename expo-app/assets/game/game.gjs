@@ -78,7 +78,7 @@ const buzz = ms => {
 
 /* ---------- durum ---------- */
 let state = 'menu', t = 0, score = 0, best = +localStorage.getItem('prz2-best') || 0, combo = 0, comboT = 0, maxCombo = 0, kills = 0;
-let bstreak = 0, bstreakT = 0, lastBN = 1, shieldN = 0, inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
+let chainQ = [], bstreak = 0, bstreakT = 0, lastBN = 1, shieldN = 0, inv = 0, lastScore = -1, seen = +localStorage.getItem('prz2-seen'), core = 3, power = 0, shake = 0, redFlash = 0, slow = 1, overT = 0, spawnT = 1, goldT = 18, waveT = 5, moved = false;
 let bossT = 34, waveNo = 1, freeze = 0, impacts = [];
 /* ---------- bölümler ---------- */
 const NLV = 50000, NW = NLV / 10;
@@ -115,7 +115,7 @@ const TYPES = {
 };
 
 function reset(){
-  winT = 0; revived = false; inv = 0; shieldN = 0; bstreak = 0; bstreakT = 0; lastBN = 1; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
+  chainQ = []; winT = 0; revived = false; inv = 0; shieldN = 0; bstreak = 0; bstreakT = 0; lastBN = 1; lastScore = -1; score = 0; combo = 0; comboT = 0; maxCombo = 0; kills = 0; core = 3; power = 0; shake = 0; redFlash = 0; slow = 1; t = 0; spawnT = 1; goldT = 18; waveT = 2.5; bossT = 34; waveNo = 1; freeze = 0; impacts = [];
   enemies = []; parts = []; rings = []; texts = []; sparks = []; pickups = []; moved = false; en = 1; overheat = false; calcTier();
   aim = { x: BX, y: 0 }; PX = BX; PY = TY; ang = 0;
   hud();
@@ -435,9 +435,9 @@ function kill(e){
     power = 9; addText(W / 2, TY - 90 * S, 'Üçlü Işın!', '#ffd45e', 34);
     if (!sfx('level_up', .8)) [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'sine', .08, i * .07)); burst(e.x, e.y, '#ffd45e', 30, 1.4);
   }
-  if (state === 'play' && e.type !== 'boss'){      // zincirleme patlama: yakındaki kristaller hasar alır
-    const R = (86 + Math.min(combo, 12) * 5) * S; rings.push({ x: e.x, y: e.y, t: 0, c: T.c });
-    for (const o of enemies) if (o !== e && o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < R){ o.hp -= o.type === 'boss' ? .5 : 1; o.hit = 1; }
+  if (state === 'play' && e.type !== 'boss' && (e.cd || 0) < 2){      // zincirleme patlama (en fazla 2 halka): yakındaki kristaller hasar alır
+    const R = 78 * S; rings.push({ x: e.x, y: e.y, t: 0, c: T.c });          // sabit yarıçap; en fazla 2 komşu, kısa gecikmeyle (dalga gibi) patlar
+    enemies.filter(o => o !== e && o.hp > 0 && !o.chained && Math.hypot(o.x - e.x, o.y - e.y) < R).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y)).slice(0, 2).forEach((o, i) => { o.chained = true; chainQ.push({ o, t: .14 + i * .08, cd: (e.cd || 0) + 1 }); });
   }
   hud();
   if (state === 'play' && mode === 'level' && (LV.boss ? e.type === 'boss' : kills >= LV.goal)) winLevel();
@@ -447,6 +447,7 @@ function step(dt){
   t += dt;
   if (comboT > 0){ comboT -= dt; if (comboT <= 0 && combo){ if (combo >= 8 && state === 'play'){ addText(W / 2, TY - 100 * S, 'Kombo ' + combo + ' bitti', '#9fb4ff', 30); tone(320, .28, 'triangle', .08, 0, 110); } combo = 0; hud(); } }
   if (state === 'play'){ bstreakT += dt; if (bstreakT > 4 && bstreak > 0) bstreak = Math.max(0, bstreak - dt); const bn = beamN(); if (bn !== lastBN){ if (bn > lastBN && power <= 0) addText(W / 2, TY - 165 * S, bn + (bn === 2 ? "'li ışın!" : "'lü ışın!"), '#6cefff', 30); lastBN = bn; } }
+  if (chainQ.length){ for (const c of chainQ) c.t -= dt; for (const c of chainQ.filter(c => c.t <= 0)){ const o = c.o; o.chained = false; if (o.hp > 0 && enemies.includes(o)){ o.cd = Math.max(o.cd || 0, c.cd); o.hp -= o.type === 'boss' ? .5 : 1; o.hit = 1; rings.push({ x: o.x, y: o.y, t: 0, c: '#ffffff' }); } } chainQ = chainQ.filter(c => c.t > 0); }
   inv = Math.max(0, inv - dt); power = Math.max(0, power - dt); shake = Math.max(0, shake - dt * 2.5); redFlash = Math.max(0, redFlash - dt * 1.6); shieldFlash = Math.max(0, shieldFlash - dt * 3);
 
   impacts = [];
