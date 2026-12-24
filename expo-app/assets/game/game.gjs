@@ -610,10 +610,11 @@ function drawBeams(){
         ctx.moveTo(b[i][0] + nx, b[i][1] + ny); ctx.lineTo(b[i + 1][0] + nx, b[i + 1][1] + ny); }
       ctx.stroke();
     }
-    const pw = power > 0 ? .5 : 1;
+    const pw = power > 0 ? .5 : 1, skOn = power <= 0 && skinHue() != null;
     for (const [w, a0] of [[18 * k, .04], [8 * k, .14], [2.8 * k, .92]]){ const a = w < 6 * k ? a0 : a0 * pw;
       ctx.lineWidth = w;
-      ctx.strokeStyle = w < 6 * k ? (bi > 0 && power > 0 ? `hsla(${hue},100%,84%,${a * fl})` : `rgba(255,255,255,${a * fl})`) : bi === 0 ? `rgba(200,225,255,${a * fl})` : `hsla(${hue},95%,62%,${a * fl})`;
+      if (skOn) ctx.strokeStyle = w < 6 * k ? `hsla(${hue},100%,60%,${Math.min(1, a * 2.2) * fl})` : `hsla(${hue},100%,78%,${a * fl})`;
+      else ctx.strokeStyle = w < 6 * k ? (bi > 0 && power > 0 ? `hsla(${hue},100%,84%,${a * fl})` : `rgba(255,255,255,${a * fl})`) : bi === 0 ? `rgba(200,225,255,${a * fl})` : `hsla(${hue},95%,62%,${a * fl})`;
       ctx.beginPath(); b.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0], p[1])); ctx.stroke();
     }
     // akan ışık atımları
