@@ -1709,6 +1709,8 @@ body:not(.playing) #toast{color:#fff !important;font-weight:700;font-size:15px;b
 #gtab .tb.home{margin-bottom:0 !important;height:78px !important;padding:4px 0 5px !important;border:3px solid #ffd24a !important;border-radius:16px !important;box-shadow:0 4px 0 #14125a,inset 0 2px 0 rgba(255,255,255,.25) !important}
 body:has(#menu.on) #gtab .tb.home{margin-bottom:calc(-10px - env(safe-area-inset-bottom)) !important;height:calc(104px + env(safe-area-inset-bottom)) !important;padding-bottom:calc(5px + 10px + env(safe-area-inset-bottom)) !important;border-color:#ffc933 !important;border-bottom:0 !important;border-radius:22px 22px 0 0 !important;box-shadow:0 -4px 18px rgba(255,201,51,.6),inset 0 2px 0 rgba(255,255,255,.35) !important}
 
+/* ust sari cizgi asagi: cubuk alçak, sekmelerin hemen ustunde */
+#gtab.tabbar{height:calc(88px + env(safe-area-inset-bottom)) !important}
 /* alt cubuk: tum sekmeler ekranin altina yaklasir (guvenli alanin bir kismi kullanilir); ana sayfa sekmesi altta yuksek */
 #gtab .tb:not(.home){transform:translateY(calc(env(safe-area-inset-bottom) * .6)) !important}
 body:not(:has(#menu.on)) #gtab .tb.home{transform:translateY(calc(env(safe-area-inset-bottom) * .6)) !important}
