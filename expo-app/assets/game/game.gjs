@@ -330,6 +330,15 @@ function spawn(type, x, sz){
   const e = { type, sz, x: x ?? rnd(LW + r + 6, RW - r - 6), y: -r - 10, r, hp, max: hp, ph: Math.random() * 6.28, hit: 0, vx: 0 };
   enemies.push(e); return e;
 }
+// tek düz sıra yerine kademeli diziliş: zikzak, çapraz, V veya yay (her seferinde rastgele)
+function spawnWave(n){
+  const gap = (RW - LW - 40 * S) / (n - 1), mid = (n - 1) / 2, p = Math.floor(Math.random() * 4), flip = Math.random() < .5;
+  for (let i = 0; i < n; i++){
+    const e = spawn('drone', LW + 20 * S + i * gap + rnd(-7, 7) * S);
+    const off = p === 0 ? (i % 2) * 58 : p === 1 ? (flip ? i : n - 1 - i) * 40 : p === 2 ? Math.abs(i - mid) * 46 : (1 - Math.pow((i - mid) / Math.max(1, mid), 2)) * 90;
+    e.y -= off * S + rnd(0, 10) * S;
+  }
+}
 function levelDirector(dt){
   spawnT -= dt; goldT -= dt; waveT -= dt;
   if (state !== 'play') return;
@@ -340,7 +349,7 @@ function levelDirector(dt){
     return;
   }
   const need = LV.goal - kills;
-  if (waveT <= 0 && LV.rows && need > LV.rowN + 2 && t > 2){ waveT = LV.rowGap; const n = LV.rowN, gap = (RW - LW - 40 * S) / (n - 1); for (let i = 0; i < n; i++) spawn('drone', LW + 20 * S + i * gap); }
+  if (waveT <= 0 && LV.rows && need > LV.rowN + 2 && t > 2){ waveT = LV.rowGap; spawnWave(LV.rowN); }
   if (spawnT <= 0){
     spawnT = LV.gap;
     if (alive < need){ const r = Math.random(); spawn(r < LV.split && need - alive >= 7 ? 'split' : r < LV.split + LV.brute ? 'brute' : 'drone'); }
@@ -358,8 +367,7 @@ function director(dt){
   }
   if (waveT <= 0){          // yan yana dizilmiş kristal sırası: sekmeli ışının asıl işi
     waveT = Math.max(4, 6.5 - t * .03);
-    const n = Math.min(7, 4 + Math.floor(t / 45)), gap = (RW - LW - 40 * S) / (n - 1);
-    for (let i = 0; i < n; i++) spawn('drone', LW + 20 * S + i * gap);
+    spawnWave(Math.min(7, 4 + Math.floor(t / 45)));
   }
   if (spawnT <= 0){
     spawnT = Math.max(.45, 1.0 - t * .01);
@@ -1319,7 +1327,7 @@ function loop(now){
 reset(); state = 'menu';
 if (DEMO){ const dn = +new URLSearchParams(location.search).get('demo'); if (dn) startLevel(dn); else start(); }
 requestAnimationFrame(loop);
-window.__p = {  startLevel, get bstreak(){ return bstreak; }, set bstreak(v){ bstreak = v; }, get beamN(){ return beamN(); }, addText: (s, c) => addText(W / 2, BY - 150 * S, s, c, 30), say, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get revTok(){ return revTok; }, set revTok(v){ revTok = v; }, get gift(){ return GIFT; }, get revived(){ return revived; }, get shieldN(){ return shieldN; }, set shieldN(v){ shieldN = v; }, get inv(){ return inv; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
+window.__p = {  startLevel, wave: spawnWave, get bstreak(){ return bstreak; }, set bstreak(v){ bstreak = v; }, get beamN(){ return beamN(); }, addText: (s, c) => addText(W / 2, BY - 150 * S, s, c, 30), say, get LP(){ return LP; }, get mode(){ return mode; }, get lowQ(){ return lowQ; }, get Q(){ return Q; }, acceptRevive, get state(){ return state; }, get score(){ return score; }, get kills(){ return kills; }, get en(){ return en; }, get firing(){ return firing; }, hold(v){ down = v; }, get tier(){ return tier; }, set tier(v){ tier = v; }, drop(ty){ pickups.push({ x: W / 2 + 40, y: 300, ty, ph: 0, life: 0 }); }, get core(){ return core; }, set core(v){ core = v; }, get revTok(){ return revTok; }, set revTok(v){ revTok = v; }, get gift(){ return GIFT; }, get revived(){ return revived; }, get shieldN(){ return shieldN; }, set shieldN(v){ shieldN = v; }, get inv(){ return inv; }, get power(){ return power; }, set power(v){ power = v; }, start, spawn, die, setAim: (x, y) => { aim = { x, y }; moved = true; }, get enemies(){ return enemies; } };
 $('noadsbtn').addEventListener('click', () => { ui(); if (noAds()){ say('Reklamsız sürüm aktif'); return; } if (window.PrizmaPay && window.PrizmaPay.buy) window.PrizmaPay.buy('noads', okk => { if (okk) grantNoAds(); else say('Satın alma tamamlanmadı'); }); else say('Satın alma çok yakında açılıyor'); });
 syncNoAds();
 $('msnd').addEventListener('click', () => { ui(); openSet(); });
