@@ -96,11 +96,11 @@ const totalStars = () => Object.values(LP.s).reduce((a, b) => a + b, 0);
 const MODS = [null, 'Hızlı Dalga', 'Kristal Yağmuru', 'Zırhlı Kristaller', 'Bölünenler', 'Sıkı Sıralar'], DIFFN = ['Kolay', 'Normal', 'Dikkat', 'Zor!', 'Çok Zor!'];
 function lvCfg(n){
   const boss = n % 5 === 0, w = Math.floor((n - 1) / 10), r = mb(n * 2654435761 >>> 0), ramp = 1 - Math.exp(-n / 45), mod = n >= 6 && !boss ? 1 + Math.floor(r() * 5) : 0, lap = (n - 1) % 10;
-  const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.88, 1, 1.1, 1.24, 1.42][diff] * (1 + .22 * late);
+  const tenth = n % 10 === 0, late = Math.min(1, n / 4000), diff = tenth ? 4 : boss ? 3 : n >= 8 && n % 7 === 0 || n >= 24 && n % 10 === 4 || n >= 60 && n % 10 === 7 ? 2 : n <= 7 ? 0 : 1, dm = [.82, .92, 1.0, 1.1, 1.24][diff] * (1 + .22 * late);
   return { n, boss, mod, diff, tag: MODS[mod], ch: w, goal: boss ? 0 : Math.round((10 + Math.round(44 * ramp) + Math.min(30, Math.floor(n / 200)) + (mod === 2 ? 8 : 0) + Math.floor(lap / 3) + diff * 3) * .96),
     spd: (54 + 104 * ramp * (mod === 1 ? 1.2 : 1) + lap * 1) * dm * .86, gap: Math.max(.42, 1.05 - .67 * ramp) * (mod === 2 ? .72 : 1) / dm * 1.18,
     brute: n >= 3 ? Math.min(.4, (.07 + .24 * ramp) * (mod === 3 ? 1.5 : 1) + diff * .015) : 0, split: n >= 7 ? Math.min(.4, (.05 + .22 * ramp) * (mod === 4 ? 1.7 : 1)) : 0,
-    rows: n >= 2, rowGap: Math.max(4.6, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.22, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (14 + 34 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.3 : 1) * (tenth ? 1.5 : 1.15) * .85 };
+    rows: n >= 2, rowGap: Math.max(4.6, 10 - 5.6 * ramp) * (mod === 5 ? .65 : 1) / dm * 1.22, rowN: Math.min(7, 3 + Math.floor(ramp * 5) + (mod === 5 ? 1 : 0)), gold: n >= 4, bossHp: (14 + 34 * ramp + Math.floor(n / 25)) * (n % 25 === 0 ? 1.3 : 1) * (tenth ? 1.5 : 1.15) * .75 };
 }
 let enemies = [], parts = [], rings = [], texts = [], sparks = [], stars = [];
 let aim = { x: 0, y: 0 }, ang = 0, beams = [], tier = 1, pickups = [], en = 1, overheat = false, firing = true, fireK = 1;
@@ -120,7 +120,9 @@ function reset(){
   aim = { x: BX, y: 0 }; PX = BX; PY = TY; ang = 0;
   hud();
 }
-const scoreTxt = () => mode === 'level' ? (LV.boss ? 'PATRON' : kills + '/' + LV.goal) : score;
+const bossPct = () => { const b = enemies.find(e => e.type === 'boss'); return b ? Math.max(1, Math.ceil(b.hp / b.max * 100)) : -1; };
+const scoreVal = () => mode === 'level' ? (LV.boss ? Math.ceil(bossPct() / 5) : kills) : score;
+const scoreTxt = () => mode === 'level' ? (LV.boss ? (bossPct() < 0 ? 'PATRON' : '%' + bossPct()) : kills + '/' + LV.goal) : score;
 function hud(){
   $('score').textContent = scoreTxt(); $('best').textContent = state === 'menu' ? best : score;
   [...$('pips').children].forEach((el, i) => el.classList.toggle('off', i >= core));
@@ -501,7 +503,7 @@ function step(dt){
     e.x = clamp(e.x, LW + e.r, RW - e.r); e.hit = Math.max(0, e.hit - dt * 6);
     const dmg = beamHit.get(e) || 0;
     if (dmg && e.hit < .1 && performance.now() - lastHitSnd > 110){ lastHitSnd = performance.now(); sfx('hit', .22, .9 + Math.random() * .3); }
-    if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 1.6 : 2.4) * dt; e.hit = 1; hitAny++; if ((e.fxT = (e.fxT || 0) - dt) <= 0){ e.fxT = .12; fxAdd(e.x, e.y + e.r * .1, 1, e.r * 1.7, .18, true); } }
+    if (dmg){ e.hp -= dmg * (e.type === 'boss' ? 2 : 2.4) * dt; e.hit = 1; hitAny++; if ((e.fxT = (e.fxT || 0) - dt) <= 0){ e.fxT = .12; fxAdd(e.x, e.y + e.r * .1, 1, e.r * 1.7, .18, true); } }
   }
   for (const e of enemies.slice()) if (e.hp <= 0){ enemies.splice(enemies.indexOf(e), 1); kill(e); }
   updatePickups(dt);
@@ -527,7 +529,7 @@ function step(dt){
   for (const x of texts){ x.y -= (x.big ? 14 : 44) * S * dt; x.life -= dt; }
   texts = texts.filter(x => x.life > 0);
 
-  if (state === 'play' && (mode === 'level' ? kills : score) !== lastScore){ lastScore = mode === 'level' ? kills : score; $('score').textContent = scoreTxt(); popScore(); }
+  if (state === 'play' && scoreVal() !== lastScore){ lastScore = scoreVal(); $('score').textContent = scoreTxt(); popScore(); }
   if (state === 'win'){ winT -= dt; if (winT <= 0) showWin(); }
   if (state === 'dying'){ overT += dt; if (overT > .22){ slow = 1; if (!revived && revTok && GIFT.t.revive > 0 && mode === 'level'){ autoRevive(); } else if (!revived && (mode === 'level' ? kills >= 3 : score >= 60)){ offerRevive(); } else showOver(); } }
   if (moved && state === 'play' && !seen){ seen = 1; localStorage.setItem('prz2-seen', 1); $('toast').style.opacity = 0; }
