@@ -111,7 +111,7 @@ const TYPES = {
   brute: { r: 27, hp: 5, spd: .62, c: '#ff9d5e', h: 24, s: 84, pts: 40 },
   split: { r: 28, hp: 4, spd: .8, c: '#b08cff', h: 300, s: 72, pts: 25 },
   gold:  { r: 22, hp: 3, spd: .55, c: '#ffd45e', h: 46, s: 88, pts: 50 },
-  boss:  { r: 46, hp: 30, spd: .26, c: '#ff4d6d', h: 350, s: 82, pts: 500 },
+  boss:  { r: 46, hp: 30, spd: .17, c: '#ff4d6d', h: 350, s: 82, pts: 500 },
 };
 
 function reset(){
